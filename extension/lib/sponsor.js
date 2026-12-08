@@ -5,6 +5,7 @@
 //   lookup(company, country, lists) -> { key, variants:[...], results:[{country, status, ...entry, matchType?, matchedKey?}], countryKnown }
 //       lists: {us, uk, ca, nl?}: object keyed by normalised name, null = no data. "nl" is skipped when undefined.
 //       status: "listed" | "not_listed" | "no_data". matchType: "exact" | "variant" (variant = looser, show a caution).
+//       not_listed results also carry related:[up to 5 listed names that start with the searched name] (a hint only, never counted as a match).
 //   countryKey(c) -> "us"|"uk"|"ca"|"nl"|null
 //   nameVariants(company) -> [normalised key, then safe fallbacks...]
 //   reportWrongMatchUrl(info) -> GitHub "new issue" URL string (no network call). info: {company, country?, lists?:[..]|results?:[..]}
@@ -26,6 +27,14 @@
     while (w.length > 1 && GEO.has(w[w.length - 1])) { w = w.slice(0, -1); const k = w.join(" "); if (k.length >= MIN_LEN && out.indexOf(k) < 0) out.push(k); }
     return out;
   }
+  // Not a match: only names that START with the searched name plus a space (e.g. "amazon" -> "amazon web services"), shown so the
+  // user can judge whether the listed entity is the same company. Needs a name of 4+ characters; at most 5 are returned.
+  function relatedNames(list, key) {
+    if (!key || key.length < 4) return [];
+    const p = key + " "; const out = [];
+    for (const k in list) { if (Object.prototype.hasOwnProperty.call(list, k) && k.startsWith(p)) { out.push(k); if (out.length >= 5) break; } }
+    return out;
+  }
   function lookup(company, country, lists) {
     const variants = nameVariants(company); const key = variants[0] || ""; const out = [];
     const want = countryKey(country);
@@ -36,7 +45,7 @@
       if (!list) { out.push({ country: c, status: "no_data" }); return; }
       let hit = null, used = null;
       for (let i = 0; i < variants.length && !hit; i++) { const h = Object.prototype.hasOwnProperty.call(list, variants[i]) ? list[variants[i]] : null; if (h) { hit = h; used = variants[i]; } }
-      out.push(hit ? Object.assign({ country: c, status: "listed", matchType: used === key ? "exact" : "variant", matchedKey: used }, hit) : { country: c, status: "not_listed" });
+      out.push(hit ? Object.assign({ country: c, status: "listed", matchType: used === key ? "exact" : "variant", matchedKey: used }, hit) : { country: c, status: "not_listed", related: relatedNames(list, key) });
     });
     return { key, variants, results: out, countryKnown: !!want };
   }

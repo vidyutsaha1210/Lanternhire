@@ -41,7 +41,7 @@
     const got = await readJob();
     if (got.error) return show(h("p", {}, "This page can't be read by the extension (browser pages and some stores are blocked)."));
     const job = got.job;
-    if (!job || job.source !== "jsonld" || !job.title) return show(h("h1", {}, "No job found on this page"), h("p", { class: "muted" }, "Open a single job posting and click the button again. Some sites don't publish the details this check needs."), h("p", { class: "small muted" }, "Your resume rating is under 'My resume'."));
+    if (!job || (job.source !== "jsonld" && job.source !== "page") || !job.title) return show(h("h1", {}, "No job found on this page"), h("p", { class: "muted" }, "Open a single job posting and click the button again. Some sites don't publish the details this check needs."), h("p", { class: "small muted" }, "Your resume rating is under 'My resume'."));
     const needs = !!(settings && settings.needsSponsorship);
     const [onSite, hist] = await Promise.all([withTimeout(JC_ats.checkOnSite(job, FETCH), 9000, { status: "unknown", reason: "timed out" }), store.get("history")]);
     const rec = JC_history.record(hist.history || {}, job, Date.now()); await store.set({ history: rec.store });
@@ -71,7 +71,8 @@
     if (x.nosp.status !== "none") spBox.append(h("p", { class: "small " + (x.nosp.status === "no" ? "caution" : ""), id: "nosp" }, x.nosp.text), h("p", { class: "small muted" }, x.nosp.note));
     if (job.country && !sp.countryKnown) spBox.append(h("p", { class: "small", id: "no-list" }, "No official sponsor list is loaded for " + job.country + " yet. Check the country information below and the employer's own page."));
     (job.country && !sp.countryKnown ? [] : sp.results).forEach((r) => { const name = { us: "United States", uk: "United Kingdom", ca: "Canada", nl: "Netherlands" }[r.country];
-      const t = r.status === "listed" ? "Appears in the official list (" + r.n + " record" + (r.n === 1 ? "" : "s") + "). This shows past sponsorship, not a promise for this job." : r.status === "not_listed" ? "Not found in the official list. The company may use another name, or may not sponsor." : "Official list not loaded yet.";
+      const rel = r.status === "not_listed" && r.related && r.related.length ? " Similar listed names (check if it is the same company): " + r.related.join(", ") + "." : "";
+      const t = r.status === "listed" ? "Appears in the official list (" + r.n + " record" + (r.n === 1 ? "" : "s") + "). This shows past sponsorship, not a promise for this job." : r.status === "not_listed" ? "Not found under this exact name. The company may use another name, or may not sponsor." + rel : "Official list not loaded yet.";
       spBox.append(h("p", { class: "small" }, h("b", {}, name + ": "), t, r.status === "listed" && r.matchType === "variant" ? h("span", { class: "caution" }, " Matched on a similar company name, so check it is the same company.") : "")); });
     if (job.company && x.sp && x.sp.results && x.sp.results.some((r) => r.status === "listed")) { const rp = h("a", { href: JC_sponsor.reportWrongMatchUrl({ company: job.company, country: job.country, results: x.sp.results }), target: "_blank", rel: "noopener", id: "report-match", class: "small" }, "Report a wrong match"); spBox.append(h("p", {}, rp)); }
     const sel = h("select", { id: "country-sel" }, packs.index.countries.map((c) => h("option", { value: c.code }, c.name)));

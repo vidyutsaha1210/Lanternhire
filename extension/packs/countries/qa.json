@@ -1,0 +1,61 @@
+{
+  "country": "QA",
+  "name": "Qatar",
+  "updated": "2026-12-08",
+  "sponsorship": {
+    "available": true,
+    "what": "Everyone who comes to work and live in Qatar needs a Qatari employer (company or individual), who normally handles the paperwork for the residence permit.",
+    "source_name": "Hukoomi: Residence and Work Permits",
+    "source_url": "https://portal.www.gov.qa/wps/wcm/connect/Hukoomi+Web+Content/Hukoomi/Topics/Visas+and+Official+Documents/residenceandworkpermits"
+  },
+  "routes": [
+    {
+      "id": "qa-work-residence-permit",
+      "title": "Employer-sponsored work visa and work residence permit",
+      "summary": "Your Qatari employer gets a work visa approval and visa for you, then converts it into a work residence permit after you arrive.",
+      "applies_when": "You have a job offer from an employer in Qatar that will sponsor you.",
+      "steps": [
+        {
+          "text": "The employer asks the Ministry of Interior for a work visa for you, based on a prior work approval, through the ministry's e-services portal.",
+          "source_url": "https://hukoomi.gov.qa/en/categories/workforce-management/apply-for-issuing-work-approvals"
+        },
+        {
+          "text": "You enter Qatar on the visa. The employer then asks for the residence permit by visa number.",
+          "source_url": "https://hukoomi.gov.qa/en/services/request-to-issue-or-reactivate-residence-permit-by-visa-number"
+        },
+        {
+          "text": "You complete the medical examination and fingerprinting, which start the residence permit procedure.",
+          "source_url": "https://hukoomi.gov.qa/en/services/request-to-issue-or-reactivate-residence-permit-by-visa-number"
+        },
+        {
+          "text": "The employer renews the work residence permit each year.",
+          "source_url": "https://portal.www.gov.qa/wps/wcm/connect/Hukoomi+Web+Content/Hukoomi/Topics/Visas+and+Official+Documents/residenceandworkpermits"
+        }
+      ],
+      "documents": [
+        {
+          "text": "A valid entry visa number issued for you. You must be in Qatar when the residence permit is requested.",
+          "source_url": "https://hukoomi.gov.qa/en/services/request-to-issue-or-reactivate-residence-permit-by-visa-number"
+        },
+        {
+          "text": "Medical examination and fingerprint registration completed in Qatar. The pages read do not list other documents for the worker.",
+          "source_url": "https://hukoomi.gov.qa/en/services/request-to-issue-or-reactivate-residence-permit-by-visa-number"
+        }
+      ],
+      "official_url": "https://portal.www.gov.qa/wps/wcm/connect/Hukoomi+Web+Content/Hukoomi/Topics/Visas+and+Official+Documents/residenceandworkpermits",
+      "processing": {
+        "text": "Hukoomi says converting the temporary visa into a work residence permit typically takes 2 to 4 weeks and sometimes longer. You may not leave the country during that period. The work visa number can be issued immediately, with final approval taking three days.",
+        "source_url": "https://portal.www.gov.qa/wps/wcm/connect/Hukoomi+Web+Content/Hukoomi/Topics/Visas+and+Official+Documents/residenceandworkpermits",
+        "as_of": "2026-12-08",
+        "kind": "published_standard"
+      },
+      "work_permit": true,
+      "fees": [
+        {
+          "text": "Work visa issue fee: QR300. Residence permit fees vary by permit type.",
+          "source_url": "https://hukoomi.gov.qa/en/categories/workforce-management/apply-for-issuing-work-approvals"
+        }
+      ]
+    }
+  ]
+}

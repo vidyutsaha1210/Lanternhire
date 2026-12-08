@@ -12,3 +12,4 @@ t("nl listed", () => assert.strictEqual(SP.lookup("Philips N.V.", "Netherlands",
 t("proto key safe", () => assert.strictEqual(SP.lookup("constructor", "US", { us: {} }).results[0].status, "not_listed"));
 t("report url", () => { const u = SP.reportWrongMatchUrl({ company: "Acme & Co", results: SP.lookup("Acme India", "US", L).results }); assert.ok(u.startsWith("https://github.com/" + SP.REPORT_REPO + "/issues/new?")); const q = new URL(u).searchParams; assert.ok(q.get("title").includes("Acme & Co")); assert.ok(q.get("body").includes("us (variant: acme)")); });
 console.log(f ? f + " failed" : "all passed"); process.exit(f ? 1 : 0);
+

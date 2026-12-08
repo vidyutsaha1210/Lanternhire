@@ -34,4 +34,4 @@
 - "Quick copy": enter your details once, then copy name, email, links.
 - A sponsor match on a similar name shows a caution; "Report a wrong match" opens a GitHub issue page (the repo is private, so only you can see it).
 - My saved jobs page: set a job to "applied" and check the follow-up section; add a saved search and open its job-board links.
-- Country packs: 31 countries; pick any and open the source links.
+- Country packs: 32 countries; pick any and open the source links.

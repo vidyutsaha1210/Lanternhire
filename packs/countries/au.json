@@ -1,7 +1,7 @@
 {
   "country": "AU",
   "name": "Australia",
-  "updated": "2026-12-04",
+  "updated": "2026-12-08",
   "sponsorship": {
     "available": false,
     "what": "Employers must be approved sponsors to hire overseas workers on sponsored visas. No current public list of approved sponsors was found on an official page; ask the employer.",
@@ -40,10 +40,10 @@
       ],
       "official_url": "https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/skills-in-demand-visa-subclass-482",
       "processing": {
-        "text": "The official page does not publish a processing time. Home Affairs gives a live estimate tool that could not be read.",
+        "text": "Home Affairs' processing times guide gives these figures by stream: Core Skills, 50% of applications processed in 3 months and 90% in 9 months; Specialist Skills, 59 days and 3 months; Labour Agreement, 6 months and 8 months. The employer nomination step is shown separately: 24 days and 7 months. Sponsorship approval is 19 days and 49 days. It is a guide based on recently decided applications, not a guarantee.",
         "source_url": "https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-processing-times/global-visa-processing-times",
-        "as_of": "2026-12-04",
-        "kind": "not_published"
+        "as_of": "2026-12-08",
+        "kind": "current_average"
       },
       "work_permit": true
     },
@@ -78,10 +78,10 @@
       ],
       "official_url": "https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/employer-nomination-scheme-186",
       "processing": {
-        "text": "The official page does not publish a processing time. Home Affairs gives a live estimate tool that could not be read.",
+        "text": "Home Affairs' processing times guide gives, by pathway, the time in which 50% and 90% of applications are processed: Direct Entry 19 and 24 months; Transition 17 and 23 months; Agreement 11 and 13 months. It is a guide based on recently decided applications, not a guarantee.",
         "source_url": "https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-processing-times/global-visa-processing-times",
-        "as_of": "2026-12-04",
-        "kind": "not_published"
+        "as_of": "2026-12-08",
+        "kind": "current_average"
       },
       "work_permit": true
     },
@@ -116,10 +116,10 @@
       ],
       "official_url": "https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/skilled-independent-189",
       "processing": {
-        "text": "The official page does not publish a processing time. Home Affairs gives a live estimate tool that could not be read.",
+        "text": "Home Affairs' processing times guide gives, for the Points-Tested stream, 50% of applications processed in 3 months and 90% in 10 months. It is a guide based on recently decided applications, not a guarantee.",
         "source_url": "https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-processing-times/global-visa-processing-times",
-        "as_of": "2026-12-04",
-        "kind": "not_published"
+        "as_of": "2026-12-08",
+        "kind": "current_average"
       },
       "work_permit": true
     },
@@ -146,10 +146,10 @@
       ],
       "official_url": "https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/temporary-graduate-485",
       "processing": {
-        "text": "The official page does not publish a processing time. Home Affairs gives a live estimate tool that could not be read.",
+        "text": "Home Affairs' processing times guide gives 50% processed in 20 days and 90% in 3 months for the Post-Higher Education Work stream, and 64 days and 4 months for the Post-Vocational Education Work stream. It is a guide based on recently decided applications, not a guarantee.",
         "source_url": "https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-processing-times/global-visa-processing-times",
-        "as_of": "2026-12-04",
-        "kind": "not_published"
+        "as_of": "2026-12-08",
+        "kind": "current_average"
       },
       "work_permit": true
     }

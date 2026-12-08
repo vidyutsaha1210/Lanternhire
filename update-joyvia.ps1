@@ -13,3 +13,4 @@ git add -A
 git commit -m "Update Joyvia"
 git push origin main
 Write-Host "Done. Tell Claude."
+& (Join-Path $bk "keep-two-backups.ps1")

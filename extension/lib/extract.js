@@ -43,6 +43,17 @@ function __jcExtract() {
     const og = (p) => { const m = document.querySelector(`meta[property="${p}"]`); return m ? m.content : ""; };
     out.title = og("og:title") || document.title || "";
     out.company = og("og:site_name") || "";
+    // Newer Greenhouse job pages (job-boards.greenhouse.io) publish no schema.org data: read the visible page instead.
+    if (/(^|\.)greenhouse\.io$/i.test(location.hostname)) {
+      const q = (sel) => { const e = document.querySelector(sel); return e ? e.textContent.replace(/\s+/g, " ").trim() : ""; };
+      const title = q(".job__title") || q("h1") || og("og:title");
+      if (title) {
+        out.source = "page"; out.title = title;
+        const m = /^Job Application for .+? at (.+)$/.exec(document.title || ""); out.company = m ? m[1].trim() : out.company;
+        out.city = q(".job__location"); out.region = ""; out.country = ""; out.datePosted = ""; out.validThrough = ""; out.remote = /remote/i.test(out.city);
+        out.description = q(".job__description").slice(0, 20000); out.hasSalary = false; out.directApply = false;
+      }
+    }
   }
   return out;
 }

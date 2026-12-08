@@ -46,6 +46,7 @@ with sync_playwright() as p:
     n0 = sw.evaluate("async () => await runDailyCheck({delayMs: 0})")
     check("daily check does nothing while switched off", n0 == 0)
     sw.evaluate("async () => { await chrome.storage.local.set({settings: {dailyCheck: true}}); }"); pg.wait_for_timeout(500)
+    check("badge alarm always on (no network)", sw.evaluate("async () => !!(await chrome.alarms.get('joyvia-badge'))"))
     check("alarm created when switched on", sw.evaluate("async () => !!(await chrome.alarms.get('joyvia-daily'))"))
     n = sw.evaluate("async () => await runDailyCheck({delayMs: 0})")
     st = sw.evaluate("async () => Object.fromEntries((await chrome.storage.local.get('tracker')).tracker.jobs.map(j => [j.id, [j.liveState, j.lastChecked]]))")

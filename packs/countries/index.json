@@ -4,7 +4,7 @@
    "code": "au",
    "name": "Australia",
    "routes": 4,
-   "updated": "2026-12-04",
+   "updated": "2026-12-08",
    "checked": null,
    "review": false
   },
@@ -172,6 +172,14 @@
    "code": "pt",
    "name": "Portugal",
    "routes": 2,
+   "updated": "2026-12-08",
+   "checked": null,
+   "review": false
+  },
+  {
+   "code": "qa",
+   "name": "Qatar",
+   "routes": 1,
    "updated": "2026-12-08",
    "checked": null,
    "review": false

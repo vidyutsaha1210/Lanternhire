@@ -1,6 +1,8 @@
 // Service worker. Daily saved-job check runs ONLY if the user switched on "check my saved jobs daily" (settings.dailyCheck === true).
 importScripts("lib/normalize.js", "lib/tracker.js", "lib/nudges.js", "lib/alerts.js");
 const ALARM = "joyvia-daily";
+const BADGE_ALARM = "joyvia-badge"; // always on: only refreshes the icon badge from saved data, no network
+async function ensureBadgeAlarm() { if (!(await chrome.alarms.get(BADGE_ALARM))) chrome.alarms.create(BADGE_ALARM, { delayInMinutes: 1, periodInMinutes: 720 }); }
 async function syncAlarm() {
   const { settings } = await chrome.storage.local.get("settings"); const on = !!(settings && settings.dailyCheck === true);
   const cur = await chrome.alarms.get(ALARM);
@@ -35,7 +37,7 @@ async function runDailyCheck(opts) {
   }
   await updateBadge(); return todo.length;
 }
-chrome.runtime.onInstalled.addListener(() => { syncAlarm(); updateBadge(); });
-chrome.runtime.onStartup.addListener(() => { syncAlarm(); updateBadge(); });
-chrome.alarms.onAlarm.addListener((a) => { if (a.name === ALARM) runDailyCheck().finally(updateBadge); });
+chrome.runtime.onInstalled.addListener(() => { syncAlarm(); ensureBadgeAlarm(); updateBadge(); });
+chrome.runtime.onStartup.addListener(() => { syncAlarm(); ensureBadgeAlarm(); updateBadge(); });
+chrome.alarms.onAlarm.addListener((a) => { if (a.name === ALARM) runDailyCheck().finally(updateBadge); else if (a.name === BADGE_ALARM) updateBadge(); });
 chrome.storage.onChanged.addListener((ch, area) => { if (area !== "local") return; if (ch.settings) syncAlarm(); if (ch.tracker || ch.searches) updateBadge(); });

@@ -19,6 +19,7 @@ h = functools.partial(http.server.SimpleHTTPRequestHandler, directory=tmp); srv 
 threading.Thread(target=srv.serve_forever, daemon=True).start()
 
 open(f"{tmp}/gh.html", "w").write('<html><head><title>Job Application for Data Engineer at Acme Robotics</title><meta property="og:title" content="Data Engineer"></head><body><h1 class="job__title">Data Engineer</h1><div class="job__location">Anywhere in the United States</div><div class="job__description body"><p>Build pipelines in Python and SQL.</p><h3>Requirements</h3><ul><li>3 years of Python</li><li>SQL</li></ul></div></body></html>')
+open(f"{tmp}/gh2.html", "w").write('<html><head><title>Job Application for AI Safety Fellow at Anthropic</title></head><body><div class="job__title"><h1>AI Safety Fellow</h1><div>London, UK; San Francisco, CA</div></div><div class="job__description body"><p>Python research.</p></div></body></html>')
 R=[]
 def check(n, ok, d=""): R.append((n, bool(ok), d)); print(("PASS " if ok else "FAIL ") + n + (" - " + str(d) if d and not ok else ""))
 with sync_playwright() as p:
@@ -30,6 +31,9 @@ with sync_playwright() as p:
     r = pg.evaluate("(c) => { return (new Function(c.replace(/if \\(typeof module[\\s\\S]*$/, '') + '; return __jcExtract();'))(); }", code)
     check("greenhouse page without schema data is read from the page", r.get("source") == "page" and r.get("title") == "Data Engineer" and r.get("company") == "Acme Robotics", r)
     check("location and description read", "United States" in r.get("city", "") and "Python" in r.get("description", ""), r)
+    pg.goto(f"http://127.0.0.1:{port}/gh2.html")
+    r3 = pg.evaluate("(c) => { return (new Function(c.replace(/if \\(typeof module[\\s\\S]*$/, '') + '; return __jcExtract();'))(); }", code)
+    check("title does not include the location", r3.get("title") == "AI Safety Fellow" and "London" in r3.get("city", ""), r3)
     r2 = pg.evaluate("(c) => { return (new Function(c.replace(/if \\(typeof module[\\s\\S]*$/, '') + '; return __jcExtract();'))(); }", open("extension/lib/extract.js").read())
     check("same page on another host stays 'none'-style (no fallback)", r2.get("source") == "none", r2)
 bad=[n for n,ok,d in R if not ok]; print("FAILED:", bad or "none"); sys.exit(1 if bad else 0)

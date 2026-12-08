@@ -35,7 +35,9 @@ with sync_playwright() as p:
         pop = ctx.new_page(); pop.on("pageerror", lambda e: errs.append(str(e))); pop.goto(f"chrome-extension://{ext_id}/popup.html?tabId={tid}")
         pop.wait_for_selector(".verdict, #app h1", timeout=20000); pop.wait_for_timeout(500); return pop
     pop = open_popup("fresh.html"); t0 = pop.inner_text("#app")
-    check("first screen asks for the resume", "Start with your resume" in t0 and "never uploaded" in t0, t0[:60])
+    check("first screen shows the job check without a resume", "Data Engineer" in t0 and "Add your resume" in t0, t0[:60])
+    pop.click("#nav-resume"); pop.wait_for_selector("#resume-file")
+    t1 = pop.inner_text("#app"); check("Add resume tab asks for the resume", "Start with your resume" in t1 and "never uploaded" in t1, t1[:60])
     pop.set_input_files("#resume-file", "tests/fixtures/resume.docx"); pop.wait_for_selector("#resume-score", timeout=15000)
     check("docx resume upload gets a rating", "/ 100" in pop.inner_text("#resume-score"), pop.inner_text("#app")[:80])
     pop.screenshot(path="/home/claude/jc/tests/shot_resume.png", full_page=True)

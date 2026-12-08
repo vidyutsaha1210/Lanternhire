@@ -46,12 +46,43 @@ function __jcExtract() {
     // Newer Greenhouse job pages (job-boards.greenhouse.io) publish no schema.org data: read the visible page instead.
     if (/(^|\.)greenhouse\.io$/i.test(location.hostname)) {
       const q = (sel) => { const e = document.querySelector(sel); return e ? e.textContent.replace(/\s+/g, " ").trim() : ""; };
-      const title = q(".job__title") || q("h1") || og("og:title");
+      const dt = /^Job Application for (.+?) at .+$/.exec(document.title || "");
+      const title = q(".job__title h1") || (dt ? dt[1].trim() : "") || q("h1") || q(".job__title") || og("og:title");
       if (title) {
         out.source = "page"; out.title = title;
         const m = /^Job Application for .+? at (.+)$/.exec(document.title || ""); out.company = m ? m[1].trim() : out.company;
-        out.city = q(".job__location"); out.region = ""; out.country = ""; out.datePosted = ""; out.validThrough = ""; out.remote = /remote/i.test(out.city);
+        out.city = q(".job__location") || q(".job__title").replace(title, "").trim(); out.region = ""; out.country = ""; out.datePosted = ""; out.validThrough = ""; out.remote = /remote/i.test(out.city);
         out.description = q(".job__description").slice(0, 20000); out.hasSalary = false; out.directApply = false;
+      }
+    }
+    // LinkedIn and Indeed publish no schema.org data on job pages: read the visible page and the page title instead.
+    const clean = (t) => String(t || "").replace(/\s+/g, " ").trim();
+    const qa = (sel) => { try { const e = document.querySelector(sel); return e ? clean(e.textContent) : ""; } catch (e) { return ""; } };
+    const relDate = (t) => { const m = /(\d+)\s*(minute|hour|day|week|month|year)s?\s+ago/i.exec(t || ""); if (!m) return /\b(just now|today)\b/i.test(t || "") ? new Date().toISOString().slice(0, 10) : /\byesterday\b/i.test(t || "") ? new Date(Date.now() - 864e5).toISOString().slice(0, 10) : ""; const days = { minute: 0, hour: 0, day: 1, week: 7, month: 30, year: 365 }[m[2].toLowerCase()] * Number(m[1]); return new Date(Date.now() - days * 864e5).toISOString().slice(0, 10); };
+    const host = location.hostname;
+    const section = (re) => { try { const h = [...document.querySelectorAll("h1,h2,h3,h4,span,div")].find((e) => e.children.length === 0 && re.test(clean(e.textContent))); if (!h) return ""; let n = h.parentElement; for (let i = 0; n && i < 6; i++, n = n.parentElement) { const t = clean(n.textContent); if (t.length > 300) return t; } } catch (e) {} return ""; };
+    if (/(^|\.)linkedin\.com$/i.test(host) && (/\/jobs\/view\//.test(location.pathname) || /[?&]currentJobId=/.test(location.search))) {
+      const parts = clean(document.title).replace(/^\(\d+\)\s*/, "").split(/\s+\|\s+/);
+      const title = qa("h1") || parts[0];
+      if (title) {
+        out.source = "page"; out.title = title;
+        out.company = qa('a[href*="/company/"]') || (parts.length >= 3 ? parts[1] : "");
+        const leaves = [...document.querySelectorAll("span, p, div, time")].filter((e) => e.children.length === 0 && clean(e.textContent).length < 60 && /\d+\s*(minute|hour|day|week|month|year)s?\s+ago/i.test(e.textContent));
+        const pick = leaves.find((e) => /^\s*Posted\b/i.test(e.textContent)) || leaves[0];
+        let loc = "";
+        for (const e of leaves) { if (!e.parentElement) continue; const sib = [...e.parentElement.querySelectorAll("span")].map((x) => clean(x.textContent)).find((t) => t && t.length < 100 && !/\bago\b/i.test(t) && !/^[·•|-]$/.test(t)); if (sib) { loc = sib; break; } }
+        out.city = loc; out.region = ""; out.country = ""; out.datePosted = pick ? relDate(pick.textContent) : ""; out.validThrough = ""; out.remote = /remote/i.test(loc);
+        out.description = (qa(".show-more-less-html__markup") || qa(".jobs-description__content") || qa("#job-details") || section(/^About the job$/i) || qa("main")).slice(0, 20000); out.hasSalary = false; out.directApply = false;
+      }
+    } else if (/(^|\.)indeed\.com$/i.test(host) && (/\/(viewjob|rc\/clk|pagead)/.test(location.pathname) || /[?&]vjk=/.test(location.search))) {
+      const tp = clean(document.title).replace(/\s*[-|]\s*Indeed\.com.*$/i, "").split(/\s+-\s+/);
+      const title = qa('[data-testid="jobsearch-JobInfoHeader-title"]') || qa('h5[data-testid="vj-job-title"]') || qa("h1") || tp[0];
+      if (title) {
+        out.source = "page"; out.title = title.replace(/\s*-\s*job post$/i, "");
+        out.company = qa('[data-testid="inlineHeader-companyName"]') || qa('[data-company-name="true"]') || qa('a[href*="/cmp/"]') || (tp.length >= 3 ? tp[1] : "");
+        out.city = qa('[data-testid="inlineHeader-companyLocation"]') || qa('[data-testid="job-location"]') || (tp.length >= 3 ? tp.slice(2).join(" - ") : tp.length === 2 ? tp[1] : ""); out.region = ""; out.country = ""; out.datePosted = ""; out.validThrough = ""; out.remote = /remote/i.test(out.city);
+        out.description = (qa("#jobDescriptionText") || section(/^Full job description$/i) || qa("main")).slice(0, 20000);
+        { const body = clean((document.body && document.body.textContent) || ""); const i = body.search(/Full job description/i); out.hasSalary = /\$\s?\d[\d,]*(\.\d+)?\s*([-\u2013\u2014]|to)\s*\$?\s?\d[\d,]*.{0,12}\ba\s+(year|month|week|hour)/i.test(i > 0 ? body.slice(0, i) : body.slice(0, 8000)); } out.directApply = false;
       }
     }
   }

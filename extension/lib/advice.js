@@ -9,7 +9,7 @@
     if (x.hasResume && x.fit && x.fit.level !== "unknown") {
       if (x.fit.level === "strong") { score += 2; reasons.push("Your resume covers most of what the job asks for."); }
       else if (x.fit.level === "possible") { score += 1; reasons.push("Your resume covers part of what the job asks for. Add the missing items you truly have."); }
-      else { score -= 1; reasons.push("Your resume covers little of what the job asks for."); }
+      else { score = Math.min(score - 1, 0); reasons.push("Your resume covers little of what the job asks for."); }
       (x.fit.notes || []).filter((n) => /gap|does not show/.test(n)).forEach((n) => reasons.push(n));
     }
     if (x.internal && x.internal.level === "several") { score -= 2; reasons.push("Several clues suggest it may be filled from inside."); }

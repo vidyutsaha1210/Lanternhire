@@ -18,6 +18,9 @@ open(f"{tmp}/form.html", "w").write('<html><head><meta charset="utf-8"><title>Ap
   '<label for="p">Phone</label><input id="p" type="tel">'
   '<label for="li">LinkedIn profile</label><input id="li">'
   '<label for="co">Current company</label><input id="co">'
+  '<label for="fn2">Full name✱</label><input id="fn2" name="fullname">'
+  '<label for="an">Name</label><input id="an" name="_systemfield_name" placeholder="Type here...">'
+  '<label for="cn">Company name</label><input id="cn">'
   '<label for="pw">Password</label><input id="pw" type="password">'
   '<label for="up">Resume</label><input id="up" type="file">'
   '<label for="pre">Website</label><input id="pre" value="https://keep.example">'
@@ -81,6 +84,7 @@ with sync_playwright() as p:
     v = formpg.evaluate("() => Object.fromEntries([...document.querySelectorAll('input,textarea')].map(e => [e.id, e.value]))")
     check("first, last, email, phone, linkedin filled", v["f"] == "Jane" and v["l"] == "Example" and v["e"] == "jane@example.com" and v["p"] == "+48 600 100 200" and v["li"].startswith("https://linkedin.com/in/jane"), v)
     check("company, password, file, textarea and hidden are left alone", v["co"] == "" and v["pw"] == "" and v["why"] == "" and v["hid"] == "", v)
+    check("Full name with a star and a Name field with a placeholder are filled; Company name is not", v["fn2"] == "Jane Example" and v["an"] == "Jane Example" and v["cn"] == "", v)
     check("an already-filled field is not overwritten", v["pre"] == "https://keep.example", v)
     check("nothing was submitted", formpg.evaluate("window.__submitted") == 0)
     check("no page errors", not errs, errs)

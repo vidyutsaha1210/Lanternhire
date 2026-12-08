@@ -11,7 +11,7 @@
       { id: "phone", ac: ["tel", "tel-national"], types: ["tel"], re: /phone|mobile|telephone|cell/i, val: P.phone },
       { id: "first", ac: ["given-name"], re: /first.?name|given.?name|forename/i, val: first },
       { id: "last", ac: ["family-name"], re: /last.?name|family.?name|surname/i, val: last },
-      { id: "name", ac: ["name"], re: /^(your |full |legal )*name\*?$/i, val: P.name },
+      { id: "name", ac: ["name"], re: /^(your |full |legal |candidate )*name$/i, val: P.name },
       { id: "linkedin", re: /linkedin/i, val: P.linkedin },
       { id: "github", re: /github/i, val: P.github },
       { id: "portfolio", re: /portfolio|personal.?(web)?site|website/i, val: P.portfolio }
@@ -30,7 +30,7 @@
         const ac = String(el.getAttribute("autocomplete") || "").toLowerCase().split(/\s+/).pop();
         if (bad.test(key) && !rules.some((x) => x.ac && x.ac.includes(ac))) return;
         let hit = rules.find((x) => x.ac && x.ac.includes(ac)) || rules.find((x) => x.types && x.types.includes(type));
-        if (!hit) hit = rules.find((x) => x.id !== "name" && x.re.test(key)) || rules.find((x) => x.id === "name" && x.re.test(hint.trim()));
+        if (!hit) hit = rules.find((x) => x.id !== "name" && x.re.test(key)) || rules.find((x) => x.id === "name" && ([el.getAttribute("aria-label"), el.getAttribute("placeholder"), lab].some((t) => x.re.test(String(t || "").replace(/[*\u2731\u2217\s]+$/g, "").replace(/\s+/g, " ").trim())) || /^(_systemfield_)?(full_?)?name$/i.test(String(el.name || el.id || ""))));
         if (!hit || (tag === "textarea" && hit.id !== "portfolio")) return;
         const proto = tag === "textarea" ? HTMLTextAreaElement.prototype : HTMLInputElement.prototype;
         Object.getOwnPropertyDescriptor(proto, "value").set.call(el, String(hit.val));

@@ -15,4 +15,6 @@ textarea{width:100%;min-height:90px;border:1px solid var(--line);border-radius:8
 .score{font-size:34px;font-weight:700}.tag{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:1px 8px;margin:2px 3px 2px 0;font-size:12px}
 .tag.ok{border-color:var(--good);color:var(--good)}.tag.no{border-color:var(--caut);color:var(--caut)}.action{font-size:18px;font-weight:700}
 .action.apply{color:var(--good)}.action.tailor{color:var(--good)}.action.think{color:var(--caut)}.action.skip{color:var(--bad)}
-.row{display:flex;gap:6px;margin:8px 0}
+.row{display:flex;gap:6px;margin:8px 0;flex-wrap:wrap}
+
+#tool-box textarea{width:100%;box-sizing:border-box;font:inherit;margin-bottom:6px}

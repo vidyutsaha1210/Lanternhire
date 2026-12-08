@@ -11,6 +11,19 @@ def page(title, company, country, city):
 open(f"{tmp}/us.html", "w").write(page("Data Engineer", "10 Bits, Inc.", "US", "Austin"))
 open(f"{tmp}/uk.html", "w").write(page("Data Engineer", "Acme Robotics Ltd", "GB", "London"))
 open(f"{tmp}/uk2.html", "w").write(page("Data Engineer", "Unknown Startup Ltd", "GB", "London"))
+open(f"{tmp}/form.html", "w").write('<html><head><meta charset="utf-8"><title>Apply</title></head><body><form>'
+  '<label for="f">First name</label><input id="f" name="fn">'
+  '<label for="l">Last name</label><input id="l" name="ln">'
+  '<label for="e">Email</label><input id="e" type="email">'
+  '<label for="p">Phone</label><input id="p" type="tel">'
+  '<label for="li">LinkedIn profile</label><input id="li">'
+  '<label for="co">Current company</label><input id="co">'
+  '<label for="pw">Password</label><input id="pw" type="password">'
+  '<label for="up">Resume</label><input id="up" type="file">'
+  '<label for="pre">Website</label><input id="pre" value="https://keep.example">'
+  '<label for="why">Why us?</label><textarea id="why"></textarea>'
+  '<input id="hid" type="hidden" name="email" value="">'
+  '<button type="submit" id="sub">Submit</button></form><script>window.__submitted=0;document.querySelector("form").addEventListener("submit",e=>{e.preventDefault();window.__submitted++})</script></body></html>')
 h = functools.partial(http.server.SimpleHTTPRequestHandler, directory=tmp); srv = http.server.ThreadingHTTPServer(("127.0.0.1", 0), h); port = srv.server_address[1]
 threading.Thread(target=srv.serve_forever, daemon=True).start()
 R = []
@@ -48,5 +61,27 @@ with sync_playwright() as p:
     qt = pop.inner_text("#qc-box")
     check("Quick copy keeps the saved details", "Jane Example" in qt or "jane@example.com" in qt, qt[:300])
     check("Quick copy offers copy buttons", pop.locator("#qc-box [data-id]").count() >= 1)
+    # new features: find people, cover letter draft
+    pop = open_popup("uk.html")
+    pop.click("#find-people"); pop.wait_for_selector("#tool-box a")
+    hrefs = pop.eval_on_selector_all("#tool-box a", "els => els.map(e => e.href)")
+    check("Find people shows 4 https search links", len(hrefs) == 4 and all(h.startswith("https://") for h in hrefs), hrefs)
+    pop.click("#cover-letter"); pop.wait_for_selector("#letter-text")
+    lt = pop.input_value("#letter-text")
+    check("Cover letter draft names the company and keeps prompts", "Acme Robotics Ltd" in lt and "[" in lt, lt[:200])
+    check("Cover letter has a copy button and an honesty note", pop.locator("#letter-copy").count() == 1 and "not written by AI" in pop.inner_text("#tool-box"))
+    # fill my details on a plain application form
+    sw.evaluate("() => chrome.storage.local.set({ jc_profile: { name: 'Jane Example', email: 'jane@example.com', phone: '+48 600 100 200', linkedin: 'https://linkedin.com/in/jane', github: '', portfolio: '', summary: '' } })")
+    formpg = ctx.new_page(); formpg.goto(f"http://127.0.0.1:{port}/form.html")
+    tid = sw.evaluate("async () => { const t = await chrome.tabs.query({}); return Math.max(...t.map(x => x.id)); }")
+    fp = ctx.new_page(); fp.on("pageerror", lambda e: errs.append(str(e))); fp.goto(f"chrome-extension://{ext_id}/popup.html?tabId={tid}")
+    fp.wait_for_selector("#fill-details", timeout=20000)
+    check("form page shows the fill button even with no job", fp.locator("#fill-details").count() == 1)
+    fp.click("#fill-details"); fp.wait_for_function("document.querySelector('#fill-out').textContent.startsWith('Filled')", timeout=10000)
+    v = formpg.evaluate("() => Object.fromEntries([...document.querySelectorAll('input,textarea')].map(e => [e.id, e.value]))")
+    check("first, last, email, phone, linkedin filled", v["f"] == "Jane" and v["l"] == "Example" and v["e"] == "jane@example.com" and v["p"] == "+48 600 100 200" and v["li"].startswith("https://linkedin.com/in/jane"), v)
+    check("company, password, file, textarea and hidden are left alone", v["co"] == "" and v["pw"] == "" and v["why"] == "" and v["hid"] == "", v)
+    check("an already-filled field is not overwritten", v["pre"] == "https://keep.example", v)
+    check("nothing was submitted", formpg.evaluate("window.__submitted") == 0)
     check("no page errors", not errs, errs)
 bad = [n for n, ok, d in R if not ok]; print("FAILED:", bad or "none"); sys.exit(1 if bad else 0)

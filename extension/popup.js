@@ -7,6 +7,17 @@
   const store = { get: (k) => chrome.storage.local.get(k), set: (o) => chrome.storage.local.set(o) };
   let view = "job"; let jobCache = null;
   async function activeTabId() { const q = new URLSearchParams(location.search).get("tabId"); if (q) return Number(q); const [t] = await chrome.tabs.query({ active: true, currentWindow: true }); return t && t.id; }
+  function fillControls() {
+    const out = h("div", { id: "fill-out", class: "small" }); const btn = h("button", { class: "btn", id: "fill-details" }, "Fill my details");
+    btn.onclick = async () => { out.textContent = "Working…"; try {
+      const prof = JC_quickcopy.cleanProfile((await JC_quickcopy.createStore(JC_quickcopy.chromeStorage()).load()) || {});
+      if (!prof.name && !prof.email && !prof.phone) { out.textContent = "Add your details first: open Quick copy on a job page and use Edit my details."; return; }
+      const res = await chrome.scripting.executeScript({ target: { tabId: await activeTabId() }, func: JC_autofill.fill, args: [prof] });
+      const n = (res && res[0] && res[0].result && res[0].result.count) || 0;
+      out.textContent = n ? "Filled " + n + " field" + (n === 1 ? "" : "s") + ". Check every field before you submit. Nothing was submitted." : "No empty contact fields found on this page. Some sites hide forms in frames; use Quick copy there.";
+    } catch (e) { out.textContent = "This page doesn't allow the extension to fill it. Use Quick copy instead."; } };
+    return [btn, out];
+  }
   function show() { app.replaceChildren(...arguments); }
   function drawNav(hasResume) { nav.replaceChildren(h("button", { class: view === "job" ? "on" : "", id: "nav-job" }, "This job"), h("button", { class: view === "resume" ? "on" : "", id: "nav-resume" }, hasResume ? "My resume" : "Add resume"));
     document.getElementById("nav-job").onclick = () => { view = "job"; main(); }; document.getElementById("nav-resume").onclick = () => { view = "resume"; main(); }; }
@@ -40,7 +51,7 @@
     const got = await readJob();
     if (got.error) return show(h("p", {}, "This page can't be read by the extension (browser pages and some stores are blocked)."));
     const job = got.job;
-    if (!job || (job.source !== "jsonld" && job.source !== "page") || !job.title) return show(h("h1", {}, "No job found on this page"), h("p", { class: "muted" }, "Open a single job posting and click the button again. Some sites don't publish the details this check needs."), h("p", { class: "small muted" }, "Your resume rating is under 'My resume'."));
+    if (!job || (job.source !== "jsonld" && job.source !== "page") || !job.title) return show(h("h1", {}, "No job found on this page"), h("p", { class: "muted" }, "Open a single job posting and click the button again. Some sites don't publish the details this check needs."), h("p", { class: "small muted" }, "Your resume rating is under 'My resume'."), h("h2", {}, "Application form?"), ...fillControls());
     const needs = !!(settings && settings.needsSponsorship);
     const [onSite, hist] = await Promise.all([withTimeout(JC_ats.checkOnSite(job, FETCH), 9000, { status: "unknown", reason: "timed out" }), store.get("history")]);
     const rec = JC_history.record(hist.history || {}, job, Date.now()); await store.set({ history: rec.store });
@@ -51,7 +62,7 @@
     const fit = resume ? JC_fit.fit(resume.text, job, resume.analysis.stats.years) : { level: "unknown", reason: "Add your resume (tab \"Add resume\") to see how you match this job." }; const internal = JC_internal.clues(job, { repost: rec.repost });
     const nosp = JC_nosponsor.check(job); const adv = JC_advice.decide({ job: res, fit, internal, needsSponsorship: needs, sponsor: sp, hasResume: !!resume, nosponsor: nosp });
     const scam = JC_scam.flags(job); const { tracker } = await store.get("tracker");
-    render(job, res, sp, packs, fit, internal, adv, needs, { sp, resumeText: resume ? resume.text : "", nosp, scam, tracker: tracker || { jobs: [] }, res });
+    render(job, res, sp, packs, fit, internal, adv, needs, { sp, resumeText: resume ? resume.text : "", years: resume ? resume.analysis.stats.years : 0, nosp, scam, tracker: tracker || { jobs: [] }, res });
   }
   function render(job, res, sp, packs, fit, internal, adv, needs, x) {
     const where = [job.city, job.region, job.country].filter(Boolean).join(", ");
@@ -103,9 +114,12 @@
     qcBtn.onclick = async () => { qcBox.replaceChildren(); const qs = JC_quickcopy.createStore(JC_quickcopy.chromeStorage()); const prof = (await qs.load()) || {}; const items = JC_quickcopy.build(prof, job);
       const edit = h("details", {}, h("summary", { class: "small" }, "Edit my details (saved on this device)"), ...["name", "email", "phone", "linkedin", "github", "portfolio", "summary"].map((k) => { const i = h(k === "summary" ? "textarea" : "input", { placeholder: k, "data-k": k }); i.value = prof[k] || ""; return i; }), (() => { const b = h("button", { class: "btn", id: "qc-save" }, "Save"); b.onclick = async () => { const np = {}; edit.querySelectorAll("[data-k]").forEach((i) => (np[i.getAttribute("data-k")] = i.value)); await qs.save(np); qcBtn.onclick(); }; return b; })());
       qcBox.append(edit, ...items.map((it) => { const b = h("button", { class: "btn", "data-id": it.id }, "Copy " + it.label); b.onclick = async () => { try { await navigator.clipboard.writeText(it.text); b.textContent = "Copied"; } catch (e) { b.textContent = "Copy not allowed here"; } }; return h("p", { class: "small" }, b, " ", it.text.length > 60 ? it.text.slice(0, 57) + "…" : it.text); })); };
+    const contactsBtn = h("button", { class: "btn", id: "find-people" }, "Find people"), letterBtn = h("button", { class: "btn", id: "cover-letter" }, "Cover letter draft"); const [fillBtn, fillOut] = fillControls(); const toolBox = h("div", { id: "tool-box" });
+    contactsBtn.onclick = () => { const ls = JC_contacts.links(job); toolBox.replaceChildren(...(ls.length ? ls.map((l) => h("p", { class: "small" }, h("a", { href: l.url, target: "_blank", rel: "noopener noreferrer" }, l.label))) : [h("p", { class: "small" }, "No company name was found on this page.")]), h("p", { class: "small muted" }, JC_contacts.note)); };
+    letterBtn.onclick = async () => { const prof = (await JC_quickcopy.createStore(JC_quickcopy.chromeStorage()).load()) || {}; const d = JC_coverletter.draft({ profile: prof, job, matched: fit && fit.matched, years: x.years }); const ta = h("textarea", { id: "letter-text", rows: "12" }); ta.value = d.text; const cp = h("button", { class: "btn", id: "letter-copy" }, "Copy letter"); cp.onclick = async () => { try { await navigator.clipboard.writeText(ta.value); cp.textContent = "Copied"; } catch (e) { cp.textContent = "Copy not allowed here"; } }; toolBox.replaceChildren(ta, cp, h("p", { class: "small muted" }, d.note)); };
     const listBtn = h("button", { class: "btn", id: "open-tracker" }, "My saved jobs"); listBtn.onclick = () => chrome.tabs.create({ url: chrome.runtime.getURL("tracker.html") });
     if (fit.level !== "unknown" && fit.missing && fit.missing.length) { const cp = h("button", { class: "btn", id: "copy-missing" }, "Copy missing words"); cp.onclick = async () => { try { await navigator.clipboard.writeText(fit.missing.join(", ")); cp.textContent = "Copied"; } catch (e) { cp.textContent = "Copy not allowed here"; } }; fitCard.append(cp); }
-    show(h("h1", {}, job.title), h("p", { class: "muted small" }, [job.company, where].filter(Boolean).join(" · ")), advCard, h("div", { class: "row" }, saveBtn, listBtn, permitBtn, qcBtn), qcBox,
+    show(h("h1", {}, job.title), h("p", { class: "muted small" }, [job.company, where].filter(Boolean).join(" · ")), advCard, h("div", { class: "row" }, saveBtn, listBtn, permitBtn, qcBtn), qcBox, h("div", { class: "row" }, contactsBtn, letterBtn, fillBtn), fillOut, toolBox,
       h("h2", {}, "Is the job real?"), jobCard, infoCard, h("h2", {}, "Scam warning signs"), scamCard, h("h2", {}, "How you match"), fitCard, h("h2", {}, "Tips to tailor your resume"), tailorCard, h("h2", {}, "Could it be filled from inside?"), intCard,
       h("h2", {}, "Visa sponsorship"), spBox, h("h2", {}, "Documents usually needed"), sel, docs, h("p", { class: "small muted" }, "Runs on your device. Nothing about you or this page is sent to us."));
   }

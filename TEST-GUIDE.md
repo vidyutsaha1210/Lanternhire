@@ -35,3 +35,6 @@
 - A sponsor match on a similar name shows a caution; "Report a wrong match" opens a GitHub issue page (the repo is private, so only you can see it).
 - My saved jobs page: set a job to "applied" and check the follow-up section; add a saved search and open its job-board links.
 - Country packs: 32 countries; pick any and open the source links.
+- "Find people": opens LinkedIn and web searches for recruiters and hiring managers at the company. Nothing is collected or sent.
+- "Cover letter draft": a plain template from your Quick copy details and the skills your resume really shares with the job. Replace every [bracket] before using it.
+- "Fill my details": open a real application form, click it, and check that name, email, phone and links fill in. Passwords, file uploads, company fields and the submit button must stay untouched.

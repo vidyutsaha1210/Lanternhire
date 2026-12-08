@@ -1,0 +1,214 @@
+{
+  "country": "SE",
+  "name": "Sweden",
+  "updated": "2026-12-04",
+  "sponsorship": {
+    "available": true,
+    "what": "Your employer starts the work permit application. No public sponsor list found on the official site; the Migration Agency pages on employing non-EU workers do not mention certified employers.",
+    "source_name": "Migration Agency: employing someone from outside the EU/EEA",
+    "source_url": "https://www.migrationsverket.se/en/employers/you-want-to-employ/employing-someone-from-outside-the-eu-eea/employment/employment.html"
+  },
+  "routes": [
+    {
+      "id": "se-work-permit",
+      "title": "Work permit for employment",
+      "summary": "You work in Sweden for an employer who starts your application.",
+      "applies_when": "You have a job offer. Your employer pays at least SEK 34,470 a month, or less in some exempt occupations.",
+      "steps": [
+        {
+          "text": "Your employer advertises the job for at least 10 days and signs an employment agreement with you.",
+          "source_url": "https://www.migrationsverket.se/en/employers/you-want-to-employ/employing-someone-from-outside-the-eu-eea/employment/employment.html"
+        },
+        {
+          "text": "Your employer starts the application online and the relevant trade union can comment on the terms.",
+          "source_url": "https://www.migrationsverket.se/en/you-want-to-apply/work/employee-or-self-employed/employees.html"
+        },
+        {
+          "text": "You get an email link, finish your part, attach documents and submit it.",
+          "source_url": "https://www.migrationsverket.se/en/you-want-to-apply/work/employee-or-self-employed/employees.html"
+        },
+        {
+          "text": "Show your passport, usually through a digital passport check. Visit an embassy only if told to.",
+          "source_url": "https://www.migrationsverket.se/en/you-want-to-apply/work/employee-or-self-employed/employees.html"
+        },
+        {
+          "text": "Wait for the decision by email or letter. If you apply for the first time you must apply from outside Sweden.",
+          "source_url": "https://www.migrationsverket.se/en/you-want-to-apply/work/employee-or-self-employed/employees.html"
+        }
+      ],
+      "documents": [
+        {
+          "text": "Copy of your passport. A permit cannot be longer than your passport's validity.",
+          "source_url": "https://www.migrationsverket.se/en/you-want-to-apply/work/employee-or-self-employed/employees.html"
+        },
+        {
+          "text": "Employment contract signed by you and your employer.",
+          "source_url": "https://www.migrationsverket.se/en/you-want-to-apply/work/employee-or-self-employed/employees.html"
+        },
+        {
+          "text": "Proof of comprehensive health insurance, or that you applied for it, if the job lasts one year or less.",
+          "source_url": "https://www.migrationsverket.se/en/you-want-to-apply/work/employee-or-self-employed/employees.html"
+        },
+        {
+          "text": "Documents in Swedish or English. Translations must be certified, with a copy of the original.",
+          "source_url": "https://www.migrationsverket.se/en/you-want-to-apply/work/employee-or-self-employed/employees.html"
+        },
+        {
+          "text": "Family members: passport copies, proof of relationship and proof of maintenance.",
+          "source_url": "https://www.migrationsverket.se/en/you-want-to-apply/work/employee-or-self-employed/employees.html"
+        }
+      ],
+      "official_url": "https://www.migrationsverket.se/en/you-want-to-apply/work/employee-or-self-employed/employees.html",
+      "processing": {
+        "text": "The page says it is not possible to say exactly how long you will wait. For 75% of recently decided cases: highly qualified workers 1 month (complete) or 2 months (incomplete); other employment 4 months (complete) or 9 months (incomplete).",
+        "source_url": "https://www.migrationsverket.se/en/you-want-to-apply/work/employee-or-self-employed/employees.html",
+        "as_of": "2026-12-04",
+        "kind": "current_average"
+      },
+      "work_permit": true,
+      "fees": [
+        {
+          "text": "Application fee for employees: SEK 2,200. Adult family members SEK 1,500, children SEK 750.",
+          "source_url": "https://www.migrationsverket.se/en/you-want-to-apply/work/employee-or-self-employed/employees.html"
+        }
+      ]
+    },
+    {
+      "id": "se-eu-blue-card",
+      "title": "EU Blue Card",
+      "summary": "A work card for highly qualified employment with an employer in Sweden.",
+      "applies_when": "You have a signed contract and a salary of at least 1.25 times the average gross salary. Since 15 July 2026 the threshold is SEK 53,625 a month.",
+      "steps": [
+        {
+          "text": "Sign an employment contract with your employer.",
+          "source_url": "https://www.migrationsverket.se/en/you-want-to-apply/work/employee-or-self-employed/eu-blue-cards.html"
+        },
+        {
+          "text": "Your employer starts the application online and the trade union can comment.",
+          "source_url": "https://www.migrationsverket.se/en/you-want-to-apply/work/employee-or-self-employed/eu-blue-cards.html"
+        },
+        {
+          "text": "You get an email link, check the terms, attach documents and submit.",
+          "source_url": "https://www.migrationsverket.se/en/you-want-to-apply/work/employee-or-self-employed/eu-blue-cards.html"
+        },
+        {
+          "text": "Pay the fee and submit at a Swedish embassy or consulate-general in your country of residence.",
+          "source_url": "https://www.migrationsverket.se/en/you-want-to-apply/work/employee-or-self-employed/eu-blue-cards.html"
+        },
+        {
+          "text": "Show your passport by digital check, or in person if asked. The decision is sent to your chosen embassy or representative.",
+          "source_url": "https://www.migrationsverket.se/en/you-want-to-apply/work/employee-or-self-employed/eu-blue-cards.html"
+        }
+      ],
+      "documents": [
+        {
+          "text": "Valid passport and passport copies.",
+          "source_url": "https://www.migrationsverket.se/en/you-want-to-apply/work/employee-or-self-employed/eu-blue-cards.html"
+        },
+        {
+          "text": "Employment contract signed by you and your employer.",
+          "source_url": "https://www.migrationsverket.se/en/you-want-to-apply/work/employee-or-self-employed/eu-blue-cards.html"
+        },
+        {
+          "text": "Degree certificate or employer certificates.",
+          "source_url": "https://www.migrationsverket.se/en/you-want-to-apply/work/employee-or-self-employed/eu-blue-cards.html"
+        },
+        {
+          "text": "Proof of comprehensive health insurance, or that you applied for it.",
+          "source_url": "https://www.migrationsverket.se/en/you-want-to-apply/work/employee-or-self-employed/eu-blue-cards.html"
+        },
+        {
+          "text": "Translations in Swedish or English, certified, with a copy of the original.",
+          "source_url": "https://www.migrationsverket.se/en/you-want-to-apply/work/employee-or-self-employed/eu-blue-cards.html"
+        }
+      ],
+      "official_url": "https://www.migrationsverket.se/en/you-want-to-apply/work/employee-or-self-employed/eu-blue-cards.html",
+      "processing": {
+        "text": "For 75% of recently decided cases: 1 month for complete applications and 2 months for incomplete ones. The page says these figures come from cases decided in the last 12 months.",
+        "source_url": "https://www.migrationsverket.se/en/you-want-to-apply/work/employee-or-self-employed/eu-blue-cards.html",
+        "as_of": "2026-12-04",
+        "kind": "current_average"
+      },
+      "work_permit": true,
+      "fees": [
+        {
+          "text": "Application fee for employees: SEK 2,000. Adult family members SEK 1,500, children SEK 750.",
+          "source_url": "https://www.migrationsverket.se/en/you-want-to-apply/work/employee-or-self-employed/eu-blue-cards.html"
+        }
+      ]
+    },
+    {
+      "id": "se-job-seeker",
+      "title": "Residence permit to look for work",
+      "summary": "A permit of up to 9 months to look for work or start a business in Sweden.",
+      "applies_when": "You have a Master's degree or higher and enough money. The permit does not itself let you work for an employer.",
+      "steps": [
+        {
+          "text": "Check you have studies at second-cycle level and at least SEK 13,000 a month in the bank for the permit period.",
+          "source_url": "https://www.migrationsverket.se/en/you-want-to-apply/work/look-for-work/look-for-work-or-start-a-business.html"
+        },
+        {
+          "text": "Gather documents and get certified translations where needed.",
+          "source_url": "https://www.migrationsverket.se/en/you-want-to-apply/work/look-for-work/look-for-work-or-start-a-business.html"
+        },
+        {
+          "text": "Apply from outside Sweden, naming the embassy that handles your case.",
+          "source_url": "https://www.migrationsverket.se/en/you-want-to-apply/work/look-for-work/look-for-work-or-start-a-business.html"
+        },
+        {
+          "text": "Attend the embassy visit if required, then wait for the decision.",
+          "source_url": "https://www.migrationsverket.se/en/you-want-to-apply/work/look-for-work/look-for-work-or-start-a-business.html"
+        },
+        {
+          "text": "If you find a job, you can apply for a work permit from inside Sweden.",
+          "source_url": "https://www.migrationsverket.se/en/you-want-to-apply/work/look-for-work/look-for-work-or-start-a-business.html"
+        }
+      ],
+      "documents": [
+        {
+          "text": "Passport copies.",
+          "source_url": "https://www.migrationsverket.se/en/you-want-to-apply/work/look-for-work/look-for-work-or-start-a-business.html"
+        },
+        {
+          "text": "Degree certificate and a list of subjects.",
+          "source_url": "https://www.migrationsverket.se/en/you-want-to-apply/work/look-for-work/look-for-work-or-start-a-business.html"
+        },
+        {
+          "text": "Bank statements or other proof of funds.",
+          "source_url": "https://www.migrationsverket.se/en/you-want-to-apply/work/look-for-work/look-for-work-or-start-a-business.html"
+        },
+        {
+          "text": "Comprehensive health insurance for the whole stay.",
+          "source_url": "https://www.migrationsverket.se/en/you-want-to-apply/work/look-for-work/look-for-work-or-start-a-business.html"
+        },
+        {
+          "text": "Signed power of attorney letting the Swedish Council for Higher Education check your studies, plus consent form 265611.",
+          "source_url": "https://www.migrationsverket.se/en/you-want-to-apply/work/look-for-work/look-for-work-or-start-a-business.html"
+        }
+      ],
+      "official_url": "https://www.migrationsverket.se/en/you-want-to-apply/work/look-for-work/look-for-work-or-start-a-business.html",
+      "processing": {
+        "text": "For 75% of recently decided cases: 6 months for complete applications and 7 months for incomplete ones. These are statistics, not guaranteed times.",
+        "source_url": "https://www.migrationsverket.se/en/you-want-to-apply/work/look-for-work/look-for-work-or-start-a-business.html",
+        "as_of": "2026-12-04",
+        "kind": "current_average"
+      },
+      "work_permit": false
+    }
+  ],
+  "general_documents": [
+    {
+      "text": "The Swedish Migration Agency lists the fee for each permit on the permit page.",
+      "source_url": "https://www.migrationsverket.se/en/you-want-to-apply/work/employee-or-self-employed/employees.html"
+    },
+    {
+      "text": "A first-time work permit must be applied for from outside Sweden.",
+      "source_url": "https://www.migrationsverket.se/en/you-want-to-apply/work/employee-or-self-employed/employees.html"
+    }
+  ],
+  "caveats": [
+    "Always confirm on the official page; rules change.",
+    "Salary thresholds and fees are taken from the official pages as read on 2026-12-04.",
+    "The Migration Agency says waiting times are statistics from the last 12 months, not promises."
+  ]
+}

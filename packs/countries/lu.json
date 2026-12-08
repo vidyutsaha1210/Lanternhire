@@ -1,0 +1,191 @@
+{
+  "country": "LU",
+  "name": "Luxembourg",
+  "updated": "2026-12-04",
+  "sponsorship": {
+    "available": false,
+    "what": "No public sponsor list found on the official site. For most salaried routes the employer must first get a certificate from ADEM, the national employment agency.",
+    "source_name": "Guichet.lu: visa D for salaried workers",
+    "source_url": "https://guichet.public.lu/en/citoyens/immigration/vivre/non-luxembourg/immigration/pays-tiers/salarie/salarie-pays-tiers.html"
+  },
+  "routes": [
+    {
+      "id": "lu-eu-blue-card",
+      "title": "EU Blue Card (highly qualified worker)",
+      "summary": "A visa D then a residence permit for highly qualified employees.",
+      "applies_when": "You have a contract of at least 6 months for a highly qualified job, with pay at or above the legal threshold.",
+      "steps": [
+        {
+          "text": "Before you enter Luxembourg, apply for a long-stay visa D at a Luxembourg or Belgian embassy or consulate. Applications made inside Luxembourg are not accepted.",
+          "source_url": "https://guichet.public.lu/fr/citoyens/immigration/vivre/non-luxembourg/immigration/pays-tiers/hautement-qualifie/salarie-hautement-qualifie.html"
+        },
+        {
+          "text": "After you arrive, declare your arrival to your commune and have a medical check-up.",
+          "source_url": "https://guichet.public.lu/fr/citoyens/immigration/vivre/non-luxembourg/immigration/pays-tiers/hautement-qualifie/salarie-hautement-qualifie.html"
+        },
+        {
+          "text": "Apply for your residence permit before the visa D expires.",
+          "source_url": "https://guichet.public.lu/fr/citoyens/immigration/vivre/non-luxembourg/immigration/pays-tiers/hautement-qualifie/salarie-hautement-qualifie.html"
+        }
+      ],
+      "documents": [
+        {
+          "text": "Valid passport.",
+          "source_url": "https://guichet.public.lu/fr/citoyens/immigration/vivre/non-luxembourg/immigration/pays-tiers/hautement-qualifie/salarie-hautement-qualifie.html"
+        },
+        {
+          "text": "Criminal record extract from your country of residence, under 3 months old.",
+          "source_url": "https://guichet.public.lu/fr/citoyens/immigration/vivre/non-luxembourg/immigration/pays-tiers/hautement-qualifie/salarie-hautement-qualifie.html"
+        },
+        {
+          "text": "CV and diplomas or professional qualifications.",
+          "source_url": "https://guichet.public.lu/fr/citoyens/immigration/vivre/non-luxembourg/immigration/pays-tiers/hautement-qualifie/salarie-hautement-qualifie.html"
+        },
+        {
+          "text": "Employment contract signed by you and a Luxembourg employer, showing the required salary.",
+          "source_url": "https://guichet.public.lu/fr/citoyens/immigration/vivre/non-luxembourg/immigration/pays-tiers/hautement-qualifie/salarie-hautement-qualifie.html"
+        },
+        {
+          "text": "Travel health insurance valid in Schengen for the whole visa period.",
+          "source_url": "https://guichet.public.lu/fr/citoyens/immigration/vivre/non-luxembourg/immigration/pays-tiers/hautement-qualifie/salarie-hautement-qualifie.html"
+        },
+        {
+          "text": "Certified translation if documents are not in French, German or English.",
+          "source_url": "https://guichet.public.lu/fr/citoyens/immigration/vivre/non-luxembourg/immigration/pays-tiers/hautement-qualifie/salarie-hautement-qualifie.html"
+        }
+      ],
+      "processing": {
+        "text": "The official page does not publish a processing time. It only says an approved visa D is valid for 6 months.",
+        "source_url": "https://guichet.public.lu/fr/citoyens/immigration/vivre/non-luxembourg/immigration/pays-tiers/hautement-qualifie/salarie-hautement-qualifie.html",
+        "as_of": "2026-12-04",
+        "kind": "not_published"
+      },
+      "work_permit": true,
+      "official_url": "https://guichet.public.lu/fr/citoyens/immigration/vivre/non-luxembourg/immigration/pays-tiers/hautement-qualifie/salarie-hautement-qualifie.html"
+    },
+    {
+      "id": "lu-salaried",
+      "title": "Salaried worker (visa D and residence permit)",
+      "summary": "The general route for employees from outside the EU.",
+      "applies_when": "You have a signed contract and your employer got an ADEM certificate after the vacancy test.",
+      "steps": [
+        {
+          "text": "Your employer declares the vacancy with ADEM. After 3 weeks without a suitable local candidate, it can ask ADEM for a certificate to hire you.",
+          "source_url": "https://guichet.public.lu/en/citoyens/immigration/vivre/non-luxembourg/immigration/pays-tiers/salarie/salarie-pays-tiers.html"
+        },
+        {
+          "text": "Before you enter Luxembourg, apply for a long-stay visa D at a Luxembourg or Belgian embassy or consulate. Applications made inside Luxembourg are not accepted.",
+          "source_url": "https://guichet.public.lu/en/citoyens/immigration/vivre/non-luxembourg/immigration/pays-tiers/salarie/salarie-pays-tiers.html"
+        },
+        {
+          "text": "After you arrive, declare your arrival to your commune and have a medical check-up.",
+          "source_url": "https://guichet.public.lu/en/citoyens/immigration/vivre/non-luxembourg/immigration/pays-tiers/salarie/salarie-pays-tiers.html"
+        },
+        {
+          "text": "Apply for your residence permit before the visa D expires.",
+          "source_url": "https://guichet.public.lu/en/citoyens/immigration/vivre/non-luxembourg/immigration/pays-tiers/salarie/salarie-pays-tiers.html"
+        }
+      ],
+      "documents": [
+        {
+          "text": "Valid passport.",
+          "source_url": "https://guichet.public.lu/en/citoyens/immigration/vivre/non-luxembourg/immigration/pays-tiers/salarie/salarie-pays-tiers.html"
+        },
+        {
+          "text": "Criminal record extract, under 3 months old.",
+          "source_url": "https://guichet.public.lu/en/citoyens/immigration/vivre/non-luxembourg/immigration/pays-tiers/salarie/salarie-pays-tiers.html"
+        },
+        {
+          "text": "CV and diplomas.",
+          "source_url": "https://guichet.public.lu/en/citoyens/immigration/vivre/non-luxembourg/immigration/pays-tiers/salarie/salarie-pays-tiers.html"
+        },
+        {
+          "text": "Signed employment contract paying at least the social minimum wage.",
+          "source_url": "https://guichet.public.lu/en/citoyens/immigration/vivre/non-luxembourg/immigration/pays-tiers/salarie/salarie-pays-tiers.html"
+        },
+        {
+          "text": "ADEM certificate authorising the employer to hire you.",
+          "source_url": "https://guichet.public.lu/en/citoyens/immigration/vivre/non-luxembourg/immigration/pays-tiers/salarie/salarie-pays-tiers.html"
+        },
+        {
+          "text": "Travel health insurance valid in Schengen.",
+          "source_url": "https://guichet.public.lu/en/citoyens/immigration/vivre/non-luxembourg/immigration/pays-tiers/salarie/salarie-pays-tiers.html"
+        }
+      ],
+      "processing": {
+        "text": "The official page does not publish a processing time. It only says an approved visa D is valid for 6 months.",
+        "source_url": "https://guichet.public.lu/en/citoyens/immigration/vivre/non-luxembourg/immigration/pays-tiers/salarie/salarie-pays-tiers.html",
+        "as_of": "2026-12-04",
+        "kind": "not_published"
+      },
+      "work_permit": true,
+      "official_url": "https://guichet.public.lu/en/citoyens/immigration/vivre/non-luxembourg/immigration/pays-tiers/salarie/salarie-pays-tiers.html"
+    },
+    {
+      "id": "lu-ict",
+      "title": "Intra-corporate transferee (ICT)",
+      "summary": "For managers, specialists and trainees moved to a Luxembourg branch of their group.",
+      "applies_when": "You have worked for the group abroad for at least 3 months without a break and have a transfer agreement.",
+      "steps": [
+        {
+          "text": "Before you enter Luxembourg, apply for a long-stay visa D at a Luxembourg or Belgian embassy or consulate. Applications made inside Luxembourg are not accepted.",
+          "source_url": "https://guichet.public.lu/en/citoyens/immigration/visite/travail/pays-tiers/transfert-intragroupe-ict.html"
+        },
+        {
+          "text": "After you arrive, declare your arrival to your commune and have a medical check-up.",
+          "source_url": "https://guichet.public.lu/en/citoyens/immigration/visite/travail/pays-tiers/transfert-intragroupe-ict.html"
+        },
+        {
+          "text": "Apply for your residence permit before the visa D expires.",
+          "source_url": "https://guichet.public.lu/en/citoyens/immigration/visite/travail/pays-tiers/transfert-intragroupe-ict.html"
+        }
+      ],
+      "documents": [
+        {
+          "text": "Employment contract with the transferring company, valid before and after the transfer.",
+          "source_url": "https://guichet.public.lu/en/citoyens/immigration/visite/travail/pays-tiers/transfert-intragroupe-ict.html"
+        },
+        {
+          "text": "Transfer agreement or assignment letter with the host company.",
+          "source_url": "https://guichet.public.lu/en/citoyens/immigration/visite/travail/pays-tiers/transfert-intragroupe-ict.html"
+        },
+        {
+          "text": "Proof the two companies belong to the same group.",
+          "source_url": "https://guichet.public.lu/en/citoyens/immigration/visite/travail/pays-tiers/transfert-intragroupe-ict.html"
+        },
+        {
+          "text": "Proof of social security affiliation, or certificate A1.",
+          "source_url": "https://guichet.public.lu/en/citoyens/immigration/visite/travail/pays-tiers/transfert-intragroupe-ict.html"
+        },
+        {
+          "text": "Criminal record extract, under 3 months old.",
+          "source_url": "https://guichet.public.lu/en/citoyens/immigration/visite/travail/pays-tiers/transfert-intragroupe-ict.html"
+        },
+        {
+          "text": "CV and diplomas.",
+          "source_url": "https://guichet.public.lu/en/citoyens/immigration/visite/travail/pays-tiers/transfert-intragroupe-ict.html"
+        }
+      ],
+      "processing": {
+        "text": "The official page does not publish a processing time. It only says an approved visa D is valid for 6 months.",
+        "source_url": "https://guichet.public.lu/en/citoyens/immigration/visite/travail/pays-tiers/transfert-intragroupe-ict.html",
+        "as_of": "2026-12-04",
+        "kind": "not_published"
+      },
+      "work_permit": true,
+      "official_url": "https://guichet.public.lu/en/citoyens/immigration/visite/travail/pays-tiers/transfert-intragroupe-ict.html"
+    }
+  ],
+  "general_documents": [
+    {
+      "text": "Only complete applications are forwarded to the immigration department for processing.",
+      "source_url": "https://guichet.public.lu/fr/citoyens/immigration/vivre/non-luxembourg/immigration/pays-tiers/hautement-qualifie/salarie-hautement-qualifie.html"
+    }
+  ],
+  "caveats": [
+    "Always confirm on the official page; rules change.",
+    "No processing time is published on the pages read for any Luxembourg route.",
+    "The Blue Card page shows two different salary figures (65,562 and 65,652 euro). Check the current amount with the authorities.",
+    "Fees are not stated on the pages read."
+  ]
+}

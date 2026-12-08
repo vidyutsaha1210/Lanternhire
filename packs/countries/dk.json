@@ -1,0 +1,148 @@
+{
+  "country": "DK",
+  "name": "Denmark",
+  "updated": "2026-12-04",
+  "sponsorship": {
+    "available": true,
+    "what": "SIRI publishes a list of companies certified for the Fast-track Scheme, with company name and CVR number. Fast-track needs a certified employer.",
+    "source_name": "SIRI: certified companies",
+    "source_url": "https://www.nyidanmark.dk/en-GB/Words-and-concepts/SIRI/Certified-companies/"
+  },
+  "routes": [
+    {
+      "id": "dk-fast-track",
+      "title": "Fast-track Scheme (certified employer)",
+      "summary": "A quicker work permit when your employer is certified by SIRI.",
+      "applies_when": "You have a job offer from a SIRI-certified company with an annual salary of at least DKK 552,000 (2026 level), or another fast-track track.",
+      "steps": [
+        {
+          "text": "Your employer creates a case order ID and pays the fee.",
+          "source_url": "https://www.nyidanmark.dk/en-GB/You-want-to-apply/Work/Fast-track"
+        },
+        {
+          "text": "Your employer submits the online application with your power of attorney.",
+          "source_url": "https://www.nyidanmark.dk/en-GB/You-want-to-apply/Work/Fast-track"
+        },
+        {
+          "text": "Give your photo and fingerprints within 14 days of submission, at a Danish mission or SIRI's Citizen Centre.",
+          "source_url": "https://www.nyidanmark.dk/en-GB/You-want-to-apply/Work/Fast-track"
+        },
+        {
+          "text": "Wait for the decision. With Quick Job Start, visa-free or Schengen-visa holders can get a provisional work permit by booking at SIRI.",
+          "source_url": "https://www.nyidanmark.dk/en-GB/You-want-to-apply/Work/Fast-track"
+        }
+      ],
+      "documents": [
+        {
+          "text": "Receipt for the fee paid.",
+          "source_url": "https://www.nyidanmark.dk/en-GB/You-want-to-apply/Work/Fast-track"
+        },
+        {
+          "text": "Copy of all passport pages, including blank pages and covers.",
+          "source_url": "https://www.nyidanmark.dk/en-GB/You-want-to-apply/Work/Fast-track"
+        },
+        {
+          "text": "Your power of attorney.",
+          "source_url": "https://www.nyidanmark.dk/en-GB/You-want-to-apply/Work/Fast-track"
+        },
+        {
+          "text": "Employment contract or job offer.",
+          "source_url": "https://www.nyidanmark.dk/en-GB/You-want-to-apply/Work/Fast-track"
+        },
+        {
+          "text": "Documentation of your education.",
+          "source_url": "https://www.nyidanmark.dk/en-GB/You-want-to-apply/Work/Fast-track"
+        },
+        {
+          "text": "Danish authorisation, if the job needs it.",
+          "source_url": "https://www.nyidanmark.dk/en-GB/You-want-to-apply/Work/Fast-track"
+        }
+      ],
+      "official_url": "https://www.nyidanmark.dk/en-GB/You-want-to-apply/Work/Fast-track",
+      "processing": {
+        "text": "Normal processing is about 1 month, or up to 2 months if more information is needed. Quick Job Start takes about 10 days. The supplementary pay limit track takes about 2 months, up to 4.",
+        "source_url": "https://www.nyidanmark.dk/en-GB/You-want-to-apply/Work/Fast-track",
+        "as_of": "2026-12-04",
+        "kind": "published_standard"
+      },
+      "work_permit": true,
+      "fees": [
+        {
+          "text": "Processing fee: DKK 6,810.",
+          "source_url": "https://www.nyidanmark.dk/en-GB/You-want-to-apply/Work/Fast-track"
+        }
+      ]
+    },
+    {
+      "id": "dk-pay-limit",
+      "title": "Pay Limit Scheme",
+      "summary": "A work permit for a job with a high salary. No specific education or field is required.",
+      "applies_when": "You have a job offer with an annual salary of at least DKK 552,000 (2026 level) for at least 30 hours a week.",
+      "steps": [
+        {
+          "text": "Create a case order ID and pay the fee.",
+          "source_url": "https://nyidanmark.dk/en-GB/Applying/Work/Pay%20limit%20scheme"
+        },
+        {
+          "text": "You and your employer complete form AR1 separately, or your employer completes AR6 under a power of attorney.",
+          "source_url": "https://nyidanmark.dk/en-GB/Applying/Work/Pay%20limit%20scheme"
+        },
+        {
+          "text": "Give your photo and fingerprints within 14 days of applying.",
+          "source_url": "https://nyidanmark.dk/en-GB/Applying/Work/Pay%20limit%20scheme"
+        },
+        {
+          "text": "Wait for the decision. SIRI may contact you or your employer for more information.",
+          "source_url": "https://nyidanmark.dk/en-GB/Applying/Work/Pay%20limit%20scheme"
+        }
+      ],
+      "documents": [
+        {
+          "text": "Receipt for the fee.",
+          "source_url": "https://nyidanmark.dk/en-GB/Applying/Work/Pay%20limit%20scheme"
+        },
+        {
+          "text": "Copy of all passport pages, including blank pages and covers.",
+          "source_url": "https://nyidanmark.dk/en-GB/Applying/Work/Pay%20limit%20scheme"
+        },
+        {
+          "text": "Employment contract or job offer with salary, terms and job description.",
+          "source_url": "https://nyidanmark.dk/en-GB/Applying/Work/Pay%20limit%20scheme"
+        },
+        {
+          "text": "Proof of relevant work experience and education, if any.",
+          "source_url": "https://nyidanmark.dk/en-GB/Applying/Work/Pay%20limit%20scheme"
+        },
+        {
+          "text": "Danish authorisation, if the job needs it.",
+          "source_url": "https://nyidanmark.dk/en-GB/Applying/Work/Pay%20limit%20scheme"
+        }
+      ],
+      "official_url": "https://nyidanmark.dk/en-GB/Applying/Work/Pay%20limit%20scheme",
+      "processing": {
+        "text": "Normally about 1 month, or up to 3 months if more information is needed.",
+        "source_url": "https://nyidanmark.dk/en-GB/Applying/Work/Pay%20limit%20scheme",
+        "as_of": "2026-12-04",
+        "kind": "published_standard"
+      },
+      "work_permit": true,
+      "fees": [
+        {
+          "text": "Fee: DKK 6,810.",
+          "source_url": "https://nyidanmark.dk/en-GB/Applying/Work/Pay%20limit%20scheme"
+        }
+      ]
+    }
+  ],
+  "general_documents": [
+    {
+      "text": "SIRI states that typical processing times can change and it cannot say exactly when a decision will be made.",
+      "source_url": "https://www.nyidanmark.dk/en-GB/Words-and-concepts/SIRI/Case-processing-times-in-SIRI"
+    }
+  ],
+  "caveats": [
+    "Always confirm on the official page; rules change.",
+    "Pay limits are updated each year on 1 January.",
+    "Denmark's job-seeking permit is only for people who already hold certain Danish work permits and lost their job, so it is not listed here."
+  ]
+}

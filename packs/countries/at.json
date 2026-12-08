@@ -1,0 +1,187 @@
+{
+  "country": "AT",
+  "name": "Austria",
+  "updated": "2026-12-04",
+  "sponsorship": {
+    "available": false,
+    "what": "No public sponsor list found on the official site. The employer must sign an employer declaration, and the AMS checks the job.",
+    "source_name": "Austrian Migration Portal: skilled workers",
+    "source_url": "https://www.migration.gv.at/indexccbc.html?id=1047"
+  },
+  "routes": [
+    {
+      "id": "at-rwr-skilled-shortage",
+      "title": "Red-White-Red Card: skilled worker in a shortage occupation",
+      "summary": "A 24-month card tied to one employer, based on points and a job offer.",
+      "applies_when": "You finished vocational training in a listed shortage occupation, have a binding job offer, and score at least 55 points.",
+      "steps": [
+        {
+          "text": "Check the shortage occupation list, the points system and your job offer.",
+          "source_url": "https://www.migration.gv.at/indexccbc.html?id=1047"
+        },
+        {
+          "text": "Apply at an Austrian embassy or consulate abroad, or have your employer apply at the residence authority in Austria. The employer declaration must be included.",
+          "source_url": "https://www.migration.gv.at/indexccbc.html?id=1047"
+        },
+        {
+          "text": "The public employment service (AMS) checks your points, the occupation and the wage.",
+          "source_url": "https://www.migration.gv.at/indexccbc.html?id=1047"
+        },
+        {
+          "text": "Apply at least 8 weeks before your start date. Get a visa D if you need one, then collect the card.",
+          "source_url": "https://www.oesterreich.gv.at/de/themen/menschen_aus_anderen_staaten/aufenthalt/3/2/2/Seite.120231"
+        }
+      ],
+      "documents": [
+        {
+          "text": "Valid passport.",
+          "source_url": "https://www.migration.gv.at/indexccbc.html?id=1047"
+        },
+        {
+          "text": "Passport photo, 45 x 35 mm, under 6 months old.",
+          "source_url": "https://www.migration.gv.at/indexccbc.html?id=1047"
+        },
+        {
+          "text": "Employer declaration under the Foreigner Employment Act.",
+          "source_url": "https://www.migration.gv.at/indexccbc.html?id=1047"
+        },
+        {
+          "text": "Proof of health insurance covering all risks.",
+          "source_url": "https://www.migration.gv.at/indexccbc.html?id=1047"
+        },
+        {
+          "text": "Vocational training certificate or diploma.",
+          "source_url": "https://www.migration.gv.at/indexccbc.html?id=1047"
+        },
+        {
+          "text": "Employment certificates for work experience.",
+          "source_url": "https://www.migration.gv.at/indexccbc.html?id=1047"
+        },
+        {
+          "text": "German or English language certificate, not older than 5 years.",
+          "source_url": "https://www.migration.gv.at/indexccbc.html?id=1047"
+        }
+      ],
+      "processing": {
+        "text": "The residence authority must decide within 8 weeks. The real time depends on whether your documents are complete.",
+        "source_url": "https://www.oesterreich.gv.at/de/themen/menschen_aus_anderen_staaten/aufenthalt/3/2/2/Seite.120231",
+        "as_of": "2026-12-04",
+        "kind": "published_standard"
+      },
+      "work_permit": true,
+      "official_url": "https://www.migration.gv.at/indexccbc.html?id=1047",
+      "fees": [
+        {
+          "text": "Application fee is 218 euro.",
+          "source_url": "https://www.migration.gv.at/indexccbc.html?id=1047"
+        }
+      ]
+    },
+    {
+      "id": "at-rwr-very-highly-qualified",
+      "title": "Red-White-Red Card or job-seeker visa: very highly qualified workers",
+      "summary": "A points route. With no job you get a visa to search for up to 6 months. With a job offer you get the card.",
+      "applies_when": "You score at least 70 of 100 points for qualifications, experience, language and age.",
+      "steps": [
+        {
+          "text": "Check your points with the official points calculator.",
+          "source_url": "https://www.migration.gv.at/index3a3f.html"
+        },
+        {
+          "text": "With no job: apply in person for a job-seeker visa at an Austrian representation abroad. The AMS must confirm your points.",
+          "source_url": "https://www.migration.gv.at/index3a3f.html"
+        },
+        {
+          "text": "With a job offer: apply for the card at a representation abroad, or have your employer apply in Austria, with an employer declaration.",
+          "source_url": "https://www.migration.gv.at/index3a3f.html"
+        }
+      ],
+      "documents": [
+        {
+          "text": "Valid passport and 45 x 35 mm photo.",
+          "source_url": "https://www.migration.gv.at/index3a3f.html"
+        },
+        {
+          "text": "Proof of accommodation, health insurance and means of living for the visa.",
+          "source_url": "https://www.migration.gv.at/index3a3f.html"
+        },
+        {
+          "text": "Degree and institution certificates.",
+          "source_url": "https://www.migration.gv.at/index3a3f.html"
+        },
+        {
+          "text": "Certificates for each points category you claim.",
+          "source_url": "https://www.migration.gv.at/index3a3f.html"
+        },
+        {
+          "text": "Language certificates, not older than 5 years.",
+          "source_url": "https://www.migration.gv.at/index3a3f.html"
+        }
+      ],
+      "processing": {
+        "text": "The official page does not publish a processing time for this route.",
+        "source_url": "https://www.migration.gv.at/index3a3f.html",
+        "as_of": "2026-12-04",
+        "kind": "not_published"
+      },
+      "work_permit": true,
+      "official_url": "https://www.migration.gv.at/index3a3f.html",
+      "fees": [
+        {
+          "text": "Job-seeker visa fee is 195 euro. Application fee is 218 euro.",
+          "source_url": "https://www.migration.gv.at/index3a3f.html"
+        }
+      ]
+    },
+    {
+      "id": "at-eu-blue-card",
+      "title": "EU Blue Card (Blaue Karte EU)",
+      "summary": "A permit for graduates with a job paying at least 1.5 times the average salary.",
+      "applies_when": "You finished a tertiary study of more than 3 years and your pay is at least 1.5 times the average gross annual income.",
+      "steps": [
+        {
+          "text": "Apply in person at the Austrian representation in your country before you enter Austria.",
+          "source_url": "https://home-affairs.ec.europa.eu/policies/migration-and-asylum/eu-immigration-portal/highly-qualified-worker-austria_en"
+        },
+        {
+          "text": "In some cases you can apply in Austria after a legal entry. Your employer may file with the residence authority.",
+          "source_url": "https://home-affairs.ec.europa.eu/policies/migration-and-asylum/eu-immigration-portal/highly-qualified-worker-austria_en"
+        }
+      ],
+      "documents": [
+        {
+          "text": "Documents that prove you meet the specific and general conditions.",
+          "source_url": "https://home-affairs.ec.europa.eu/policies/migration-and-asylum/eu-immigration-portal/highly-qualified-worker-austria_en"
+        },
+        {
+          "text": "Your professional qualifications recognised by the Austrian authority.",
+          "source_url": "https://home-affairs.ec.europa.eu/policies/migration-and-asylum/eu-immigration-portal/highly-qualified-worker-austria_en"
+        },
+        {
+          "text": "Full medical insurance and adequate means of living.",
+          "source_url": "https://home-affairs.ec.europa.eu/policies/migration-and-asylum/eu-immigration-portal/highly-qualified-worker-austria_en"
+        }
+      ],
+      "processing": {
+        "text": "The official page does not publish a processing time for the Blue Card.",
+        "source_url": "https://home-affairs.ec.europa.eu/policies/migration-and-asylum/eu-immigration-portal/highly-qualified-worker-austria_en",
+        "as_of": "2026-12-04",
+        "kind": "not_published"
+      },
+      "work_permit": true,
+      "official_url": "https://home-affairs.ec.europa.eu/policies/migration-and-asylum/eu-immigration-portal/highly-qualified-worker-austria_en"
+    }
+  ],
+  "general_documents": [
+    {
+      "text": "Pages are in German or English; originals and copies are needed, and translations if not in German or English.",
+      "source_url": "https://www.migration.gv.at/indexccbc.html?id=1047"
+    }
+  ],
+  "caveats": [
+    "Always confirm on the official page; rules change.",
+    "Processing time is published only for the shortage-occupation card. The other routes show none on the pages read.",
+    "The Blue Card salary threshold is 1.5 times the average salary; no euro figure was on the page read.",
+    "The 45-day wait after changing employer is not a processing time."
+  ]
+}

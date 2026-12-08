@@ -1,0 +1,15 @@
+const assert = require("assert"); const N = require("../extension/lib/nudges.js"), T = require("../extension/lib/tracker.js");
+let pass = 0, fail = 0; const t = (n, f) => { try { f(); pass++; } catch (e) { fail++; console.log("FAIL", n, "-", e.message); } };
+const NOW = Date.UTC(2026, 11, 20), DAY = 86400000;
+const mk = (n, status, savedAt, updatedAt) => { const j = { id: "j" + n, status, savedAt, title: "T" + n }; if (updatedAt != null) j.updatedAt = updatedAt; return j; };
+t("default window is 14 days", () => assert.strictEqual(N.NUDGE_DAYS, 14));
+t("applied 14 days quiet is due, 13 is not", () => { const s = { jobs: [mk(1, "applied", NOW - 14 * DAY), mk(2, "applied", NOW - 13 * DAY)] }; assert.deepStrictEqual(N.due(s, NOW).map((j) => j.id), ["j1"]); });
+t("other statuses never nudge", () => { const s = { jobs: ["saved", "interview", "offer", "rejected", "closed"].map((st, i) => mk(i, st, NOW - 99 * DAY)) }; assert.strictEqual(N.count(s, NOW), 0); });
+t("updatedAt resets the clock", () => assert.strictEqual(N.count({ jobs: [mk(1, "applied", NOW - 60 * DAY, NOW - 2 * DAY)] }, NOW), 0));
+t("oldest first, custom days", () => { const s = { jobs: [mk(1, "applied", NOW - 20 * DAY), mk(2, "applied", NOW - 30 * DAY), mk(3, "applied", NOW - 5 * DAY)] }; assert.deepStrictEqual(N.due(s, NOW).map((j) => j.id), ["j2", "j1"]); assert.strictEqual(N.count(s, NOW, 3), 3); });
+t("daysSince", () => assert.strictEqual(N.daysSince(mk(1, "applied", NOW - 15.5 * DAY), NOW), 15));
+t("snooze restarts clock, immutable", () => { const s = { jobs: [mk(1, "applied", NOW - 40 * DAY)] }; const s2 = N.snooze(s, "j1", NOW); assert.strictEqual(N.count(s2, NOW), 0); assert.strictEqual(N.count(s, NOW), 1); });
+t("empty/null stores are safe", () => { assert.strictEqual(N.count(null, NOW), 0); assert.deepStrictEqual(N.snooze(null, "x", NOW), { jobs: [] }); });
+t("integrates with tracker.setStatus(now)", () => { let s = T.save(T.empty(), { title: "A", url: "https://a.com/1", company: "A" }, "v", NOW - 30 * DAY); s = T.setStatus(s, s.jobs[0].id, "applied", NOW - 20 * DAY); assert.strictEqual(N.count(s, NOW), 1); s = T.addNote(s, s.jobs[0].id, "emailed", NOW - DAY); assert.strictEqual(N.count(s, NOW), 0); });
+t("tracker calls without now leave record shape unchanged", () => { const s = T.setStatus(T.save(T.empty(), { title: "A", url: "https://a.com/1" }, "v", NOW), T.save(T.empty(), { title: "A", url: "https://a.com/1" }, "v", NOW).jobs[0].id, "applied"); assert.strictEqual(s.jobs[0].updatedAt, undefined); });
+console.log(`${pass}/${pass + fail} passed`); process.exit(fail ? 1 : 0);

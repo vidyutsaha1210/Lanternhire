@@ -1,0 +1,268 @@
+{
+  "country": "US",
+  "name": "United States",
+  "updated": "2026-12-04",
+  "sponsorship": {
+    "available": true,
+    "what": "The US Department of Labor publishes lists of H-1B employers found to be willful violators or debarred, and posts employment-based immigration disclosure data by quarter and fiscal year.",
+    "source_name": "US Department of Labor (Wage and Hour Division; Office of Foreign Labor Certification)",
+    "source_url": "https://www.dol.gov/agencies/whd/immigration/h1b"
+  },
+  "routes": [
+    {
+      "id": "us-h1b",
+      "title": "Employer-sponsored skilled work (H-1B)",
+      "summary": "A US employer petitions for you to work in a specialty occupation.",
+      "applies_when": "You have a job offer from a US employer for a specialty occupation.",
+      "steps": [
+        {
+          "text": "The employer files a Labor Condition Application with the Department of Labor, saying it will pay the required wage. It cannot be sent more than 6 months before the job start date.",
+          "source_url": "https://www.dol.gov/agencies/eta/foreign-labor/programs/h-1b"
+        },
+        {
+          "text": "The Department of Labor reviews the application within seven working days.",
+          "source_url": "https://www.dol.gov/agencies/eta/foreign-labor/programs/h-1b"
+        },
+        {
+          "text": "The US employer files Form I-129 with USCIS for you.",
+          "source_url": "https://travel.state.gov/content/travel/en/us-visas/employment/temporary-worker-visas.html"
+        },
+        {
+          "text": "If USCIS approves, you get a Form I-797 notice. Its receipt number is needed to book a visa interview.",
+          "source_url": "https://travel.state.gov/content/travel/en/us-visas/employment/temporary-worker-visas.html"
+        },
+        {
+          "text": "Book a visa appointment at a US embassy or consulate where you live, using the receipt number.",
+          "source_url": "https://travel.state.gov/content/travel/en/us-visas/employment/temporary-worker-visas.html"
+        },
+        {
+          "text": "Attend the interview. Interviews are generally required for ages 14 to 79, and fingerprints are usually taken there.",
+          "source_url": "https://travel.state.gov/content/travel/en/us-visas/employment/temporary-worker-visas.html"
+        },
+        {
+          "text": "The consular officer will tell you if administrative processing is needed. Pay any visa issuance fee when the visa is approved.",
+          "source_url": "https://travel.state.gov/content/travel/en/us-visas/employment/temporary-worker-visas.html"
+        }
+      ],
+      "documents": [
+        {
+          "text": "Receipt number from Form I-129 or the Form I-797 approval notice.",
+          "source_url": "https://travel.state.gov/content/travel/en/us-visas/employment/temporary-worker-visas.html"
+        },
+        {
+          "text": "Other documents listed on the website of the embassy or consulate you apply at.",
+          "source_url": "https://travel.state.gov/content/travel/en/us-visas/employment/temporary-worker-visas.html"
+        },
+        {
+          "text": "Your employer completes Form WH-4, the H-1B Nonimmigrant Information Form, as part of its Labor Department duties.",
+          "source_url": "https://www.dol.gov/agencies/whd/immigration/h1b"
+        }
+      ],
+      "official_url": "https://travel.state.gov/content/travel/en/us-visas/employment/temporary-worker-visas.html",
+      "processing": {
+        "text": "Regular USCIS time is shown only in its live Processing Times tool, which could not be read. The optional paid premium service has a stated time of 15 calendar days for most classifications.",
+        "source_url": "https://www.uscis.gov/forms/all-forms/how-do-i-request-premium-processing",
+        "as_of": "2026-12-04",
+        "kind": "published_standard"
+      },
+      "work_permit": true
+    },
+    {
+      "id": "us-l1",
+      "title": "Intracompany transfer (L-1)",
+      "summary": "A multinational company moves a manager, executive or specialized-knowledge worker to a US branch, parent, affiliate or subsidiary.",
+      "applies_when": "You worked for the same company group abroad for one continuous year within the three years before you enter the US.",
+      "steps": [
+        {
+          "text": "The US employer files Form I-129 with USCIS for you.",
+          "source_url": "https://travel.state.gov/content/travel/en/us-visas/employment/temporary-worker-visas.html"
+        },
+        {
+          "text": "If USCIS approves, you get a Form I-797 notice. Its receipt number is needed to book a visa interview.",
+          "source_url": "https://travel.state.gov/content/travel/en/us-visas/employment/temporary-worker-visas.html"
+        },
+        {
+          "text": "Book a visa appointment at a US embassy or consulate where you live, using the receipt number.",
+          "source_url": "https://travel.state.gov/content/travel/en/us-visas/employment/temporary-worker-visas.html"
+        },
+        {
+          "text": "Attend the interview. Interviews are generally required for ages 14 to 79, and fingerprints are usually taken there.",
+          "source_url": "https://travel.state.gov/content/travel/en/us-visas/employment/temporary-worker-visas.html"
+        },
+        {
+          "text": "The consular officer will tell you if administrative processing is needed. Pay any visa issuance fee when the visa is approved.",
+          "source_url": "https://travel.state.gov/content/travel/en/us-visas/employment/temporary-worker-visas.html"
+        }
+      ],
+      "documents": [
+        {
+          "text": "Receipt number from Form I-129 or the Form I-797 approval notice.",
+          "source_url": "https://travel.state.gov/content/travel/en/us-visas/employment/temporary-worker-visas.html"
+        },
+        {
+          "text": "Other documents listed on the website of the embassy or consulate you apply at.",
+          "source_url": "https://travel.state.gov/content/travel/en/us-visas/employment/temporary-worker-visas.html"
+        },
+        {
+          "text": "Evidence of your one year of work abroad and your managerial, executive or specialized-knowledge role, as your employer's petition requires.",
+          "source_url": "https://www.uscis.gov/policy-manual/volume-2-part-l-chapter-1"
+        }
+      ],
+      "official_url": "https://travel.state.gov/content/travel/en/us-visas/employment/temporary-worker-visas.html",
+      "processing": {
+        "text": "Regular USCIS time is shown only in its live Processing Times tool, which could not be read. The optional paid premium service has a stated time of 15 calendar days for most classifications.",
+        "source_url": "https://www.uscis.gov/forms/all-forms/how-do-i-request-premium-processing",
+        "as_of": "2026-12-04",
+        "kind": "published_standard"
+      },
+      "work_permit": true
+    },
+    {
+      "id": "us-o1",
+      "title": "Extraordinary ability or achievement (O-1)",
+      "summary": "For people with extraordinary ability in science, art, education, business or athletics, or a record of extraordinary achievement in film and television.",
+      "applies_when": "You can show sustained national or international acclaim in your field, and a US employer or agent will petition for you.",
+      "steps": [
+        {
+          "text": "The US employer files Form I-129 with USCIS for you.",
+          "source_url": "https://travel.state.gov/content/travel/en/us-visas/employment/temporary-worker-visas.html"
+        },
+        {
+          "text": "If USCIS approves, you get a Form I-797 notice. Its receipt number is needed to book a visa interview.",
+          "source_url": "https://travel.state.gov/content/travel/en/us-visas/employment/temporary-worker-visas.html"
+        },
+        {
+          "text": "Book a visa appointment at a US embassy or consulate where you live, using the receipt number.",
+          "source_url": "https://travel.state.gov/content/travel/en/us-visas/employment/temporary-worker-visas.html"
+        },
+        {
+          "text": "Attend the interview. Interviews are generally required for ages 14 to 79, and fingerprints are usually taken there.",
+          "source_url": "https://travel.state.gov/content/travel/en/us-visas/employment/temporary-worker-visas.html"
+        },
+        {
+          "text": "The consular officer will tell you if administrative processing is needed. Pay any visa issuance fee when the visa is approved.",
+          "source_url": "https://travel.state.gov/content/travel/en/us-visas/employment/temporary-worker-visas.html"
+        }
+      ],
+      "documents": [
+        {
+          "text": "Receipt number from Form I-129 or the Form I-797 approval notice.",
+          "source_url": "https://travel.state.gov/content/travel/en/us-visas/employment/temporary-worker-visas.html"
+        },
+        {
+          "text": "Other documents listed on the website of the embassy or consulate you apply at.",
+          "source_url": "https://travel.state.gov/content/travel/en/us-visas/employment/temporary-worker-visas.html"
+        }
+      ],
+      "official_url": "https://travel.state.gov/content/travel/en/us-visas/employment/temporary-worker-visas.html",
+      "processing": {
+        "text": "Regular USCIS time is shown only in its live Processing Times tool, which could not be read. The optional paid premium service has a stated time of 15 calendar days for most classifications.",
+        "source_url": "https://www.uscis.gov/forms/all-forms/how-do-i-request-premium-processing",
+        "as_of": "2026-12-04",
+        "kind": "published_standard"
+      },
+      "work_permit": true
+    },
+    {
+      "id": "us-f1-opt",
+      "title": "Work after US study (F-1 Optional Practical Training)",
+      "summary": "F-1 students can work in their field of study during or after their degree. STEM graduates may get a 24-month extension.",
+      "applies_when": "You hold F-1 student status and your school's designated official recommends OPT.",
+      "steps": [
+        {
+          "text": "Ask your school's designated school official to recommend OPT. They enter it in SEVIS and note it on your Form I-20.",
+          "source_url": "https://www.uscis.gov/policy-manual/volume-2-part-f-chapter-5"
+        },
+        {
+          "text": "File Form I-765 with USCIS. For post-completion OPT, file no earlier than 90 days before your program end date and no later than 60 days after it.",
+          "source_url": "https://www.uscis.gov/policy-manual/volume-2-part-f-chapter-5"
+        },
+        {
+          "text": "Do not start work until you have your employment authorization card and your start date.",
+          "source_url": "https://www.uscis.gov/policy-manual/volume-2-part-f-chapter-5"
+        },
+        {
+          "text": "For the STEM extension, file up to 90 days before your current OPT card expires. Your employer must use E-Verify and sign a training plan.",
+          "source_url": "https://www.uscis.gov/policy-manual/volume-2-part-f-chapter-5"
+        }
+      ],
+      "documents": [
+        {
+          "text": "Form I-765, Application for Employment Authorization.",
+          "source_url": "https://www.uscis.gov/policy-manual/volume-2-part-f-chapter-5"
+        },
+        {
+          "text": "Your school official's recommendation, entered in SEVIS and noted on Form I-20.",
+          "source_url": "https://www.uscis.gov/policy-manual/volume-2-part-f-chapter-5"
+        },
+        {
+          "text": "For STEM OPT: Form I-983 training plan signed by your employer.",
+          "source_url": "https://www.uscis.gov/policy-manual/volume-2-part-f-chapter-5"
+        }
+      ],
+      "official_url": "https://www.uscis.gov/working-in-the-united-states/students-and-exchange-visitors/optional-practical-training-opt-for-f-1-students",
+      "processing": {
+        "text": "The official pages that could be read give no processing time for OPT. USCIS shows current times in its Processing Times tool.",
+        "source_url": "https://egov.uscis.gov/processing-times/more-info",
+        "as_of": "2026-12-04",
+        "kind": "not_published"
+      },
+      "work_permit": true
+    },
+    {
+      "id": "us-eb-green-card",
+      "title": "Employer-sponsored green card (PERM and Form I-140)",
+      "summary": "A US employer sponsors you for permanent residence. This usually starts with a labor certification from the Department of Labor.",
+      "applies_when": "A US employer is willing to sponsor you for permanent residence.",
+      "steps": [
+        {
+          "text": "The employer files Form ETA-9089 with the Department of Labor to get a labor certification. Employers file, not workers.",
+          "source_url": "https://www.dol.gov/agencies/eta/foreign-labor/programs/permanent"
+        },
+        {
+          "text": "After certification, the employer sends it to USCIS with Form I-140. The certification is valid for 180 days.",
+          "source_url": "https://www.dol.gov/agencies/eta/foreign-labor/programs/permanent"
+        },
+        {
+          "text": "Once the petition is approved, you apply for permanent residence or an immigrant visa. The Department of Labor receipt date is used as your priority date.",
+          "source_url": "https://www.dol.gov/agencies/eta/foreign-labor/programs/permanent"
+        }
+      ],
+      "documents": [
+        {
+          "text": "Certified labor certification (Form ETA-9089) from the Department of Labor.",
+          "source_url": "https://www.dol.gov/agencies/eta/foreign-labor/programs/permanent"
+        },
+        {
+          "text": "Form I-140, Immigrant Petition for Alien Worker, filed by the employer.",
+          "source_url": "https://www.uscis.gov/i-140"
+        }
+      ],
+      "official_url": "https://www.dol.gov/agencies/eta/foreign-labor/programs/permanent",
+      "processing": {
+        "text": "The Department of Labor's PERM analyst review was 300 calendar days (last 30 days), as of 31 October 2026. USCIS premium processing for Form I-140 has a stated time of 15 calendar days for most classifications and 45 for multinational managers and national interest waivers. Regular I-140 time is not shown on pages that could be read.",
+        "source_url": "https://flag.dol.gov/processingtimes",
+        "as_of": "2026-12-04",
+        "kind": "current_average"
+      },
+      "work_permit": false
+    }
+  ],
+  "general_documents": [
+    {
+      "text": "Interview wait times vary by location, season and visa category. Apply early.",
+      "source_url": "https://travel.state.gov/content/travel/en/us-visas/employment/temporary-worker-visas.html"
+    },
+    {
+      "text": "Wait at least 180 days after your interview before asking about administrative processing, unless it is an emergency.",
+      "source_url": "https://travel.state.gov/content/travel/en/us-visas/visa-information-resources/wait-times.html"
+    }
+  ],
+  "caveats": [
+    "Always confirm on the official page; rules change.",
+    "Fee amounts are not listed here; check the official pages.",
+    "The USCIS H-1B, L-1A, O-1 and OPT overview pages could not be read, so those routes use State Department, Labor Department and USCIS Policy Manual pages instead.",
+    "Regular USCIS processing times for Form I-129 and OPT are not shown on pages that could be read; USCIS shows them in its Processing Times tool.",
+    "The US has no points-based skilled migration route."
+  ]
+}

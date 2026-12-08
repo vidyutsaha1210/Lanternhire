@@ -1,0 +1,80 @@
+{
+  "country": "MY",
+  "name": "Malaysia",
+  "updated": "2026-12-04",
+  "sponsorship": {
+    "available": false,
+    "what": "No public sponsor list found on the official site. The employer must have an eligible company account with the Expatriate Services Division.",
+    "source_name": "Expatriate Services Division: Employment Pass",
+    "source_url": "https://esd.imi.gov.my/portal/expatriates/myxpats/key-services/employment-pass/"
+  },
+  "routes": [
+    {
+      "id": "my-employment-pass",
+      "title": "Employment Pass (EP)",
+      "summary": "The main work pass for expatriates in Malaysia. The hiring company applies, not you.",
+      "applies_when": "You have a job offer from a Malaysian company that is eligible to hire expatriates.",
+      "steps": [
+        {
+          "text": "The company checks it is eligible, then gets approval from the Expatriate Committee or the relevant authority for the position.",
+          "source_url": "https://esd.imi.gov.my/portal/expatriates/myxpats/key-services/employment-pass/"
+        },
+        {
+          "text": "The company logs in to ESD Online, enters your details and uploads documents.",
+          "source_url": "https://esd.imi.gov.my/portal/pdf/ESD_Online_Guidebook_V6_2025_(14042025).pdf"
+        },
+        {
+          "text": "The company pays the application fee online and submits. Immigration checks the documents.",
+          "source_url": "https://esd.imi.gov.my/portal/pdf/ESD_Online_Guidebook_V6_2025_(14042025).pdf"
+        },
+        {
+          "text": "You are told of approval or rejection through ESD Online and email. If approved, the pass is endorsed.",
+          "source_url": "https://esd.imi.gov.my/portal/pdf/ESD_Online_Guidebook_V6_2025_(14042025).pdf"
+        }
+      ],
+      "documents": [
+        {
+          "text": "Passport photo with a light blue background, 3.5 cm x 5.0 cm.",
+          "source_url": "https://esd.imi.gov.my/portal/pdf/ESD_Online_Guidebook_V6_2025_(14042025).pdf"
+        },
+        {
+          "text": "Full colour copy of your passport, valid for more than 12 months.",
+          "source_url": "https://esd.imi.gov.my/portal/pdf/ESD_Online_Guidebook_V6_2025_(14042025).pdf"
+        },
+        {
+          "text": "Highest education certificates, or a testimonial if you cannot provide one.",
+          "source_url": "https://esd.imi.gov.my/portal/pdf/ESD_Online_Guidebook_V6_2025_(14042025).pdf"
+        },
+        {
+          "text": "Latest detailed resume.",
+          "source_url": "https://esd.imi.gov.my/portal/pdf/ESD_Online_Guidebook_V6_2025_(14042025).pdf"
+        },
+        {
+          "text": "Employer testimonial on company letterhead, signed by top management.",
+          "source_url": "https://esd.imi.gov.my/portal/pdf/ESD_Online_Guidebook_V6_2025_(14042025).pdf"
+        },
+        {
+          "text": "Employment contract stamped by the Inland Revenue Board, issued within the last three months.",
+          "source_url": "https://esd.imi.gov.my/portal/pdf/ESD_Online_Guidebook_V6_2025_(14042025).pdf"
+        },
+        {
+          "text": "Detailed job description on company letterhead.",
+          "source_url": "https://esd.imi.gov.my/portal/pdf/ESD_Online_Guidebook_V6_2025_(14042025).pdf"
+        }
+      ],
+      "official_url": "https://esd.imi.gov.my/portal/expatriates/myxpats/key-services/employment-pass/",
+      "processing": {
+        "text": "5 working days.",
+        "source_url": "https://esd.imi.gov.my/portal/pdf/ESD_Online_Guidebook_V6_2025_(14042025).pdf",
+        "as_of": "2026-12-04",
+        "kind": "published_standard"
+      },
+      "work_permit": true
+    }
+  ],
+  "caveats": [
+    "Always confirm on the official page; rules change.",
+    "Pass is valid for work only with the company named on it. Changing employers needs a new application, per the official page.",
+    "Fee amounts were not listed on the pages read."
+  ]
+}

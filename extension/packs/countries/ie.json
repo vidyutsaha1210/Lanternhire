@@ -1,0 +1,185 @@
+{
+  "country": "IE",
+  "name": "Ireland",
+  "updated": "2026-12-04",
+  "sponsorship": {
+    "available": false,
+    "what": "No public sponsor list found on the official site. Irish employers must be registered with Revenue and trading in Ireland to apply for a permit.",
+    "source_name": "Department of Enterprise: General Employment Permit",
+    "source_url": "https://enterprise.gov.ie/en/what-we-do/workplace-and-skills/employment-permits/permit-types/general-employment-permit/"
+  },
+  "routes": [
+    {
+      "id": "ie-critical-skills",
+      "title": "Critical Skills Employment Permit",
+      "summary": "A permit for a job on the Critical Skills Occupations List, with a pay minimum.",
+      "applies_when": "You have a job offer of at least 2 years from an Irish employer, in a listed occupation.",
+      "steps": [
+        {
+          "text": "Get a job offer of at least 2 years from an employer registered with Revenue and trading in Ireland.",
+          "source_url": "https://enterprise.gov.ie/en/what-we-do/workplace-and-skills/employment-permits/permit-types/critical-skills-employment-permit/"
+        },
+        {
+          "text": "Check your job is on the Critical Skills Occupations List and meets the pay minimum.",
+          "source_url": "https://enterprise.gov.ie/en/what-we-do/workplace-and-skills/employment-permits/permit-types/critical-skills-employment-permit/"
+        },
+        {
+          "text": "Apply on Employment Permits Online. Apply at least 12 weeks before your start date.",
+          "source_url": "https://enterprise.gov.ie/en/what-we-do/workplace-and-skills/employment-permits/permit-types/critical-skills-employment-permit/"
+        },
+        {
+          "text": "Send any extra information asked for within 28 days.",
+          "source_url": "https://enterprise.gov.ie/en/what-we-do/workplace-and-skills/employment-permits/permit-types/critical-skills-employment-permit/"
+        },
+        {
+          "text": "If you need an entry visa, apply for it after the permit is granted.",
+          "source_url": "https://www.irishimmigration.ie/coming-to-work-in-ireland/"
+        }
+      ],
+      "documents": [
+        {
+          "text": "Full description of the job, start date and yearly pay.",
+          "source_url": "https://enterprise.gov.ie/en/what-we-do/workplace-and-skills/employment-permits/permit-types/critical-skills-employment-permit/"
+        },
+        {
+          "text": "Details of the qualifications, skills or experience the job needs.",
+          "source_url": "https://enterprise.gov.ie/en/what-we-do/workplace-and-skills/employment-permits/permit-types/critical-skills-employment-permit/"
+        },
+        {
+          "text": "Full list of documents is on the Critical Skills Employment Permit Checklist and the application form.",
+          "source_url": "https://enterprise.gov.ie/en/what-we-do/workplace-and-skills/employment-permits/permit-types/critical-skills-employment-permit/"
+        }
+      ],
+      "processing": {
+        "text": "As of 25 November 2026, the department was processing Critical Skills applications received on 23 October 2026. This is a live queue date, not a promise.",
+        "source_url": "https://enterprise.gov.ie/en/what-we-do/workplace-and-skills/employment-permits/current-application-processing-dates",
+        "as_of": "2026-12-04",
+        "kind": "current_average"
+      },
+      "work_permit": true,
+      "official_url": "https://enterprise.gov.ie/en/what-we-do/workplace-and-skills/employment-permits/permit-types/critical-skills-employment-permit/",
+      "fees": [
+        {
+          "text": "Processing fee is 1,000 euro. 90% is refunded if the application fails.",
+          "source_url": "https://enterprise.gov.ie/en/what-we-do/workplace-and-skills/employment-permits/permit-types/critical-skills-employment-permit/"
+        }
+      ]
+    },
+    {
+      "id": "ie-general-employment",
+      "title": "General Employment Permit",
+      "summary": "A permit for a job in most occupations not on the ineligible list.",
+      "applies_when": "You have a job offer from an Irish employer and the job is not on the Ineligible List.",
+      "steps": [
+        {
+          "text": "Get a job offer from an employer registered with Revenue and trading in Ireland.",
+          "source_url": "https://enterprise.gov.ie/en/what-we-do/workplace-and-skills/employment-permits/permit-types/general-employment-permit/"
+        },
+        {
+          "text": "Your employer usually must run a Labour Market Needs Test, unless a waiver applies.",
+          "source_url": "https://enterprise.gov.ie/en/what-we-do/workplace-and-skills/employment-permits/permit-types/general-employment-permit/"
+        },
+        {
+          "text": "Check the pay minimum for your job.",
+          "source_url": "https://enterprise.gov.ie/en/what-we-do/workplace-and-skills/employment-permits/permit-types/general-employment-permit/"
+        },
+        {
+          "text": "Apply on Employment Permits Online at least 12 weeks before your start date.",
+          "source_url": "https://enterprise.gov.ie/en/what-we-do/workplace-and-skills/employment-permits/permit-types/general-employment-permit/"
+        },
+        {
+          "text": "If you need an entry visa, apply for it after the permit is granted.",
+          "source_url": "https://www.irishimmigration.ie/coming-to-work-in-ireland/"
+        }
+      ],
+      "documents": [
+        {
+          "text": "Full job description and required qualifications, skills or experience.",
+          "source_url": "https://enterprise.gov.ie/en/what-we-do/workplace-and-skills/employment-permits/permit-types/general-employment-permit/"
+        },
+        {
+          "text": "Proof of pay.",
+          "source_url": "https://enterprise.gov.ie/en/what-we-do/workplace-and-skills/employment-permits/permit-types/general-employment-permit/"
+        },
+        {
+          "text": "Full list of documents is on the General Employment Permit Checklist and the application form.",
+          "source_url": "https://enterprise.gov.ie/en/what-we-do/workplace-and-skills/employment-permits/permit-types/general-employment-permit/"
+        }
+      ],
+      "processing": {
+        "text": "As of 25 November 2026, the department was processing new General Employment Permit applications received on 25 October 2026. This is a live queue date.",
+        "source_url": "https://enterprise.gov.ie/en/what-we-do/workplace-and-skills/employment-permits/current-application-processing-dates",
+        "as_of": "2026-12-04",
+        "kind": "current_average"
+      },
+      "work_permit": true,
+      "official_url": "https://enterprise.gov.ie/en/what-we-do/workplace-and-skills/employment-permits/permit-types/general-employment-permit/",
+      "fees": [
+        {
+          "text": "New permit fee is 500 euro for up to 6 months, or 1,000 euro for 6 to 24 months. 90% is refunded if the application fails.",
+          "source_url": "https://enterprise.gov.ie/en/what-we-do/workplace-and-skills/employment-permits/permit-types/general-employment-permit/"
+        }
+      ]
+    },
+    {
+      "id": "ie-ict",
+      "title": "Intra-Company Transfer Employment Permit",
+      "summary": "A permit to move an existing employee of a foreign company to its linked Irish branch.",
+      "applies_when": "You already work for the foreign company and it has a linked, trading Irish branch.",
+      "steps": [
+        {
+          "text": "Check you have worked for the foreign employer for at least 6 months (senior staff) or 1 month (trainees).",
+          "source_url": "https://enterprise.gov.ie/en/what-we-do/workplace-and-skills/employment-permits/permit-types/intra-company-transfer-employment-permit/"
+        },
+        {
+          "text": "The Irish branch applies on Employment Permits Online at least 12 weeks before the start date.",
+          "source_url": "https://enterprise.gov.ie/en/what-we-do/workplace-and-skills/employment-permits/permit-types/intra-company-transfer-employment-permit/"
+        },
+        {
+          "text": "Send any extra information asked for within 28 days.",
+          "source_url": "https://enterprise.gov.ie/en/what-we-do/workplace-and-skills/employment-permits/permit-types/intra-company-transfer-employment-permit/"
+        }
+      ],
+      "documents": [
+        {
+          "text": "Evidence of the link between the foreign employer and the Irish branch.",
+          "source_url": "https://enterprise.gov.ie/en/what-we-do/workplace-and-skills/employment-permits/permit-types/intra-company-transfer-employment-permit/"
+        },
+        {
+          "text": "Payslips showing pay, at renewal.",
+          "source_url": "https://enterprise.gov.ie/en/what-we-do/workplace-and-skills/employment-permits/permit-types/intra-company-transfer-employment-permit/"
+        },
+        {
+          "text": "Full requirements are on the application form.",
+          "source_url": "https://enterprise.gov.ie/en/what-we-do/workplace-and-skills/employment-permits/permit-types/intra-company-transfer-employment-permit/"
+        }
+      ],
+      "processing": {
+        "text": "As of 25 November 2026, the department was processing new Intra-Company Transfer applications received on 22 October 2026. This is a live queue date.",
+        "source_url": "https://enterprise.gov.ie/en/what-we-do/workplace-and-skills/employment-permits/current-application-processing-dates",
+        "as_of": "2026-12-04",
+        "kind": "current_average"
+      },
+      "work_permit": true,
+      "official_url": "https://enterprise.gov.ie/en/what-we-do/workplace-and-skills/employment-permits/permit-types/intra-company-transfer-employment-permit/",
+      "fees": [
+        {
+          "text": "Fee is 500 euro for up to 6 months, or 1,000 euro for 6 to 24 months. 90% is refunded if the application fails.",
+          "source_url": "https://enterprise.gov.ie/en/what-we-do/workplace-and-skills/employment-permits/permit-types/intra-company-transfer-employment-permit/"
+        }
+      ]
+    }
+  ],
+  "general_documents": [
+    {
+      "text": "Some nationalities also need an entry visa after the permit is granted. Register after arrival if you stay more than 90 days.",
+      "source_url": "https://www.irishimmigration.ie/coming-to-work-in-ireland/"
+    }
+  ],
+  "caveats": [
+    "Always confirm on the official page; rules change.",
+    "Processing dates are the department's live queue dates and change often.",
+    "Salary thresholds are not listed here; check the official pages. The intra-company page shows two sets of pay figures, so confirm with the department.",
+    "The department's page does not state a fixed processing time; it only asks for applications 12 weeks before the start date."
+  ]
+}

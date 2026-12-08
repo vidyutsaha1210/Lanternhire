@@ -1,0 +1,131 @@
+{
+  "country": "EE",
+  "name": "Estonia",
+  "updated": "2026-12-04",
+  "sponsorship": {
+    "available": true,
+    "what": "The Estonian employer invites you and gets a permit from the Unemployment Insurance Fund. No public sponsor list found on the official site.",
+    "source_name": "Police and Border Guard Board: for employers",
+    "source_url": "https://www.politsei.ee/en/instructions/residence-permit-for-employment/for-employers"
+  },
+  "routes": [
+    {
+      "id": "ee-employment-trp",
+      "title": "Temporary residence permit for employment",
+      "summary": "A residence permit tied to a specific Estonian employer, for work longer than one year.",
+      "applies_when": "You have an Estonian employer who pays at least the average gross salary (with exceptions).",
+      "steps": [
+        {
+          "text": "Your employer gets a permit from the Unemployment Insurance Fund and completes an employer invitation.",
+          "source_url": "https://www.politsei.ee/en/instructions/residence-permit-for-employment/for-employers"
+        },
+        {
+          "text": "Your employer sends both to the Police and Border Guard Board.",
+          "source_url": "https://www.politsei.ee/en/instructions/residence-permit-for-employment/for-employers"
+        },
+        {
+          "text": "Apply in person at an Estonian mission abroad, or at a service office if you are legally in Estonia.",
+          "source_url": "https://www.politsei.ee/en/instructions/applying-for-a-residence-permit/applying-for-a-residence-permit"
+        },
+        {
+          "text": "Give fingerprints and pay the state fee. The card is issued after a positive decision.",
+          "source_url": "https://www.politsei.ee/en/instructions/applying-for-a-residence-permit/applying-for-a-residence-permit"
+        }
+      ],
+      "documents": [
+        {
+          "text": "Residence permit application and data on close relatives.",
+          "source_url": "https://www.politsei.ee/en/instructions/applying-for-a-residence-permit/applying-for-a-residence-permit"
+        },
+        {
+          "text": "Identity document and digital photo.",
+          "source_url": "https://www.politsei.ee/en/instructions/applying-for-a-residence-permit/applying-for-a-residence-permit"
+        },
+        {
+          "text": "Proof of legal income for the six months before applying.",
+          "source_url": "https://www.politsei.ee/en/instructions/applying-for-a-residence-permit/applying-for-a-residence-permit"
+        },
+        {
+          "text": "Foreign criminal record certificate if you are 14 or older.",
+          "source_url": "https://www.politsei.ee/en/instructions/applying-for-a-residence-permit/applying-for-a-residence-permit"
+        },
+        {
+          "text": "Employer invitation and Unemployment Insurance Fund permit.",
+          "source_url": "https://www.politsei.ee/en/instructions/applying-for-a-residence-permit/applying-for-a-residence-permit"
+        },
+        {
+          "text": "Proof of state fee payment.",
+          "source_url": "https://www.politsei.ee/en/instructions/applying-for-a-residence-permit/applying-for-a-residence-permit"
+        }
+      ],
+      "official_url": "https://www.politsei.ee/en/instructions/residence-permit-for-employment",
+      "processing": {
+        "text": "You get a response within 90 days. The card follows within 30 days.",
+        "source_url": "https://www.politsei.ee/en/instructions/residence-permit-for-employment",
+        "as_of": "2026-12-04",
+        "kind": "published_standard"
+      },
+      "work_permit": true,
+      "fees": [
+        {
+          "text": "State fee for a first employment permit: EUR 250 in Estonia, EUR 280 at a foreign representation.",
+          "source_url": "https://www.politsei.ee/en/instructions/state-fee-amounts/residence-permit-and-rights-of-residence"
+        }
+      ]
+    },
+    {
+      "id": "ee-short-term",
+      "title": "Short-term employment registration with a D visa",
+      "summary": "Your employer registers short-term work, then you get a D visa to enter.",
+      "applies_when": "Your job lasts up to 1 year. Registration allows up to 365 days within 455 days.",
+      "steps": [
+        {
+          "text": "Your employer registers the short-term employment before work starts.",
+          "source_url": "https://www.politsei.ee/files/2026-01/toeoetajale-infoleht-eng.pdf?4445fa8070="
+        },
+        {
+          "text": "Apply for a long-term D-type visa based on the registration, in person at an Estonian mission.",
+          "source_url": "https://www.politsei.ee/files/2026-01/toeoetajale-infoleht-eng.pdf?4445fa8070="
+        },
+        {
+          "text": "Book travel only after the visa is issued.",
+          "source_url": "https://www.politsei.ee/files/2026-01/toeoetajale-infoleht-eng.pdf?4445fa8070="
+        }
+      ],
+      "documents": [
+        {
+          "text": "The employer's short-term employment registration.",
+          "source_url": "https://www.politsei.ee/files/2026-01/toeoetajale-infoleht-eng.pdf?4445fa8070="
+        },
+        {
+          "text": "Visa application forms. The full list is linked from the official guide.",
+          "source_url": "https://www.politsei.ee/files/2026-01/toeoetajale-infoleht-eng.pdf?4445fa8070="
+        },
+        {
+          "text": "Embassies may ask for more documents.",
+          "source_url": "https://www.politsei.ee/files/2026-01/toeoetajale-infoleht-eng.pdf?4445fa8070="
+        }
+      ],
+      "official_url": "https://www.politsei.ee/files/2026-01/toeoetajale-infoleht-eng.pdf?4445fa8070=",
+      "processing": {
+        "text": "The registration is reviewed within 15 business days. The D visa at an embassy can take up to 30 calendar days.",
+        "source_url": "https://www.politsei.ee/files/2026-01/toeoetajale-infoleht-eng.pdf?4445fa8070=",
+        "as_of": "2026-12-04",
+        "kind": "published_standard"
+      },
+      "work_permit": true
+    }
+  ],
+  "general_documents": [
+    {
+      "text": "The registration gives the right to work only. It does not give the right to enter or stay in Estonia.",
+      "source_url": "https://www.politsei.ee/files/2026-01/toeoetajale-infoleht-eng.pdf?4445fa8070="
+    }
+  ],
+  "caveats": [
+    "Always confirm on the official page; rules change.",
+    "The salary criterion tables on the official page change each year.",
+    "The official page does not state a visa fee for the D visa.",
+    "No EU Blue Card page was found on the official site, so it is not listed."
+  ]
+}

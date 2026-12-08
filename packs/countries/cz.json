@@ -1,0 +1,160 @@
+{
+  "country": "CZ",
+  "name": "Czechia",
+  "updated": "2026-12-04",
+  "sponsorship": {
+    "available": true,
+    "what": "Open jobs must be registered in the Central Vacancies Database run by the Labour Office. No public sponsor list found on the official site.",
+    "source_name": "Czech Ministry of Foreign Affairs: Employee Card",
+    "source_url": "https://mzv.gov.cz/jnp/en/information_for_aliens/long_stay_visa/employment_card.html"
+  },
+  "routes": [
+    {
+      "id": "cz-employee-card",
+      "title": "Employee Card",
+      "summary": "A long-term residence permit for a specific job in Czechia.",
+      "applies_when": "You have a job, registered as a vacancy, with pay at least the minimum wage and at least 15 hours a week.",
+      "steps": [
+        {
+          "text": "Find the vacancy and note its reference number from the Central Vacancies Database.",
+          "source_url": "https://mzv.gov.cz/jnp/en/information_for_aliens/long_stay_visa/employment_card.html"
+        },
+        {
+          "text": "Book an appointment at the Czech consulate for your area and apply in person with fingerprints.",
+          "source_url": "https://mzv.gov.cz/jnp/en/information_for_aliens/long_stay_visa/employment_card.html"
+        },
+        {
+          "text": "If approved, get travel medical insurance and collect your visa.",
+          "source_url": "https://mzv.gov.cz/jnp/en/information_for_aliens/long_stay_visa/employment_card.html"
+        },
+        {
+          "text": "After arrival, register with the Ministry of the Interior and collect your card after the biometrics appointment.",
+          "source_url": "https://ipc.gov.cz/en/visa-and-residence-permit-types/third-country-nationals/long-term-residence-permits/employee-card/"
+        }
+      ],
+      "documents": [
+        {
+          "text": "Valid passport.",
+          "source_url": "https://mzv.gov.cz/jnp/en/information_for_aliens/long_stay_visa/employment_card.html"
+        },
+        {
+          "text": "Application form with the vacancy reference number.",
+          "source_url": "https://mzv.gov.cz/jnp/en/information_for_aliens/long_stay_visa/employment_card.html"
+        },
+        {
+          "text": "Two photos.",
+          "source_url": "https://mzv.gov.cz/jnp/en/information_for_aliens/long_stay_visa/employment_card.html"
+        },
+        {
+          "text": "Employment contract, work agreement or letter of intent.",
+          "source_url": "https://mzv.gov.cz/jnp/en/information_for_aliens/long_stay_visa/employment_card.html"
+        },
+        {
+          "text": "Proof of professional competence.",
+          "source_url": "https://mzv.gov.cz/jnp/en/information_for_aliens/long_stay_visa/employment_card.html"
+        },
+        {
+          "text": "Proof of accommodation.",
+          "source_url": "https://mzv.gov.cz/jnp/en/information_for_aliens/long_stay_visa/employment_card.html"
+        },
+        {
+          "text": "Criminal record extract.",
+          "source_url": "https://mzv.gov.cz/jnp/en/information_for_aliens/long_stay_visa/employment_card.html"
+        },
+        {
+          "text": "Documents in Czech or with an official Czech translation. Most must be under 180 days old.",
+          "source_url": "https://mzv.gov.cz/jnp/en/information_for_aliens/long_stay_visa/employment_card.html"
+        }
+      ],
+      "official_url": "https://mzv.gov.cz/jnp/en/information_for_aliens/long_stay_visa/employment_card.html",
+      "processing": {
+        "text": "The legal time limit is 60 days. It becomes 90 days in especially complex cases or when the Labour Office is asked for an opinion.",
+        "source_url": "https://ipc.gov.cz/en/administrative-proceedings/time-limits/",
+        "as_of": "2026-12-04",
+        "kind": "published_standard"
+      },
+      "work_permit": true,
+      "fees": [
+        {
+          "text": "Consular fee CZK 5,000 abroad; administrative fee CZK 2,500 in Czechia.",
+          "source_url": "https://ipc.gov.cz/en/visa-and-residence-permit-types/third-country-nationals/long-term-residence-permits/employee-card/"
+        }
+      ]
+    },
+    {
+      "id": "cz-blue-card",
+      "title": "EU Blue Card",
+      "summary": "A permit for highly qualified employment.",
+      "applies_when": "You have a higher education of at least 3 years and a contract paying at least 1.5 times the average gross salary.",
+      "steps": [
+        {
+          "text": "Gather documents and complete the application form.",
+          "source_url": "https://ipc.gov.cz/en/visa-and-residence-permit-types/third-country-nationals/long-term-residence-permits/blue-card/"
+        },
+        {
+          "text": "Contact the Czech diplomatic mission, book an appointment and apply in person.",
+          "source_url": "https://ipc.gov.cz/en/visa-and-residence-permit-types/third-country-nationals/long-term-residence-permits/blue-card/"
+        },
+        {
+          "text": "If approved, collect the visa and show travel medical insurance.",
+          "source_url": "https://ipc.gov.cz/en/visa-and-residence-permit-types/third-country-nationals/long-term-residence-permits/blue-card/"
+        },
+        {
+          "text": "Register after arrival, attend the biometrics appointment and collect the card.",
+          "source_url": "https://ipc.gov.cz/en/visa-and-residence-permit-types/third-country-nationals/long-term-residence-permits/blue-card/"
+        }
+      ],
+      "documents": [
+        {
+          "text": "Valid travel document.",
+          "source_url": "https://ipc.gov.cz/en/visa-and-residence-permit-types/third-country-nationals/long-term-residence-permits/blue-card/"
+        },
+        {
+          "text": "Proof of accommodation.",
+          "source_url": "https://ipc.gov.cz/en/visa-and-residence-permit-types/third-country-nationals/long-term-residence-permits/blue-card/"
+        },
+        {
+          "text": "Work or pre-employment contract.",
+          "source_url": "https://ipc.gov.cz/en/visa-and-residence-permit-types/third-country-nationals/long-term-residence-permits/blue-card/"
+        },
+        {
+          "text": "Proof of high qualifications.",
+          "source_url": "https://ipc.gov.cz/en/visa-and-residence-permit-types/third-country-nationals/long-term-residence-permits/blue-card/"
+        },
+        {
+          "text": "Job vacancy identification number from your employer.",
+          "source_url": "https://ipc.gov.cz/en/visa-and-residence-permit-types/third-country-nationals/long-term-residence-permits/blue-card/"
+        },
+        {
+          "text": "Photograph.",
+          "source_url": "https://ipc.gov.cz/en/visa-and-residence-permit-types/third-country-nationals/long-term-residence-permits/blue-card/"
+        }
+      ],
+      "official_url": "https://ipc.gov.cz/en/visa-and-residence-permit-types/third-country-nationals/long-term-residence-permits/blue-card/",
+      "processing": {
+        "text": "The legal time limit is 90 days from submission. It is 30 days for holders of a Blue Card from another EU country applying in Czechia.",
+        "source_url": "https://ipc.gov.cz/en/administrative-proceedings/time-limits/",
+        "as_of": "2026-12-04",
+        "kind": "published_standard"
+      },
+      "work_permit": true,
+      "fees": [
+        {
+          "text": "Consular fee CZK 5,000 abroad; administrative fee CZK 2,500 in Czechia.",
+          "source_url": "https://ipc.gov.cz/en/visa-and-residence-permit-types/third-country-nationals/long-term-residence-permits/blue-card/"
+        }
+      ]
+    }
+  ],
+  "general_documents": [
+    {
+      "text": "The Ministry says most supporting documents must be no more than 180 days old.",
+      "source_url": "https://mzv.gov.cz/jnp/en/information_for_aliens/long_stay_visa/employment_card.html"
+    }
+  ],
+  "caveats": [
+    "Always confirm on the official page; rules change.",
+    "The Blue Card page gives both one year and six months as the minimum contract length. Check with the Ministry.",
+    "Fee amounts come from the official pages as read on 2026-12-04."
+  ]
+}

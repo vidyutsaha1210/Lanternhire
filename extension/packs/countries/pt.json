@@ -1,0 +1,140 @@
+{
+  "country": "PT",
+  "name": "Portugal",
+  "updated": "2026-12-08",
+  "sponsorship": {
+    "available": true,
+    "what": "No public sponsor list found on the official site. The AIMA work pages could not be opened to check for a certified-employer route.",
+    "source_name": "Portuguese visa portal: types of visa",
+    "source_url": "https://vistos.mne.gov.pt/en/national-visas/general-information/type-of-visa"
+  },
+  "routes": [
+    {
+      "id": "pt-residence-visa-employment",
+      "title": "Residence visa for employment",
+      "summary": "A residence visa for employed work in Portugal, then a residence permit.",
+      "applies_when": "You have an employment contract, a promise of one, or an expression of interest from a Portuguese employer.",
+      "steps": [
+        {
+          "text": "Get an employment contract or promise of contract from the employer.",
+          "source_url": "https://newark.consuladoportugal.mne.gov.pt/images/documentos/vistos/checklists/vistos_de_residencia_jan_2025_en.pdf"
+        },
+        {
+          "text": "Gather the documents and submit them at the Portuguese consular post.",
+          "source_url": "https://caracas.consuladoportugal.mne.gov.pt/images/residence_visa_for_a_subordinate_work_activity.pdf"
+        },
+        {
+          "text": "Enter Portugal on the residence visa, valid for two entries and four months.",
+          "source_url": "https://vistos.mne.gov.pt/en/national-visas/general-information/type-of-visa"
+        },
+        {
+          "text": "Apply for the residence permit with AIMA within that period.",
+          "source_url": "https://vistos.mne.gov.pt/en/national-visas/general-information/type-of-visa"
+        }
+      ],
+      "documents": [
+        {
+          "text": "Completed and signed national visa application, and two passport photos.",
+          "source_url": "https://newark.consuladoportugal.mne.gov.pt/images/documentos/vistos/checklists/vistos_de_residencia_jan_2025_en.pdf"
+        },
+        {
+          "text": "Passport valid at least 3 months beyond your stay, and a copy of the data page.",
+          "source_url": "https://newark.consuladoportugal.mne.gov.pt/images/documentos/vistos/checklists/vistos_de_residencia_jan_2025_en.pdf"
+        },
+        {
+          "text": "Travel insurance covering medical costs, urgent care and repatriation.",
+          "source_url": "https://newark.consuladoportugal.mne.gov.pt/images/documentos/vistos/checklists/vistos_de_residencia_jan_2025_en.pdf"
+        },
+        {
+          "text": "Police clearance certificate with apostille or legalisation.",
+          "source_url": "https://newark.consuladoportugal.mne.gov.pt/images/documentos/vistos/checklists/vistos_de_residencia_jan_2025_en.pdf"
+        },
+        {
+          "text": "Employment contract, promise of contract or employer's expression of interest.",
+          "source_url": "https://newark.consuladoportugal.mne.gov.pt/images/documentos/vistos/checklists/vistos_de_residencia_jan_2025_en.pdf"
+        },
+        {
+          "text": "Proof of professional qualification, only if the profession is regulated in Portugal.",
+          "source_url": "https://newark.consuladoportugal.mne.gov.pt/images/documentos/vistos/checklists/vistos_de_residencia_jan_2025_en.pdf"
+        }
+      ],
+      "official_url": "https://vistos.mne.gov.pt/en/national-visas/general-information/type-of-visa",
+      "processing": {
+        "text": "The legal deadline to decide a residence visa application is 60 days, except where the law says otherwise.",
+        "source_url": "https://vistos.mne.gov.pt/en/national-visas/general-information/deadlines",
+        "as_of": "2026-12-04",
+        "kind": "published_standard"
+      },
+      "work_permit": true
+    },
+    {
+      "id": "pt-residence-visa-highly-qualified",
+      "title": "Residence visa for highly qualified activity",
+      "summary": "A residence visa category for teaching, highly qualified or cultural activity, or highly qualified subordinate work, then a residence permit.",
+      "applies_when": "You will do highly qualified work, or teach, in Portugal and need a residence visa to enter and apply for a residence permit.",
+      "steps": [
+        {
+          "text": "Apply for the residence visa at the Portuguese consular post, in the category for teaching, highly qualified or cultural activity, or highly qualified subordinate activity.",
+          "source_url": "https://vistos.mne.gov.pt/en/national-visas/necessary-documentation/residency"
+        },
+        {
+          "text": "Enter Portugal on the residence visa, valid for two entries and four months.",
+          "source_url": "https://vistos.mne.gov.pt/en/national-visas/general-information/type-of-visa"
+        },
+        {
+          "text": "Apply for the residence permit with AIMA within that period.",
+          "source_url": "https://vistos.mne.gov.pt/en/national-visas/general-information/type-of-visa"
+        }
+      ],
+      "documents": [
+        {
+          "text": "National visa application, filled and signed, and 2 recent passport-type photos.",
+          "source_url": "https://vistos.mne.gov.pt/en/national-visas/necessary-documentation/residency"
+        },
+        {
+          "text": "Passport valid for 3 months after the estimated date of return.",
+          "source_url": "https://vistos.mne.gov.pt/en/national-visas/necessary-documentation/residency"
+        },
+        {
+          "text": "Valid travel insurance covering necessary medical expenses.",
+          "source_url": "https://vistos.mne.gov.pt/en/national-visas/necessary-documentation/residency"
+        },
+        {
+          "text": "Criminal record certificate with the Hague Apostille or legalisation.",
+          "source_url": "https://vistos.mne.gov.pt/en/national-visas/necessary-documentation/residency"
+        },
+        {
+          "text": "Proof of financial resources, as set by Portuguese government decree. The consular post may ask for more documents.",
+          "source_url": "https://vistos.mne.gov.pt/en/national-visas/necessary-documentation/residency"
+        }
+      ],
+      "official_url": "https://vistos.mne.gov.pt/en/national-visas/necessary-documentation/residency",
+      "processing": {
+        "text": "The legal deadline to decide a residence visa application is 60 days, except where the law says otherwise.",
+        "source_url": "https://vistos.mne.gov.pt/en/national-visas/general-information/deadlines",
+        "as_of": "2026-12-08",
+        "kind": "published_standard"
+      },
+      "work_permit": true,
+      "fees": [
+        {
+          "text": "The fee for processing a national visa application is 110 EUR.",
+          "source_url": "https://vistos.mne.gov.pt/en/national-visas/general-information/fees"
+        }
+      ]
+    }
+  ],
+  "general_documents": [
+    {
+      "text": "Missing documents may lead to refusal, and the visa fee is not refunded if refused.",
+      "source_url": "https://newark.consuladoportugal.mne.gov.pt/images/documentos/vistos/checklists/vistos_de_residencia_jan_2025_en.pdf"
+    }
+  ],
+  "caveats": [
+    "Always confirm on the official page; rules change.",
+    "Consulate checklists differ in detail, and no step-by-step guide was found on the official pages.",
+    "The visa portal marks the Skilled Job Seeker visa as suspended, so it is not listed as a route.",
+    "AIMA's pages on highly qualified work, the EU Blue Card and the Tech Visa could not be opened (blocked to automated reading), so those routes are not listed and the highly qualified route shows only the general residence visa documents.",
+    "The visa portal lists no document list specific to the highly qualified category; the consular post may ask for more."
+  ]
+}

@@ -1,0 +1,58 @@
+// Checks whether the job is listed on the company's own hiring system (Greenhouse, Lever, Ashby public job boards).
+// Runs in the user's browser. Only these public job-board addresses are contacted, with the company name as the board name.
+(function (root) {
+  const N = (typeof module !== "undefined" && module.exports) ? require("./normalize.js") : root.JC_normalize;
+  const STOP = new Set(["a","an","the","and","of","for","to","in","at","sr","jr"]);
+  function tokens(t) { return String(t || "").toLowerCase().normalize("NFKD").replace(/[^a-z0-9]+/g, " ").split(" ").filter((w) => w && !STOP.has(w)); }
+  function titleSimilarity(a, b) {
+    const A = new Set(tokens(a)), B = new Set(tokens(b)); if (!A.size || !B.size) return 0;
+    let i = 0; A.forEach((w) => { if (B.has(w)) i++; }); return i / (A.size + B.size - i);
+  }
+  // If the page itself is on a known hiring system, we can read the board name from the address.
+  function boardFromUrl(url) {
+    let u; try { u = new URL(url); } catch (e) { return null; }
+    const parts = u.pathname.split("/").filter(Boolean);
+    if (/(^|\.)greenhouse\.io$/.test(u.hostname) && parts[0]) return { kind: "greenhouse", slug: parts[0] };
+    if (u.hostname === "jobs.lever.co" && parts[0]) return { kind: "lever", slug: parts[0] };
+    if (u.hostname === "jobs.ashbyhq.com" && parts[0]) return { kind: "ashby", slug: parts[0] };
+    return null;
+  }
+  function slugGuesses(company) {
+    const n = N.normalizeCompany(company); if (!n) return [];
+    const a = n.replace(/ /g, ""), b = n.replace(/ /g, "-");
+    return [...new Set([a, b])];
+  }
+  const URLS = {
+    greenhouse: (s) => "https://boards-api.greenhouse.io/v1/boards/" + encodeURIComponent(s) + "/jobs",
+    lever: (s) => "https://api.lever.co/v0/postings/" + encodeURIComponent(s) + "?mode=json",
+    ashby: (s) => "https://api.ashbyhq.com/posting-api/job-board/" + encodeURIComponent(s)
+  };
+  function titlesOf(kind, data) {
+    if (kind === "greenhouse") return (data.jobs || []).map((j) => j.title);
+    if (kind === "lever") return (Array.isArray(data) ? data : []).map((j) => j.text);
+    if (kind === "ashby") return (data.jobs || []).map((j) => j.title);
+    return [];
+  }
+  async function fetchBoard(kind, slug, fetchFn) {
+    try { const r = await fetchFn(URLS[kind](slug)); if (!r.ok) return null; return titlesOf(kind, await r.json()); } catch (e) { return null; }
+  }
+  // returns {status:'found'|'not_found'|'unknown', where?, reason?, best?}
+  async function checkOnSite(job, fetchFn) {
+    const known = boardFromUrl(job.url);
+    const tries = known ? [known] : slugGuesses(job.company).flatMap((s) => ["greenhouse", "lever", "ashby"].map((k) => ({ kind: k, slug: s })));
+    if (!tries.length) return { status: "unknown", reason: "company name not found on the page" };
+    for (const t of tries) {
+      const titles = await fetchBoard(t.kind, t.slug, fetchFn);
+      if (titles == null) continue;
+      if (!titles.length) return { status: "unknown", reason: "that hiring page is empty", where: t.kind + "/" + t.slug };
+      let best = 0, bt = "";
+      titles.forEach((x) => { const s = titleSimilarity(job.title, x); if (s > best) { best = s; bt = x; } });
+      if (best >= 0.8) return { status: "found", where: t.kind + "/" + t.slug, best: bt };
+      // The page itself being on that board means we know the right board; a guessed board might belong to another company.
+      return { status: "not_found", where: t.kind + "/" + t.slug, best: bt, bestScore: best, certain: !!known };
+    }
+    return { status: "unknown", reason: "no public hiring page found for this company name" };
+  }
+  const api = { titleSimilarity, boardFromUrl, slugGuesses, checkOnSite };
+  if (typeof module !== "undefined" && module.exports) module.exports = api; else root.JC_ats = api;
+})(typeof self !== "undefined" ? self : this);

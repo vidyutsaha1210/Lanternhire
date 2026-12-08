@@ -1,0 +1,241 @@
+{
+  "country": "DE",
+  "name": "Germany",
+  "updated": "2026-12-04",
+  "sponsorship": {
+    "available": false,
+    "what": "No public sponsor list found on the official site. The Federal Employment Agency approves the job offer in most cases.",
+    "source_name": "Make it in Germany: work visa for qualified professionals",
+    "source_url": "https://www.make-it-in-germany.com/en/visa-recognition/types/work-qualified-professionals"
+  },
+  "routes": [
+    {
+      "id": "de-eu-blue-card",
+      "title": "EU Blue Card",
+      "summary": "A residence permit for graduates with a qualifying job offer above a pay minimum.",
+      "applies_when": "You have a degree (or comparable qualification) and a job offer of at least 6 months that meets the pay minimum.",
+      "steps": [
+        {
+          "text": "Check whether you need a visa.",
+          "source_url": "https://www.make-it-in-germany.com/en/visa-residence/types/eu-blue-card"
+        },
+        {
+          "text": "Check that your qualification is recognised in Germany or comparable.",
+          "source_url": "https://www.make-it-in-germany.com/en/visa-residence/types/eu-blue-card"
+        },
+        {
+          "text": "Get a job offer of at least 6 months that matches your qualification. Get Federal Employment Agency approval where required.",
+          "source_url": "https://www.make-it-in-germany.com/en/visa-residence/types/eu-blue-card"
+        },
+        {
+          "text": "Apply online through the Consular Services Portal of the Federal Foreign Office.",
+          "source_url": "https://www.make-it-in-germany.com/en/visa-residence/types/eu-blue-card"
+        }
+      ],
+      "documents": [
+        {
+          "text": "Proof of your qualification.",
+          "source_url": "https://www.make-it-in-germany.com/en/visa-residence/types/eu-blue-card"
+        },
+        {
+          "text": "Your job offer.",
+          "source_url": "https://www.make-it-in-germany.com/en/visa-residence/types/eu-blue-card"
+        },
+        {
+          "text": "Licence to practise, if your profession is regulated.",
+          "source_url": "https://www.make-it-in-germany.com/en/visa-residence/types/eu-blue-card"
+        },
+        {
+          "text": "Federal Employment Agency approval, where required.",
+          "source_url": "https://www.make-it-in-germany.com/en/visa-residence/types/eu-blue-card"
+        }
+      ],
+      "processing": {
+        "text": "The official page does not publish a processing time for the Blue Card.",
+        "source_url": "https://www.make-it-in-germany.com/en/visa-residence/types/eu-blue-card",
+        "as_of": "2026-12-04",
+        "kind": "not_published"
+      },
+      "work_permit": true,
+      "official_url": "https://www.make-it-in-germany.com/en/visa-residence/types/eu-blue-card",
+      "fees": [
+        {
+          "text": "The page states a pay minimum of 50,700 euro gross a year for 2026, lower for shortage jobs and young professionals. No fee is stated.",
+          "source_url": "https://www.make-it-in-germany.com/en/visa-residence/types/eu-blue-card"
+        }
+      ]
+    },
+    {
+      "id": "de-skilled-worker",
+      "title": "Work visa for qualified professionals",
+      "summary": "A work permit for people with a recognised vocational or academic qualification and a job offer.",
+      "applies_when": "You have a recognised qualification and a specific job offer from a German employer.",
+      "steps": [
+        {
+          "text": "Check you meet the rules under Section 18a or 18b of the Residence Act.",
+          "source_url": "https://www.make-it-in-germany.com/en/visa-recognition/types/work-qualified-professionals"
+        },
+        {
+          "text": "Complete the recognition of your qualification if needed.",
+          "source_url": "https://www.make-it-in-germany.com/en/visa-recognition/types/work-qualified-professionals"
+        },
+        {
+          "text": "Get a qualified job offer and Federal Employment Agency approval.",
+          "source_url": "https://www.make-it-in-germany.com/en/visa-recognition/types/work-qualified-professionals"
+        },
+        {
+          "text": "Apply online through the Consular Services Portal of the Federal Foreign Office.",
+          "source_url": "https://www.make-it-in-germany.com/en/visa-recognition/types/work-qualified-professionals"
+        }
+      ],
+      "documents": [
+        {
+          "text": "Proof of recognised qualification.",
+          "source_url": "https://www.make-it-in-germany.com/en/visa-recognition/types/work-qualified-professionals"
+        },
+        {
+          "text": "Licence to practise, if regulated.",
+          "source_url": "https://www.make-it-in-germany.com/en/visa-recognition/types/work-qualified-professionals"
+        },
+        {
+          "text": "Proof of your job offer.",
+          "source_url": "https://www.make-it-in-germany.com/en/visa-recognition/types/work-qualified-professionals"
+        },
+        {
+          "text": "If you are over 45 and new to Germany: proof of the pay minimum or pension provision.",
+          "source_url": "https://www.make-it-in-germany.com/en/visa-recognition/types/work-qualified-professionals"
+        }
+      ],
+      "processing": {
+        "text": "The official page does not publish a processing time for the standard visa. The fast-track route below publishes times.",
+        "source_url": "https://www.make-it-in-germany.com/en/visa-recognition/types/work-qualified-professionals",
+        "as_of": "2026-12-04",
+        "kind": "not_published"
+      },
+      "work_permit": true,
+      "official_url": "https://www.make-it-in-germany.com/en/visa-recognition/types/work-qualified-professionals"
+    },
+    {
+      "id": "de-fast-track",
+      "title": "Fast-track procedure for skilled workers",
+      "summary": "Your employer starts the process with the local foreigners authority, so the steps run in a set order.",
+      "applies_when": "Your future employer in Germany agrees to use the fast-track procedure.",
+      "steps": [
+        {
+          "text": "Your employer and the foreigners authority agree the procedure.",
+          "source_url": "https://www.make-it-in-germany.com/en/skilled-labour-immigration-using-the-fast-track-procedure-for-skilled-workers-how-does-it-work"
+        },
+        {
+          "text": "Recognition of your qualification starts.",
+          "source_url": "https://www.make-it-in-germany.com/en/skilled-labour-immigration-using-the-fast-track-procedure-for-skilled-workers-how-does-it-work"
+        },
+        {
+          "text": "The Federal Employment Agency approves the job.",
+          "source_url": "https://www.make-it-in-germany.com/en/skilled-labour-immigration-using-the-fast-track-procedure-for-skilled-workers-how-does-it-work"
+        },
+        {
+          "text": "You get a visa pre-approval and then use it at the German mission abroad.",
+          "source_url": "https://www.make-it-in-germany.com/en/skilled-labour-immigration-using-the-fast-track-procedure-for-skilled-workers-how-does-it-work"
+        }
+      ],
+      "documents": [
+        {
+          "text": "Employment contract.",
+          "source_url": "https://www.make-it-in-germany.com/en/skilled-labour-immigration-using-the-fast-track-procedure-for-skilled-workers-how-does-it-work"
+        },
+        {
+          "text": "Letter of authorisation from you to the employer.",
+          "source_url": "https://www.make-it-in-germany.com/en/skilled-labour-immigration-using-the-fast-track-procedure-for-skilled-workers-how-does-it-work"
+        },
+        {
+          "text": "Identity and qualification details.",
+          "source_url": "https://www.make-it-in-germany.com/en/skilled-labour-immigration-using-the-fast-track-procedure-for-skilled-workers-how-does-it-work"
+        },
+        {
+          "text": "Licence to practise, if regulated.",
+          "source_url": "https://www.make-it-in-germany.com/en/skilled-labour-immigration-using-the-fast-track-procedure-for-skilled-workers-how-does-it-work"
+        },
+        {
+          "text": "Original visa pre-approval, shown at your visa appointment.",
+          "source_url": "https://www.make-it-in-germany.com/en/skilled-labour-immigration-using-the-fast-track-procedure-for-skilled-workers-how-does-it-work"
+        }
+      ],
+      "processing": {
+        "text": "The page says the visa decision usually comes within 3 weeks of a complete application, and the whole process takes about 4 months.",
+        "source_url": "https://www.make-it-in-germany.com/en/skilled-labour-immigration-using-the-fast-track-procedure-for-skilled-workers-how-does-it-work",
+        "as_of": "2026-12-04",
+        "kind": "published_standard"
+      },
+      "work_permit": true,
+      "official_url": "https://www.make-it-in-germany.com/en/skilled-labour-immigration-using-the-fast-track-procedure-for-skilled-workers-how-does-it-work",
+      "fees": [
+        {
+          "text": "Fast-track fee is 411 euro, paid when the agreement is made. It is not refunded.",
+          "source_url": "https://www.make-it-in-germany.com/en/skilled-labour-immigration-using-the-fast-track-procedure-for-skilled-workers-how-does-it-work"
+        }
+      ]
+    },
+    {
+      "id": "de-opportunity-card",
+      "title": "Opportunity Card (Chancenkarte)",
+      "summary": "A job-search permit of up to one year for people without a job offer.",
+      "applies_when": "You meet the qualification rules or score at least 6 points, and can show money to live on.",
+      "steps": [
+        {
+          "text": "Use the online self-check to see if you qualify.",
+          "source_url": "https://www.make-it-in-germany.com/en/visa-recognition/opportunity-card/job-search-opportunity-card"
+        },
+        {
+          "text": "Apply online through the Consular Services Portal of the Federal Foreign Office.",
+          "source_url": "https://www.make-it-in-germany.com/en/visa-recognition/opportunity-card/job-search-opportunity-card"
+        },
+        {
+          "text": "Search for a job while in Germany. You may work up to 20 hours a week.",
+          "source_url": "https://www.make-it-in-germany.com/en/visa-recognition/opportunity-card/job-search-opportunity-card"
+        },
+        {
+          "text": "When you find a job, apply to your local foreigners authority for a suitable permit.",
+          "source_url": "https://www.make-it-in-germany.com/en/visa-recognition/opportunity-card/job-search-opportunity-card"
+        }
+      ],
+      "documents": [
+        {
+          "text": "Proof of your formal qualification and language skills.",
+          "source_url": "https://www.make-it-in-germany.com/en/visa-recognition/opportunity-card/job-search-opportunity-card"
+        },
+        {
+          "text": "Certificates for each points category you claim.",
+          "source_url": "https://www.make-it-in-germany.com/en/visa-recognition/opportunity-card/job-search-opportunity-card"
+        },
+        {
+          "text": "Proof of money, such as a blocked account or declaration of commitment.",
+          "source_url": "https://www.make-it-in-germany.com/en/visa-recognition/opportunity-card/job-search-opportunity-card"
+        },
+        {
+          "text": "Old passports and visas, if you claim points for earlier stays.",
+          "source_url": "https://www.make-it-in-germany.com/en/visa-recognition/opportunity-card/job-search-opportunity-card"
+        }
+      ],
+      "processing": {
+        "text": "The official page does not publish a processing time for the Opportunity Card.",
+        "source_url": "https://www.make-it-in-germany.com/en/visa-recognition/opportunity-card/job-search-opportunity-card",
+        "as_of": "2026-12-04",
+        "kind": "not_published"
+      },
+      "work_permit": false,
+      "official_url": "https://www.make-it-in-germany.com/en/visa-recognition/opportunity-card/job-search-opportunity-card"
+    }
+  ],
+  "general_documents": [
+    {
+      "text": "The visa fee is 75 euro in local currency, as stated for the fast-track route.",
+      "source_url": "https://www.make-it-in-germany.com/en/skilled-labour-immigration-using-the-fast-track-procedure-for-skilled-workers-how-does-it-work"
+    }
+  ],
+  "caveats": [
+    "Always confirm on the official page; rules change.",
+    "Processing time for the Blue Card, standard skilled-worker visa and Opportunity Card could not be found on the official pages read.",
+    "Pay minimums and fees may change; check the official pages.",
+    "The Consular Services Portal page (digital.diplo.de) could not be read, so its details are not used."
+  ]
+}

@@ -1,0 +1,190 @@
+{
+  "country": "UK",
+  "name": "United Kingdom",
+  "updated": "2026-12-04",
+  "sponsorship": {
+    "available": true,
+    "what": "The Home Office publishes a downloadable register of organisations licensed to sponsor workers, with the worker category and rating for each. The register is public at the linked page.",
+    "source_name": "GOV.UK Register of licensed sponsors: workers",
+    "source_url": "https://www.gov.uk/government/publications/register-of-licensed-sponsors-workers"
+  },
+  "routes": [
+    {
+      "id": "uk-skilled-worker",
+      "title": "Skilled Worker visa",
+      "summary": "You work in the UK for an employer approved by the Home Office to sponsor you.",
+      "applies_when": "You have a confirmed job offer in an eligible occupation, with a certificate of sponsorship from your employer.",
+      "steps": [
+        {
+          "text": "Get a job offer from an approved sponsor and receive your electronic certificate of sponsorship.",
+          "source_url": "https://www.gov.uk/skilled-worker-visa"
+        },
+        {
+          "text": "Apply within 3 months of receiving the certificate.",
+          "source_url": "https://www.gov.uk/skilled-worker-visa/your-job"
+        },
+        {
+          "text": "Prove your identity using the UK Immigration: ID Check app or at a visa application centre, as you are told.",
+          "source_url": "https://www.gov.uk/skilled-worker-visa/apply-from-outside-the-uk"
+        },
+        {
+          "text": "Complete the online application and wait for the decision by email.",
+          "source_url": "https://www.gov.uk/skilled-worker-visa/apply-from-outside-the-uk"
+        }
+      ],
+      "documents": [
+        {
+          "text": "Certificate of sponsorship reference number from your employer.",
+          "source_url": "https://www.gov.uk/skilled-worker-visa/documents-you-must-provide"
+        },
+        {
+          "text": "Proof of English language ability.",
+          "source_url": "https://www.gov.uk/skilled-worker-visa/documents-you-must-provide"
+        },
+        {
+          "text": "Valid passport or other identity and nationality document.",
+          "source_url": "https://www.gov.uk/skilled-worker-visa/documents-you-must-provide"
+        },
+        {
+          "text": "Job title, salary and occupation code, as shown on your certificate.",
+          "source_url": "https://www.gov.uk/skilled-worker-visa/documents-you-must-provide"
+        },
+        {
+          "text": "Savings proof, unless your employer's sponsorship covers your costs.",
+          "source_url": "https://www.gov.uk/skilled-worker-visa/documents-you-must-provide"
+        },
+        {
+          "text": "Proof of relationship if a partner or children apply with you.",
+          "source_url": "https://www.gov.uk/skilled-worker-visa/documents-you-must-provide"
+        },
+        {
+          "text": "TB test result if you come from a listed country.",
+          "source_url": "https://www.gov.uk/skilled-worker-visa/documents-you-must-provide"
+        },
+        {
+          "text": "Criminal record certificate for some education, health, therapy and social care roles when applying from abroad.",
+          "source_url": "https://www.gov.uk/skilled-worker-visa/documents-you-must-provide"
+        },
+        {
+          "text": "Certified translations of documents not in English or Welsh.",
+          "source_url": "https://www.gov.uk/skilled-worker-visa/documents-you-must-provide"
+        }
+      ],
+      "official_url": "https://www.gov.uk/skilled-worker-visa",
+      "work_permit": true,
+      "processing": {
+        "text": "You will usually get a decision within 3 weeks of applying online, proving your identity and giving your documents. It can take longer if checks are needed.",
+        "source_url": "https://www.gov.uk/skilled-worker-visa/apply-from-outside-the-uk",
+        "as_of": "2026-12-04",
+        "kind": "published_standard"
+      }
+    },
+    {
+      "id": "uk-gbm-senior-specialist",
+      "title": "Senior or Specialist Worker (Global Business Mobility)",
+      "summary": "A company transfers an existing employee to its UK branch.",
+      "applies_when": "You already work for the company abroad and have a certificate of sponsorship for an eligible job.",
+      "steps": [
+        {
+          "text": "Get an electronic certificate of sponsorship from the UK employer.",
+          "source_url": "https://www.gov.uk/senior-specialist-worker-visa/eligibility"
+        },
+        {
+          "text": "Apply within 3 months of receiving it.",
+          "source_url": "https://www.gov.uk/senior-specialist-worker-visa/eligibility"
+        },
+        {
+          "text": "Check you meet the work-abroad period: 12 months if earning under the stated threshold, none above it.",
+          "source_url": "https://www.gov.uk/senior-specialist-worker-visa/eligibility"
+        },
+        {
+          "text": "Check your occupation code is on the eligible list and your pay meets the stated minimum.",
+          "source_url": "https://www.gov.uk/senior-specialist-worker-visa/eligibility"
+        }
+      ],
+      "documents": [
+        {
+          "text": "Certificate of sponsorship from your UK employer.",
+          "source_url": "https://www.gov.uk/senior-specialist-worker-visa/eligibility"
+        }
+      ],
+      "official_url": "https://www.gov.uk/senior-specialist-worker-visa",
+      "work_permit": true,
+      "processing": {
+        "text": "You will usually get a decision within 3 weeks of applying online, proving your identity and giving your documents. You will be contacted if it takes longer.",
+        "source_url": "https://www.gov.uk/senior-specialist-worker-visa/apply-from-outside-the-uk",
+        "as_of": "2026-12-04",
+        "kind": "published_standard"
+      }
+    },
+    {
+      "id": "uk-high-potential-individual",
+      "title": "High Potential Individual visa",
+      "summary": "A visa for recent graduates of eligible universities. You do not need a job offer or sponsor.",
+      "applies_when": "You were awarded a qualification by an eligible university in the last 5 years.",
+      "steps": [
+        {
+          "text": "Check that your qualification is from an eligible university and was awarded in the last 5 years.",
+          "source_url": "https://www.gov.uk/high-potential-individual-visa"
+        },
+        {
+          "text": "Pay for Ecctis to check your qualification, unless it has already been assessed.",
+          "source_url": "https://www.gov.uk/high-potential-individual-visa/documents-you-must-provide"
+        },
+        {
+          "text": "Prove your identity with the UK Immigration: ID Check app or at a visa application centre.",
+          "source_url": "https://www.gov.uk/high-potential-individual-visa/apply-from-outside-the-uk"
+        },
+        {
+          "text": "Complete the online application and wait for the decision by email.",
+          "source_url": "https://www.gov.uk/high-potential-individual-visa/apply-from-outside-the-uk"
+        }
+      ],
+      "documents": [
+        {
+          "text": "Valid passport or other travel document showing identity and nationality.",
+          "source_url": "https://www.gov.uk/high-potential-individual-visa/documents-you-must-provide"
+        },
+        {
+          "text": "Proof of your knowledge of English.",
+          "source_url": "https://www.gov.uk/high-potential-individual-visa/documents-you-must-provide"
+        },
+        {
+          "text": "Your unique person identifier number or Ecctis certificate.",
+          "source_url": "https://www.gov.uk/high-potential-individual-visa/documents-you-must-provide"
+        },
+        {
+          "text": "Proof of personal savings, in some cases.",
+          "source_url": "https://www.gov.uk/high-potential-individual-visa/documents-you-must-provide"
+        },
+        {
+          "text": "TB test result if you come from a listed country.",
+          "source_url": "https://www.gov.uk/high-potential-individual-visa/documents-you-must-provide"
+        }
+      ],
+      "processing": {
+        "text": "You will usually get a decision within 3 weeks if you apply from outside the UK.",
+        "source_url": "https://www.gov.uk/high-potential-individual-visa/apply-from-outside-the-uk",
+        "as_of": "2026-12-04",
+        "kind": "published_standard"
+      },
+      "work_permit": true,
+      "official_url": "https://www.gov.uk/high-potential-individual-visa"
+    }
+  ],
+  "general_documents": [
+    {
+      "text": "Application fee and healthcare surcharge apply to you and each family member; see the official costs page.",
+      "source_url": "https://www.gov.uk/skilled-worker-visa"
+    },
+    {
+      "text": "Decisions are usually made within 3 weeks of completing the identity step, longer if checks are needed.",
+      "source_url": "https://www.gov.uk/skilled-worker-visa/apply-from-outside-the-uk"
+    }
+  ],
+  "caveats": [
+    "Always confirm on the official page; rules change.",
+    "Salary thresholds and fee amounts are not listed here; check the official pages.",
+    "The Skilled Worker and Senior or Specialist pages give decision times only for applications made outside the UK; a faster paid service may exist."
+  ]
+}

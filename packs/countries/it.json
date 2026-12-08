@@ -1,0 +1,180 @@
+{
+ "country": "IT",
+ "name": "Italy",
+ "updated": "2026-12-04",
+ "sponsorship": {
+  "available": true,
+  "what": "The Italian employer asks the Sportello Unico per l'Immigrazione (SUI) for a nulla osta (work authorisation). No public sponsor list found on the official site.",
+  "source_name": "Italian embassy: work visa steps and documents",
+  "source_url": "https://ambtashkent.esteri.it/wp-content/uploads/2026/03/Lavoro-subordinato_BluCard_ICT_IT.pdf"
+ },
+ "routes": [
+  {
+   "id": "it-subordinate-work",
+   "title": "Work visa for employed work (with nulla osta)",
+   "summary": "Your Italian employer gets a work authorisation, then you apply for a visa.",
+   "applies_when": "You have a job offer from an Italian employer who requests the nulla osta for you.",
+   "steps": [
+    {
+     "text": "Your employer applies to the local SUI for the nulla osta.",
+     "source_url": "https://ambtashkent.esteri.it/wp-content/uploads/2026/03/Lavoro-subordinato_BluCard_ICT_IT.pdf"
+    },
+    {
+     "text": "The SUI sends the nulla osta to the embassy or consulate.",
+     "source_url": "https://ambtashkent.esteri.it/wp-content/uploads/2026/03/Lavoro-subordinato_BluCard_ICT_IT.pdf"
+    },
+    {
+     "text": "Book an appointment and apply in person with your documents, fingerprints and fee.",
+     "source_url": "https://ambtashkent.esteri.it/wp-content/uploads/2026/03/Lavoro-subordinato_BluCard_ICT_IT.pdf"
+    },
+    {
+     "text": "The nulla osta is valid 6 months from issue, so plan the timing.",
+     "source_url": "https://conslondra.esteri.it/en/servizi-consolari-e-visti/servizi-per-il-cittadino-straniero/visti/subordinate-employment/"
+    }
+   ],
+   "documents": [
+    {
+     "text": "Completed and signed visa application form.",
+     "source_url": "https://conslondra.esteri.it/en/servizi-consolari-e-visti/servizi-per-il-cittadino-straniero/visti/subordinate-employment/"
+    },
+    {
+     "text": "Passport with at least two blank pages, valid at least 3 months.",
+     "source_url": "https://conslondra.esteri.it/en/servizi-consolari-e-visti/servizi-per-il-cittadino-straniero/visti/subordinate-employment/"
+    },
+    {
+     "text": "Passport-style photo.",
+     "source_url": "https://conslondra.esteri.it/en/servizi-consolari-e-visti/servizi-per-il-cittadino-straniero/visti/subordinate-employment/"
+    },
+    {
+     "text": "Nulla osta and your work contract.",
+     "source_url": "https://conslondra.esteri.it/en/servizi-consolari-e-visti/servizi-per-il-cittadino-straniero/visti/subordinate-employment/"
+    },
+    {
+     "text": "Health insurance for the first month and proof of accommodation.",
+     "source_url": "https://ambtashkent.esteri.it/wp-content/uploads/2026/03/Lavoro-subordinato_BluCard_ICT_IT.pdf"
+    },
+    {
+     "text": "Flight booking.",
+     "source_url": "https://ambtashkent.esteri.it/wp-content/uploads/2026/03/Lavoro-subordinato_BluCard_ICT_IT.pdf"
+    }
+   ],
+   "official_url": "https://ambtashkent.esteri.it/wp-content/uploads/2026/03/Lavoro-subordinato_BluCard_ICT_IT.pdf",
+   "processing": {
+    "text": "One Italian embassy (Tashkent) states up to 90 days to decide the visa; other embassies may differ. The nulla osta (work authorisation) time was not found on the official pages read.",
+    "source_url": "https://ambtashkent.esteri.it/wp-content/uploads/2026/03/Lavoro-subordinato_BluCard_ICT_IT.pdf",
+    "as_of": "2026-12-04",
+    "kind": "varies"
+   },
+   "work_permit": true
+  },
+  {
+   "id": "it-eu-blue-card",
+   "title": "EU Blue Card (Carta blu UE)",
+   "summary": "A permit for highly qualified workers.",
+   "applies_when": "You have a binding job offer of at least six months and a degree of at least three years or equivalent experience.",
+   "steps": [
+    {
+     "text": "Your employer files the Blue Card application (Modulo BC) with the SUI online.",
+     "source_url": "https://www.lavoro.gov.it/temi-e-priorita-immigrazione/normativa/circolare-congiunta-prot.-n.-2829-del-28-marzo-2024"
+    },
+    {
+     "text": "The SUI issues or refuses the nulla osta within 90 days of the application.",
+     "source_url": "https://www.lavoro.gov.it/temi-e-priorita-immigrazione/normativa/circolare-congiunta-prot.-n.-2829-del-28-marzo-2024"
+    },
+    {
+     "text": "Apply for the visa at the embassy or its visa centre once you have the nulla osta.",
+     "source_url": "https://consistanbul.esteri.it/wp-content/uploads/2026/05/03b_LAVORO-SUBORDINATO-Carta-blu_.pdf"
+    },
+    {
+     "text": "After arrival, sign the residence contract at the SUI within 8 days.",
+     "source_url": "https://www.lavoro.gov.it/temi-e-priorita-immigrazione/normativa/circolare-congiunta-prot.-n.-2829-del-28-marzo-2024"
+    }
+   ],
+   "documents": [
+    {
+     "text": "Visa application form and photo.",
+     "source_url": "https://consistanbul.esteri.it/wp-content/uploads/2026/05/03b_LAVORO-SUBORDINATO-Carta-blu_.pdf"
+    },
+    {
+     "text": "Passport valid at least 3 months beyond the visa.",
+     "source_url": "https://consistanbul.esteri.it/wp-content/uploads/2026/05/03b_LAVORO-SUBORDINATO-Carta-blu_.pdf"
+    },
+    {
+     "text": "Nulla osta issued by the SUI.",
+     "source_url": "https://consistanbul.esteri.it/wp-content/uploads/2026/05/03b_LAVORO-SUBORDINATO-Carta-blu_.pdf"
+    },
+    {
+     "text": "Italian employment contract signed by the employer.",
+     "source_url": "https://consistanbul.esteri.it/wp-content/uploads/2026/05/03b_LAVORO-SUBORDINATO-Carta-blu_.pdf"
+    },
+    {
+     "text": "University degree, with a declaration of value if needed.",
+     "source_url": "https://consistanbul.esteri.it/wp-content/uploads/2026/05/03b_LAVORO-SUBORDINATO-Carta-blu_.pdf"
+    }
+   ],
+   "official_url": "https://www.lavoro.gov.it/temi-e-priorita-immigrazione/normativa/circolare-congiunta-prot.-n.-2829-del-28-marzo-2024",
+   "processing": {
+    "text": "The SUI issues or refuses the nulla osta within 90 days of application, according to the 2024 joint circular. The visa time is separate.",
+    "source_url": "https://www.lavoro.gov.it/temi-e-priorita-immigrazione/normativa/circolare-congiunta-prot.-n.-2829-del-28-marzo-2024",
+    "as_of": "2026-12-04",
+    "kind": "published_standard"
+   },
+   "work_permit": true
+  },
+  {
+   "id": "it-ict",
+   "title": "Intra-corporate transfer (ICT)",
+   "summary": "A company moves you to its Italian group company.",
+   "applies_when": "You are a manager, specialist or trainee with at least 3 continuous months at the company abroad.",
+   "steps": [
+    {
+     "text": "The Italian host company applies for the nulla osta, stating your role.",
+     "source_url": "https://ambtashkent.esteri.it/wp-content/uploads/2026/03/Lavoro-subordinato_BluCard_ICT_IT.pdf"
+    },
+    {
+     "text": "Book an appointment and apply for the visa at the embassy.",
+     "source_url": "https://ambtashkent.esteri.it/wp-content/uploads/2026/03/Lavoro-subordinato_BluCard_ICT_IT.pdf"
+    }
+   ],
+   "documents": [
+    {
+     "text": "Employment contract abroad showing at least 3 continuous months with the company.",
+     "source_url": "https://ambtashkent.esteri.it/wp-content/uploads/2026/03/Lavoro-subordinato_BluCard_ICT_IT.pdf"
+    },
+    {
+     "text": "Host company's nulla osta application stating your role.",
+     "source_url": "https://ambtashkent.esteri.it/wp-content/uploads/2026/03/Lavoro-subordinato_BluCard_ICT_IT.pdf"
+    },
+    {
+     "text": "Secondment letter or Italian employment contract with duration and pay.",
+     "source_url": "https://ambtashkent.esteri.it/wp-content/uploads/2026/03/Lavoro-subordinato_BluCard_ICT_IT.pdf"
+    },
+    {
+     "text": "Trainees only: an individual training plan.",
+     "source_url": "https://ambtashkent.esteri.it/wp-content/uploads/2026/03/Lavoro-subordinato_BluCard_ICT_IT.pdf"
+    }
+   ],
+   "official_url": "https://ambtashkent.esteri.it/wp-content/uploads/2026/03/Lavoro-subordinato_BluCard_ICT_IT.pdf",
+   "processing": {
+    "text": "One Italian embassy (Tashkent) states up to 90 days to decide the visa; other embassies may differ. The nulla osta (work authorisation) time was not found on the official pages read.",
+    "source_url": "https://ambtashkent.esteri.it/wp-content/uploads/2026/03/Lavoro-subordinato_BluCard_ICT_IT.pdf",
+    "as_of": "2026-12-04",
+    "kind": "varies"
+   },
+   "work_permit": true
+  }
+ ],
+ "general_documents": [
+  {
+   "text": "Each embassy lists its own extra documents, so check the one for your country.",
+   "source_url": "https://conslondra.esteri.it/en/servizi-consolari-e-visti/servizi-per-il-cittadino-straniero/visti/subordinate-employment/"
+  }
+ ],
+ "caveats": [
+  "Always confirm on the official page; rules change.",
+  "Embassy document lists differ. The Tashkent list is written for residents of Uzbekistan and Tajikistan.",
+  "The official pages read do not give the nulla osta processing time for ordinary employed work.",
+  "No fee amounts are listed. Visa fees are on each embassy's page.",
+  "Italy sets yearly quotas through the decreto flussi. The quota pages could not be read."
+ ]
+}

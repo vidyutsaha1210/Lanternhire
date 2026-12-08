@@ -1,0 +1,41 @@
+# Joyvia Privacy Policy
+
+Last updated: 2026-12-08
+
+Joyvia is a Chrome extension that helps you check job postings and visa information. It is built to work on your device, with no Joyvia server.
+
+## The short version
+- Everything Joyvia does runs on your device.
+- Joyvia does not upload your resume, the jobs you view, your saved jobs, your searches or anything else about you to us or to anyone else.
+- Joyvia has no accounts, no analytics, no tracking, no advertising and no cookies of its own.
+- We do not sell or share data, because we do not collect it.
+
+## What is stored, and where
+Joyvia keeps your settings, saved or tracked jobs, check history and any resume text you give it in Chrome's extension storage (`chrome.storage`) on your device. You can delete it any time by clearing it in the extension or by removing the extension. If you turn on Chrome sync for extensions, Chrome itself may sync storage between your own devices under Google's policies; Joyvia does not control or see that.
+
+## Network requests
+Joyvia has no server. It makes only these requests:
+- Public job-board data (Greenhouse, Lever, Ashby) for the posting you are viewing, to read the job's listing details (for example its posted date).
+- Static reference data bundled inside the extension (sponsor lists, document checklists) is read locally and not fetched.
+These requests go straight from your browser to the job board and contain only the public job identifier already in the page address. Joyvia does not send them anything about you.
+
+## Permissions explained
+<!-- KEEP IN SYNC with extension/manifest.json. Update this list whenever permissions change. -->
+- `activeTab`: lets Joyvia read the job page you are on, only when you click the Joyvia button.
+- `scripting`: lets Joyvia run its page reader on that tab after you click.
+- `storage`: saves your settings, tracked jobs and history on your device.
+- `alarms`: schedules local reminders and housekeeping. Nothing is sent anywhere.
+- Host access to `boards-api.greenhouse.io`, `api.lever.co`, `api.ashbyhq.com`: reads public job listing details for the job you are checking.
+- Optional access to `https://*/*`: requested only if you choose to check a job on a site beyond the above. You can decline or revoke it in Chrome.
+
+## Children
+Joyvia is not directed at children under 13.
+
+## Changes
+If this policy changes, the date above changes and the new version is published at the same address.
+
+## Not legal advice
+Joyvia's visa and permit information is free guidance, not legal advice. Check official sources.
+
+## Contact
+CONTACT_EMAIL, or open an issue at https://github.com/vidyutsaha1210/joyvia. Owner: OWNER_NAME.

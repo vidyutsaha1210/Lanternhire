@@ -1,0 +1,221 @@
+{
+  "country": "FR",
+  "name": "France",
+  "updated": "2026-12-04",
+  "sponsorship": {
+    "available": false,
+    "what": "No public sponsor list found on the official site. The employer must obtain a work permit for most salaried visas.",
+    "source_name": "France-Visas: salaried employment",
+    "source_url": "https://france-visas.gouv.fr/en/activite-salariee"
+  },
+  "routes": [
+    {
+      "id": "fr-salarie-visa",
+      "title": "Long-stay visa for salaried work (salarié)",
+      "summary": "A work visa tied to a work permit that your employer obtains.",
+      "applies_when": "You have a job offer in France and your employer obtains the work permit.",
+      "steps": [
+        {
+          "text": "Check whether you need a visa using the France-Visas online support.",
+          "source_url": "https://france-visas.gouv.fr/en/activite-salariee"
+        },
+        {
+          "text": "Your employer gets a work permit from the French authorities, unless your activity is exempt.",
+          "source_url": "https://france-visas.gouv.fr/en/activite-salariee"
+        },
+        {
+          "text": "Apply online for the long-stay visa marked salarié.",
+          "source_url": "https://france-visas.gouv.fr/en/activite-salariee"
+        },
+        {
+          "text": "Validate the visa within 3 months of arriving in France.",
+          "source_url": "https://france-visas.gouv.fr/en/activite-salariee"
+        }
+      ],
+      "documents": [
+        {
+          "text": "Work permit granted to your employer.",
+          "source_url": "https://france-visas.gouv.fr/en/activite-salariee"
+        },
+        {
+          "text": "Personal and professional documents listed in the France-Visas document wizard.",
+          "source_url": "https://france-visas.gouv.fr/en/activite-salariee"
+        }
+      ],
+      "processing": {
+        "text": "The official page does not publish a processing time.",
+        "source_url": "https://france-visas.gouv.fr/en/activite-salariee",
+        "as_of": "2026-12-04",
+        "kind": "not_published"
+      },
+      "work_permit": true,
+      "official_url": "https://france-visas.gouv.fr/en/activite-salariee"
+    },
+    {
+      "id": "fr-talent-skilled",
+      "title": "Talent card: skilled employee",
+      "summary": "A multi-year residence card for graduates with a qualifying job and pay minimum.",
+      "applies_when": "You hold a French master's-level diploma or equivalent labelled diploma, and a job contract of more than 3 months.",
+      "steps": [
+        {
+          "text": "Check you meet the diploma and pay conditions (at least 39,582 euro gross a year).",
+          "source_url": "https://www.service-public.gouv.fr/particuliers/vosdroits/F16922?lang=en"
+        },
+        {
+          "text": "Apply for a visa at the French consulate in your country of residence.",
+          "source_url": "https://www.service-public.gouv.fr/particuliers/vosdroits/F16922?lang=en"
+        },
+        {
+          "text": "Apply online for the card on the ANEF platform after arrival.",
+          "source_url": "https://www.service-public.gouv.fr/particuliers/vosdroits/F16922?lang=en"
+        },
+        {
+          "text": "Pay the tax stamp and collect the card at the prefecture.",
+          "source_url": "https://www.service-public.gouv.fr/particuliers/vosdroits/F16922?lang=en"
+        }
+      ],
+      "documents": [
+        {
+          "text": "Diploma.",
+          "source_url": "https://www.service-public.gouv.fr/particuliers/vosdroits/F16922?lang=en"
+        },
+        {
+          "text": "Employer certificate.",
+          "source_url": "https://www.service-public.gouv.fr/particuliers/vosdroits/F16922?lang=en"
+        },
+        {
+          "text": "Passport or other accepted identity document.",
+          "source_url": "https://www.service-public.gouv.fr/particuliers/vosdroits/F16922?lang=en"
+        },
+        {
+          "text": "Proof of address under 6 months old.",
+          "source_url": "https://www.service-public.gouv.fr/particuliers/vosdroits/F16922?lang=en"
+        },
+        {
+          "text": "Signed commitment to respect the principles of the Republic.",
+          "source_url": "https://www.service-public.gouv.fr/particuliers/vosdroits/F16922?lang=en"
+        }
+      ],
+      "processing": {
+        "text": "The official page does not publish a processing time. The page says silence from the prefecture after 90 days counts as an implied refusal.",
+        "source_url": "https://www.service-public.gouv.fr/particuliers/vosdroits/F16922?lang=en",
+        "as_of": "2026-12-04",
+        "kind": "not_published"
+      },
+      "work_permit": true,
+      "official_url": "https://www.service-public.gouv.fr/particuliers/vosdroits/F16922?lang=en",
+      "fees": [
+        {
+          "text": "First card costs 350 euro (50 stamp duty plus 300 tax).",
+          "source_url": "https://www.service-public.gouv.fr/particuliers/vosdroits/F16922?lang=en"
+        }
+      ]
+    },
+    {
+      "id": "fr-eu-blue-card",
+      "title": "Talent card: EU Blue Card",
+      "summary": "A multi-year card for people with a higher qualification and a well-paid job of at least 6 months.",
+      "applies_when": "You hold a Bac+3 diploma or equivalent experience and a job contract of at least 6 months paying at least 59,373 euro gross a year.",
+      "steps": [
+        {
+          "text": "Check you meet the diploma, contract and pay conditions.",
+          "source_url": "https://www.service-public.gouv.fr/particuliers/vosdroits/F16922?lang=en"
+        },
+        {
+          "text": "Apply for a visa at the French consulate, or apply online on ANEF if already in France.",
+          "source_url": "https://www.service-public.gouv.fr/particuliers/vosdroits/F16922?lang=en"
+        },
+        {
+          "text": "Pay the tax stamp and collect the card.",
+          "source_url": "https://www.service-public.gouv.fr/particuliers/vosdroits/F16922?lang=en"
+        }
+      ],
+      "documents": [
+        {
+          "text": "Diploma at Bac+3 level, or proof of 5 years of experience (3 years for certain professions).",
+          "source_url": "https://www.service-public.gouv.fr/particuliers/vosdroits/F16922?lang=en"
+        },
+        {
+          "text": "Employer certificate.",
+          "source_url": "https://www.service-public.gouv.fr/particuliers/vosdroits/F16922?lang=en"
+        },
+        {
+          "text": "Passport, proof of address under 6 months old, and signed commitment to the principles of the Republic.",
+          "source_url": "https://www.service-public.gouv.fr/particuliers/vosdroits/F16922?lang=en"
+        }
+      ],
+      "processing": {
+        "text": "The prefecture decision is notified no later than 90 days after your full application is filed.",
+        "source_url": "https://www.service-public.gouv.fr/particuliers/vosdroits/F16922?lang=en",
+        "as_of": "2026-12-04",
+        "kind": "published_standard"
+      },
+      "work_permit": true,
+      "official_url": "https://www.service-public.gouv.fr/particuliers/vosdroits/F16922?lang=en",
+      "fees": [
+        {
+          "text": "First card costs 350 euro (50 stamp duty plus 300 tax).",
+          "source_url": "https://www.service-public.gouv.fr/particuliers/vosdroits/F16922?lang=en"
+        }
+      ]
+    },
+    {
+      "id": "fr-ict-assignment",
+      "title": "Talent card: employee on assignment (intra-company transfer)",
+      "summary": "For employees of a foreign group posted to a French group entity.",
+      "applies_when": "You have at least 3 months of seniority in the group outside France and a contract with the French employer, with pay of at least 39,582 euro gross a year.",
+      "steps": [
+        {
+          "text": "Your employers complete form 15619*01 for the posting.",
+          "source_url": "https://france-visas.gouv.fr/en/activite-salariee"
+        },
+        {
+          "text": "Apply for the long-stay visa. For missions over 12 months it is marked salarié détaché ICT.",
+          "source_url": "https://france-visas.gouv.fr/en/activite-salariee"
+        },
+        {
+          "text": "Apply for the multi-year residence permit at the prefecture within 2 months of arrival.",
+          "source_url": "https://france-visas.gouv.fr/en/activite-salariee"
+        }
+      ],
+      "documents": [
+        {
+          "text": "Social security posting certificate, or sworn application for French registration.",
+          "source_url": "https://www.service-public.gouv.fr/particuliers/vosdroits/F16922?lang=en"
+        },
+        {
+          "text": "Letter describing your functions and the purpose of the mission.",
+          "source_url": "https://www.service-public.gouv.fr/particuliers/vosdroits/F16922?lang=en"
+        },
+        {
+          "text": "Employer certification.",
+          "source_url": "https://www.service-public.gouv.fr/particuliers/vosdroits/F16922?lang=en"
+        },
+        {
+          "text": "Proof of at least 3 months seniority in the group.",
+          "source_url": "https://www.service-public.gouv.fr/particuliers/vosdroits/F16922?lang=en"
+        }
+      ],
+      "processing": {
+        "text": "The official page does not publish a processing time.",
+        "source_url": "https://www.service-public.gouv.fr/particuliers/vosdroits/F16922?lang=en",
+        "as_of": "2026-12-04",
+        "kind": "not_published"
+      },
+      "work_permit": true,
+      "official_url": "https://www.service-public.gouv.fr/particuliers/vosdroits/F16922?lang=en"
+    }
+  ],
+  "general_documents": [
+    {
+      "text": "Fees: first talent card 350 euro; 250 euro if you already hold a valid residence permit.",
+      "source_url": "https://www.service-public.gouv.fr/particuliers/vosdroits/F16922?lang=en"
+    }
+  ],
+  "caveats": [
+    "Always confirm on the official page; rules change.",
+    "Processing times were not published for the salaried visa, skilled-employee card or assignment card on the pages read.",
+    "Pay minimums may change; check the official page.",
+    "Missions over 12 months and up to 12 months have different permits; see the France-Visas page."
+  ]
+}

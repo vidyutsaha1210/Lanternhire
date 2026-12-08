@@ -1,0 +1,196 @@
+{
+  "country": "FI",
+  "name": "Finland",
+  "updated": "2026-12-04",
+  "sponsorship": {
+    "available": true,
+    "what": "Your employer adds the terms of employment in Enter Finland for Employers. No public sponsor list found on the official site; Migri's pages mention employer certification only for applying for a D visa at the same time.",
+    "source_name": "Finnish Immigration Service: residence permit for an employed person",
+    "source_url": "https://migri.fi/en/residence-permit-for-an-employed-person"
+  },
+  "routes": [
+    {
+      "id": "fi-employed",
+      "title": "Residence permit for an employed person",
+      "summary": "You work in Finland for an employer with confirmed employment.",
+      "applies_when": "You have a job with gross pay of at least EUR 1,600 a month in 2026. The employer may need to run a labour market test.",
+      "steps": [
+        {
+          "text": "Confirm your job and check you will have enough income for the whole permit period.",
+          "source_url": "https://migri.fi/en/residence-permit-for-an-employed-person"
+        },
+        {
+          "text": "Apply online in Enter Finland or on paper. A first permit must be applied for abroad.",
+          "source_url": "https://migri.fi/en/residence-permit-for-an-employed-person"
+        },
+        {
+          "text": "Pay the processing fee.",
+          "source_url": "https://migri.fi/en/residence-permit-for-an-employed-person"
+        },
+        {
+          "text": "Your employer adds the terms of employment, ideally quickly.",
+          "source_url": "https://migri.fi/en/residence-permit-for-an-employed-person"
+        },
+        {
+          "text": "Prove your identity at a Finnish mission abroad, then wait for the decision.",
+          "source_url": "https://migri.fi/en/residence-permit-for-an-employed-person"
+        }
+      ],
+      "documents": [
+        {
+          "text": "Valid passport.",
+          "source_url": "https://migri.fi/en/residence-permit-for-an-employed-person"
+        },
+        {
+          "text": "Passport photo no more than 6 months old, or a photo retrieval code.",
+          "source_url": "https://migri.fi/en/residence-permit-for-an-employed-person"
+        },
+        {
+          "text": "Colour copies of the passport personal data page and any pages with notes.",
+          "source_url": "https://migri.fi/en/residence-permit-for-an-employed-person"
+        },
+        {
+          "text": "A contract describing the work and the employer's terms of employment.",
+          "source_url": "https://migri.fi/en/residence-permit-for-an-employed-person"
+        },
+        {
+          "text": "Proof of legal stay in the country where you apply.",
+          "source_url": "https://migri.fi/en/residence-permit-for-an-employed-person"
+        }
+      ],
+      "official_url": "https://migri.fi/en/residence-permit-for-an-employed-person",
+      "processing": {
+        "text": "Monthly averages for May 2026: first permits about 23 days for positive decisions and 79 days for negative ones. Extended permits about 38 days positive and 145 days negative.",
+        "source_url": "https://migri.fi/en/residence-permit-for-an-employed-person",
+        "as_of": "2026-12-04",
+        "kind": "current_average"
+      },
+      "work_permit": true
+    },
+    {
+      "id": "fi-specialist",
+      "title": "Residence permit for a specialist",
+      "summary": "A permit for specialists with higher pay, with an optional fast track.",
+      "applies_when": "You have confirmed employment with gross pay of at least EUR 3,937 a month in 2026, and usually a higher education degree.",
+      "steps": [
+        {
+          "text": "Confirm you have a job in Finland.",
+          "source_url": "https://migri.fi/en/specialist"
+        },
+        {
+          "text": "Apply in Enter Finland or on paper and pay the fee.",
+          "source_url": "https://migri.fi/en/specialist"
+        },
+        {
+          "text": "Your employer adds your terms of employment and other documents.",
+          "source_url": "https://migri.fi/en/specialist"
+        },
+        {
+          "text": "Prove your identity at a Finnish mission abroad.",
+          "source_url": "https://migri.fi/en/specialist"
+        },
+        {
+          "text": "For the fast track, apply online, prove your identity within five working days and have the employer add terms within two working days.",
+          "source_url": "https://migri.fi/en/fast-track"
+        }
+      ],
+      "documents": [
+        {
+          "text": "Valid passport.",
+          "source_url": "https://migri.fi/en/specialist"
+        },
+        {
+          "text": "Passport photo no more than 6 months old, or a photo retrieval code.",
+          "source_url": "https://migri.fi/en/specialist"
+        },
+        {
+          "text": "Colour copies of the passport personal data page and any pages with notes.",
+          "source_url": "https://migri.fi/en/specialist"
+        },
+        {
+          "text": "Terms of employment form completed by your employer, if applying on paper.",
+          "source_url": "https://migri.fi/en/specialist"
+        },
+        {
+          "text": "Proof of legal stay in the country where you apply.",
+          "source_url": "https://migri.fi/en/specialist"
+        }
+      ],
+      "official_url": "https://migri.fi/en/specialist",
+      "processing": {
+        "text": "Through the fast-track service a decision comes in about 2 weeks. The specialist page gives no general time for other applications.",
+        "source_url": "https://migri.fi/en/specialist",
+        "as_of": "2026-12-04",
+        "kind": "published_standard"
+      },
+      "work_permit": true
+    },
+    {
+      "id": "fi-blue-card",
+      "title": "EU Blue Card",
+      "summary": "A permit for high-level employment, issued for up to two years at a time.",
+      "applies_when": "You have a contract or binding job offer of at least one year and a higher education degree of at least three years.",
+      "steps": [
+        {
+          "text": "Confirm you meet the requirements and gather attachments.",
+          "source_url": "https://migri.fi/en/eu-blue-card"
+        },
+        {
+          "text": "Complete the application and pay the fee.",
+          "source_url": "https://migri.fi/en/eu-blue-card"
+        },
+        {
+          "text": "Submit at a Finnish embassy or consulate if you are abroad.",
+          "source_url": "https://migri.fi/en/eu-blue-card"
+        },
+        {
+          "text": "Wait for the decision, in the country where you applied and proved your identity.",
+          "source_url": "https://migri.fi/en/eu-blue-card"
+        }
+      ],
+      "documents": [
+        {
+          "text": "Valid passport.",
+          "source_url": "https://migri.fi/en/eu-blue-card"
+        },
+        {
+          "text": "Passport photo meeting police guidelines, or a photo retrieval code.",
+          "source_url": "https://migri.fi/en/eu-blue-card"
+        },
+        {
+          "text": "Employment contract or binding job offer with duties and salary.",
+          "source_url": "https://migri.fi/en/eu-blue-card"
+        },
+        {
+          "text": "Proof of your higher education degree from a recognised institution.",
+          "source_url": "https://migri.fi/en/eu-blue-card"
+        }
+      ],
+      "official_url": "https://migri.fi/en/eu-blue-card",
+      "processing": {
+        "text": "The Migri page gives figures that look inconsistent with its other pages, so no time is stated here. Check the official page.",
+        "source_url": "https://migri.fi/en/eu-blue-card",
+        "as_of": "2026-12-04",
+        "kind": "varies"
+      },
+      "work_permit": true,
+      "fees": [
+        {
+          "text": "Electronic application: EUR 410 for a first permit. Paper: EUR 610.",
+          "source_url": "https://migri.fi/en/eu-blue-card"
+        }
+      ]
+    }
+  ],
+  "general_documents": [
+    {
+      "text": "Migri updates its general processing time estimates every 2 months.",
+      "source_url": "https://migri.fi/en/processing-times"
+    }
+  ],
+  "caveats": [
+    "Always confirm on the official page; rules change.",
+    "The Blue Card page's processing times look unusual (12 months online). Check them on the official page before relying on them.",
+    "The fee for the employed person and specialist permits is on a separate Migri fees page that was not read."
+  ]
+}

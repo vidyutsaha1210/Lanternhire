@@ -1,0 +1,164 @@
+{
+  "country": "MT",
+  "name": "Malta",
+  "updated": "2026-12-04",
+  "sponsorship": {
+    "available": false,
+    "what": "No public sponsor list found. The employer must be registered with Jobsplus and applies online for you.",
+    "source_name": "Identità: Single Permit eligibility",
+    "source_url": "https://identita.gov.mt/expatriates-unit-main-page/noneu-nationals/employment-related-permits/single-permit/who-is-eligible/"
+  },
+  "routes": [
+    {
+      "id": "mt-single-permit",
+      "title": "Single Permit (work and residence)",
+      "summary": "One application gives non-EU nationals an employment licence and a residence permit. Your employer applies for you.",
+      "applies_when": "You are a non-EU national with a job offer from a company registered and operating in Malta, and you are abroad or legally in Malta.",
+      "steps": [
+        {
+          "text": "The employer asks Identità for access to the Single Permit Online portal.",
+          "source_url": "https://identita.gov.mt/expatriates-unit-main-page/noneu-nationals/employment-related-permits/single-permit/single-permit-application/"
+        },
+        {
+          "text": "Once access is approved, the employer logs in and submits the application.",
+          "source_url": "https://identita.gov.mt/expatriates-unit-main-page/noneu-nationals/employment-related-permits/single-permit/single-permit-application/"
+        },
+        {
+          "text": "You get a link to confirm the application and check the data.",
+          "source_url": "https://identita.gov.mt/expatriates-unit-main-page/noneu-nationals/employment-related-permits/single-permit/single-permit-application/"
+        },
+        {
+          "text": "The employer makes the final submission. Payment is made online before final submission.",
+          "source_url": "https://identita.gov.mt/expatriates-unit-main-page/noneu-nationals/employment-related-permits/single-permit/single-permit-application/"
+        }
+      ],
+      "documents": [
+        {
+          "text": "Passport valid for at least eight more months from the application date.",
+          "source_url": "https://identita.gov.mt/expatriates-unit-main-page/noneu-nationals/employment-related-permits/single-permit/documents-required/"
+        },
+        {
+          "text": "Signed Europass CV.",
+          "source_url": "https://identita.gov.mt/expatriates-unit-main-page/noneu-nationals/employment-related-permits/single-permit/documents-required/"
+        },
+        {
+          "text": "Health insurance with at least EUR 100,000 cover for the whole stay.",
+          "source_url": "https://identita.gov.mt/expatriates-unit-main-page/noneu-nationals/employment-related-permits/single-permit/documents-required/"
+        },
+        {
+          "text": "Signed employment contract and signed position description.",
+          "source_url": "https://identita.gov.mt/expatriates-unit-main-page/noneu-nationals/employment-related-permits/single-permit/documents-required/"
+        },
+        {
+          "text": "Qualification certificates with MQRIC recognition, or the MQRIC receipt if recognition is pending.",
+          "source_url": "https://identita.gov.mt/expatriates-unit-main-page/noneu-nationals/employment-related-permits/single-permit/documents-required/"
+        },
+        {
+          "text": "Accommodation agreement and related landlord forms.",
+          "source_url": "https://identita.gov.mt/expatriates-unit-main-page/noneu-nationals/employment-related-permits/single-permit/documents-required/"
+        },
+        {
+          "text": "Proof of job advert on Jobsplus and EURES for at least three weeks, within two months before submission (new or still-abroad applications).",
+          "source_url": "https://identita.gov.mt/expatriates-unit-main-page/noneu-nationals/employment-related-permits/single-permit/documents-required/"
+        }
+      ],
+      "official_url": "https://identita.gov.mt/expatriates-unit-main-page/noneu-nationals/employment-related-permits/single-permit/",
+      "processing": {
+        "text": "The law allows 4 months. The page says the average is closer to 2 months. Both count from a complete application.",
+        "source_url": "https://identita.gov.mt/expatriates-unit-main-page/noneu-nationals/employment-related-permits/single-permit/application-processing-period/",
+        "as_of": "2026-12-04",
+        "kind": "current_average"
+      },
+      "work_permit": true,
+      "fees": [
+        {
+          "text": "First-time application EUR 600. Renewal EUR 150 per year.",
+          "source_url": "https://identita.gov.mt/expatriates-unit-main-page/noneu-nationals/employment-related-permits/single-permit/single-permit-application/"
+        }
+      ]
+    },
+    {
+      "id": "mt-key-employee-initiative",
+      "title": "Key Employee Initiative (KEI)",
+      "summary": "A fast-track version of the single permit for highly skilled non-EU workers.",
+      "applies_when": "You have a job offer for a managerial or highly technical post with an annual gross salary of at least EUR 45,000, or you are a start-up innovator endorsed by Malta Enterprise.",
+      "steps": [
+        {
+          "text": "The application follows the regular Single Permit process, fast-tracked.",
+          "source_url": "https://identita.gov.mt/expatriates-unit-main-page/noneu-nationals/employment-related-permits/highly-qualified-individuals/key-employee-initiative/who-is-eligible/"
+        },
+        {
+          "text": "The employer uploads all documents on the applicable KEI checklist online. The application counts as submitted only then.",
+          "source_url": "https://identita.gov.mt/expatriates-unit-main-page/noneu-nationals/employment-related-permits/highly-qualified-individuals/key-employee-initiative/"
+        }
+      ],
+      "documents": [
+        {
+          "text": "Certified copies of qualifications, warrants or proof of work experience.",
+          "source_url": "https://identita.gov.mt/expatriates-unit-main-page/noneu-nationals/employment-related-permits/highly-qualified-individuals/key-employee-initiative/who-is-eligible/"
+        },
+        {
+          "text": "Proof of one job advert for at least two weeks, within the two months before applying, on local media.",
+          "source_url": "https://identita.gov.mt/expatriates-unit-main-page/noneu-nationals/employment-related-permits/highly-qualified-individuals/key-employee-initiative/who-is-eligible/"
+        },
+        {
+          "text": "Proof of salary of at least EUR 45,000 gross per year.",
+          "source_url": "https://identita.gov.mt/expatriates-unit-main-page/noneu-nationals/employment-related-permits/highly-qualified-individuals/key-employee-initiative/who-is-eligible/"
+        }
+      ],
+      "official_url": "https://identita.gov.mt/expatriates-unit-main-page/noneu-nationals/employment-related-permits/highly-qualified-individuals/key-employee-initiative/",
+      "processing": {
+        "text": "Expected processing time is 5 working days from submission of the application.",
+        "source_url": "https://identita.gov.mt/expatriates-unit-main-page/noneu-nationals/employment-related-permits/highly-qualified-individuals/key-employee-initiative/",
+        "as_of": "2026-12-04",
+        "kind": "published_standard"
+      },
+      "work_permit": true,
+      "fees": [
+        {
+          "text": "The KEI pages read do not state a fee. The single permit fee is EUR 600 for a first application.",
+          "source_url": "https://identita.gov.mt/expatriates-unit-main-page/noneu-nationals/employment-related-permits/single-permit/single-permit-application/"
+        }
+      ]
+    },
+    {
+      "id": "mt-eu-blue-card",
+      "title": "EU Blue Card",
+      "summary": "A permit for non-EU workers with higher professional qualifications and a high salary.",
+      "applies_when": "You have higher professional qualifications and an employment contract or binding job offer in Malta.",
+      "steps": [
+        {
+          "text": "The page has a section on how to apply, but the text read does not give the steps. Check the page for the process.",
+          "source_url": "https://identita.gov.mt/expatriates-unit-main-page/noneu-nationals/employment-related-permits/highly-qualified-individuals/blue-card/"
+        }
+      ],
+      "documents": [
+        {
+          "text": "Proof of one job advert for at least two weeks, within the two months before applying, on local media.",
+          "source_url": "https://identita.gov.mt/expatriates-unit-main-page/noneu-nationals/employment-related-permits/highly-qualified-individuals/blue-card/"
+        }
+      ],
+      "official_url": "https://identita.gov.mt/expatriates-unit-main-page/noneu-nationals/employment-related-permits/highly-qualified-individuals/blue-card/",
+      "processing": {
+        "text": "The official page does not publish a processing time",
+        "as_of": "2026-12-04",
+        "kind": "not_published",
+        "source_url": "https://identita.gov.mt/expatriates-unit-main-page/noneu-nationals/employment-related-permits/highly-qualified-individuals/blue-card/"
+      },
+      "work_permit": true,
+      "fees": [
+        {
+          "text": "First application EUR 600. Renewal EUR 150 per year, up to three years.",
+          "source_url": "https://identita.gov.mt/expatriates-unit-main-page/noneu-nationals/employment-related-permits/highly-qualified-individuals/blue-card/"
+        }
+      ]
+    }
+  ],
+  "caveats": [
+    "Always confirm on the official page; rules change.",
+    "Single Permit: the applicant cannot apply directly; the employer must.",
+    "The Blue Card page gives no fixed salary figure and does not state a processing time.",
+    "The Blue Card does not apply in Denmark or Ireland.",
+    "identita.gov.mt is the official Maltese Identità site."
+  ]
+}

@@ -1,0 +1,108 @@
+{
+  "country": "SA",
+  "name": "Saudi Arabia",
+  "updated": "2026-12-04",
+  "sponsorship": {
+    "available": false,
+    "what": "No public list of employers who can sponsor workers was found on the official pages read. The HRSD visa service says it is for businesses and is done on the Qiwa platform.",
+    "source_name": "HRSD: Visa Application",
+    "source_url": "https://www.hrsd.gov.sa/en/ministry-services/services/%D8%B7%D9%84%D8%A8-%D8%A5%D8%B5%D8%AF%D8%A7%D8%B1-%D8%A7%D9%84%D8%AA%D8%A3%D8%B4%D9%8A%D8%B1%D8%A7%D8%AA"
+  },
+  "routes": [
+    {
+      "id": "sa-employer-work-visa",
+      "title": "Employer-sponsored work visa and work permit (Qiwa)",
+      "summary": "Your Saudi employer issues the visa and the work permit on the Qiwa platform of the Ministry of Human Resources and Social Development.",
+      "applies_when": "You have a job offer from a Saudi business that will recruit you.",
+      "steps": [
+        {
+          "text": "The employer issues your visa on the Qiwa platform. The ministry page says the service is free and immediate.",
+          "source_url": "https://www.hrsd.gov.sa/en/ministry-services/services/%D8%B7%D9%84%D8%A8-%D8%A5%D8%B5%D8%AF%D8%A7%D8%B1-%D8%A7%D9%84%D8%AA%D8%A3%D8%B4%D9%8A%D8%B1%D8%A7%D8%AA"
+        },
+        {
+          "text": "The employer logs in to Qiwa, picks the establishment and opens the Issue and Renew Work License service.",
+          "source_url": "https://www.hrsd.gov.sa/en/ministry-services/services/%D8%A5%D8%B5%D8%AF%D8%A7%D8%B1-%D9%88-%D8%AA%D8%AC%D8%AF%D9%8A%D8%AF-%D8%B1%D8%AE%D8%B5-%D8%A7%D9%84%D8%B9%D9%85%D9%84"
+        },
+        {
+          "text": "The employer adds the worker, sends the request and gets a payment number by text message.",
+          "source_url": "https://www.hrsd.gov.sa/en/ministry-services/services/%D8%A5%D8%B5%D8%AF%D8%A7%D8%B1-%D9%88-%D8%AA%D8%AC%D8%AF%D9%8A%D8%AF-%D8%B1%D8%AE%D8%B5-%D8%A7%D9%84%D8%B9%D9%85%D9%84"
+        },
+        {
+          "text": "The employer pays the fee through a local bank using the payment number. After payment, check with the Passport Office for a residence permit.",
+          "source_url": "https://www.hrsd.gov.sa/en/ministry-services/services/%D8%A5%D8%B5%D8%AF%D8%A7%D8%B1-%D9%88-%D8%AA%D8%AC%D8%AF%D9%8A%D8%AF-%D8%B1%D8%AE%D8%B5-%D8%A7%D9%84%D8%B9%D9%85%D9%84"
+        }
+      ],
+      "documents": [
+        {
+          "text": "The official pages read do not list the documents needed. They say the work permit is a condition for issuing or renewing residency for expatriate workers.",
+          "source_url": "https://www.hrsd.gov.sa/en/ministry-services/services/%D8%A5%D8%B5%D8%AF%D8%A7%D8%B1-%D9%88-%D8%AA%D8%AC%D8%AF%D9%8A%D8%AF-%D8%B1%D8%AE%D8%B5-%D8%A7%D9%84%D8%B9%D9%85%D9%84"
+        }
+      ],
+      "official_url": "https://www.hrsd.gov.sa/en/ministry-services/services/%D8%B7%D9%84%D8%A8-%D8%A5%D8%B5%D8%AF%D8%A7%D8%B1-%D8%A7%D9%84%D8%AA%D8%A3%D8%B4%D9%8A%D8%B1%D8%A7%D8%AA",
+      "processing": {
+        "text": "The ministry pages list the visa service and the work licence service as immediate. Residence permit time is not published on the pages read.",
+        "source_url": "https://www.hrsd.gov.sa/en/ministry-services/services/%D8%A5%D8%B5%D8%AF%D8%A7%D8%B1-%D9%88-%D8%AA%D8%AC%D8%AF%D9%8A%D8%AF-%D8%B1%D8%AE%D8%B5-%D8%A7%D9%84%D8%B9%D9%85%D9%84",
+        "as_of": "2026-12-04",
+        "kind": "published_standard"
+      },
+      "work_permit": true,
+      "fees": [
+        {
+          "text": "Work licence fee: 100 SAR, paid through Sadad. The visa application service is free.",
+          "source_url": "https://www.hrsd.gov.sa/en/ministry-services/services/%D8%A5%D8%B5%D8%AF%D8%A7%D8%B1-%D9%88-%D8%AA%D8%AC%D8%AF%D9%8A%D8%AF-%D8%B1%D8%AE%D8%B5-%D8%A7%D9%84%D8%B9%D9%85%D9%84"
+        }
+      ]
+    },
+    {
+      "id": "sa-premium-residency",
+      "title": "Premium Residency",
+      "summary": "A residency product applied for yourself on the Premium Residency platform. The page does not say it lets you work.",
+      "applies_when": "You want one of the premium residency products, such as Exceptional Competence, Talent, Business Investor, Entrepreneur or Real Estate Owner.",
+      "steps": [
+        {
+          "text": "Go to the Pr.gov.sa platform.",
+          "source_url": "https://my.gov.sa/en/services/187911"
+        },
+        {
+          "text": "Create an account and sign in.",
+          "source_url": "https://my.gov.sa/en/services/187911"
+        },
+        {
+          "text": "Choose a suitable premium residency product.",
+          "source_url": "https://my.gov.sa/en/services/187911"
+        },
+        {
+          "text": "Start the application and fill in the required information.",
+          "source_url": "https://my.gov.sa/en/services/187911"
+        }
+      ],
+      "documents": [
+        {
+          "text": "The page lists no documents. It offers a user manual to download.",
+          "source_url": "https://my.gov.sa/en/services/187911"
+        }
+      ],
+      "official_url": "https://my.gov.sa/en/services/187911",
+      "processing": {
+        "text": "The service time is 90 workdays.",
+        "source_url": "https://my.gov.sa/en/services/187911",
+        "as_of": "2026-12-04",
+        "kind": "published_standard"
+      },
+      "work_permit": false,
+      "fees": [
+        {
+          "text": "Fees vary by product. Payment by MADA, SADAD or credit card.",
+          "source_url": "https://my.gov.sa/en/services/187911"
+        }
+      ]
+    }
+  ],
+  "caveats": [
+    "Always confirm on the official page; rules change.",
+    "Steps and documents for the visa service are blank on the official page; the user guide or Qiwa has them.",
+    "The Premium Residency page does not say whether it allows work.",
+    "The pages read do not say how the employer's worker gets the residence permit (Iqama); they only say to check with the Passport Office.",
+    "hrsd.gov.sa and my.gov.sa are official Saudi government sites."
+  ]
+}

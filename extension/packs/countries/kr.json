@@ -1,0 +1,123 @@
+{
+  "country": "KR",
+  "name": "South Korea",
+  "updated": "2026-12-08",
+  "sponsorship": {
+    "available": false,
+    "what": "No public sponsor list found on the official site. The pages read do not list approved employers.",
+    "source_name": "Korean mission: E-7 visa information",
+    "source_url": "https://mex.mofa.go.kr/ca-en/brd/m_5238/view.do?seq=727689"
+  },
+  "routes": [
+    {
+      "id": "kr-e7",
+      "title": "E-7 Specially Designated Activities visa",
+      "summary": "The main work visa for skilled jobs in Korea. Your Korean employer starts the process.",
+      "applies_when": "You have a contract with a Korean organisation for a job in a field designated by the Minister of Justice.",
+      "steps": [
+        {
+          "text": "Your sponsor submits the visa documents to the Ministry of Justice in Korea.",
+          "source_url": "https://mex.mofa.go.kr/ca-en/brd/m_5238/view.do?seq=727689"
+        },
+        {
+          "text": "After approval, you receive a visa issuance number.",
+          "source_url": "https://mex.mofa.go.kr/ca-en/brd/m_5238/view.do?seq=727689"
+        },
+        {
+          "text": "Take the required documents to the nearest Korean embassy or consulate to get the visa. They may ask for more documents.",
+          "source_url": "https://mex.mofa.go.kr/ca-en/brd/m_5238/view.do?seq=727689"
+        }
+      ],
+      "documents": [
+        {
+          "text": "Completed visa application form, signed.",
+          "source_url": "https://mex.mofa.go.kr/ca-en/brd/m_5238/view.do?seq=727689"
+        },
+        {
+          "text": "Original passport with at least 6 months validity.",
+          "source_url": "https://mex.mofa.go.kr/ca-en/brd/m_5238/view.do?seq=727689"
+        },
+        {
+          "text": "One recent colour passport photo, 3.5 x 4.5 cm.",
+          "source_url": "https://overseas.mofa.go.kr/gb-en/brd/m_20265/view.do?seq=669269"
+        },
+        {
+          "text": "Confirmation of the visa issuance number issued by an immigration office in Korea.",
+          "source_url": "https://overseas.mofa.go.kr/gb-en/brd/m_20265/view.do?seq=669269"
+        },
+        {
+          "text": "Copy of the employment contract signed by you and the employer.",
+          "source_url": "https://mex.mofa.go.kr/ca-en/brd/m_5238/view.do?seq=727689"
+        },
+        {
+          "text": "Visa fee. The amount depends on your country.",
+          "source_url": "https://overseas.mofa.go.kr/gb-en/brd/m_20265/view.do?seq=669269"
+        }
+      ],
+      "official_url": "https://mex.mofa.go.kr/ca-en/brd/m_5238/view.do?seq=727689",
+      "processing": {
+        "text": "The Korean mission in Canada says about 3-5 days for its step. The Ministry of Justice step to get your visa issuance number is not published, and other missions may differ.",
+        "source_url": "https://mex.mofa.go.kr/ca-en/brd/m_5238/view.do?seq=727689",
+        "as_of": "2026-12-04",
+        "kind": "varies"
+      },
+      "work_permit": true
+    },
+    {
+      "id": "kr-d10-1",
+      "title": "D-10-1 Job Seeker visa",
+      "summary": "A visa to enter Korea and look for work. No employer sponsor is needed to apply.",
+      "applies_when": "You are a former employee of a Fortune Global 500 company (over 1 year, within the last 3 years), or a graduate within the last 3 years of a Times Higher World University Top 200 university or a Korean community college or higher.",
+      "steps": [
+        {
+          "text": "Prepare the documents and apply at the Korean embassy or consulate that serves you.",
+          "source_url": "https://overseas.mofa.go.kr/sg-en/brd/m_2444/view.do?seq=761423"
+        },
+        {
+          "text": "Enter Korea within 3 months of the visa being issued.",
+          "source_url": "https://overseas.mofa.go.kr/sg-en/brd/m_2444/view.do?seq=761423"
+        },
+        {
+          "text": "Apply for a Registration Card within 90 days of arrival.",
+          "source_url": "https://overseas.mofa.go.kr/sg-en/brd/m_2444/view.do?seq=761423"
+        }
+      ],
+      "documents": [
+        {
+          "text": "Visa application form with one passport photo, white background.",
+          "source_url": "https://overseas.mofa.go.kr/sg-en/brd/m_2444/view.do?seq=761423"
+        },
+        {
+          "text": "Passport valid at least 6 months, plus a copy of the data page.",
+          "source_url": "https://overseas.mofa.go.kr/sg-en/brd/m_2444/view.do?seq=761423"
+        },
+        {
+          "text": "A detailed job-seeking plan.",
+          "source_url": "https://overseas.mofa.go.kr/sg-en/brd/m_2444/view.do?seq=761423"
+        },
+        {
+          "text": "Proof of eligibility: an employer letter with hire and resignation dates, valid within 1 month, or a university or Korean college degree certificate (apostilled if foreign).",
+          "source_url": "https://overseas.mofa.go.kr/sg-en/brd/m_2444/view.do?seq=761423"
+        },
+        {
+          "text": "Bank statements from the past month.",
+          "source_url": "https://overseas.mofa.go.kr/sg-en/brd/m_2444/view.do?seq=761423"
+        }
+      ],
+      "official_url": "https://overseas.mofa.go.kr/sg-en/brd/m_2444/view.do?seq=761423",
+      "processing": {
+        "text": "The Korean embassy in Singapore says 4 working days, with no express service. Other missions may differ.",
+        "source_url": "https://overseas.mofa.go.kr/sg-en/brd/m_2444/view.do?seq=761423",
+        "as_of": "2026-12-08",
+        "kind": "varies"
+      },
+      "work_permit": false
+    }
+  ],
+  "caveats": [
+    "Always confirm on the official page; rules change.",
+    "Documents and times come from Korean missions abroad; HiKorea and Ministry of Justice pages could not be read.",
+    "Check the page of the Korean mission in your own country.",
+    "The D-10-1 documents and time come from the Korean embassy in Singapore. Some items there are local (for example the Singapore bank and pass documents), and the page does not list the fee. Check your own mission."
+  ]
+}

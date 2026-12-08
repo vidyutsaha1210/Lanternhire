@@ -1,0 +1,114 @@
+(async function () {
+  const app = document.getElementById("app"), nav = document.getElementById("nav");
+  const h = (tag, attrs, ...kids) => { const e = document.createElement(tag); Object.entries(attrs || {}).forEach(([k, v]) => k === "class" ? (e.className = v) : e.setAttribute(k, v)); kids.flat().forEach((k) => e.append(k)); return e; };
+  const getJson = async (p) => { try { const r = await fetch(chrome.runtime.getURL(p)); return r.ok ? await r.json() : null; } catch (e) { return null; } };
+  const withTimeout = (p, ms, fb) => Promise.race([p, new Promise((r) => setTimeout(() => r(fb), ms))]);
+  const FETCH = (u) => fetch(u, { credentials: "omit" });
+  const store = { get: (k) => chrome.storage.local.get(k), set: (o) => chrome.storage.local.set(o) };
+  let view = "job"; let jobCache = null;
+  async function activeTabId() { const q = new URLSearchParams(location.search).get("tabId"); if (q) return Number(q); const [t] = await chrome.tabs.query({ active: true, currentWindow: true }); return t && t.id; }
+  function show() { app.replaceChildren(...arguments); }
+  function drawNav(hasResume) { nav.replaceChildren(h("button", { class: view === "job" ? "on" : "", id: "nav-job" }, "This job"), h("button", { class: view === "resume" ? "on" : "", id: "nav-resume" }, hasResume ? "My resume" : "Add resume"));
+    document.getElementById("nav-job").onclick = () => { view = "job"; main(); }; document.getElementById("nav-resume").onclick = () => { view = "resume"; main(); }; }
+
+  // ---- resume screens ----
+  function resumeForm(msg) {
+    const file = h("input", { type: "file", id: "resume-file", accept: ".pdf,.docx,.txt,.md" }), ta = h("textarea", { id: "resume-text", placeholder: "…or paste your resume text here" }), err = h("p", { class: "small", id: "resume-err" }, msg || "");
+    const save = async (text, name) => { const a = JC_resume.analyze(text); await store.set({ resume: { text, name, addedAt: Date.now(), analysis: a } }); view = "resume"; main(); };
+    file.onchange = async () => { err.textContent = "Reading…"; try { const r = await JC_filetext.fileToText(file.files[0]); if (!r.text || r.text.trim().length < 80) { err.textContent = "That file has very little text. Try another file or paste the text."; return; } await save(r.text, file.files[0].name); } catch (e) { err.textContent = e.friendly ? e.message : "Could not read that file. Try a DOCX or paste the text."; } };
+    const go = h("button", { class: "btn primary", id: "resume-save" }, "Rate my resume"); go.onclick = () => { if (ta.value.trim().length < 80) { err.textContent = "Please paste more of your resume (at least a few lines)."; return; } save(ta.value, "Pasted text"); };
+    return [h("h1", {}, "Start with your resume"), h("p", { class: "muted" }, "Add it once. We rate it, then compare it with every job you check. It is read on this device and never uploaded."), h("div", { class: "card" }, file, h("p", { class: "small muted" }, "PDF, DOCX or TXT, up to 5 MB."), ta, h("p", {}, go), err)];
+  }
+  async function resumeView() {
+    const { resume } = await store.get("resume"); drawNav(!!resume);
+    if (!resume) return show(...resumeForm());
+    const a = resume.analysis;
+    const del = h("button", { class: "btn", id: "resume-delete" }, "Delete my resume"); del.onclick = async () => { await chrome.storage.local.remove("resume"); main(); };
+    const rep = h("button", { class: "btn", id: "resume-replace" }, "Replace"); rep.onclick = async () => { await chrome.storage.local.remove("resume"); view = "resume"; main(); };
+    show(h("h1", {}, "Your resume rating"), h("div", { class: "card" }, h("div", { class: "score", id: "resume-score" }, a.score + " / 100"), h("div", { class: "muted" }, a.label + " · " + resume.name), h("p", { class: "small muted" }, a.note)),
+      h("h2", {}, "What to improve"), h("div", { class: "card" }, h("ul", {}, a.checks.map((c) => h("li", { class: c.status === "good" ? "good" : c.status === "partial" ? "caution" : "bad" }, h("b", {}, c.label + ": "), c.status === "good" ? "Good." : c.tip)))),
+      h("p", {}, rep, " ", del), h("p", { class: "small muted" }, "Stored only in this browser. Delete it any time."));
+  }
+
+  // ---- job screen ----
+  async function readJob() {
+    if (jobCache) return jobCache; const tabId = await activeTabId();
+    try { const r = await chrome.scripting.executeScript({ target: { tabId }, files: ["lib/extract.js"] }); return (jobCache = { job: r && r[0] && r[0].result }); } catch (e) { return (jobCache = { error: true }); }
+  }
+  async function jobView() {
+    const { resume, settings } = await store.get(["resume", "settings"]); drawNav(!!resume);
+    if (!resume) return show(...resumeForm());
+    const got = await readJob();
+    if (got.error) return show(h("p", {}, "This page can't be read by the extension (browser pages and some stores are blocked)."));
+    const job = got.job;
+    if (!job || job.source !== "jsonld" || !job.title) return show(h("h1", {}, "No job found on this page"), h("p", { class: "muted" }, "Open a single job posting and click the button again. Some sites don't publish the details this check needs."), h("p", { class: "small muted" }, "Your resume rating is under 'My resume'."));
+    const needs = !!(settings && settings.needsSponsorship);
+    const [onSite, hist] = await Promise.all([withTimeout(JC_ats.checkOnSite(job, FETCH), 9000, { status: "unknown", reason: "timed out" }), store.get("history")]);
+    const rec = JC_history.record(hist.history || {}, job, Date.now()); await store.set({ history: rec.store });
+    const res = JC_score.evaluate(job, { now: Date.now(), onSite, repost: rec.repost });
+    const lists = { us: await getJson("data/sponsors_us.json"), uk: await getJson("data/sponsors_uk.json"), ca: await getJson("data/sponsors_ca.json"), nl: await getJson("data/sponsors_nl.json") };
+    const sp = JC_sponsor.lookup(job.company, job.country, lists);
+    const pindex = (await getJson("packs/countries/index.json")) || { countries: [] }; const packs = { index: pindex };
+    const fit = JC_fit.fit(resume.text, job, resume.analysis.stats.years); const internal = JC_internal.clues(job, { repost: rec.repost });
+    const nosp = JC_nosponsor.check(job); const adv = JC_advice.decide({ job: res, fit, internal, needsSponsorship: needs, sponsor: sp, hasResume: true, nosponsor: nosp });
+    const scam = JC_scam.flags(job); const { tracker } = await store.get("tracker");
+    render(job, res, sp, packs, fit, internal, adv, needs, { sp, resumeText: resume.text, nosp, scam, tracker: tracker || { jobs: [] }, res });
+  }
+  function render(job, res, sp, packs, fit, internal, adv, needs, x) {
+    const where = [job.city, job.region, job.country].filter(Boolean).join(", ");
+    const advCard = h("div", { class: "card" }, h("div", { class: "action " + adv.action, id: "advice" }, adv.title), h("ul", {}, adv.reasons.map((r) => h("li", {}, r))), h("p", { class: "small muted" }, "A guide from public clues and your resume. Nobody can promise a result."));
+    const jobCard = h("div", { class: "card" }, h("div", { class: "verdict " + res.verdict }, res.label), h("ul", {}, res.signals.map((s) => h("li", { class: s.kind }, s.text))), h("p", { class: "small muted" }, res.note));
+    let fitCard;
+    if (fit.level === "unknown") fitCard = h("div", { class: "card" }, h("p", { class: "small" }, fit.reason));
+    else fitCard = h("div", { class: "card" }, h("div", { class: "verdict " + (fit.level === "strong" ? "active" : fit.level === "possible" ? "look" : "stale"), id: "fit" }, { strong: "Strong match", possible: "Partial match", weak: "Weak match" }[fit.level] + " (" + fit.coverage + "% of key words)"),
+      h("p", { class: "small" }, h("b", {}, "Already on your resume: ")), h("div", {}, fit.matched.map((m) => h("span", { class: "tag ok" }, m))),
+      h("p", { class: "small" }, h("b", {}, "Asked for, not found: ")), h("div", {}, fit.missing.map((m) => h("span", { class: "tag no" }, m))),
+      h("ul", {}, fit.notes.map((n) => h("li", {}, n))), h("p", { class: "small muted" }, fit.note));
+    const intCard = h("div", { class: "card" }, internal.clues.length ? h("ul", {}, internal.clues.map((c) => h("li", { class: "caution" }, c))) : h("p", { class: "small" }, "No clues found that this job is meant for someone inside."), h("p", { class: "small muted" }, internal.note));
+    const spBox = h("div", { class: "card" });
+    const cb = h("input", { type: "checkbox", id: "needs-sponsor" }); cb.checked = needs; cb.onchange = async () => { const cur = (await store.get("settings")).settings || {}; await store.set({ settings: Object.assign({}, cur, { needsSponsorship: cb.checked }) }); jobCache = jobCache; main(); };
+    spBox.append(h("label", { class: "small" }, cb, " I need visa sponsorship"));
+    if (x.nosp.status !== "none") spBox.append(h("p", { class: "small " + (x.nosp.status === "no" ? "caution" : ""), id: "nosp" }, x.nosp.text), h("p", { class: "small muted" }, x.nosp.note));
+    if (job.country && !sp.countryKnown) spBox.append(h("p", { class: "small", id: "no-list" }, "No official sponsor list is loaded for " + job.country + " yet. Check the country information below and the employer's own page."));
+    (job.country && !sp.countryKnown ? [] : sp.results).forEach((r) => { const name = { us: "United States", uk: "United Kingdom", ca: "Canada", nl: "Netherlands" }[r.country];
+      const t = r.status === "listed" ? "Appears in the official list (" + r.n + " record" + (r.n === 1 ? "" : "s") + "). This shows past sponsorship, not a promise for this job." : r.status === "not_listed" ? "Not found in the official list. The company may use another name, or may not sponsor." : "Official list not loaded yet.";
+      spBox.append(h("p", { class: "small" }, h("b", {}, name + ": "), t, r.status === "listed" && r.matchType === "variant" ? h("span", { class: "caution" }, " Matched on a similar company name, so check it is the same company.") : "")); });
+    if (job.company && x.sp && x.sp.results && x.sp.results.some((r) => r.status === "listed")) { const rp = h("a", { href: JC_sponsor.reportWrongMatchUrl({ company: job.company, country: job.country, results: x.sp.results }), target: "_blank", rel: "noopener", id: "report-match", class: "small" }, "Report a wrong match"); spBox.append(h("p", {}, rp)); }
+    const sel = h("select", { id: "country-sel" }, packs.index.countries.map((c) => h("option", { value: c.code }, c.name)));
+    const guess = JC_countries.guess(job.country, packs.index); if (guess) sel.value = guess;
+    const docs = h("div", { id: "docs" });
+    const drawDocs = async () => { docs.replaceChildren(h("p", { class: "small muted" }, "Loading…")); const p = await getJson("packs/countries/" + sel.value + ".json"); docs.replaceChildren(); if (!p) { docs.append(h("p", { class: "small" }, "Information for this country could not be loaded.")); return; }
+      if (p.review) docs.append(h("p", { class: "small caution", id: "pack-review" }, "An official page behind this information changed or could not be read since the last check. Treat the details as possibly out of date and open the official links."));
+      docs.append(h("p", { class: "small muted" }, "Information written " + p.updated + (p.checked ? "; official pages last checked " + p.checked : "") + "."));
+      (p.routes || []).forEach((rt) => { const pr = rt.processing;
+        docs.append(h("details", {}, h("summary", {}, rt.title), h("p", { class: "small muted" }, rt.summary || ""),
+          pr ? h("p", { class: "small" }, h("b", {}, "Processing time: "), pr.text, " ", h("span", { class: "muted" }, "(as of " + pr.as_of + ") "), pr.source_url ? h("a", { href: pr.source_url, target: "_blank", rel: "noopener" }, "source") : "") : "",
+          rt.work_permit === true ? h("p", { class: "small" }, "Gives permission to work for an employer.") : "",
+          h("ul", {}, (rt.documents || []).map((d) => h("li", {}, d.text, " ", d.source_url ? h("a", { href: d.source_url, target: "_blank", rel: "noopener" }, "source") : ""))), rt.official_url ? h("p", { class: "small" }, h("a", { href: rt.official_url, target: "_blank", rel: "noopener" }, "Official page")) : "")); });
+      docs.append(h("p", { class: "small muted" }, (p.caveats || ["Always confirm on the official page."]).join(" "))); };
+    sel.addEventListener("change", drawDocs); drawDocs();
+    const ats = JC_atsdetect.detect(job.url || ""); const pay = JC_salary.format(job.salary);
+    const infoCard = h("div", { class: "card" }, h("p", { class: "small", id: "pay" }, h("b", {}, "Pay: "), pay || JC_salary.note(job)), ats ? h("p", { class: "small", id: "atsname" }, h("b", {}, "Hiring system: "), ats.name) : "");
+    const scamCard = h("div", { class: "card", id: "scam" }, x.scam.flags.length ? h("ul", {}, x.scam.flags.map((f) => h("li", { class: "caution" }, f.text))) : h("p", { class: "small" }, "No common scam warning signs found in the text."), h("p", { class: "small muted" }, x.scam.note || "Warning signs only, not proof."));
+    const saveBtn = h("button", { class: "btn", id: "save-job" }, JC_tracker.isSaved(x.tracker, job) ? "Saved ✓" : "Save this job");
+    saveBtn.onclick = async () => { const { tracker: t0 } = await store.get("tracker"); const t1 = JC_tracker.save(t0 || { jobs: [] }, job, x.res.label, Date.now()); await store.set({ tracker: t1 }); saveBtn.textContent = "Saved ✓"; };
+    const permitBtn = h("button", { class: "btn", id: "open-permit" }, "Permit finder"); permitBtn.onclick = () => chrome.tabs.create({ url: chrome.runtime.getURL("permit.html" + (job.country ? "?country=" + encodeURIComponent(String(job.country).toLowerCase()) : "")) });
+    const tailorCard = h("div", { class: "card", id: "tailor" }); try { const t = JC_tailor.analyze(x.resumeText || "", job.description || "", { title: job.title });
+      if (t.missing.length) { tailorCard.append(h("p", { class: "small" }, h("b", {}, "Words to consider adding, if true for you:")), h("div", {}, t.missing.slice(0, 8).map((m) => h("span", { class: "tag no" }, m.term)))); }
+      if (t.prompts.length) tailorCard.append(h("ul", {}, t.prompts.slice(0, 3).map((q) => h("li", { class: "small" }, q.prompt))));
+      if (t.sectionHints.length) tailorCard.append(h("ul", {}, t.sectionHints.map((q) => h("li", { class: "small" }, q))));
+      if (t.upskilling.length) tailorCard.append(h("p", { class: "small" }, h("b", {}, "Ways to learn: ")), h("ul", {}, t.upskilling.map((u) => h("li", { class: "small" }, u.skill + ": " + u.how))));
+      tailorCard.append(h("p", { class: "small muted" }, t.note)); } catch (e) { tailorCard.append(h("p", { class: "small" }, "Tips not available for this page.")); }
+    const qcBtn = h("button", { class: "btn", id: "quick-copy" }, "Quick copy"); const qcBox = h("div", { id: "qc-box" });
+    qcBtn.onclick = async () => { qcBox.replaceChildren(); const qs = JC_quickcopy.createStore(JC_quickcopy.chromeStorage()); const prof = (await qs.load()) || {}; const items = JC_quickcopy.build(prof, job);
+      const edit = h("details", {}, h("summary", { class: "small" }, "Edit my details (saved on this device)"), ...["name", "email", "phone", "linkedin", "github", "portfolio", "summary"].map((k) => { const i = h(k === "summary" ? "textarea" : "input", { placeholder: k, "data-k": k }); i.value = prof[k] || ""; return i; }), (() => { const b = h("button", { class: "btn", id: "qc-save" }, "Save"); b.onclick = async () => { const np = {}; edit.querySelectorAll("[data-k]").forEach((i) => (np[i.getAttribute("data-k")] = i.value)); await qs.save(np); qcBtn.onclick(); }; return b; })());
+      qcBox.append(edit, ...items.map((it) => { const b = h("button", { class: "btn", "data-id": it.id }, "Copy " + it.label); b.onclick = async () => { try { await navigator.clipboard.writeText(it.text); b.textContent = "Copied"; } catch (e) { b.textContent = "Copy not allowed here"; } }; return h("p", { class: "small" }, b, " ", it.text.length > 60 ? it.text.slice(0, 57) + "…" : it.text); })); };
+    const listBtn = h("button", { class: "btn", id: "open-tracker" }, "My saved jobs"); listBtn.onclick = () => chrome.tabs.create({ url: chrome.runtime.getURL("tracker.html") });
+    if (fit.level !== "unknown" && fit.missing && fit.missing.length) { const cp = h("button", { class: "btn", id: "copy-missing" }, "Copy missing words"); cp.onclick = async () => { try { await navigator.clipboard.writeText(fit.missing.join(", ")); cp.textContent = "Copied"; } catch (e) { cp.textContent = "Copy not allowed here"; } }; fitCard.append(cp); }
+    show(h("h1", {}, job.title), h("p", { class: "muted small" }, [job.company, where].filter(Boolean).join(" · ")), advCard, h("div", { class: "row" }, saveBtn, listBtn, permitBtn, qcBtn), qcBox,
+      h("h2", {}, "Is the job real?"), jobCard, infoCard, h("h2", {}, "Scam warning signs"), scamCard, h("h2", {}, "How you match"), fitCard, h("h2", {}, "Tips to tailor your resume"), tailorCard, h("h2", {}, "Could it be filled from inside?"), intCard,
+      h("h2", {}, "Visa sponsorship"), spBox, h("h2", {}, "Documents usually needed"), sel, docs, h("p", { class: "small muted" }, "Runs on your device. Nothing about you or this page is sent to us."));
+  }
+  async function main() { try { await (view === "resume" ? resumeView() : jobView()); } catch (e) { show(h("p", {}, "Something went wrong reading this page. Please try again.")); } }
+  main();
+})();

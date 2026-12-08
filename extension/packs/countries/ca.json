@@ -1,0 +1,229 @@
+{
+  "country": "CA",
+  "name": "Canada",
+  "updated": "2026-12-04",
+  "sponsorship": {
+    "available": true,
+    "what": "Employment and Social Development Canada publishes a quarterly list of employers that received a positive LMIA, with occupation, stream and location, though it excludes some employers such as those with personal names.",
+    "source_name": "Open Government Portal, Positive LMIA Employers List",
+    "source_url": "https://open.canada.ca/data/en/dataset/90fed587-1364-4f33-a9ee-208181dc0b97"
+  },
+  "routes": [
+    {
+      "id": "ca-gts",
+      "title": "Global Talent Stream (employer-hired, LMIA)",
+      "summary": "A Canadian employer gets a fast Labour Market Impact Assessment to hire skilled workers in in-demand or innovative roles.",
+      "applies_when": "You have a job offer from a Canadian employer using the Global Talent Stream.",
+      "steps": [
+        {
+          "text": "Your employer gets a positive LMIA through the Global Talent Stream and sends you the letter and the signed contract.",
+          "source_url": "https://www.canada.ca/en/employment-social-development/services/foreign-workers/global-talent.html"
+        },
+        {
+          "text": "Apply online for a work permit from outside Canada. Pay the fees and complete a medical exam.",
+          "source_url": "https://www.canada.ca/en/immigration-refugees-citizenship/services/work-canada/hire-temporary-foreign/global-skills-strategy/2-week-processing.html"
+        },
+        {
+          "text": "If asked, give biometrics within 2 weeks of applying.",
+          "source_url": "https://www.canada.ca/en/immigration-refugees-citizenship/services/work-canada/hire-temporary-foreign/global-skills-strategy/2-week-processing.html"
+        }
+      ],
+      "documents": [
+        {
+          "text": "Employment contract and job offer letter.",
+          "source_url": "https://www.canada.ca/en/immigration-refugees-citizenship/services/work-canada/hire-temporary-foreign/global-skills-strategy/2-week-processing.html"
+        },
+        {
+          "text": "LMIA decision letter showing a positive Global Talent Stream LMIA.",
+          "source_url": "https://www.canada.ca/en/immigration-refugees-citizenship/services/work-canada/hire-temporary-foreign/global-skills-strategy/2-week-processing.html"
+        },
+        {
+          "text": "Medical exam results, and biometrics if required.",
+          "source_url": "https://www.canada.ca/en/immigration-refugees-citizenship/services/work-canada/hire-temporary-foreign/global-skills-strategy/2-week-processing.html"
+        }
+      ],
+      "official_url": "https://www.canada.ca/en/employment-social-development/services/foreign-workers/global-talent.html",
+      "processing": {
+        "text": "The LMIA is processed in 10 business days, 80% of the time. The work permit is processed in 2 weeks by IRCC, also 80% of the time, for complete applications.",
+        "source_url": "https://www.canada.ca/en/employment-social-development/services/foreign-workers/global-talent.html",
+        "as_of": "2026-12-04",
+        "kind": "published_standard"
+      },
+      "work_permit": true
+    },
+    {
+      "id": "ca-employer-work-permit",
+      "title": "Employer-specific work permit (LMIA or LMIA-exempt)",
+      "summary": "A work permit tied to one employer, based on a written job offer.",
+      "applies_when": "You have a written job offer or contract and either an LMIA from your employer or an offer of employment number.",
+      "steps": [
+        {
+          "text": "Get a written job offer or contract, plus the LMIA letter from your employer or an offer of employment number if no LMIA is needed.",
+          "source_url": "https://www.canada.ca/en/immigration-refugees-citizenship/services/application/application-forms-guides/guide-5487-applying-work-permit-outside-canada.html"
+        },
+        {
+          "text": "Fill in the forms: IMM 1295, the document checklist IMM 5488 and IMM 5707.",
+          "source_url": "https://www.canada.ca/en/immigration-refugees-citizenship/services/application/application-forms-guides/guide-5487-applying-work-permit-outside-canada.html"
+        },
+        {
+          "text": "Pay the fees and submit online or at the Visa Application Centre serving your area.",
+          "source_url": "https://www.canada.ca/en/immigration-refugees-citizenship/services/application/application-forms-guides/guide-5487-applying-work-permit-outside-canada.html"
+        }
+      ],
+      "documents": [
+        {
+          "text": "LMIA copy and employment contract, if an LMIA is needed.",
+          "source_url": "https://www.canada.ca/en/immigration-refugees-citizenship/services/application/application-forms-guides/guide-5487-applying-work-permit-outside-canada.html"
+        },
+        {
+          "text": "Offer of employment number, if the job is LMIA-exempt.",
+          "source_url": "https://www.canada.ca/en/immigration-refugees-citizenship/services/application/application-forms-guides/guide-5487-applying-work-permit-outside-canada.html"
+        },
+        {
+          "text": "Proof you are qualified for the job, such as education records or a CV showing experience.",
+          "source_url": "https://www.canada.ca/en/immigration-refugees-citizenship/services/application/application-forms-guides/guide-5487-applying-work-permit-outside-canada.html"
+        },
+        {
+          "text": "Valid passport and proof of relationship for accompanying family.",
+          "source_url": "https://www.canada.ca/en/immigration-refugees-citizenship/services/application/application-forms-guides/guide-5487-applying-work-permit-outside-canada.html"
+        },
+        {
+          "text": "Certified translations of documents not in English or French.",
+          "source_url": "https://www.canada.ca/en/immigration-refugees-citizenship/services/application/application-forms-guides/guide-5487-applying-work-permit-outside-canada.html"
+        }
+      ],
+      "official_url": "https://www.canada.ca/en/immigration-refugees-citizenship/services/application/application-forms-guides/guide-5487-applying-work-permit-outside-canada.html",
+      "processing": {
+        "text": "IRCC shows live estimates in its processing times tool. It says times are not a maximum or a guarantee. A medical exam may add over 3 months.",
+        "source_url": "https://www.canada.ca/en/immigration-refugees-citizenship/services/application/check-processing-times.html",
+        "as_of": "2026-12-04",
+        "kind": "varies"
+      },
+      "work_permit": true,
+      "fees": [
+        {
+          "text": "Work permit: CAD 155 per person. Biometrics: CAD 85 per person. Fees can change at any time.",
+          "source_url": "https://www.canada.ca/en/immigration-refugees-citizenship/services/application/application-forms-guides/guide-5487-applying-work-permit-outside-canada.html"
+        }
+      ]
+    },
+    {
+      "id": "ca-express-entry",
+      "title": "Express Entry (permanent residence)",
+      "summary": "A points-based system for skilled workers, run by IRCC. It covers the Canadian Experience Class, Federal Skilled Worker and Federal Skilled Trades programs.",
+      "applies_when": "You meet the rules of one of the three programs and can create a profile.",
+      "steps": [
+        {
+          "text": "Create an Express Entry profile to enter the candidate pool.",
+          "source_url": "https://www.canada.ca/en/immigration-refugees-citizenship/services/immigrate-canada/express-entry.html"
+        },
+        {
+          "text": "Candidates with the highest Comprehensive Ranking System scores are invited to apply in rounds.",
+          "source_url": "https://www.canada.ca/en/immigration-refugees-citizenship/services/immigrate-canada/express-entry.html"
+        },
+        {
+          "text": "If invited, complete the application. IRCC reviews it and decides.",
+          "source_url": "https://www.canada.ca/en/immigration-refugees-citizenship/services/immigrate-canada/express-entry.html"
+        }
+      ],
+      "documents": [
+        {
+          "text": "Passport or travel document. Renew it if it expires within six months of your application.",
+          "source_url": "https://www.canada.ca/en/immigration-refugees-citizenship/services/immigrate-canada/express-entry/documents.html"
+        },
+        {
+          "text": "Language test results.",
+          "source_url": "https://www.canada.ca/en/immigration-refugees-citizenship/services/immigrate-canada/express-entry/documents.html"
+        },
+        {
+          "text": "Education records, or an educational credential assessment for study outside Canada.",
+          "source_url": "https://www.canada.ca/en/immigration-refugees-citizenship/services/immigrate-canada/express-entry/documents.html"
+        },
+        {
+          "text": "Proof of work experience, such as an employer reference letter.",
+          "source_url": "https://www.canada.ca/en/immigration-refugees-citizenship/services/immigrate-canada/express-entry/documents.html"
+        },
+        {
+          "text": "Proof of funds and police certificates.",
+          "source_url": "https://www.canada.ca/en/immigration-refugees-citizenship/services/immigrate-canada/express-entry/documents.html"
+        },
+        {
+          "text": "Written job offer or provincial nomination, if you have one.",
+          "source_url": "https://www.canada.ca/en/immigration-refugees-citizenship/services/immigrate-canada/express-entry/documents.html"
+        }
+      ],
+      "official_url": "https://www.canada.ca/en/immigration-refugees-citizenship/services/immigrate-canada/express-entry.html",
+      "processing": {
+        "text": "IRCC says processing time varies by program and points to its processing times tool.",
+        "source_url": "https://www.canada.ca/en/immigration-refugees-citizenship/services/immigrate-canada/express-entry.html",
+        "as_of": "2026-12-04",
+        "kind": "varies"
+      },
+      "work_permit": false
+    },
+    {
+      "id": "ca-pgwp",
+      "title": "Post-graduation work permit (PGWP)",
+      "summary": "An open work permit for graduates of eligible Canadian schools.",
+      "applies_when": "You finished an eligible program at a designated learning institution in Canada.",
+      "steps": [
+        {
+          "text": "Apply within 180 days after you graduate.",
+          "source_url": "https://www.canada.ca/en/immigration-refugees-citizenship/services/study-canada/work/after-graduation/apply.html"
+        },
+        {
+          "text": "Sign in to your IRCC account and complete the online questionnaire to get your document checklist.",
+          "source_url": "https://www.canada.ca/en/immigration-refugees-citizenship/services/study-canada/work/after-graduation/apply.html"
+        },
+        {
+          "text": "Upload your documents, pay the fees and submit. If asked for biometrics, give them within 30 days of the letter date.",
+          "source_url": "https://www.canada.ca/en/immigration-refugees-citizenship/services/study-canada/work/after-graduation/apply.html"
+        }
+      ],
+      "documents": [
+        {
+          "text": "Proof you completed your studies: degree, diploma, certificate, school letter or official transcript.",
+          "source_url": "https://www.canada.ca/en/immigration-refugees-citizenship/services/study-canada/work/after-graduation/get-documents.html"
+        },
+        {
+          "text": "Transcript showing full-time study in a program of at least 8 months.",
+          "source_url": "https://www.canada.ca/en/immigration-refugees-citizenship/services/study-canada/work/after-graduation/get-documents.html"
+        },
+        {
+          "text": "Language test results, if your program requires them.",
+          "source_url": "https://www.canada.ca/en/immigration-refugees-citizenship/services/study-canada/work/after-graduation/get-documents.html"
+        },
+        {
+          "text": "Proof of an eligible field of study, if required.",
+          "source_url": "https://www.canada.ca/en/immigration-refugees-citizenship/services/study-canada/work/after-graduation/get-documents.html"
+        }
+      ],
+      "official_url": "https://www.canada.ca/en/immigration-refugees-citizenship/services/study-canada/work/after-graduation.html",
+      "processing": {
+        "text": "The official page does not publish a processing time. It points to the IRCC processing times tool.",
+        "source_url": "https://www.canada.ca/en/immigration-refugees-citizenship/services/study-canada/work/after-graduation/apply.html",
+        "as_of": "2026-12-04",
+        "kind": "not_published"
+      },
+      "work_permit": true,
+      "fees": [
+        {
+          "text": "PGWP fee: CAD 255.",
+          "source_url": "https://www.canada.ca/en/immigration-refugees-citizenship/services/study-canada/work/after-graduation.html"
+        }
+      ]
+    }
+  ],
+  "general_documents": [
+    {
+      "text": "Keep recruitment records and contracts; employers must keep them at least 6 years.",
+      "source_url": "https://www.canada.ca/en/employment-social-development/services/foreign-workers/global-talent.html"
+    }
+  ],
+  "caveats": [
+    "Always confirm on the official page; rules change.",
+    "Intra-company transferee permits are not covered: the official page could not be read.",
+    "Express Entry fees did not load on the official page; check the IRCC fee list.",
+    "Live IRCC processing time results could not be read; the processing times tool shows them."
+  ]
+}

@@ -1,0 +1,17 @@
+const assert = require("assert"); const Q = require("../extension/lib/quickcopy.js");
+let pass = 0, fail = 0; const q = [], t = (n, f) => q.push([n, f]);
+const P = { name: " Ada Lovelace ", email: "ada@example.com", phone: "+44 20 7946 0000", linkedin: "linkedin.com/in/ada", github: "https://github.com/ada", portfolio: "javascript:alert(1)", summary: "Engineer. Builds pipelines. Likes clear docs. Extra." };
+const J = { title: "Data Engineer", company: "Acme", url: "https://acme.com/jobs/1" };
+t("ordered items with labels", async () => { const ids = Q.build(P, J).map((i) => i.id); assert.deepStrictEqual(ids, ["name", "email", "phone", "linkedin", "github", "summary1", "summary2", "summary3", "jobTitle", "company", "jobUrl"]); });
+t("every item has label and text", async () => Q.build(P, J).forEach((i) => assert(i.label && i.text)));
+t("trims, normalises links, drops unsafe link", async () => { const b = Object.fromEntries(Q.build(P, J).map((i) => [i.id, i.text])); assert.strictEqual(b.name, "Ada Lovelace"); assert(b.linkedin.startsWith("https://linkedin.com/in/ada")); assert(!b.portfolio); });
+t("summary max 3 lines, nothing lost", async () => { const l = Q.summaryLines(P.summary); assert.strictEqual(l.length, 3); assert(l[2].includes("Extra")); });
+t("summary by line breaks", async () => assert.deepStrictEqual(Q.summaryLines("a b\nc d"), ["a b", "c d"]));
+t("bad email dropped; empty profile and job", async () => { assert.deepStrictEqual(Q.build({ email: "nope" }, null), []); assert.deepStrictEqual(Q.build(null, {}), []); });
+t("job url must be http(s)", async () => assert(!Q.build({}, { title: "x", url: "javascript:1" }).some((i) => i.id === "jobUrl")));
+t("store save/load roundtrip via injected storage", async () => { const s = Q.createStore(Q.memoryStorage()); assert.strictEqual((await s.load()).name, ""); await s.save(P); const l = await s.load(); assert.strictEqual(l.name, "Ada Lovelace"); assert.strictEqual(l.portfolio, ""); });
+t("store clear", async () => { const s = Q.createStore(Q.memoryStorage()); await s.save(P); await s.clear(); assert.strictEqual((await s.load()).email, ""); });
+t("store uses the key and cleans on save", async () => { const m = Q.memoryStorage(); await Q.createStore(m).save({ name: "A", email: "bad" }); const r = await m.get(Q.KEY); assert.strictEqual(r[Q.KEY].email, ""); });
+t("works with callback-free chrome-style promise storage", async () => { const d = {}; const st = { get: (k) => Promise.resolve(k in d ? { [k]: d[k] } : {}), set: (o) => { Object.assign(d, o); return Promise.resolve(); }, remove: (k) => { delete d[k]; return Promise.resolve(); } }; const s = Q.createStore(st, "k"); await s.save({ name: "Z" }); assert.strictEqual(d.k.name, "Z"); });
+t("chromeStorage null outside extension", async () => assert.strictEqual(Q.chromeStorage(), null));
+(async () => { for (const [n, f] of q) { try { await f(); pass++; } catch (e) { fail++; console.log("FAIL", n, "-", e.message); } } console.log(pass + " passed, " + fail + " failed"); process.exit(fail ? 1 : 0); })();

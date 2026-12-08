@@ -1,0 +1,148 @@
+{
+  "country": "ES",
+  "name": "Spain",
+  "updated": "2026-12-04",
+  "sponsorship": {
+    "available": true,
+    "what": "The Spanish employer applies for the authorisation for you. No public sponsor list found on the official site.",
+    "source_name": "Ministry of Inclusion: initial residence and employment authorisation",
+    "source_url": "https://www.inclusion.gob.es/en/web/migraciones/w/autorizacion-inicial-de-residencia-temporal-y-trabajo-por-cuenta-ajena-hi-16-"
+  },
+  "routes": [
+    {
+      "id": "es-employee-authorisation",
+      "title": "Initial residence and work authorisation (employee)",
+      "summary": "Your Spanish employer applies for you to be hired for more than 90 days and under 5 years.",
+      "applies_when": "You are outside Spain, and the job is on the hard-to-fill list or the employer shows it cannot fill it locally.",
+      "steps": [
+        {
+          "text": "Your employer submits the application electronically and pays its fee within ten working days.",
+          "source_url": "https://www.inclusion.gob.es/en/web/migraciones/w/autorizacion-inicial-de-residencia-temporal-y-trabajo-por-cuenta-ajena-hi-16-"
+        },
+        {
+          "text": "If granted, you have one month from notification to apply in person for a visa at the Spanish consulate.",
+          "source_url": "https://www.inclusion.gob.es/en/web/migraciones/w/autorizacion-inicial-de-residencia-temporal-y-trabajo-por-cuenta-ajena-hi-16-"
+        },
+        {
+          "text": "Collect the visa within one month of notification and enter Spain within its three months of validity.",
+          "source_url": "https://www.inclusion.gob.es/en/web/migraciones/w/autorizacion-inicial-de-residencia-temporal-y-trabajo-por-cuenta-ajena-hi-16-"
+        },
+        {
+          "text": "Register with Social Security, then apply for the foreigner identity card (TIE) within one month.",
+          "source_url": "https://www.inclusion.gob.es/en/web/migraciones/w/autorizacion-inicial-de-residencia-temporal-y-trabajo-por-cuenta-ajena-hi-16-"
+        }
+      ],
+      "documents": [
+        {
+          "text": "Form EX-03, completed and signed by the company.",
+          "source_url": "https://www.inclusion.gob.es/en/web/migraciones/w/autorizacion-inicial-de-residencia-temporal-y-trabajo-por-cuenta-ajena-hi-16-"
+        },
+        {
+          "text": "Copy of your valid passport.",
+          "source_url": "https://www.inclusion.gob.es/en/web/migraciones/w/autorizacion-inicial-de-residencia-temporal-y-trabajo-por-cuenta-ajena-hi-16-"
+        },
+        {
+          "text": "Proof of your required qualifications.",
+          "source_url": "https://www.inclusion.gob.es/en/web/migraciones/w/autorizacion-inicial-de-residencia-temporal-y-trabajo-por-cuenta-ajena-hi-16-"
+        },
+        {
+          "text": "Official-model employment contract.",
+          "source_url": "https://www.inclusion.gob.es/en/web/migraciones/w/autorizacion-inicial-de-residencia-temporal-y-trabajo-por-cuenta-ajena-hi-16-"
+        },
+        {
+          "text": "Employer's tax ID and proof of solvency.",
+          "source_url": "https://www.inclusion.gob.es/en/web/migraciones/w/autorizacion-inicial-de-residencia-temporal-y-trabajo-por-cuenta-ajena-hi-16-"
+        },
+        {
+          "text": "For the visa: criminal record certificate, medical certificate and visa fee proof.",
+          "source_url": "https://www.inclusion.gob.es/en/web/migraciones/w/autorizacion-inicial-de-residencia-temporal-y-trabajo-por-cuenta-ajena-hi-16-"
+        },
+        {
+          "text": "Foreign documents need a sworn translation and legalisation or apostille.",
+          "source_url": "https://www.inclusion.gob.es/en/web/migraciones/w/autorizacion-inicial-de-residencia-temporal-y-trabajo-por-cuenta-ajena-hi-16-"
+        }
+      ],
+      "official_url": "https://www.inclusion.gob.es/en/web/migraciones/w/autorizacion-inicial-de-residencia-temporal-y-trabajo-por-cuenta-ajena-hi-16-",
+      "processing": {
+        "text": "The administration must resolve within 3 months of registration. If there is no decision, the application may be treated as dismissed. The consulate decides the visa within 1 month.",
+        "source_url": "https://www.inclusion.gob.es/en/web/migraciones/w/autorizacion-inicial-de-residencia-temporal-y-trabajo-por-cuenta-ajena-hi-16-",
+        "as_of": "2026-12-04",
+        "kind": "published_standard"
+      },
+      "work_permit": true
+    },
+    {
+      "id": "es-highly-qualified",
+      "title": "Highly qualified professionals (EU Blue Card or national permit)",
+      "summary": "A residence and work authorisation for jobs that need higher education.",
+      "applies_when": "You are outside Spain with a job needing a degree, or a contract or job offer of at least six months for the EU Blue Card.",
+      "steps": [
+        {
+          "text": "The company or you submit the application electronically to the Large Companies and Strategic Groups Unit.",
+          "source_url": "https://www.inclusion.gob.es/en/web/migraciones/w/66.-autorizacion-inicial-de-residencia-y-trabajo-de-profesionales-altamente-cualificados"
+        },
+        {
+          "text": "Pay the fee within ten working days of admission.",
+          "source_url": "https://www.inclusion.gob.es/en/web/migraciones/w/66.-autorizacion-inicial-de-residencia-y-trabajo-de-profesionales-altamente-cualificados"
+        },
+        {
+          "text": "If granted, apply in person for a visa at the Spanish consulate within one month.",
+          "source_url": "https://www.inclusion.gob.es/en/web/migraciones/w/66.-autorizacion-inicial-de-residencia-y-trabajo-de-profesionales-altamente-cualificados"
+        },
+        {
+          "text": "Enter Spain within the visa's three months, register with Social Security and request the TIE within one month.",
+          "source_url": "https://www.inclusion.gob.es/en/web/migraciones/w/66.-autorizacion-inicial-de-residencia-y-trabajo-de-profesionales-altamente-cualificados"
+        }
+      ],
+      "documents": [
+        {
+          "text": "Official MI-T application form.",
+          "source_url": "https://www.inclusion.gob.es/en/web/migraciones/w/66.-autorizacion-inicial-de-residencia-y-trabajo-de-profesionales-altamente-cualificados"
+        },
+        {
+          "text": "Copy of valid passport.",
+          "source_url": "https://www.inclusion.gob.es/en/web/migraciones/w/66.-autorizacion-inicial-de-residencia-y-trabajo-de-profesionales-altamente-cualificados"
+        },
+        {
+          "text": "Criminal record certificate from countries of residence over the last two years.",
+          "source_url": "https://www.inclusion.gob.es/en/web/migraciones/w/66.-autorizacion-inicial-de-residencia-y-trabajo-de-profesionales-altamente-cualificados"
+        },
+        {
+          "text": "Health insurance and proof of economic resources.",
+          "source_url": "https://www.inclusion.gob.es/en/web/migraciones/w/66.-autorizacion-inicial-de-residencia-y-trabajo-de-profesionales-altamente-cualificados"
+        },
+        {
+          "text": "Qualification certificate, legalised or apostilled.",
+          "source_url": "https://www.inclusion.gob.es/en/web/migraciones/w/66.-autorizacion-inicial-de-residencia-y-trabajo-de-profesionales-altamente-cualificados"
+        },
+        {
+          "text": "Employment contract signed by both parties.",
+          "source_url": "https://www.inclusion.gob.es/en/web/migraciones/w/66.-autorizacion-inicial-de-residencia-y-trabajo-de-profesionales-altamente-cualificados"
+        },
+        {
+          "text": "Proof of fee payment.",
+          "source_url": "https://www.inclusion.gob.es/en/web/migraciones/w/66.-autorizacion-inicial-de-residencia-y-trabajo-de-profesionales-altamente-cualificados"
+        }
+      ],
+      "official_url": "https://www.inclusion.gob.es/en/web/migraciones/w/66.-autorizacion-inicial-de-residencia-y-trabajo-de-profesionales-altamente-cualificados",
+      "processing": {
+        "text": "The application must be resolved within 20 days of electronic submission. The consulate has 10 working days to decide the visa.",
+        "source_url": "https://www.inclusion.gob.es/en/web/migraciones/w/66.-autorizacion-inicial-de-residencia-y-trabajo-de-profesionales-altamente-cualificados",
+        "as_of": "2026-12-04",
+        "kind": "published_standard"
+      },
+      "work_permit": true
+    }
+  ],
+  "general_documents": [
+    {
+      "text": "Fees are paid with Model 790. The official pages do not state the amounts.",
+      "source_url": "https://www.inclusion.gob.es/en/web/migraciones/w/autorizacion-inicial-de-residencia-temporal-y-trabajo-por-cuenta-ajena-hi-16-"
+    }
+  ],
+  "caveats": [
+    "Always confirm on the official page; rules change.",
+    "The official pages do not state fee amounts, so none are listed.",
+    "The job-seeker authorisation page could not be read, so it is not listed."
+  ]
+}

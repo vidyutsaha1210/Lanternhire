@@ -1,0 +1,23 @@
+name: refresh-packs
+on:
+  schedule:
+    - cron: "41 4 * * 1"   # PLACEHOLDER time: Mondays 04:41 UTC
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: python3 -I tools/refresh_packs.py
+      - run: python3 -I tools/build_pack_index.py
+      - run: python3 -I tools/validate_packs.py
+        continue-on-error: true
+      - name: Commit flags
+        run: |
+          git config user.name "data-bot"; git config user.email "data-bot@users.noreply.github.com"
+          git add extension/packs/countries
+          git diff --cached --quiet || (git commit -m "Weekly check of official pages" && git push)

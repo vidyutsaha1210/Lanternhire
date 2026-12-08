@@ -1,0 +1,131 @@
+{
+  "country": "AE",
+  "name": "United Arab Emirates",
+  "updated": "2026-12-04",
+  "sponsorship": {
+    "available": false,
+    "what": "No public sponsor list found on the official site. MOHRE says the employer needs a valid licence and an electronic quota.",
+    "source_name": "MOHRE: Issuance of a New Work Permit - Overseas",
+    "source_url": "https://www.mohre.gov.ae/en/services/recruiting-a-worker-from-overseas-2022"
+  },
+  "routes": [
+    {
+      "id": "ae-employment-visa",
+      "title": "Private-sector employment (MOHRE work permit)",
+      "summary": "Your UAE employer applies for a work permit and employment contract through the Ministry of Human Resources and Emiratisation.",
+      "applies_when": "You have a job offer from a UAE private-sector employer.",
+      "steps": [
+        {
+          "text": "The employer signs the job offer and sends it to you. You approve it with a signature (levels 1 to 3) or a fingerprint (levels 4 and 5).",
+          "source_url": "https://u.ae/en/information-and-services/jobs/Sector-of-employment/employment-in-the-private-sector/expatriates-employment-in-private-sector"
+        },
+        {
+          "text": "The employer applies for the work permit through the MOHRE website or app using UAE Pass and pays the fees.",
+          "source_url": "https://www.mohre.gov.ae/en/services/recruiting-a-worker-from-overseas-2022"
+        },
+        {
+          "text": "The work permit approval allows you to enter the UAE.",
+          "source_url": "https://u.ae/en/information-and-services/jobs/Sector-of-employment/employment-in-the-private-sector/expatriates-employment-in-private-sector"
+        },
+        {
+          "text": "On arrival you and the employer sign the job offer, which becomes your employment contract.",
+          "source_url": "https://u.ae/en/information-and-services/jobs/Sector-of-employment/employment-in-the-private-sector/expatriates-employment-in-private-sector"
+        }
+      ],
+      "documents": [
+        {
+          "text": "Clear colour photo with a white background.",
+          "source_url": "https://www.mohre.gov.ae/en/services/recruiting-a-worker-from-overseas-2022"
+        },
+        {
+          "text": "Passport copy valid for at least six months.",
+          "source_url": "https://www.mohre.gov.ae/en/services/recruiting-a-worker-from-overseas-2022"
+        },
+        {
+          "text": "Official job offer form issued by the Ministry, signed by employer and employee.",
+          "source_url": "https://www.mohre.gov.ae/en/services/recruiting-a-worker-from-overseas-2022"
+        },
+        {
+          "text": "Academic certificates by skill level, for example a bachelor's degree or higher for levels 1 and 2.",
+          "source_url": "https://www.mohre.gov.ae/en/services/recruiting-a-worker-from-overseas-2022"
+        },
+        {
+          "text": "Professional licence for regulated jobs such as doctors, nurses and teachers.",
+          "source_url": "https://www.mohre.gov.ae/en/services/recruiting-a-worker-from-overseas-2022"
+        }
+      ],
+      "official_url": "https://www.mohre.gov.ae/en/services/recruiting-a-worker-from-overseas-2022",
+      "processing": {
+        "text": "2 working days for the work permit service. Times for the later residence visa steps are not published on the pages read.",
+        "source_url": "https://www.mohre.gov.ae/en/services/recruiting-a-worker-from-overseas-2022",
+        "as_of": "2026-12-04",
+        "kind": "published_standard"
+      },
+      "work_permit": true,
+      "fees": [
+        {
+          "text": "Federal fee AED 50 for the application. Two-year permit issuance: AED 250 (Category 1), AED 1,200 (Category 2) or AED 3,450 (Category 3).",
+          "source_url": "https://www.mohre.gov.ae/en/services/recruiting-a-worker-from-overseas-2022"
+        }
+      ]
+    },
+    {
+      "id": "ae-golden-specialised-talent",
+      "title": "Golden Visa: specialised talents",
+      "summary": "A 10-year residence visa for people with exceptional talent. It is a residence visa, not a job permit.",
+      "applies_when": "You are an exceptional talent such as an inventor, athlete, creative or digital technology specialist, with approval from the right UAE authority.",
+      "steps": [
+        {
+          "text": "Apply through the ICP Smart App or ICP Smart Services website, logging in with UAE Pass.",
+          "source_url": "https://icp.gov.ae/en/services-details/?serviceid=68e34f2a5ae59b00117383dc"
+        },
+        {
+          "text": "Check the pre-filled form, upload documents if the data does not load, and pay the fees.",
+          "source_url": "https://icp.gov.ae/en/services-details/?serviceid=68e34f2a5ae59b00117383dc"
+        },
+        {
+          "text": "Receive the visa.",
+          "source_url": "https://icp.gov.ae/en/services-details/?serviceid=68e34f2a5ae59b00117383dc"
+        }
+      ],
+      "documents": [
+        {
+          "text": "Passport valid for at least 6 months.",
+          "source_url": "https://icp.gov.ae/en/services-details/?serviceid=68e34f2a5ae59b00117383dc"
+        },
+        {
+          "text": "Personal photo.",
+          "source_url": "https://icp.gov.ae/en/services-details/?serviceid=68e34f2a5ae59b00117383dc"
+        },
+        {
+          "text": "Valid health insurance in the UAE.",
+          "source_url": "https://icp.gov.ae/en/services-details/?serviceid=68e34f2a5ae59b00117383dc"
+        },
+        {
+          "text": "Recommendation or approval from the authority for your field, for example sports, culture, innovation or digital technology.",
+          "source_url": "https://icp.gov.ae/en/services-details/?serviceid=68e34f2a5ae59b00117383dc"
+        }
+      ],
+      "official_url": "https://icp.gov.ae/en/services-details/?serviceid=68e34f2a5ae59b00117383dc",
+      "processing": {
+        "text": "The service takes 2 days to complete.",
+        "source_url": "https://icp.gov.ae/en/services-details/?serviceid=68e34f2a5ae59b00117383dc",
+        "as_of": "2026-12-04",
+        "kind": "published_standard"
+      },
+      "work_permit": false,
+      "fees": [
+        {
+          "text": "Application fee AED 100, issuance fee AED 100 and smart services fee AED 100, AED 300 in total.",
+          "source_url": "https://icp.gov.ae/en/services-details/?serviceid=68e34f2a5ae59b00117383dc"
+        }
+      ]
+    }
+  ],
+  "caveats": [
+    "Always confirm on the official page; rules change.",
+    "Golden Visa: the pages read do not state that it gives permission to work for an employer.",
+    "The u.ae Golden Visa page lists other categories; only specialised talents is covered here.",
+    "u.ae is an official UAE government portal."
+  ]
+}

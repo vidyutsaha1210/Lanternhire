@@ -1,0 +1,245 @@
+{
+  "country": "NZ",
+  "name": "New Zealand",
+  "updated": "2026-12-04",
+  "sponsorship": {
+    "available": true,
+    "what": "Immigration New Zealand has a search tool showing whether an employer is currently accredited to hire overseas workers. It is updated daily. Some employers choose not to appear.",
+    "source_name": "Immigration New Zealand: accredited employer list",
+    "source_url": "https://www.immigration.govt.nz/work/requirements-for-work-visas/approved-employers/accredited-employer-list/"
+  },
+  "routes": [
+    {
+      "id": "nz-aewv",
+      "title": "Accredited Employer Work Visa (AEWV)",
+      "summary": "A work visa for a full-time job with an accredited employer.",
+      "applies_when": "You have a full-time job offer of at least 30 hours a week from an accredited employer with an approved job check.",
+      "steps": [
+        {
+          "text": "Receive a job offer, job description, employment agreement and a unique application link from your employer.",
+          "source_url": "https://www.immigration.govt.nz/new-zealand-visas/apply-for-a-visa/visa-factsheet/accredited-employer-work-visa"
+        },
+        {
+          "text": "Gather your documents.",
+          "source_url": "https://www.immigration.govt.nz/new-zealand-visas/apply-for-a-visa/visa-factsheet/accredited-employer-work-visa"
+        },
+        {
+          "text": "Submit the online application using the link and pay the fee.",
+          "source_url": "https://www.immigration.govt.nz/new-zealand-visas/apply-for-a-visa/visa-factsheet/accredited-employer-work-visa"
+        },
+        {
+          "text": "Wait for a decision and check your status online. If approved, you get an eVisa.",
+          "source_url": "https://www.immigration.govt.nz/new-zealand-visas/apply-for-a-visa/visa-factsheet/accredited-employer-work-visa"
+        }
+      ],
+      "documents": [
+        {
+          "text": "Signed job offer, employment agreement and job description.",
+          "source_url": "https://www.immigration.govt.nz/new-zealand-visas/apply-for-a-visa/visa-factsheet/accredited-employer-work-visa"
+        },
+        {
+          "text": "Passport scan, valid for at least 3 months after you plan to leave New Zealand, and one acceptable photo.",
+          "source_url": "https://www.immigration.govt.nz/new-zealand-visas/apply-for-a-visa/visa-factsheet/accredited-employer-work-visa"
+        },
+        {
+          "text": "Evidence of your job experience, skills and qualifications.",
+          "source_url": "https://www.immigration.govt.nz/new-zealand-visas/apply-for-a-visa/visa-factsheet/accredited-employer-work-visa"
+        },
+        {
+          "text": "Occupational registration and English evidence, if they apply.",
+          "source_url": "https://www.immigration.govt.nz/new-zealand-visas/apply-for-a-visa/visa-factsheet/accredited-employer-work-visa"
+        },
+        {
+          "text": "Police certificates, chest X-ray and medical certificates, if required.",
+          "source_url": "https://www.immigration.govt.nz/new-zealand-visas/apply-for-a-visa/visa-factsheet/accredited-employer-work-visa"
+        },
+        {
+          "text": "Certified English translations of non-English documents.",
+          "source_url": "https://www.immigration.govt.nz/new-zealand-visas/apply-for-a-visa/visa-factsheet/accredited-employer-work-visa"
+        }
+      ],
+      "official_url": "https://www.immigration.govt.nz/new-zealand-visas/apply-for-a-visa/visa-factsheet/accredited-employer-work-visa",
+      "processing": {
+        "text": "80% of applications are decided within 5 weeks.",
+        "source_url": "https://www.immigration.govt.nz/new-zealand-visas/apply-for-a-visa/visa-factsheet/accredited-employer-work-visa",
+        "as_of": "2026-12-04",
+        "kind": "published_standard"
+      },
+      "work_permit": true,
+      "fees": [
+        {
+          "text": "From NZD 1,540.",
+          "source_url": "https://www.immigration.govt.nz/new-zealand-visas/apply-for-a-visa/visa-factsheet/accredited-employer-work-visa"
+        }
+      ]
+    },
+    {
+      "id": "nz-smc",
+      "title": "Skilled Migrant Category Resident Visa",
+      "summary": "A residence visa for skilled workers, through an expression of interest and invitation.",
+      "applies_when": "You are aged 55 or under, working in or offered a skilled job with an accredited employer, and meet one of three pathways.",
+      "steps": [
+        {
+          "text": "Submit an expression of interest. There is no fee.",
+          "source_url": "https://www.immigration.govt.nz/visas/skilled-migrant-category-resident-visa/"
+        },
+        {
+          "text": "If invited, apply within 4 months of the invitation, under the pathway you were invited for.",
+          "source_url": "https://www.immigration.govt.nz/visas/skilled-migrant-category-resident-visa/"
+        }
+      ],
+      "documents": [
+        {
+          "text": "Passport copy and one acceptable photo.",
+          "source_url": "https://www.immigration.govt.nz/visas/skilled-migrant-category-resident-visa/"
+        },
+        {
+          "text": "Police certificates under 6 months old, and medical evidence under 3 months old.",
+          "source_url": "https://www.immigration.govt.nz/visas/skilled-migrant-category-resident-visa/"
+        },
+        {
+          "text": "English evidence: test results no more than 2 years old.",
+          "source_url": "https://www.immigration.govt.nz/visas/skilled-migrant-category-resident-visa/"
+        },
+        {
+          "text": "Employment agreement and job description, and employment records such as IRD summaries.",
+          "source_url": "https://www.immigration.govt.nz/visas/skilled-migrant-category-resident-visa/"
+        },
+        {
+          "text": "Qualification certificates and transcripts, with an international qualification assessment where required.",
+          "source_url": "https://www.immigration.govt.nz/visas/skilled-migrant-category-resident-visa/"
+        },
+        {
+          "text": "Certified English translations of non-English documents.",
+          "source_url": "https://www.immigration.govt.nz/visas/skilled-migrant-category-resident-visa/"
+        }
+      ],
+      "official_url": "https://www.immigration.govt.nz/visas/skilled-migrant-category-resident-visa/",
+      "processing": {
+        "text": "The official page does not publish a processing time. Its cost and processing section was empty.",
+        "source_url": "https://www.immigration.govt.nz/visas/skilled-migrant-category-resident-visa/",
+        "as_of": "2026-12-04",
+        "kind": "not_published"
+      },
+      "work_permit": true,
+      "fees": [
+        {
+          "text": "From NZD 6,450.",
+          "source_url": "https://www.immigration.govt.nz/visas/skilled-migrant-category-resident-visa/"
+        }
+      ]
+    },
+    {
+      "id": "nz-work-to-residence",
+      "title": "Work to Residence Visa",
+      "summary": "A residence visa for people already working in New Zealand in a Green List Tier 2 job.",
+      "applies_when": "You are 55 or under, have 24 months on a work visa and 24 months in a Green List Tier 2 job in the last 30 months, and your accredited employer still employs you.",
+      "steps": [
+        {
+          "text": "Check you meet the work history, age and English rules.",
+          "source_url": "https://www.immigration.govt.nz/visas/work-to-residence-visa/"
+        },
+        {
+          "text": "Gather your documents and apply online.",
+          "source_url": "https://www.immigration.govt.nz/visas/work-to-residence-visa/"
+        }
+      ],
+      "documents": [
+        {
+          "text": "Passport or identity document and one acceptable photo.",
+          "source_url": "https://www.immigration.govt.nz/visas/work-to-residence-visa/"
+        },
+        {
+          "text": "Employment agreement or job offer letter from an accredited employer.",
+          "source_url": "https://www.immigration.govt.nz/visas/work-to-residence-visa/"
+        },
+        {
+          "text": "Work experience evidence, such as payslips or an Inland Revenue income summary.",
+          "source_url": "https://www.immigration.govt.nz/visas/work-to-residence-visa/"
+        },
+        {
+          "text": "Medical evidence under 3 months old and police certificates under 6 months old.",
+          "source_url": "https://www.immigration.govt.nz/visas/work-to-residence-visa/"
+        },
+        {
+          "text": "English evidence, and relationship evidence for partners and children.",
+          "source_url": "https://www.immigration.govt.nz/visas/work-to-residence-visa/"
+        }
+      ],
+      "official_url": "https://www.immigration.govt.nz/visas/work-to-residence-visa/",
+      "processing": {
+        "text": "The official page does not publish a processing time. Its cost and processing section had none.",
+        "source_url": "https://www.immigration.govt.nz/visas/work-to-residence-visa/",
+        "as_of": "2026-12-04",
+        "kind": "not_published"
+      },
+      "work_permit": true,
+      "fees": [
+        {
+          "text": "From NZD 6,450.",
+          "source_url": "https://www.immigration.govt.nz/visas/work-to-residence-visa/"
+        }
+      ]
+    },
+    {
+      "id": "nz-post-study",
+      "title": "Post-study work visa",
+      "summary": "An open or study-related work visa after finishing an eligible New Zealand qualification.",
+      "applies_when": "You recently finished an eligible New Zealand qualification, usually of at least 30 weeks of full-time study.",
+      "steps": [
+        {
+          "text": "Apply within 3 months after your student visa expires (6 months for doctoral graduates).",
+          "source_url": "https://www.immigration.govt.nz/visas/post-study-work-visa"
+        },
+        {
+          "text": "Have at least NZD 5,000 in funds.",
+          "source_url": "https://www.immigration.govt.nz/visas/post-study-work-visa"
+        }
+      ],
+      "documents": [
+        {
+          "text": "Passport valid at least 3 months after you plan to leave, and one acceptable photo.",
+          "source_url": "https://www.immigration.govt.nz/visas/post-study-work-visa"
+        },
+        {
+          "text": "Evidence of your qualification: certificate, transcript or provider letter.",
+          "source_url": "https://www.immigration.govt.nz/visas/post-study-work-visa"
+        },
+        {
+          "text": "Proof of funds, such as a recent bank statement. Screenshots are not accepted.",
+          "source_url": "https://www.immigration.govt.nz/visas/post-study-work-visa"
+        },
+        {
+          "text": "Police certificates and medical evidence, if requested.",
+          "source_url": "https://www.immigration.govt.nz/visas/post-study-work-visa"
+        }
+      ],
+      "official_url": "https://www.immigration.govt.nz/visas/post-study-work-visa",
+      "processing": {
+        "text": "80% of applications are decided within 3 weeks.",
+        "source_url": "https://www.immigration.govt.nz/visas/post-study-work-visa",
+        "as_of": "2026-12-04",
+        "kind": "published_standard"
+      },
+      "work_permit": true,
+      "fees": [
+        {
+          "text": "From NZD 1,670.",
+          "source_url": "https://www.immigration.govt.nz/visas/post-study-work-visa"
+        }
+      ]
+    }
+  ],
+  "general_documents": [
+    {
+      "text": "A bachelor's degree or higher lets post-study graduates work in any job. Lower qualifications limit work to jobs related to study.",
+      "source_url": "https://www.immigration.govt.nz/visas/post-study-work-visa"
+    }
+  ],
+  "caveats": [
+    "Always confirm on the official page; rules change.",
+    "The official AEWV and employer accreditation pages could not be read; the AEWV route uses the official visa factsheet.",
+    "Processing times are not published for the Skilled Migrant Category and Work to Residence visas.",
+    "New Zealand has no separate intra-company transfer route in this pack."
+  ]
+}

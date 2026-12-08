@@ -1,0 +1,131 @@
+{
+ "country": "HK",
+ "name": "Hong Kong",
+ "updated": "2026-12-04",
+ "sponsorship": {
+  "available": false,
+  "what": "No public sponsor list found on the official site. The Immigration Department does not publish a list of approved employers on the pages read.",
+  "source_name": "Immigration Department: General Employment Policy",
+  "source_url": "https://www.immd.gov.hk/eng/services/visas/GEP.html"
+ },
+ "routes": [
+  {
+   "id": "hk-gep",
+   "title": "General Employment Policy (GEP)",
+   "summary": "Hong Kong's main visa for skilled professionals with a job offer. There is no quota and it is not limited to set sectors.",
+   "applies_when": "You have a confirmed job offer in a job local workers cannot readily fill, a good degree in the relevant field, and a market-rate pay package.",
+   "steps": [
+    {
+     "text": "Check you meet the eligibility criteria, including a genuine vacancy and a job offer relevant to your qualifications.",
+     "source_url": "https://www.immd.gov.hk/eng/services/visas/GEP.html"
+    },
+    {
+     "text": "Submit the application online through GovHK, upload the documents and pay the application fee.",
+     "source_url": "https://www.immd.gov.hk/eng/services/visas/GEP.html"
+    },
+    {
+     "text": "If approved, pay the visa issuance fee using the link in the approval notice, then download or print your e-Visa.",
+     "source_url": "https://www.immd.gov.hk/eng/services/visas/GEP.html"
+    },
+    {
+     "text": "On arrival, show your travel document and e-Visa, and scan the QR code at an immigration counter.",
+     "source_url": "https://www.immd.gov.hk/eng/services/visas/GEP.html"
+    }
+   ],
+   "documents": [
+    {
+     "text": "Recent photograph and valid travel document.",
+     "source_url": "https://www.immd.gov.hk/eng/services/visas/GEP.html"
+    },
+    {
+     "text": "Proof of academic qualifications and work experience.",
+     "source_url": "https://www.immd.gov.hk/eng/services/visas/GEP.html"
+    },
+    {
+     "text": "Employment contract or letter of appointment covering position, salary, benefits and period.",
+     "source_url": "https://www.immd.gov.hk/eng/services/visas/GEP.html"
+    },
+    {
+     "text": "Employer documents: Business Registration Certificate, proof of financial standing and company background. A business plan is needed only for companies under 12 months old.",
+     "source_url": "https://www.immd.gov.hk/eng/services/visas/GEP.html"
+    },
+    {
+     "text": "Documents not in Chinese or English need a certified translation.",
+     "source_url": "https://www.immd.gov.hk/eng/services/visas/GEP.html"
+    }
+   ],
+   "official_url": "https://www.immd.gov.hk/eng/services/visas/GEP.html",
+   "processing": {
+    "text": "It normally takes 4 weeks (four weeks) upon receipt of all required documents and the application fee.",
+    "source_url": "https://www.immd.gov.hk/eng/services/visas/GEP.html",
+    "as_of": "2026-12-04",
+    "kind": "published_standard"
+   },
+   "work_permit": true,
+   "fees": [
+    {
+     "text": "The applicant and each dependant pay a non-refundable application fee and a visa issuance fee. See the fee table for amounts.",
+     "source_url": "https://www.immd.gov.hk/eng/specifiedschemes.html"
+    }
+   ]
+  },
+  {
+   "id": "hk-ttps",
+   "title": "Top Talent Pass Scheme (TTPS)",
+   "summary": "A visa for high earners and graduates of eligible universities. You apply yourself.",
+   "applies_when": "You earned HK$2.5 million or more in the past year, or you graduated from an eligible university with work experience.",
+   "steps": [
+    {
+     "text": "Pick your category: A (income of HK$2.5 million or more), B (eligible graduate with 3 or more years of work in the last 5), or C (recent eligible graduate, annual quota).",
+     "source_url": "https://www.immd.gov.hk/eng/services/visas/TTPS.html"
+    },
+    {
+     "text": "Apply online through GovHK and pay the application fee.",
+     "source_url": "https://www.immd.gov.hk/eng/services/visas/TTPS.html"
+    },
+    {
+     "text": "If approved, pay the visa issuance fee and download your e-Visa.",
+     "source_url": "https://www.immd.gov.hk/eng/services/visas/TTPS.html"
+    }
+   ],
+   "documents": [
+    {
+     "text": "Recent photograph and valid travel document.",
+     "source_url": "https://www.immd.gov.hk/eng/services/visas/TTPS.html"
+    },
+    {
+     "text": "Category A: proof of annual income of HK$2.5 million or more.",
+     "source_url": "https://www.immd.gov.hk/eng/services/visas/TTPS.html"
+    },
+    {
+     "text": "Category B: proof of at least three years of work experience.",
+     "source_url": "https://www.immd.gov.hk/eng/services/visas/TTPS.html"
+    },
+    {
+     "text": "Categories B and C: bachelor's degree certificate, transcript and third-party or institution verification.",
+     "source_url": "https://www.immd.gov.hk/eng/services/visas/TTPS.html"
+    }
+   ],
+   "official_url": "https://www.immd.gov.hk/eng/services/visas/TTPS.html",
+   "processing": {
+    "text": "It normally takes 4 weeks (four weeks) to process applications, counted from receipt of all documents and the fee.",
+    "source_url": "https://www.immd.gov.hk/eng/services/visas/TTPS.html",
+    "as_of": "2026-12-04",
+    "kind": "published_standard"
+   },
+   "work_permit": false,
+   "fees": [
+    {
+     "text": "Principal applicant and dependants pay a non-refundable application fee and a visa issuance fee.",
+     "source_url": "https://www.immd.gov.hk/eng/specifiedschemes.html"
+    }
+   ]
+  }
+ ],
+ "caveats": [
+  "Always confirm on the official page; rules change.",
+  "The TTPS page read does not spell out work rights; confirm on the official page.",
+  "Mainland Chinese residents use a separate scheme (ASMTP) and are not covered here.",
+  "Whether the Top Talent Pass Scheme gives work rights was not stated on the page read, so it is not claimed here. Check the official page."
+ ]
+}

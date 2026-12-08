@@ -1,0 +1,62 @@
+(function () {
+  const T = JC_tracker, NG = JC_nudges, AL = JC_alerts, board = document.getElementById("board"), counts = document.getElementById("counts");
+  const h = (tag, attrs, ...kids) => { const e = document.createElement(tag); Object.entries(attrs || {}).forEach(([k, v]) => k === "class" ? (e.className = v) : e.setAttribute(k, v)); kids.flat().forEach((k) => e.append(k)); return e; };
+  const load = async () => (await chrome.storage.local.get("tracker")).tracker || T.empty();
+  const apply = async (fn) => { const s = fn(await load()); await chrome.storage.local.set({ tracker: s }); };
+  const LABEL = { saved: "Saved", applied: "Applied", interview: "Interview", offer: "Offer", rejected: "Rejected", closed: "Closed" };
+  const safeHref = (u) => /^https?:\/\//i.test(u) ? u : null;
+  function card(j, now) {
+    const href = safeHref(j.url), due = T.dueFollowUps({ jobs: [j] }, now).length > 0;
+    const sel = h("select", { "aria-label": "Status" }, T.STATUSES.map((s) => { const o = h("option", { value: s }, LABEL[s]); if (s === j.status) o.selected = true; return o; }));
+    sel.onchange = () => apply((s) => T.setStatus(s, j.id, sel.value, Date.now()));
+    const note = h("textarea", { placeholder: "Notes", "aria-label": "Notes" }); note.value = j.note || ""; note.onchange = () => apply((s) => T.addNote(s, j.id, note.value, Date.now()));
+    const fu = h("input", { type: "date", "aria-label": "Follow-up date" }); fu.value = j.followUp || ""; fu.onchange = () => apply((s) => T.setFollowUp(s, j.id, fu.value, Date.now()));
+    const del = h("button", { class: "btn small" }, "Remove"); del.onclick = () => apply((s) => T.remove(s, j.id));
+    const el = h("div", { class: "job", "data-id": j.id }, h("b", {}, href ? h("a", { href, target: "_blank", rel: "noopener" }, j.title) : j.title),
+      h("span", { class: "muted small" }, j.company || ""), h("br", {}), j.verdict ? h("span", { class: "tag" }, j.verdict) : "",
+      j.liveState === "gone" ? h("span", { class: "flag" }, " Looks closed") : "", due ? h("span", { class: "flag due" }, " Follow up due") : "",
+      sel, h("label", { class: "f" }, "Follow up on", fu), note, h("p", { class: "small muted" }, "Saved " + new Date(j.savedAt).toISOString().slice(0, 10) + (j.lastChecked ? " - checked " + new Date(j.lastChecked).toISOString().slice(0, 10) : ""), " ", del));
+    return el;
+  }
+  const loadSearches = async () => (await chrome.storage.local.get("searches")).searches || AL.empty();
+  const applyS = async (fn) => { await chrome.storage.local.set({ searches: fn(await loadSearches()) }); };
+  function nudgeRow(j, now) {
+    const href = safeHref(j.url), still = h("button", { class: "btn small" }, "Still waiting"); still.onclick = () => apply((s) => NG.snooze(s, j.id, Date.now()));
+    return h("div", { class: "nudge", "data-id": j.id }, h("b", {}, href ? h("a", { href, target: "_blank", rel: "noopener" }, j.title) : j.title), h("span", { class: "muted small" }, (j.company ? j.company + " - " : "") + "applied, no update for " + NG.daysSince(j, now) + " days. Consider a polite follow-up."), still);
+  }
+  function searchRow(x, now) {
+    const stale = AL.stale({ searches: [x] }, now).length > 0, del = h("button", { class: "btn small" }, "Remove"); del.onclick = () => applyS((s) => AL.remove(s, x.id));
+    const links = h("span", { class: "links" }, AL.links(x).map((l) => { const a = h("a", { href: l.url, target: "_blank", rel: "noopener noreferrer", "data-board": l.id }, l.name); a.addEventListener("click", () => applyS((s) => AL.markOpened(s, x.id, Date.now()))); return a; }));
+    const lbl = [x.keywords, x.company, x.location].filter(Boolean).join(" - ");
+    return h("div", { class: "srch", "data-id": x.id }, h("b", {}, lbl), stale ? h("span", { class: "flag due" }, "Check again - not opened for " + AL.STALE_DAYS + "+ days") : "", links,
+      h("span", { class: "small muted" }, x.lastOpened ? "last opened " + new Date(x.lastOpened).toISOString().slice(0, 10) : "never opened"), del);
+  }
+  async function renderExtras(now) {
+    const s = await load(), nd = NG.due(s, now), box = document.getElementById("nudges");
+    box.hidden = !nd.length; document.getElementById("nudge-list").replaceChildren(...nd.map((j) => nudgeRow(j, now)));
+    const ss = AL.list(await loadSearches()); document.getElementById("search-list").replaceChildren(...(ss.length ? ss.map((x) => searchRow(x, now)) : [h("p", { class: "small muted" }, "No saved searches yet.")]));
+  }
+  async function render() {
+    const s = await load(), c = T.counts(s), now = Date.now(); renderExtras(now);
+    counts.textContent = c.total + " saved - " + T.STATUSES.map((k) => LABEL[k] + " " + c[k]).join(" - ") + " - " + T.dueFollowUps(s, now).length + " follow-ups due - " + T.flagged(s).length + " look closed";
+    board.replaceChildren(...T.STATUSES.map((st) => { const items = T.list(s, { status: st });
+      return h("section", { class: "col", "data-status": st }, h("h2", {}, LABEL[st] + " (" + items.length + ")"), items.length ? items.map((j) => card(j, now)) : h("p", { class: "small muted" }, "Nothing here.")); }));
+  }
+  document.getElementById("export").onclick = async () => {
+    const blob = new Blob(["﻿" + T.toCsv(await load())], { type: "text/csv;charset=utf-8" }), a = h("a", { href: URL.createObjectURL(blob), download: "joyvia-jobs.csv" });
+    document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+  };
+  const daily = document.getElementById("daily");
+  chrome.storage.local.get("settings").then(({ settings }) => { daily.checked = !!(settings && settings.dailyCheck === true); });
+  daily.onchange = async () => {
+    const want = daily.checked; let ok = true;
+    if (want) { try { ok = await chrome.permissions.request({ origins: ["https://*/*"] }); } catch (e) { ok = false; } }
+    const on = want && ok; daily.checked = on;
+    const { settings } = await chrome.storage.local.get("settings"); await chrome.storage.local.set({ settings: Object.assign({}, settings, { dailyCheck: on }) });
+    document.getElementById("daily-note").textContent = want && !ok ? "Permission was not given, so the daily check stays off." : document.getElementById("daily-note").textContent;
+  };
+  document.getElementById("search-form").onsubmit = async (ev) => { ev.preventDefault(); const f = (id) => document.getElementById(id);
+    await applyS((s) => AL.add(s, { keywords: f("s-kw").value, location: f("s-loc").value, company: f("s-co").value }, Date.now())); f("s-kw").value = f("s-loc").value = f("s-co").value = ""; };
+  chrome.storage.onChanged.addListener((ch, area) => { if (area === "local" && (ch.tracker || ch.searches)) render(); });
+  render();
+})();

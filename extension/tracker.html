@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Joyvia - my jobs</title><link rel="stylesheet" href="tracker.css"></head>
+<body><main>
+<header><h1>My saved jobs</h1><p class="muted small" id="counts"></p>
+<div class="bar"><button class="btn primary" id="export">Export CSV</button>
+<label class="small"><input type="checkbox" id="daily"> Check my saved jobs daily</label></div>
+<p class="small muted" id="daily-note">Off by default. When on, once a day your browser re-opens each saved job link to see if it is still there. Nothing is sent to us.</p></header>
+<section id="nudges" hidden><h2>Time to follow up</h2><div id="nudge-list"></div></section>
+<section id="alerts"><h2>Saved searches</h2>
+<form id="search-form" class="bar"><input id="s-kw" placeholder="Keywords" aria-label="Keywords" maxlength="120"><input id="s-loc" placeholder="Location" aria-label="Location" maxlength="80"><input id="s-co" placeholder="Company (optional)" aria-label="Company" maxlength="80"><button class="btn primary" type="submit">Save search</button></form>
+<p class="small muted">Joyvia cannot check job sites for you without a server. Each saved search gives one-click links to the search pages of public job boards, and reminds you when you have not opened it for a week.</p>
+<div id="search-list"></div></section>
+<div id="board"></div>
+<p class="small muted">Stored only in this browser. Nothing is uploaded.</p>
+</main>
+<script src="lib/normalize.js"></script><script src="lib/tracker.js"></script><script src="lib/nudges.js"></script><script src="lib/alerts.js"></script><script src="tracker.js"></script></body></html>

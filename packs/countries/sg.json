@@ -1,0 +1,194 @@
+{
+  "country": "SG",
+  "name": "Singapore",
+  "updated": "2026-12-04",
+  "sponsorship": {
+    "available": false,
+    "what": "No public sponsor list found on the official site. The Ministry of Manpower says employers must advertise on MyCareersFuture and consider all candidates fairly before they apply.",
+    "source_name": "MOM Employment Pass: consider all candidates fairly",
+    "source_url": "https://www.mom.gov.sg/passes-and-permits/employment-pass/consider-all-candidates-fairly"
+  },
+  "routes": [
+    {
+      "id": "sg-employment-pass",
+      "title": "Employment Pass (EP)",
+      "summary": "Singapore's work pass for foreign professionals, managers, executives and technicians. Your employer applies for you.",
+      "applies_when": "You have a job offer from a company that will apply for you, and you meet the EP qualifying salary and the COMPASS points test.",
+      "steps": [
+        {
+          "text": "The employer advertises the job on MyCareersFuture and considers all candidates fairly.",
+          "source_url": "https://www.mom.gov.sg/passes-and-permits/employment-pass/apply-for-a-pass"
+        },
+        {
+          "text": "The employer checks eligibility with the Self-Assessment Tool. Eligibility covers the EP qualifying salary and COMPASS, a points test with salary, qualifications, diversity, local share and skills criteria.",
+          "source_url": "https://www.mom.gov.sg/passes-and-permits/employment-pass/eligibility"
+        },
+        {
+          "text": "The employer gets your written consent, you fill in the candidate form, and the employer submits the application with documents and pays the fee.",
+          "source_url": "https://www.mom.gov.sg/passes-and-permits/employment-pass/apply-for-a-pass"
+        },
+        {
+          "text": "If approved, you get an in-principle approval letter. You then have 6 months to enter Singapore and get the pass issued.",
+          "source_url": "https://www.mom.gov.sg/passes-and-permits/employment-pass/apply-for-a-pass"
+        },
+        {
+          "text": "Register fingerprints and photo within 2 weeks of issue if asked, then set up your digital work pass in SGWorkPass.",
+          "source_url": "https://www.mom.gov.sg/passes-and-permits/employment-pass/apply-for-a-pass"
+        }
+      ],
+      "documents": [
+        {
+          "text": "Personal particulars page of your passport. If names differ across documents, add an explanation letter and proof such as a deed poll.",
+          "source_url": "https://www.mom.gov.sg/passes-and-permits/employment-pass/documents-required"
+        },
+        {
+          "text": "The company's latest business profile registered with ACRA.",
+          "source_url": "https://www.mom.gov.sg/passes-and-permits/employment-pass/documents-required"
+        },
+        {
+          "text": "Proof of your qualifications from an accepted verification source, if applicable. Education certificates alone are not accepted.",
+          "source_url": "https://www.mom.gov.sg/passes-and-permits/employment-pass/documents-required"
+        },
+        {
+          "text": "Supporting documents from the professional body for healthcare professionals, lawyers and football players or coaches.",
+          "source_url": "https://www.mom.gov.sg/passes-and-permits/employment-pass/documents-required"
+        },
+        {
+          "text": "Documents not in English must be uploaded with an English translation.",
+          "source_url": "https://www.mom.gov.sg/passes-and-permits/employment-pass/documents-required"
+        }
+      ],
+      "official_url": "https://www.mom.gov.sg/passes-and-permits/employment-pass/",
+      "processing": {
+        "text": "Singapore-registered company: processed or given an update within 10 business days. Overseas company using a local sponsor: within 6 weeks for most cases.",
+        "source_url": "https://www.mom.gov.sg/passes-and-permits/employment-pass/apply-for-a-pass",
+        "as_of": "2026-12-04",
+        "kind": "published_standard"
+      },
+      "work_permit": true,
+      "fees": [
+        {
+          "text": "Application fee S$105. Pass issuance S$225 per pass. S$30 per Multiple Journey Visa, if applicable.",
+          "source_url": "https://www.mom.gov.sg/passes-and-permits/employment-pass/apply-for-a-pass"
+        }
+      ]
+    },
+    {
+      "id": "sg-s-pass",
+      "title": "S Pass",
+      "summary": "Singapore's work pass for mid-skilled workers such as associate professionals and technicians. A quota applies to employers.",
+      "applies_when": "You are a skilled technician or associate professional and your employer will apply for you.",
+      "steps": [
+        {
+          "text": "The employer advertises on MyCareersFuture and considers all candidates fairly before applying.",
+          "source_url": "https://www.mom.gov.sg/passes-and-permits/s-pass/"
+        },
+        {
+          "text": "The employer applies in EP eService, selecting consideration for both EP and S Pass, with your written consent and the fee.",
+          "source_url": "https://www.mom.gov.sg/passes-and-permits/s-pass/apply-for-a-pass"
+        },
+        {
+          "text": "If approved, get the pass issued within 60 days of in-principle approval, while you are in Singapore.",
+          "source_url": "https://www.mom.gov.sg/passes-and-permits/s-pass/apply-for-a-pass"
+        },
+        {
+          "text": "Register fingerprints and photo within 1 week of issue if required, then set up SGWorkPass.",
+          "source_url": "https://www.mom.gov.sg/passes-and-permits/s-pass/apply-for-a-pass"
+        }
+      ],
+      "documents": [
+        {
+          "text": "Personal particulars page of your passport.",
+          "source_url": "https://www.mom.gov.sg/passes-and-permits/s-pass/documents-required"
+        },
+        {
+          "text": "The company's latest business profile registered with ACRA.",
+          "source_url": "https://www.mom.gov.sg/passes-and-permits/s-pass/documents-required"
+        },
+        {
+          "text": "Supporting documents from the professional body for healthcare professionals, lawyers and football players or coaches.",
+          "source_url": "https://www.mom.gov.sg/passes-and-permits/s-pass/documents-required"
+        },
+        {
+          "text": "Documents not in English must be uploaded with an English translation.",
+          "source_url": "https://www.mom.gov.sg/passes-and-permits/s-pass/documents-required"
+        }
+      ],
+      "official_url": "https://www.mom.gov.sg/passes-and-permits/s-pass/",
+      "processing": {
+        "text": "Processed or given an update within 10 business days. Pass issuance is immediate.",
+        "source_url": "https://www.mom.gov.sg/passes-and-permits/s-pass/apply-for-a-pass",
+        "as_of": "2026-12-04",
+        "kind": "published_standard"
+      },
+      "work_permit": true,
+      "fees": [
+        {
+          "text": "Application fee S$105. Pass issuance S$100 per pass.",
+          "source_url": "https://www.mom.gov.sg/passes-and-permits/s-pass/apply-for-a-pass"
+        }
+      ]
+    },
+    {
+      "id": "sg-one-pass",
+      "title": "Overseas Networks & Expertise (ONE) Pass",
+      "summary": "A personalised pass for top talent in all sectors. You apply yourself and may work for more than one employer.",
+      "applies_when": "You earned at least S$30,000 a month for 12 consecutive months, or have outstanding achievements in sports, arts and culture, or academia and research.",
+      "steps": [
+        {
+          "text": "Check you meet the salary or achievements criteria. An established company means market capitalisation of at least US$500 million or annual revenue of at least US$200 million.",
+          "source_url": "https://www.mom.gov.sg/passes-and-permits/overseas-networks-expertise-pass/eligibility"
+        },
+        {
+          "text": "Apply online and pay the S$105 fee. You get an in-principle approval letter or a rejection letter.",
+          "source_url": "https://www.mom.gov.sg/passes-and-permits/overseas-networks-expertise-pass/apply-for-a-pass"
+        },
+        {
+          "text": "Get the pass issued in Singapore within 6 months of approval. Register fingerprints and photo within 2 weeks if told to.",
+          "source_url": "https://www.mom.gov.sg/passes-and-permits/overseas-networks-expertise-pass/apply-for-a-pass"
+        }
+      ],
+      "documents": [
+        {
+          "text": "Passport bio page.",
+          "source_url": "https://www.mom.gov.sg/passes-and-permits/overseas-networks-expertise-pass/documents-required"
+        },
+        {
+          "text": "Payslips for the 12 months before applying, from your current or last employer.",
+          "source_url": "https://www.mom.gov.sg/passes-and-permits/overseas-networks-expertise-pass/documents-required"
+        },
+        {
+          "text": "Employer financial information from the last 3 months, or the latest audited profit and loss statement.",
+          "source_url": "https://www.mom.gov.sg/passes-and-permits/overseas-networks-expertise-pass/documents-required"
+        },
+        {
+          "text": "For employment in Singapore: a signed employment contract or letter of offer.",
+          "source_url": "https://www.mom.gov.sg/passes-and-permits/overseas-networks-expertise-pass/documents-required"
+        },
+        {
+          "text": "For outstanding achievements: latest payslip and a CV highlighting key achievements.",
+          "source_url": "https://www.mom.gov.sg/passes-and-permits/overseas-networks-expertise-pass/documents-required"
+        }
+      ],
+      "official_url": "https://www.mom.gov.sg/passes-and-permits/overseas-networks-expertise-pass/",
+      "processing": {
+        "text": "Within 4 weeks for most cases. Outstanding achievements applications may take longer. Pass issuance is immediate.",
+        "source_url": "https://www.mom.gov.sg/passes-and-permits/overseas-networks-expertise-pass/apply-for-a-pass",
+        "as_of": "2026-12-04",
+        "kind": "published_standard"
+      },
+      "work_permit": true,
+      "fees": [
+        {
+          "text": "Application fee S$105. Pass issuance S$225 per pass.",
+          "source_url": "https://www.mom.gov.sg/passes-and-permits/overseas-networks-expertise-pass/apply-for-a-pass"
+        }
+      ]
+    }
+  ],
+  "caveats": [
+    "Always confirm on the official page; rules change.",
+    "Salary thresholds change. The EP qualifying salary figure was not on the pages read; check the official eligibility page.",
+    "An AI and Tech track for the ONE Pass starts from 28 January 2027 per the official page."
+  ]
+}

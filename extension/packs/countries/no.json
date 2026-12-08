@@ -1,0 +1,74 @@
+{
+  "country": "NO",
+  "name": "Norway",
+  "updated": "2026-12-04",
+  "sponsorship": {
+    "available": true,
+    "what": "Your employer makes a concrete job offer and can apply on your behalf. No public sponsor list found on the official site.",
+    "source_name": "UDI: employers employing someone who is not an EU/EEA national",
+    "source_url": "https://www.udi.no/en/word-definitions/employers-employing-someone-who-is-not-an-eueea-national-/"
+  },
+  "routes": [
+    {
+      "id": "no-skilled-worker",
+      "title": "Residence permit for skilled workers",
+      "summary": "You work in Norway for a Norwegian employer in a job that needs your qualifications.",
+      "applies_when": "You have a concrete job offer, and a degree, a three-year vocational programme or long experience.",
+      "steps": [
+        {
+          "text": "Get a concrete job offer from one Norwegian employer.",
+          "source_url": "https://www.udi.no/en/want-to-apply/work-immigration/skilled-workers/"
+        },
+        {
+          "text": "Your employer can apply for you with your written authorisation. If you apply alone from abroad, your employer first confirms the job offer and you get a code.",
+          "source_url": "https://www.udi.no/en/word-definitions/employers-employing-someone-who-is-not-an-eueea-national-/"
+        },
+        {
+          "text": "Enter the code in the application form and pay the fee.",
+          "source_url": "https://www.udi.no/en/want-to-apply/work-immigration/skilled-workers/"
+        },
+        {
+          "text": "Wait for the permit. You may not start work until it is granted, unless the police confirm an early start.",
+          "source_url": "https://www.udi.no/en/want-to-apply/work-immigration/skilled-workers/"
+        }
+      ],
+      "documents": [
+        {
+          "text": "Proof of education, or detailed work certificates for special qualifications.",
+          "source_url": "https://www.udi.no/en/want-to-apply/work-immigration/skilled-workers/"
+        },
+        {
+          "text": "Job offer confirmation code, if you apply from abroad.",
+          "source_url": "https://www.udi.no/en/want-to-apply/work-immigration/skilled-workers/"
+        },
+        {
+          "text": "Authorisation for regulated professions.",
+          "source_url": "https://www.udi.no/en/want-to-apply/work-immigration/skilled-workers/"
+        },
+        {
+          "text": "Employer's employment offer form and written authorisation from you.",
+          "source_url": "https://www.udi.no/en/word-definitions/employers-employing-someone-who-is-not-an-eueea-national-/"
+        }
+      ],
+      "official_url": "https://www.udi.no/en/want-to-apply/work-immigration/skilled-workers/",
+      "processing": {
+        "text": "UDI says it may take up to 1.5 months (45 days) before it goes through your application. The page was updated on 26 November 2026. Vocational-level jobs may take longer.",
+        "source_url": "https://www.udi.no/en/word-definitions/guide-to-case-processing-times-for-application-for-work-immigration/",
+        "as_of": "2026-12-04",
+        "kind": "current_average"
+      },
+      "work_permit": true
+    }
+  ],
+  "general_documents": [
+    {
+      "text": "UDI gives the full checklist of documents on its checklist pages, which depend on your application.",
+      "source_url": "https://www.udi.no/en/word-definitions/checklists-which-explain-which-documents-you-must-hand-in-with-your-application/"
+    }
+  ],
+  "caveats": [
+    "Always confirm on the official page; rules change.",
+    "UDI gives the application fee on a separate page that was not read, so no fee is listed here.",
+    "Norway's job-seeker permit is only for recent graduates from Norway and some researchers, so it is not listed here."
+  ]
+}

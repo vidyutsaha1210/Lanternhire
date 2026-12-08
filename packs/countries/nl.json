@@ -1,0 +1,171 @@
+{
+  "country": "NL",
+  "name": "Netherlands",
+  "updated": "2026-12-04",
+  "sponsorship": {
+    "available": true,
+    "what": "The IND publishes a public register of recognised sponsors, updated monthly. A highly skilled migrant permit needs a recognised sponsor. The Blue Card does not.",
+    "source_name": "IND: public register of recognised sponsors",
+    "source_url": "https://ind.nl/en/public-register-recognised-sponsors"
+  },
+  "routes": [
+    {
+      "id": "nl-highly-skilled-migrant",
+      "title": "Highly skilled migrant (kennismigrant)",
+      "summary": "A work permit where a recognised sponsor employer applies for you.",
+      "applies_when": "You have a job contract with a Dutch employer that is a recognised sponsor, and the pay meets the income rules.",
+      "steps": [
+        {
+          "text": "Check the requirements and ask your employer to confirm it is a recognised sponsor.",
+          "source_url": "https://ind.nl/en/residence-permits/work/highly-skilled-migrant"
+        },
+        {
+          "text": "Collect documents. Your employer applies through the IND Business Portal.",
+          "source_url": "https://ind.nl/en/residence-permits/work/highly-skilled-migrant"
+        },
+        {
+          "text": "Your employer pays for the application. Then wait for the decision.",
+          "source_url": "https://ind.nl/en/residence-permits/work/highly-skilled-migrant"
+        },
+        {
+          "text": "Make an appointment for the MVV visa sticker and travel to the Netherlands.",
+          "source_url": "https://ind.nl/en/residence-permits/work/highly-skilled-migrant"
+        },
+        {
+          "text": "Collect your residence permit.",
+          "source_url": "https://ind.nl/en/residence-permits/work/highly-skilled-migrant"
+        }
+      ],
+      "documents": [
+        {
+          "text": "Form 7511: application for highly skilled migrant status via a recognised sponsor.",
+          "source_url": "https://ind.nl/en/residence-permits/work/highly-skilled-migrant"
+        },
+        {
+          "text": "Form 7514: application for family members via a recognised sponsor.",
+          "source_url": "https://ind.nl/en/residence-permits/work/highly-skilled-migrant"
+        },
+        {
+          "text": "Form 7604: TB test referral, if your employer says you need one.",
+          "source_url": "https://ind.nl/en/residence-permits/work/highly-skilled-migrant"
+        },
+        {
+          "text": "The page does not list other documents; see the requirements page of the IND.",
+          "source_url": "https://ind.nl/en/residence-permits/work/highly-skilled-migrant"
+        }
+      ],
+      "processing": {
+        "text": "The legal decision period is 90 days. For recognised sponsors the IND usually needs less time, and its target for a complete application is 2 weeks.",
+        "source_url": "https://ind.nl/en/after-your-application/decision-periods",
+        "as_of": "2026-12-04",
+        "kind": "published_standard"
+      },
+      "work_permit": true,
+      "official_url": "https://ind.nl/en/residence-permits/work/highly-skilled-migrant"
+    },
+    {
+      "id": "nl-eu-blue-card",
+      "title": "European Blue Card",
+      "summary": "A permit for highly educated workers with a contract of at least 6 months.",
+      "applies_when": "You have a higher education diploma (3+ years) or 5 years of experience, and a contract of at least 6 months that meets the income rules.",
+      "steps": [
+        {
+          "text": "Check the requirements, including the income requirement.",
+          "source_url": "https://ind.nl/en/residence-permits/work/european-blue-card-residence-permit"
+        },
+        {
+          "text": "Collect documents. The employer or you apply with the right form.",
+          "source_url": "https://ind.nl/en/residence-permits/work/european-blue-card-residence-permit"
+        },
+        {
+          "text": "Pay the application fee and wait for the decision.",
+          "source_url": "https://ind.nl/en/residence-permits/work/european-blue-card-residence-permit"
+        },
+        {
+          "text": "Book the MVV appointment and travel to the Netherlands.",
+          "source_url": "https://ind.nl/en/residence-permits/work/european-blue-card-residence-permit"
+        },
+        {
+          "text": "Collect your residence permit.",
+          "source_url": "https://ind.nl/en/residence-permits/work/european-blue-card-residence-permit"
+        }
+      ],
+      "documents": [
+        {
+          "text": "Form 7513 (employer that is a recognised sponsor) or 7517 (not a recognised sponsor).",
+          "source_url": "https://ind.nl/en/residence-permits/work/european-blue-card-residence-permit"
+        },
+        {
+          "text": "Form 7515 if you apply alone.",
+          "source_url": "https://ind.nl/en/residence-permits/work/european-blue-card-residence-permit"
+        },
+        {
+          "text": "Diploma evaluated by Nuffic, for foreign diplomas.",
+          "source_url": "https://ind.nl/en/residence-permits/work/european-blue-card-residence-permit"
+        },
+        {
+          "text": "Licence to practise, if your profession is regulated.",
+          "source_url": "https://ind.nl/en/residence-permits/work/european-blue-card-residence-permit"
+        }
+      ],
+      "processing": {
+        "text": "The decision period is 30 days for recognised-sponsor applications and 90 days for all other applications.",
+        "source_url": "https://ind.nl/en/after-your-application/decision-periods",
+        "as_of": "2026-12-04",
+        "kind": "published_standard"
+      },
+      "work_permit": true,
+      "official_url": "https://ind.nl/en/residence-permits/work/european-blue-card-residence-permit"
+    },
+    {
+      "id": "nl-orientation-year",
+      "title": "Orientation year permit for graduates",
+      "summary": "A 1-year permit to look for work after recent study or research.",
+      "applies_when": "You recently finished a qualifying study, doctorate or research in the Netherlands, or at a qualifying foreign institution.",
+      "steps": [
+        {
+          "text": "Check the requirements.",
+          "source_url": "https://ind.nl/en/residence-permits/work/residence-permit-for-orientation-year"
+        },
+        {
+          "text": "Collect documents and apply online or by post.",
+          "source_url": "https://ind.nl/en/residence-permits/work/residence-permit-for-orientation-year"
+        },
+        {
+          "text": "Pay for the application and wait for the decision.",
+          "source_url": "https://ind.nl/en/residence-permits/work/residence-permit-for-orientation-year"
+        },
+        {
+          "text": "Collect the MVV and travel, or collect the residence permit.",
+          "source_url": "https://ind.nl/en/residence-permits/work/residence-permit-for-orientation-year"
+        }
+      ],
+      "documents": [
+        {
+          "text": "Copy of your Dutch diploma or completion statement, or a foreign diploma evaluated by Nuffic.",
+          "source_url": "https://ind.nl/en/residence-permits/work/residence-permit-for-orientation-year"
+        }
+      ],
+      "processing": {
+        "text": "The official page does not publish a base processing time. The IND may extend the decision period by 30 days for first applications.",
+        "source_url": "https://ind.nl/en/after-your-application/decision-periods",
+        "as_of": "2026-12-04",
+        "kind": "not_published"
+      },
+      "work_permit": true,
+      "official_url": "https://ind.nl/en/residence-permits/work/residence-permit-for-orientation-year"
+    }
+  ],
+  "general_documents": [
+    {
+      "text": "Your employer applies for most work permits. Collect the forms listed on the route page.",
+      "source_url": "https://ind.nl/en/residence-permits/work/highly-skilled-migrant"
+    }
+  ],
+  "caveats": [
+    "Always confirm on the official page; rules change.",
+    "The IND does not publish current processing averages. The stated figures are legal decision periods; IND can extend them.",
+    "Income thresholds and fees are on separate IND pages and are not listed here.",
+    "The ICT and regular work (TWV) pages could not be read, so those routes are not included."
+  ]
+}

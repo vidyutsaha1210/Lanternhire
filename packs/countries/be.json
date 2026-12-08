@@ -1,0 +1,143 @@
+{
+  "country": "BE",
+  "name": "Belgium",
+  "updated": "2026-12-04",
+  "sponsorship": {
+    "available": false,
+    "what": "No public sponsor list found on the official site. Belgian employers apply to the region for the single permit; work permits are handled by Flanders, Wallonia and Brussels.",
+    "source_name": "Working in Belgium: single permit",
+    "source_url": "https://www.workinginbelgium.fgov.be/en/single-permit.html"
+  },
+  "routes": [
+    {
+      "id": "be-single-permit-highly-qualified",
+      "title": "Single permit: highly qualified worker",
+      "summary": "A combined work and residence permit that your employer applies for.",
+      "applies_when": "You have a higher education degree, a contract of at least 1 year, and pay of at least the average gross annual salary.",
+      "steps": [
+        {
+          "text": "Your employer or its agent applies for the single permit to the region where the job is.",
+          "source_url": "https://home-affairs.ec.europa.eu/policies/migration-and-asylum/eu-immigration-portal/highly-qualified-worker-belgium_en"
+        },
+        {
+          "text": "Get the decision (annex 46) or a certificate pending decision (annex 47).",
+          "source_url": "https://home-affairs.ec.europa.eu/policies/migration-and-asylum/eu-immigration-portal/highly-qualified-worker-belgium_en"
+        },
+        {
+          "text": "Apply for a long-stay visa D at the Belgian post where you live, with your passport and annex 46 or 47.",
+          "source_url": "https://home-affairs.ec.europa.eu/policies/migration-and-asylum/eu-immigration-portal/highly-qualified-worker-belgium_en"
+        },
+        {
+          "text": "After arrival, register with your municipality within 8 working days.",
+          "source_url": "https://home-affairs.ec.europa.eu/policies/migration-and-asylum/eu-immigration-portal/highly-qualified-worker-belgium_en"
+        }
+      ],
+      "documents": [
+        {
+          "text": "Employment contract or secondment letter.",
+          "source_url": "https://home-affairs.ec.europa.eu/policies/migration-and-asylum/eu-immigration-portal/highly-qualified-worker-belgium_en"
+        },
+        {
+          "text": "Copy of your higher education degree.",
+          "source_url": "https://home-affairs.ec.europa.eu/policies/migration-and-asylum/eu-immigration-portal/highly-qualified-worker-belgium_en"
+        },
+        {
+          "text": "Copy of your passport.",
+          "source_url": "https://home-affairs.ec.europa.eu/policies/migration-and-asylum/eu-immigration-portal/highly-qualified-worker-belgium_en"
+        },
+        {
+          "text": "Certificate showing no criminal convictions.",
+          "source_url": "https://home-affairs.ec.europa.eu/policies/migration-and-asylum/eu-immigration-portal/highly-qualified-worker-belgium_en"
+        },
+        {
+          "text": "Standard medical certificate.",
+          "source_url": "https://home-affairs.ec.europa.eu/policies/migration-and-asylum/eu-immigration-portal/highly-qualified-worker-belgium_en"
+        },
+        {
+          "text": "Proof of health insurance.",
+          "source_url": "https://home-affairs.ec.europa.eu/policies/migration-and-asylum/eu-immigration-portal/highly-qualified-worker-belgium_en"
+        },
+        {
+          "text": "Proof of payment of the administrative fee.",
+          "source_url": "https://home-affairs.ec.europa.eu/policies/migration-and-asylum/eu-immigration-portal/highly-qualified-worker-belgium_en"
+        }
+      ],
+      "processing": {
+        "text": "The regional and federal authorities must decide within 90 days.",
+        "source_url": "https://home-affairs.ec.europa.eu/policies/migration-and-asylum/eu-immigration-portal/highly-qualified-worker-belgium_en",
+        "as_of": "2026-12-04",
+        "kind": "published_standard"
+      },
+      "work_permit": true,
+      "official_url": "https://home-affairs.ec.europa.eu/policies/migration-and-asylum/eu-immigration-portal/highly-qualified-worker-belgium_en"
+    },
+    {
+      "id": "be-single-permit-employee",
+      "title": "Single permit: employee (general)",
+      "summary": "An employer-led work and residence permit for stays over 90 days.",
+      "applies_when": "You have a job offer in Belgium for more than 90 days and your employer applies for you.",
+      "steps": [
+        {
+          "text": "Your employer applies to the regional authority where the job is located.",
+          "source_url": "https://taipei.diplomatie.belgium.be/en/travel-belgium/visa-belgium/long-stays-over-90-days/employee-single-permit"
+        },
+        {
+          "text": "After the single permit is issued, complete the visa application on Visa On Web and book an appointment at the Belgian office.",
+          "source_url": "https://taipei.diplomatie.belgium.be/en/travel-belgium/visa-belgium/long-stays-over-90-days/employee-single-permit"
+        },
+        {
+          "text": "You may start work only after both the work and residence parts are approved.",
+          "source_url": "https://www.workinginbelgium.fgov.be/en/single-permit.html"
+        }
+      ],
+      "documents": [
+        {
+          "text": "Valid passport (more than 12 months).",
+          "source_url": "https://taipei.diplomatie.belgium.be/en/travel-belgium/visa-belgium/long-stays-over-90-days/employee-single-permit"
+        },
+        {
+          "text": "Medical certificate.",
+          "source_url": "https://taipei.diplomatie.belgium.be/en/travel-belgium/visa-belgium/long-stays-over-90-days/employee-single-permit"
+        },
+        {
+          "text": "Authenticated criminal record if over 18.",
+          "source_url": "https://taipei.diplomatie.belgium.be/en/travel-belgium/visa-belgium/long-stays-over-90-days/employee-single-permit"
+        },
+        {
+          "text": "Proof of payment of the visa administrative fee.",
+          "source_url": "https://taipei.diplomatie.belgium.be/en/travel-belgium/visa-belgium/long-stays-over-90-days/employee-single-permit"
+        },
+        {
+          "text": "Proof of health insurance.",
+          "source_url": "https://taipei.diplomatie.belgium.be/en/travel-belgium/visa-belgium/long-stays-over-90-days/employee-single-permit"
+        },
+        {
+          "text": "Proof of means and employment contract duration, which the employer can provide.",
+          "source_url": "https://taipei.diplomatie.belgium.be/en/travel-belgium/visa-belgium/long-stays-over-90-days/employee-single-permit"
+        }
+      ],
+      "processing": {
+        "text": "The official pages read do not publish a processing time for the general single permit.",
+        "source_url": "https://taipei.diplomatie.belgium.be/en/travel-belgium/visa-belgium/long-stays-over-90-days/employee-single-permit",
+        "as_of": "2026-12-04",
+        "kind": "not_published"
+      },
+      "work_permit": true,
+      "official_url": "https://www.workinginbelgium.fgov.be/en/single-permit.html"
+    }
+  ],
+  "general_documents": [
+    {
+      "text": "Check the Immigration Office guide for fee amounts; the pages read do not state them.",
+      "source_url": "https://taipei.diplomatie.belgium.be/en/travel-belgium/visa-belgium/long-stays-over-90-days/employee-single-permit"
+    }
+  ],
+  "caveats": [
+    "Always confirm on the official page; rules change.",
+    "Belgium splits work permits between regions, so details differ by region.",
+    "Fee amounts and salary figures are not listed here; check the regional pages.",
+    "The Immigration Office site (dofi.ibz.be) could not be read, so its pages are not used.",
+    "Wallonia's highly qualified page: https://emploi.wallonie.be/en/home/travailleurs-etrangers/permis-de-travail/vous-etes-employeur/que-devez-vous-faire/personnel-hautement-qualifie-3.html (no processing time published there).",
+    "The EU Blue Card in Belgium could not be confirmed on the official pages read, so it is not listed."
+  ]
+}

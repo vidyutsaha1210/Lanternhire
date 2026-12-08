@@ -1,0 +1,189 @@
+{
+  "country": "PL",
+  "name": "Poland",
+  "updated": "2026-12-04",
+  "sponsorship": {
+    "available": true,
+    "what": "The Polish employer applies for a work permit or signs the employer annex. No public sponsor list found on the official site.",
+    "source_name": "Poland MOS portal: work permit",
+    "source_url": "https://www.mos.cudzoziemcy.gov.pl/en/categories-information/doing-the-job/work-permit/"
+  },
+  "routes": [
+    {
+      "id": "pl-work-permit",
+      "title": "Work permit (type A)",
+      "summary": "Your Polish employer applies for a permit for you to work in a specific job.",
+      "applies_when": "You have a job with an entity based in Poland. The employer applies, not you.",
+      "steps": [
+        {
+          "text": "Your employer applies online through the praca.gov.pl portal to the voivode (regional governor).",
+          "source_url": "https://www.mos.cudzoziemcy.gov.pl/en/categories-information/doing-the-job/work-permit/"
+        },
+        {
+          "text": "For type A, the employer usually must show no suitable registered unemployed people are available locally.",
+          "source_url": "https://mos.cudzoziemcy.gov.pl/en/informacje/zezw-praca_EN/objasnienie_EN"
+        },
+        {
+          "text": "The permit covers one employer and one position. Work outside its terms is illegal.",
+          "source_url": "https://www.mos.cudzoziemcy.gov.pl/en/categories-information/doing-the-job/work-permit/"
+        }
+      ],
+      "documents": [
+        {
+          "text": "The official page does not list the documents. It refers to a Labour Ministry regulation on what the employer attaches.",
+          "source_url": "https://www.mos.cudzoziemcy.gov.pl/en/categories-information/doing-the-job/work-permit/"
+        },
+        {
+          "text": "You also need a residence title that allows the work.",
+          "source_url": "https://www.mos.cudzoziemcy.gov.pl/en/categories-information/doing-the-job/work-permit/"
+        }
+      ],
+      "official_url": "https://www.mos.cudzoziemcy.gov.pl/en/categories-information/doing-the-job/work-permit/",
+      "processing": {
+        "text": "The official page does not publish a processing time.",
+        "source_url": "https://www.mos.cudzoziemcy.gov.pl/en/categories-information/doing-the-job/work-permit/",
+        "as_of": "2026-12-04",
+        "kind": "not_published"
+      },
+      "work_permit": true,
+      "fees": [
+        {
+          "text": "Employer fee: PLN 400 for a permit for a Polish entity (PLN 200 for work up to 3 months).",
+          "source_url": "https://www.mos.cudzoziemcy.gov.pl/en/categories-information/doing-the-job/work-permit/"
+        }
+      ]
+    },
+    {
+      "id": "pl-single-permit",
+      "title": "Temporary residence and work permit (single permit)",
+      "summary": "One permit for living and working in Poland with an employer.",
+      "applies_when": "You are lawfully in Poland when you apply, and earn at least PLN 4,806 gross a month.",
+      "steps": [
+        {
+          "text": "Create a MOS account and log in through login.gov.pl.",
+          "source_url": "https://mos.cudzoziemcy.gov.pl/en/categories-information/possibilities-legalization/non-eu-continued-stay/permit-temporary/work/permit-uniform/"
+        },
+        {
+          "text": "Complete the form and enter your employer's email. Your employer completes and signs Annex No. 1.",
+          "source_url": "https://mos.cudzoziemcy.gov.pl/en/categories-information/possibilities-legalization/non-eu-continued-stay/permit-temporary/work/permit-uniform/"
+        },
+        {
+          "text": "Sign and submit the application, then keep the official acknowledgment of receipt.",
+          "source_url": "https://mos.cudzoziemcy.gov.pl/en/categories-information/possibilities-legalization/non-eu-continued-stay/permit-temporary/work/permit-uniform/"
+        },
+        {
+          "text": "Attend the summons at the voivodeship office to give fingerprints and show your passport.",
+          "source_url": "https://mos.cudzoziemcy.gov.pl/en/categories-information/possibilities-legalization/non-eu-continued-stay/permit-temporary/work/permit-uniform/"
+        }
+      ],
+      "documents": [
+        {
+          "text": "Electronic application form.",
+          "source_url": "https://mos.cudzoziemcy.gov.pl/en/categories-information/possibilities-legalization/non-eu-continued-stay/permit-temporary/work/permit-uniform/"
+        },
+        {
+          "text": "Annex No. 1 completed and signed by your employer.",
+          "source_url": "https://mos.cudzoziemcy.gov.pl/en/categories-information/possibilities-legalization/non-eu-continued-stay/permit-temporary/work/permit-uniform/"
+        },
+        {
+          "text": "PDF scan of all pages of a valid travel document.",
+          "source_url": "https://mos.cudzoziemcy.gov.pl/en/categories-information/possibilities-legalization/non-eu-continued-stay/permit-temporary/work/permit-uniform/"
+        },
+        {
+          "text": "Digital photo (JPG).",
+          "source_url": "https://mos.cudzoziemcy.gov.pl/en/categories-information/possibilities-legalization/non-eu-continued-stay/permit-temporary/work/permit-uniform/"
+        },
+        {
+          "text": "Proof of paying the stamp duty and the PLN 100 residence card fee.",
+          "source_url": "https://mos.cudzoziemcy.gov.pl/en/categories-information/possibilities-legalization/non-eu-continued-stay/permit-temporary/work/permit-uniform/"
+        }
+      ],
+      "official_url": "https://mos.cudzoziemcy.gov.pl/en/categories-information/possibilities-legalization/non-eu-continued-stay/permit-temporary/work/permit-uniform/",
+      "processing": {
+        "text": "The voivode aims to decide within 60 days of receiving a complete application. The page warns it may take longer when many applications arrive.",
+        "source_url": "https://mos.cudzoziemcy.gov.pl/en/categories-information/possibilities-legalization/non-eu-continued-stay/permit-temporary/work/permit-uniform/",
+        "as_of": "2026-12-04",
+        "kind": "published_standard"
+      },
+      "work_permit": true,
+      "fees": [
+        {
+          "text": "Stamp duty PLN 440 for employees, plus a PLN 100 card fee.",
+          "source_url": "https://mos.cudzoziemcy.gov.pl/en/categories-information/possibilities-legalization/non-eu-continued-stay/permit-temporary/work/permit-uniform/"
+        }
+      ]
+    },
+    {
+      "id": "pl-eu-blue-card",
+      "title": "EU Blue Card",
+      "summary": "A permit for highly qualified workers with a high salary.",
+      "applies_when": "You have a contract of at least 6 months, a degree of at least 3 years or 5 years of experience, and pay of at least PLN 160,264.08 a year for 2026 applications.",
+      "steps": [
+        {
+          "text": "Create a MOS account and complete the electronic application with your employer's email.",
+          "source_url": "https://www.mos.cudzoziemcy.gov.pl/en/categories-information/possibilities-legalization/non-eu-continued-stay/permit-temporary/work/blue-card/"
+        },
+        {
+          "text": "Your employer completes and signs Annex No. 1.",
+          "source_url": "https://www.mos.cudzoziemcy.gov.pl/en/categories-information/possibilities-legalization/non-eu-continued-stay/permit-temporary/work/blue-card/"
+        },
+        {
+          "text": "Sign and submit, then download the acknowledgment of receipt.",
+          "source_url": "https://www.mos.cudzoziemcy.gov.pl/en/categories-information/possibilities-legalization/non-eu-continued-stay/permit-temporary/work/blue-card/"
+        },
+        {
+          "text": "Attend the summons at the voivodeship office. You cannot apply from abroad.",
+          "source_url": "https://www.mos.cudzoziemcy.gov.pl/en/categories-information/possibilities-legalization/non-eu-continued-stay/permit-temporary/work/blue-card/"
+        }
+      ],
+      "documents": [
+        {
+          "text": "Annex No. 1 signed by your employer.",
+          "source_url": "https://www.mos.cudzoziemcy.gov.pl/en/categories-information/possibilities-legalization/non-eu-continued-stay/permit-temporary/work/blue-card/"
+        },
+        {
+          "text": "PDF scan of a valid travel document.",
+          "source_url": "https://www.mos.cudzoziemcy.gov.pl/en/categories-information/possibilities-legalization/non-eu-continued-stay/permit-temporary/work/blue-card/"
+        },
+        {
+          "text": "Digital photo (JPG).",
+          "source_url": "https://www.mos.cudzoziemcy.gov.pl/en/categories-information/possibilities-legalization/non-eu-continued-stay/permit-temporary/work/blue-card/"
+        },
+        {
+          "text": "Diploma or proof of work experience, requested later.",
+          "source_url": "https://www.mos.cudzoziemcy.gov.pl/en/categories-information/possibilities-legalization/non-eu-continued-stay/permit-temporary/work/blue-card/"
+        },
+        {
+          "text": "Employment contract showing salary and duration, requested later.",
+          "source_url": "https://www.mos.cudzoziemcy.gov.pl/en/categories-information/possibilities-legalization/non-eu-continued-stay/permit-temporary/work/blue-card/"
+        }
+      ],
+      "official_url": "https://www.mos.cudzoziemcy.gov.pl/en/categories-information/possibilities-legalization/non-eu-continued-stay/permit-temporary/work/blue-card/",
+      "processing": {
+        "text": "About 60 days from submitting a complete application. The page warns of possible delays.",
+        "source_url": "https://www.mos.cudzoziemcy.gov.pl/en/categories-information/possibilities-legalization/non-eu-continued-stay/permit-temporary/work/blue-card/",
+        "as_of": "2026-12-04",
+        "kind": "published_standard"
+      },
+      "work_permit": true,
+      "fees": [
+        {
+          "text": "Stamp duty PLN 440 plus a PLN 100 card fee.",
+          "source_url": "https://www.mos.cudzoziemcy.gov.pl/en/categories-information/possibilities-legalization/non-eu-continued-stay/permit-temporary/work/blue-card/"
+        }
+      ]
+    }
+  ],
+  "general_documents": [
+    {
+      "text": "Foreign-language documents need a sworn Polish translation when requested.",
+      "source_url": "https://www.mos.cudzoziemcy.gov.pl/en/categories-information/possibilities-legalization/non-eu-continued-stay/permit-temporary/work/blue-card/"
+    }
+  ],
+  "caveats": [
+    "Always confirm on the official page; rules change.",
+    "The MOS pages are partly machine-translated, so check the official source.",
+    "Pay limits (PLN 4,806 for the single permit) change; the page notes PLN 4,950 from 1 January 2027.",
+    "The official work permit page does not publish a processing time for type A permits."
+  ]
+}

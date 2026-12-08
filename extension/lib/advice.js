@@ -1,0 +1,29 @@
+// Puts the checks together into one plain answer: is this job worth your time? A guide, not a prediction.
+(function (root) {
+  // in: {job: score.evaluate result, fit, internal, needsSponsorship, sponsor: lookup result or null, hasResume}
+  function decide(x) {
+    const reasons = []; const j = x.job || {};
+    if (j.verdict === "stale") return { action: "skip", title: "Probably not worth applying", reasons: ["The posting looks stale or closed. Try the company's own hiring page for a current opening."] };
+    let score = 0;
+    if (j.verdict === "active") { score += 2; reasons.push("The job looks active."); } else if (j.verdict === "look") { score += 0; reasons.push("The job needs a closer look before you spend time on it."); }
+    if (x.hasResume && x.fit && x.fit.level !== "unknown") {
+      if (x.fit.level === "strong") { score += 2; reasons.push("Your resume covers most of what the job asks for."); }
+      else if (x.fit.level === "possible") { score += 1; reasons.push("Your resume covers part of what the job asks for. Add the missing items you truly have."); }
+      else { score -= 1; reasons.push("Your resume covers little of what the job asks for."); }
+      (x.fit.notes || []).filter((n) => /gap|does not show/.test(n)).forEach((n) => reasons.push(n));
+    }
+    if (x.internal && x.internal.level === "several") { score -= 2; reasons.push("Several clues suggest it may be filled from inside."); }
+    else if (x.internal && x.internal.level === "some") { score -= 1; reasons.push("One clue suggests it may be filled from inside."); }
+    if (x.needsSponsorship && x.sponsor) {
+      const listed = x.sponsor.results.some((r) => r.status === "listed"), data = x.sponsor.results.some((r) => r.status !== "no_data");
+      if (listed) { score += 1; reasons.push("The company appears in an official sponsor list."); } else if (data) { score = Math.min(score, 0); reasons.push("The company was not found in the official sponsor list, so check that it sponsors before you spend time on this."); }
+    }
+    if (x.needsSponsorship && x.nosponsor && x.nosponsor.status === "no") { score = Math.min(score, -1); reasons.push("The job text says it does not offer visa sponsorship."); }
+    const strongFit = !x.fit || x.fit.level === "strong";
+    const action = score >= 3 && strongFit ? "apply" : score >= 1 ? "tailor" : score >= 0 ? "think" : "skip";
+    const title = { apply: "Worth applying now", tailor: "Worth applying with a tailored resume", think: "Think before you apply", skip: "Probably not worth your time" }[action];
+    return { action, title, reasons };
+  }
+  const api = { decide };
+  if (typeof module !== "undefined" && module.exports) module.exports = api; else root.JC_advice = api;
+})(typeof self !== "undefined" ? self : this);

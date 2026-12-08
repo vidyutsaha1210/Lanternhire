@@ -1,0 +1,107 @@
+{
+  "country": "JP",
+  "name": "Japan",
+  "updated": "2026-12-04",
+  "sponsorship": {
+    "available": false,
+    "what": "No public sponsor list found on the official site. The pages read do not list approved employers.",
+    "source_name": "Ministry of Foreign Affairs: Working visa",
+    "source_url": "https://www.mofa.go.jp/j_info/visit/visa/long/visa1.html"
+  },
+  "routes": [
+    {
+      "id": "jp-engineer-humanities-intl",
+      "title": "Engineer / Specialist in Humanities / International Services",
+      "summary": "The common work status for office, IT and engineering jobs. Your employer in Japan applies for a Certificate of Eligibility.",
+      "applies_when": "You have a job offer from a Japanese organisation in an engineering, humanities or international services role.",
+      "steps": [
+        {
+          "text": "Get a Certificate of Eligibility. A regional immigration office issues it, and a proxy in Japan, such as your employer, can apply.",
+          "source_url": "https://www.mofa.go.jp/j_info/visit/visa/long/visa1.html"
+        },
+        {
+          "text": "Take the certificate and your documents to the visa counter of a Japanese embassy or consulate-general.",
+          "source_url": "https://www.mofa.go.jp/j_info/visit/visa/long/visa1.html"
+        },
+        {
+          "text": "Show the certificate when you land in Japan. It helps the landing examination but does not guarantee a visa.",
+          "source_url": "https://www.mofa.go.jp/j_info/visit/visa/long/visa1.html"
+        }
+      ],
+      "documents": [
+        {
+          "text": "Passport.",
+          "source_url": "https://www.mofa.go.jp/j_info/visit/visa/long/visa1.html"
+        },
+        {
+          "text": "Visa application form and one photograph.",
+          "source_url": "https://www.mofa.go.jp/j_info/visit/visa/long/visa1.html"
+        },
+        {
+          "text": "Certificate of Eligibility, original or one copy. Show an electronic one on screen or as a printout.",
+          "source_url": "https://www.mofa.go.jp/j_info/visit/visa/long/visa1.html"
+        },
+        {
+          "text": "Chinese nationals also need a copy of the Chinese Family Register.",
+          "source_url": "https://www.mofa.go.jp/j_info/visit/visa/long/visa1.html"
+        },
+        {
+          "text": "Other documents may be required depending on your nationality. Check your Japanese embassy's website.",
+          "source_url": "https://www.mofa.go.jp/j_info/visit/visa/long/visa1.html"
+        }
+      ],
+      "official_url": "https://www.mofa.go.jp/j_info/visit/visa/long/visa1.html",
+      "processing": {
+        "text": "The official page gives no standard processing time. It says a visa application without a Certificate of Eligibility could take several months.",
+        "source_url": "https://www.mofa.go.jp/j_info/visit/visa/long/visa1.html",
+        "as_of": "2026-12-04",
+        "kind": "not_published"
+      },
+      "work_permit": true
+    },
+    {
+      "id": "jp-hsp",
+      "title": "Highly Skilled Professional (HSP)",
+      "summary": "A points-based status with extra benefits. You need at least 70 points.",
+      "applies_when": "You work in advanced research, specialised or technical work, or business management and score 70 points or more.",
+      "steps": [
+        {
+          "text": "Count your points on the Point Statement. Points come from education, work history, salary, age and Japanese ability.",
+          "source_url": "https://www.moj.go.jp/isa/content/001422763.pdf"
+        },
+        {
+          "text": "Get a Certificate of Eligibility, with supporting documents that prove at least 70 points.",
+          "source_url": "https://www.moj.go.jp/isa/content/001422763.pdf"
+        },
+        {
+          "text": "Present the certificate with your visa application at a Japanese diplomatic mission.",
+          "source_url": "https://www.moj.go.jp/isa/content/001422763.pdf"
+        }
+      ],
+      "documents": [
+        {
+          "text": "Point Statement you complete yourself.",
+          "source_url": "https://www.moj.go.jp/isa/content/001422763.pdf"
+        },
+        {
+          "text": "Documents that prove at least 70 points.",
+          "source_url": "https://www.moj.go.jp/isa/content/001422763.pdf"
+        }
+      ],
+      "official_url": "https://www.moj.go.jp/isa/content/001422763.pdf",
+      "processing": {
+        "text": "The Ministry of Justice aims to process certificate applications within 10 days and status applications within 5 days of receipt. This does not apply if documents are incomplete.",
+        "source_url": "https://www.moj.go.jp/isa/content/001422763.pdf",
+        "as_of": "2026-12-04",
+        "kind": "published_standard"
+      },
+      "work_permit": true
+    }
+  ],
+  "caveats": [
+    "Always confirm on the official page; rules change.",
+    "Visa and Certificate of Eligibility steps on moj.go.jp and the Immigration Services Agency pages could not be read; steps come from the Ministry of Foreign Affairs page and an official FAQ.",
+    "HSP: annual pay under 3 million yen disqualifies the (i)(b) and (i)(c) categories, per the official FAQ.",
+    "No fee amounts were found on the pages read."
+  ]
+}

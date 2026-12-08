@@ -1,0 +1,109 @@
+{
+  "country": "CH",
+  "name": "Switzerland",
+  "updated": "2026-12-04",
+  "sponsorship": {
+    "available": false,
+    "what": "No public sponsor list found on the official site. Employers must prove no suitable domestic or EU/EFTA candidate was found, then apply to the canton.",
+    "source_name": "SEM: non-EU/EFTA nationals",
+    "source_url": "https://www.sem.admin.ch/en/non-eu-efta-nationals"
+  },
+  "routes": [
+    {
+      "id": "ch-work-permit-third-state",
+      "title": "Work permit for non-EU/EFTA nationals",
+      "summary": "Your employer applies to the canton. Permits are limited by yearly quotas.",
+      "applies_when": "You are a manager, specialist or other qualified worker with a job offer, and the employer cannot find a suitable person in Switzerland or the EU/EFTA.",
+      "steps": [
+        {
+          "text": "Your employer searches for a suitable candidate in Switzerland and the EU/EFTA, and keeps proof. It registers the vacancy with the regional employment agency if required.",
+          "source_url": "https://www.sem.admin.ch/sem/en/home/themen/arbeit/nicht-eu_efta-angehoerige/grundlagen_zur_arbeitsmarktzulassung.html"
+        },
+        {
+          "text": "Your employer confirms that pay and conditions match local and sector norms, and that housing is available.",
+          "source_url": "https://www.sem.admin.ch/sem/en/home/themen/arbeit/nicht-eu_efta-angehoerige/grundlagen_zur_arbeitsmarktzulassung.html"
+        },
+        {
+          "text": "Your employer submits the work permit application to the competent cantonal authority.",
+          "source_url": "https://www.sem.admin.ch/en/faq-working"
+        },
+        {
+          "text": "A permit must still be available under the quota.",
+          "source_url": "https://www.sem.admin.ch/en/faq-working"
+        }
+      ],
+      "documents": [
+        {
+          "text": "Written explanation, with evidence, of the economic interest.",
+          "source_url": "https://www.sem.admin.ch/sem/en/home/themen/arbeit/nicht-eu_efta-angehoerige/grundlagen_zur_arbeitsmarktzulassung.html"
+        },
+        {
+          "text": "Proof of the search for domestic and EU/EFTA candidates.",
+          "source_url": "https://www.sem.admin.ch/sem/en/home/themen/arbeit/nicht-eu_efta-angehoerige/grundlagen_zur_arbeitsmarktzulassung.html"
+        },
+        {
+          "text": "Employment contract signed by both parties, valid only if the authorities grant the permit.",
+          "source_url": "https://www.sem.admin.ch/sem/en/home/themen/arbeit/nicht-eu_efta-angehoerige/grundlagen_zur_arbeitsmarktzulassung.html"
+        },
+        {
+          "text": "CV, education certificates and employment references, with translations into a Swiss official language or English.",
+          "source_url": "https://www.sem.admin.ch/sem/en/home/themen/arbeit/nicht-eu_efta-angehoerige/grundlagen_zur_arbeitsmarktzulassung.html"
+        },
+        {
+          "text": "Evidence of suitable housing.",
+          "source_url": "https://www.sem.admin.ch/sem/en/home/themen/arbeit/nicht-eu_efta-angehoerige/grundlagen_zur_arbeitsmarktzulassung.html"
+        }
+      ],
+      "processing": {
+        "text": "The SEM FAQ says to expect 6 to 8 weeks for the file to be processed fully. Complex cases can take longer.",
+        "source_url": "https://www.sem.admin.ch/en/faq-working",
+        "as_of": "2026-12-04",
+        "kind": "published_standard"
+      },
+      "work_permit": true,
+      "official_url": "https://www.sem.admin.ch/en/non-eu-efta-nationals"
+    },
+    {
+      "id": "ch-swiss-graduate-job-search",
+      "title": "Job search after a Swiss degree",
+      "summary": "A 6-month period after finishing studies in Switzerland to find a matching job.",
+      "applies_when": "You graduated from a Swiss higher education institution.",
+      "steps": [
+        {
+          "text": "After your course ends you have 6 months to look for a job matching your qualifications.",
+          "source_url": "https://www.sem.admin.ch/en/faq-working"
+        },
+        {
+          "text": "When you find a job, your employer applies for the work permit.",
+          "source_url": "https://www.sem.admin.ch/en/faq-working"
+        }
+      ],
+      "documents": [
+        {
+          "text": "The official page does not list documents for this period. Ask the cantonal authority.",
+          "source_url": "https://www.sem.admin.ch/en/faq-working"
+        }
+      ],
+      "processing": {
+        "text": "The official page does not publish a processing time",
+        "source_url": "https://www.sem.admin.ch/en/faq-working",
+        "as_of": "2026-12-04",
+        "kind": "not_published"
+      },
+      "work_permit": false,
+      "official_url": "https://www.sem.admin.ch/en/faq-working"
+    }
+  ],
+  "general_documents": [
+    {
+      "text": "The cantonal authority may ask for documents other than those listed by the SEM.",
+      "source_url": "https://www.sem.admin.ch/en/faq-working"
+    }
+  ],
+  "caveats": [
+    "Always confirm on the official page; rules change.",
+    "Switzerland sets yearly quotas for non-EU/EFTA workers, so a permit may not be available even with a job offer.",
+    "Fees were not stated on the pages read.",
+    "The SEM FAQ did not mention the EU Blue Card or intra-company transfers, so those are not listed."
+  ]
+}

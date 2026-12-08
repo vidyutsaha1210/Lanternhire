@@ -1,41 +1,29 @@
-# Job + move-abroad extension: checklist (4 Dec 2026)
-Product name: Joyvia (chosen 4 Dec 2026; no exact-name product or mark found in web screening, pending Vidyut's own TMview/USPTO check). Pending items only.
+# Joyvia checklist
+Pending items only. Zero-cost rules are in docs/ZERO-COST-RULES.md.
 
 ## Immediate / Unfinished tasks
 
 ### Vidyut
-- Check "Joyvia" yourself in TMview and USPTO (Classes 9, 35, 42, 45), Chrome Web Store, Firefox add-ons, GitHub and domains. Fallbacks if anything turns up: Relova, Zoravo.
-- Laptop test on 8 Dec 2026 using TEST-GUIDE.md (load the zip, try real job sites, check which sites publish job data, check the sponsor lists load).
-- Run push-joyvia.ps1 once (repo github.com/vidyutsaha1210/joyvia exists, empty), then tell me; then turn on Pages (Settings > Pages > main /docs) and Actions. Crons are set: daily 05:17 UTC data, Monday 04:41 UTC packs.
-- Decided (zero-cost rule): no weekly Claude review task and no paid-AI features. Flagged pages are handled by free automation (see Zero-cost rules below).
-- Decide: are you comfortable with free guidance only (no handling of visa applications)? Check local rules before adding any paid or application-handling service.
+- Run the laptop test (TEST-GUIDE.md) with the latest joyvia-extension.zip and send me what failed.
+- Search "Joyvia" in TMview and USPTO (Classes 9, 35, 42, 45), the Chrome Web Store, Firefox add-ons, GitHub and domains. Fallbacks if anything turns up: Relova, Zoravo.
+- Run update-joyvia.ps1 (in the backup folder) so the repo gets the latest docs, contact details, US sponsor list and this checklist. Do not re-run push-joyvia.ps1; it was for the first upload only.
+- Delete the oldest backup zip whenever a new one is added (keep the latest two).
+- Decide: make the repo public or host the privacy policy elsewhere free (the free Pages address needs a public repo). The repo stays private until you decide.
 
 ### Claude
-- Fill docs placeholders CONTACT_EMAIL and OWNER_NAME (Vidyut decides what to show).
-- First real run of the daily sponsor build on GitHub Actions: confirm the Netherlands (ind.nl) page format and rebuild all sponsor lists (matching rules changed; data/ is empty until then).
-- Pack gaps with no confirmable official figure: Australia, US H-1B/L-1/O-1 standard times, Portugal (Blue Card, Tech Visa, ICT), Saudi Arabia, Qatar (no pack), South Korea (one mission's page only). Retry when official pages are readable.
-- Remaining pack warnings (3): ca-express-entry, fi-blue-card, sa-employer-work-visa (no official number).
-- Decide: make the daily alarm unconditional so the icon badge ticks over without the "check saved jobs" setting.
-- Screenshot the permit finder, tracker and popup for the store listing; trim the store text to what ships.
-- Run the first real weekly pack check once the repo exists and fix any false alarms.
-
-## Zero-cost rules (the product must cost Vidyut nothing, in money or time)
-- Everything runs on the user's device. No server, no database, no paid API, no AI tokens.
-- Hosting and automation: public GitHub repo, GitHub Actions (free for public repos), GitHub Pages for the privacy policy and site on the free github.io address. No paid domain until the product earns.
-- Free-only distribution first: GitHub release zip, then Firefox add-ons (free). Chrome Web Store has a one-time fee; open it only when ready.
-- Weekly pack check: a flagged page opens a GitHub issue automatically and leaves the old text in place, with a "may be out of date" banner after 30 days unreviewed. No manual step is required for the product to keep working.
-- Resume tailoring, alerts and permit finder use rule-based matching only (no AI calls).
-- Support: no inbox. A "report a problem" button opens a prefilled GitHub issue.
-- Separate from the other three products: own repo, own workflows, own checklist. Nothing is shared with Mainframe Path, NEET Path India or MainframeKit, so none of them is touched.
+- Refresh the US sponsor list each time DOL publishes a new quarterly H-1B (LCA) file (the automatic download is refused by the DOL site; the current list of 22,452 employers was built by hand from the FY2026 Q4 file). Needs your yes before each download.
+- Sponsor matching: big companies are listed under legal-entity names (for example Amazon appears as "amazon web services"), so a search for just "Amazon" says not listed. Test a safe fix in the next batch.
+- Fill pack gaps that have no confirmable official figure yet: Australia, US H-1B/L-1/O-1 standard times, Portugal (Blue Card, Tech Visa, ICT), Saudi Arabia, Qatar (no pack), South Korea (one mission's page only).
+- Three pack warnings remain because no official number exists: ca-express-entry, fi-blue-card, sa-employer-work-visa.
+- Make the daily alarm run unconditionally so the icon badge updates without the "check saved jobs" setting (waiting for your yes).
+- Screenshot the permit finder, tracker and popup for the store listing, and trim the store text to what ships.
+- After your laptop test: fix everything found in one batch, rerun all tests, send a new package.
 
 ## Future / Upcoming tasks
 
 ### Vidyut
-- 8 Dec 2026: laptop test (above), then send me what failed.
-- Before publishing: open a Chrome Web Store developer account (needs your login and a fee).
+- Before publishing: open a Chrome Web Store developer account (needs your login and a one-time fee).
 
 ### Claude
-- After the 8 Dec 2026 test: fix everything found in one batch, rerun all tests, send a new package.
-- Every Monday from the first run: review the weekly pack check result; clear or fix flagged countries.
-- 4 Mar 2027: full re-read of every country pack against its official pages (every 3 months after).
-- Later (not scheduled): countries not yet covered (most of Africa, Latin America, rest of Asia), sponsor lists beyond US/UK/CA/NL, job-field packs (O*NET, ESCO), public track record of ghost-job calls.
+- 14 Dec 2026 (then every Monday): review the weekly pack check and clear or fix flagged countries.
+- 4 Mar 2027 (then every 3 months): full re-read of every country pack against its official pages.

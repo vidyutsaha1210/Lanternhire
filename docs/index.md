@@ -5,6 +5,6 @@ Joyvia is a free Chrome extension that checks job postings: does it look real, h
 - [Privacy policy](privacy-policy.md)
 - [Store listing text](store-listing.md)
 - Source: https://github.com/vidyutsaha1210/joyvia
-- Contact: CONTACT_EMAIL
+- Contact: vidyut.saha12@gmail.com
 
 Free guidance, not legal advice.

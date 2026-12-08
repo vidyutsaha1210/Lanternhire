@@ -38,4 +38,4 @@ If this policy changes, the date above changes and the new version is published 
 Joyvia's visa and permit information is free guidance, not legal advice. Check official sources.
 
 ## Contact
-CONTACT_EMAIL, or open an issue at https://github.com/vidyutsaha1210/joyvia. Owner: OWNER_NAME.
+vidyut.saha12@gmail.com, or open an issue at https://github.com/vidyutsaha1210/joyvia. Owner: Vidyut Saha.

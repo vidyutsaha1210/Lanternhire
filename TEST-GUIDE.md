@@ -23,20 +23,15 @@
 - Whether the "Worth applying" answer felt honest.
 
 ## Known limits today
-- The official sponsor lists (US, UK, Canada) show "not loaded yet" until the daily GitHub job runs. See `tools/` and `.github/workflows/refresh-data.yml`. Their download addresses and column names are not yet tested against the real files, so that is the first thing to check.
+- Sponsor lists: UK, Canada and Netherlands are built by the daily GitHub job. The US list is not built yet (the Department of Labor site refused the automated download). The extension shows "not loaded yet" for the US.
 - The "company's own hiring page" check covers Greenhouse, Lever and Ashby only.
 - The match score compares words, not skill, and cannot tell you your chance of being hired.
-- Document lists cover the US, UK and Canada only, and the US list is thinner because some official pages could not be read.
-- Chrome only. Daily alerts are not built yet.
+- Chrome only. Wording clues and scores are guides, not promises.
 
-## New in this build (check on 8 Dec)
-- "Save this job" and "My saved jobs" (job list with notes, follow-up dates, CSV export). Daily live-check is off until you switch it on in the saved-jobs page.
-- Pay line, scam warning signs, hiring-system name (by web address only).
-- Sponsorship wording in the job text ("no sponsorship", "must be authorised to work"). Wording clues only.
-- "Copy missing words" under the match card.
-- Not built yet: company-name variants for sponsor lookup, follow-up nudges.
-
-## Country packs (added)
-- 31 countries (pick any in the country box; it preselects the job's country). Processing times show their source and date; "not published" is shown honestly where the official page gives none.
-- Weekly page-check: tools/refresh_packs.py via .github/workflows/refresh-packs.yml (cron time is a placeholder). It flags packs whose official pages changed or cannot be read; it does not rewrite facts. After you review a flagged country, run: python3 tools/refresh_packs.py --accept <code>
-- Not covered: Qatar (official pages unreadable on retry too); Saudi Arabia pack is thin (visa steps blank on the official page), most of Africa/Latin America/rest of Asia, sponsor lists outside US/UK/CA (only NL publishes one, not yet loaded).
+## Also test these new things
+- "Permit finder" button in the popup: pick a country, check routes, documents, times and the links.
+- "Tips to tailor your resume" card: are the suggestions sensible? Nothing should claim experience you don't have.
+- "Quick copy": enter your details once, then copy name, email, links.
+- A sponsor match on a similar name shows a caution; "Report a wrong match" opens a GitHub issue page (the repo is private, so only you can see it).
+- My saved jobs page: set a job to "applied" and check the follow-up section; add a saved search and open its job-board links.
+- Country packs: 31 countries; pick any and open the source links.

@@ -64,6 +64,15 @@ with sync_playwright() as p:
     qt = pop.inner_text("#qc-box")
     check("Quick copy keeps the saved details", "Jane Example" in qt or "jane@example.com" in qt, qt[:300])
     check("Quick copy offers copy buttons", pop.locator("#qc-box [data-id]").count() >= 1)
+    # saved answers: add, list, copy button, delete
+    pop.click("#answers-box summary"); pop.fill("#ans-title", "Notice period"); pop.fill("#ans-kw", "notice period, availability"); pop.fill("#ans-text", "Two weeks."); pop.click("#ans-save"); pop.wait_for_selector("#answers-box [data-act=copy]")
+    at = pop.inner_text("#answers-box")
+    check("Saved answer is listed with its keywords", "Notice period" in at and "availability" in at, at[:200])
+    check("Saved answer has copy and delete buttons", pop.locator("#answers-box [data-act=copy]").count() == 1 and pop.locator("#answers-box [data-act=delete]").count() == 1)
+    stored = sw.evaluate("async () => (await chrome.storage.local.get('jc_answers')).jc_answers")
+    check("Saved answer is stored on the device", stored and stored[0]["text"] == "Two weeks." and "notice period" in stored[0]["match"], stored)
+    pop.click("#answers-box [data-act=delete]"); pop.wait_for_timeout(500)
+    check("Deleting removes the answer", sw.evaluate("async () => ((await chrome.storage.local.get('jc_answers')).jc_answers || []).length") == 0)
     # new features: find people, cover letter draft
     pop = open_popup("uk.html")
     pop.click("#find-people"); pop.wait_for_selector("#tool-box a")
@@ -80,7 +89,10 @@ with sync_playwright() as p:
     fp = ctx.new_page(); fp.on("pageerror", lambda e: errs.append(str(e))); fp.goto(f"chrome-extension://{ext_id}/popup.html?tabId={tid}")
     fp.wait_for_selector("#fill-details", timeout=20000)
     check("form page shows the fill button even with no job", fp.locator("#fill-details").count() == 1)
-    fp.click("#fill-details"); fp.wait_for_function("document.querySelector('#fill-out').textContent.startsWith('Filled')", timeout=10000)
+    fp.click("#fill-details")
+    for _ in range(40):  # poll in Python: wait_for_function evaluates a string, which the extension page's CSP forbids
+        if fp.inner_text('#fill-out').startswith('Filled'): break
+        fp.wait_for_timeout(250)
     v = formpg.evaluate("() => Object.fromEntries([...document.querySelectorAll('input,textarea')].map(e => [e.id, e.value]))")
     check("first, last, email, phone, linkedin filled", v["f"] == "Jane" and v["l"] == "Example" and v["e"] == "jane@example.com" and v["p"] == "+48 600 100 200" and v["li"].startswith("https://linkedin.com/in/jane"), v)
     check("company, password, file, textarea and hidden are left alone", v["co"] == "" and v["pw"] == "" and v["why"] == "" and v["hid"] == "", v)

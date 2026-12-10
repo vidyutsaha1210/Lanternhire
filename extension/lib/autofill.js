@@ -1,9 +1,12 @@
 // Fills basic contact details on the page the user is looking at, only when the user clicks the button.
 // Fields filled: name, first/last name, email, phone, LinkedIn, GitHub, portfolio. Never touches passwords, files,
 // checkboxes, choices, empty-required answers or the submit button, and never overwrites a field that already has text.
-//   fill(profile) -> {count, filled:[ids]}   runs inside the page; it is self-contained so it can be injected
+//   fill(profile, answers?) -> {count, filled:[ids], fromAnswers:n}   runs inside the page; it is self-contained so it can be injected
+//   answers (optional, from the user's saved-answers library): [{id, match:[keywords], text}]. A text box or text area whose question
+//   (label, aria-label or placeholder) contains one of an answer's keywords as whole words gets that answer, only if it is empty and
+//   the answer fits maxlength. Radios, checkboxes, dropdowns, files and passwords are never touched.
 (function (root) {
-  function fill(profile) {
+  function fill(profile, answers) {
     const P = profile || {}; const parts = String(P.name || "").trim().split(/\s+/).filter(Boolean);
     const first = parts[0] || "", last = parts.slice(1).join(" ");
     const rules = [
@@ -18,7 +21,10 @@
     ].filter((r) => r.val);
     const skipType = /^(hidden|password|file|checkbox|radio|submit|button|image|reset|range|color|date|datetime-local|month|week|time|number)$/i;
     const bad = /company|employer|school|university|reference|referr|manager|supervisor|emergency|current.?title|job.?title/i;
-    const done = [];
+    const done = []; let fromAnswers = 0;
+    const A = (Array.isArray(answers) ? answers : []).filter((a) => a && a.text && Array.isArray(a.match) && a.match.length);
+    const esc = (x) => x.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+    const answerFor = (q) => A.find((a) => a.match.some((k) => k && new RegExp("(^|[^a-z0-9])" + esc(String(k).toLowerCase()) + "([^a-z0-9]|$)").test(q)));
     document.querySelectorAll("input, textarea").forEach((el) => {
       try {
         const tag = el.tagName.toLowerCase(), type = (el.getAttribute("type") || "text").toLowerCase();
@@ -28,17 +34,29 @@
         const hint = [el.getAttribute("aria-label"), el.getAttribute("placeholder"), lab].map((s) => String(s || "").replace(/\s+/g, " ").trim()).filter(Boolean).join(" ");
         const key = [hint, el.name, el.id].join(" ");
         const ac = String(el.getAttribute("autocomplete") || "").toLowerCase().split(/\s+/).pop();
-        if (bad.test(key) && !rules.some((x) => x.ac && x.ac.includes(ac))) return;
-        let hit = rules.find((x) => x.ac && x.ac.includes(ac)) || rules.find((x) => x.types && x.types.includes(type));
-        if (!hit) hit = rules.find((x) => x.id !== "name" && x.re.test(key)) || rules.find((x) => x.id === "name" && ([el.getAttribute("aria-label"), el.getAttribute("placeholder"), lab].some((t) => x.re.test(String(t || "").replace(/[*\u2731\u2217\s]+$/g, "").replace(/\s+/g, " ").trim())) || /^(_systemfield_)?(full_?)?name$/i.test(String(el.name || el.id || ""))));
-        if (!hit || (tag === "textarea" && hit.id !== "portfolio")) return;
+        const blocked = bad.test(key) && !rules.some((x) => x.ac && x.ac.includes(ac)); // contact rules skip employer/school/etc. fields; saved answers use their own keywords
+        let hit = blocked ? null : rules.find((x) => x.ac && x.ac.includes(ac)) || rules.find((x) => x.types && x.types.includes(type));
+        if (!hit && !blocked) hit = rules.find((x) => x.id !== "name" && x.re.test(key)) || rules.find((x) => x.id === "name" && ([el.getAttribute("aria-label"), el.getAttribute("placeholder"), lab].some((t) => x.re.test(String(t || "").replace(/[*\u2731\u2217\s]+$/g, "").replace(/\s+/g, " ").trim())) || /^(_systemfield_)?(full_?)?name$/i.test(String(el.name || el.id || ""))));
+        if (!hit || (tag === "textarea" && hit.id !== "portfolio")) {
+          // Not a contact field: a saved answer may fit the question text (never the field's name/id, which can be arbitrary).
+          const q = [el.getAttribute("aria-label"), el.getAttribute("placeholder"), lab].map((s) => String(s || "").replace(/\s+/g, " ").trim()).filter(Boolean).join(" ").toLowerCase();
+          const okType = tag === "textarea" || /^(text|search|)$/.test(type);
+          const a = q && okType ? answerFor(q) : null;
+          if (a && !(el.maxLength > 0 && a.text.length > el.maxLength)) {
+            const pr = tag === "textarea" ? HTMLTextAreaElement.prototype : HTMLInputElement.prototype;
+            Object.getOwnPropertyDescriptor(pr, "value").set.call(el, String(a.text));
+            el.dispatchEvent(new Event("input", { bubbles: true })); el.dispatchEvent(new Event("change", { bubbles: true }));
+            done.push("answer:" + (a.id || "")); fromAnswers++;
+          }
+          return;
+        }
         const proto = tag === "textarea" ? HTMLTextAreaElement.prototype : HTMLInputElement.prototype;
         Object.getOwnPropertyDescriptor(proto, "value").set.call(el, String(hit.val));
         el.dispatchEvent(new Event("input", { bubbles: true })); el.dispatchEvent(new Event("change", { bubbles: true }));
         done.push(hit.id);
       } catch (e) {}
     });
-    return { count: done.length, filled: done };
+    return { count: done.length, filled: done, fromAnswers };
   }
   const api = { fill };
   if (typeof module !== "undefined" && module.exports) module.exports = api; else root.JC_autofill = api;

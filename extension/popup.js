@@ -9,14 +9,22 @@
   async function activeTabId() { const q = new URLSearchParams(location.search).get("tabId"); if (q) return Number(q); const [t] = await chrome.tabs.query({ active: true, currentWindow: true }); return t && t.id; }
   function fillControls() {
     const out = h("div", { id: "fill-out", class: "small" }); const btn = h("button", { class: "btn", id: "fill-details" }, "Fill my details");
+    const keep = h("input", { type: "checkbox", id: "keep-filling" }); const keepLbl = h("label", { class: "small", id: "keep-label" }, keep, " Keep filling on the next pages of this site (asks permission for this site only; stops after 30 minutes or when you close the tab)");
     btn.onclick = async () => { out.textContent = "Working…"; try {
-      const prof = JC_quickcopy.cleanProfile((await JC_quickcopy.createStore(JC_quickcopy.chromeStorage()).load()) || {});
+      const tabId = await activeTabId(); let origin = null;
+      if (keep.checked) { // permission is requested first, straight from the click
+        const tab = await chrome.tabs.get(tabId); try { origin = new URL(tab.url).origin; } catch (e) {}
+        if (!origin || origin.indexOf("https://") !== 0 || !(await chrome.permissions.request({ origins: [origin + "/*"] }))) { origin = null; out.textContent = "Permission for this site was not given, so I filled this page only. "; }
+      }
+      const prof = JC_quickcopy.cleanProfile((await JC_quickcopy.createStore(JC_quickcopy.chromeStorage()).load()) || {}); const answers = await JC_answers.createStore(JC_quickcopy.chromeStorage()).load();
       if (!prof.name && !prof.email && !prof.phone) { out.textContent = "Add your details first: open Quick copy on a job page and use Edit my details."; return; }
-      const res = await chrome.scripting.executeScript({ target: { tabId: await activeTabId() }, func: JC_autofill.fill, args: [prof] });
-      const n = (res && res[0] && res[0].result && res[0].result.count) || 0;
-      out.textContent = n ? "Filled " + n + " field" + (n === 1 ? "" : "s") + ". Check every field before you submit. Nothing was submitted." : "No empty contact fields found on this page. Some sites hide forms in frames; use Quick copy there.";
+      const res = await chrome.scripting.executeScript({ target: { tabId }, func: JC_autofill.fill, args: [prof, answers] });
+      const r = (res && res[0] && res[0].result) || {}; const n = r.count || 0, m = r.fromAnswers || 0;
+      const lead = out.textContent.indexOf("Permission") === 0 ? out.textContent : "";
+      out.textContent = lead + (n ? "Filled " + n + " field" + (n === 1 ? "" : "s") + (m ? " (" + m + " from your saved answers)" : "") + ". Check every field before you submit. Nothing was submitted." : "No empty contact fields found on this page. Some sites hide forms in frames; use Quick copy there.");
+      if (origin) { const ok = await chrome.runtime.sendMessage({ type: "fillSession", tabId, origin }); out.textContent += ok && ok.ok ? " I will fill empty fields on the next pages of this site too." : " Could not keep filling on next pages."; }
     } catch (e) { out.textContent = "This page doesn't allow the extension to fill it. Use Quick copy instead."; } };
-    return [btn, out];
+    return [btn, h("div", {}, keepLbl, out)];
   }
   function show() { app.replaceChildren(...arguments); }
   function drawNav(hasResume) { nav.replaceChildren(h("button", { class: view === "job" ? "on" : "", id: "nav-job" }, "This job"), h("button", { class: view === "resume" ? "on" : "", id: "nav-resume" }, hasResume ? "My resume" : "Add resume"));
@@ -136,7 +144,16 @@
     const qcBtn = h("button", { class: "btn", id: "quick-copy" }, "Quick copy"); const qcBox = h("div", { id: "qc-box" });
     qcBtn.onclick = async () => { qcBox.replaceChildren(); const qs = JC_quickcopy.createStore(JC_quickcopy.chromeStorage()); const prof = (await qs.load()) || {}; const items = JC_quickcopy.build(prof, job);
       const edit = h("details", {}, h("summary", { class: "small" }, "Edit my details (saved on this device)"), ...["name", "email", "phone", "linkedin", "github", "portfolio", "summary"].map((k) => { const i = h(k === "summary" ? "textarea" : "input", { placeholder: k, "data-k": k }); i.value = prof[k] || ""; return i; }), (() => { const b = h("button", { class: "btn", id: "qc-save" }, "Save"); b.onclick = async () => { const np = {}; edit.querySelectorAll("[data-k]").forEach((i) => (np[i.getAttribute("data-k")] = i.value)); await qs.save(np); qcBtn.onclick(); }; return b; })());
-      qcBox.append(edit, ...items.map((it) => { const b = h("button", { class: "btn", "data-id": it.id }, "Copy " + it.label); b.onclick = async () => { try { await navigator.clipboard.writeText(it.text); b.textContent = "Copied"; } catch (e) { b.textContent = "Copy not allowed here"; } }; return h("p", { class: "small" }, b, " ", it.text.length > 60 ? it.text.slice(0, 57) + "…" : it.text); })); };
+      const as = JC_answers.createStore(JC_quickcopy.chromeStorage()); const saved = await as.load();
+      const ansBox = h("details", { id: "answers-box" }, h("summary", { class: "small" }, "My saved answers (" + saved.length + ", kept on this device)"),
+        h("p", { class: "small muted" }, "Write an answer once. When a form question contains one of your keywords, Fill my details puts the answer in. Nothing is written for you."),
+        ...saved.map((a) => { const cp = h("button", { class: "btn", "data-act": "copy" }, "Copy"); cp.onclick = async () => { try { await navigator.clipboard.writeText(a.text); cp.textContent = "Copied"; } catch (e) { cp.textContent = "Copy not allowed here"; } };
+          const del = h("button", { class: "btn", "data-act": "delete" }, "Delete"); del.onclick = async () => { await as.save(JC_answers.remove(saved, a.id)); await qcBtn.onclick(); const bx = document.getElementById("answers-box"); if (bx) bx.open = true; };
+          return h("p", { class: "small" }, h("b", {}, a.title), a.match.length ? h("span", { class: "muted" }, " (" + a.match.join(", ") + ")") : h("span", { class: "muted" }, " (no keywords: copy only)"), " ", cp, " ", del); }),
+        (() => { const ti = h("input", { placeholder: "Title, e.g. Notice period", id: "ans-title", maxlength: "80" }), kw = h("input", { placeholder: "Keywords in the question, separated by commas", id: "ans-kw" }), tx = h("textarea", { placeholder: "Your answer", id: "ans-text", maxlength: String(JC_answers.MAX_TEXT) });
+          const sv = h("button", { class: "btn", id: "ans-save" }, "Save answer"); sv.onclick = async () => { await as.save(JC_answers.upsert(saved, { title: ti.value, match: kw.value, text: tx.value })); await qcBtn.onclick(); const bx = document.getElementById("answers-box"); if (bx) bx.open = true; };
+          return h("div", {}, ti, kw, tx, sv); })());
+      qcBox.append(edit, ansBox, ...items.map((it) => { const b = h("button", { class: "btn", "data-id": it.id }, "Copy " + it.label); b.onclick = async () => { try { await navigator.clipboard.writeText(it.text); b.textContent = "Copied"; } catch (e) { b.textContent = "Copy not allowed here"; } }; return h("p", { class: "small" }, b, " ", it.text.length > 60 ? it.text.slice(0, 57) + "…" : it.text); })); };
     const contactsBtn = h("button", { class: "btn", id: "find-people" }, "Find people"), letterBtn = h("button", { class: "btn", id: "cover-letter" }, "Cover letter draft"); const [fillBtn, fillOut] = fillControls(); const toolBox = h("div", { id: "tool-box" });
     contactsBtn.onclick = () => { const ls = JC_contacts.links(job); toolBox.replaceChildren(...(ls.length ? ls.map((l) => h("p", { class: "small" }, h("a", { href: l.url, target: "_blank", rel: "noopener noreferrer" }, l.label))) : [h("p", { class: "small" }, "No company name was found on this page.")]), h("p", { class: "small muted" }, JC_contacts.note)); };
     letterBtn.onclick = async () => { const prof = (await JC_quickcopy.createStore(JC_quickcopy.chromeStorage()).load()) || {}; const d = JC_coverletter.draft({ profile: prof, job, matched: fit && fit.matched, years: x.years }); const ta = h("textarea", { id: "letter-text", rows: "12" }); ta.value = d.text; const cp = h("button", { class: "btn", id: "letter-copy" }, "Copy letter"); cp.onclick = async () => { try { await navigator.clipboard.writeText(ta.value); cp.textContent = "Copied"; } catch (e) { cp.textContent = "Copy not allowed here"; } }; toolBox.replaceChildren(ta, cp, h("p", { class: "small muted" }, d.note)); };

@@ -1,5 +1,5 @@
 // Service worker. Daily saved-job check runs ONLY if the user switched on "check my saved jobs daily" (settings.dailyCheck === true).
-importScripts("lib/normalize.js", "lib/tracker.js", "lib/nudges.js", "lib/alerts.js");
+importScripts("lib/normalize.js", "lib/tracker.js", "lib/nudges.js", "lib/alerts.js", "lib/quickcopy.js", "lib/answers.js", "lib/autofill.js");
 const ALARM = "lanternhire-daily";
 const BADGE_ALARM = "lanternhire-badge"; // always on: only refreshes the icon badge from saved data, no network
 async function ensureBadgeAlarm() { if (!(await chrome.alarms.get(BADGE_ALARM))) chrome.alarms.create(BADGE_ALARM, { delayInMinutes: 1, periodInMinutes: 720 }); }
@@ -41,3 +41,35 @@ chrome.runtime.onInstalled.addListener(() => { syncAlarm(); ensureBadgeAlarm(); 
 chrome.runtime.onStartup.addListener(() => { syncAlarm(); ensureBadgeAlarm(); updateBadge(); });
 chrome.alarms.onAlarm.addListener((a) => { if (a.name === ALARM) runDailyCheck().finally(updateBadge); else if (a.name === BADGE_ALARM) updateBadge(); });
 chrome.storage.onChanged.addListener((ch, area) => { if (area !== "local") return; if (ch.settings) syncAlarm(); if (ch.tracker || ch.searches) updateBadge(); });
+
+// "Keep filling on the next pages": the user ticks the box in the popup and grants access to that one site. While the tab stays on that
+// site (max 30 minutes) each finished page load fills EMPTY fields again with the same details and saved answers. Nothing is submitted.
+// Sessions live in chrome.storage.session (memory only, gone when the browser closes). Access to the site is removed when the session ends.
+const FILL_TTL = 30 * 60 * 1000;
+async function fillSessions() { const o = await chrome.storage.session.get("fillSessions"); return o.fillSessions || {}; }
+async function endFillSession(tabId) {
+  const all = await fillSessions(), x = all[String(tabId)]; if (!x) return;
+  delete all[String(tabId)]; await chrome.storage.session.set({ fillSessions: all });
+  if (!Object.values(all).some((v) => v.origin === x.origin)) { try { await chrome.permissions.remove({ origins: [x.origin + "/*"] }); } catch (e) {} }
+}
+chrome.runtime.onMessage.addListener((m, sender, reply) => {
+  if (!m || sender.id !== chrome.runtime.id) return;
+  if (m.type === "fillSession") {
+    (async () => {
+      if (!Number.isInteger(m.tabId) || typeof m.origin !== "string" || !/^https:\/\/[^\/]+$/.test(m.origin)) return reply({ ok: false });
+      const [profile, answers] = await Promise.all([JC_quickcopy.createStore(JC_quickcopy.chromeStorage()).load(), JC_answers.createStore(JC_quickcopy.chromeStorage()).load()]);
+      const all = await fillSessions(); all[String(m.tabId)] = { origin: m.origin, until: Date.now() + FILL_TTL, profile, answers };
+      await chrome.storage.session.set({ fillSessions: all }); reply({ ok: true });
+    })().catch(() => reply({ ok: false }));
+    return true;
+  }
+  if (m.type === "fillSessionEnd" && Number.isInteger(m.tabId)) { endFillSession(m.tabId).then(() => reply({ ok: true })); return true; }
+});
+chrome.tabs.onUpdated.addListener(async (tabId, info, tab) => {
+  if (info.status !== "complete") return;
+  const x = (await fillSessions())[String(tabId)]; if (!x) return;
+  let origin = ""; try { origin = new URL(tab.url).origin; } catch (e) {}
+  if (Date.now() > x.until || origin !== x.origin) return endFillSession(tabId);
+  try { await chrome.scripting.executeScript({ target: { tabId }, func: JC_autofill.fill, args: [x.profile, x.answers] }); } catch (e) {}
+});
+chrome.tabs.onRemoved.addListener((tabId) => { endFillSession(tabId); });

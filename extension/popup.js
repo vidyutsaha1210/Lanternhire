@@ -2,6 +2,17 @@
   const app = document.getElementById("app"), nav = document.getElementById("nav");
   const h = (tag, attrs, ...kids) => { const e = document.createElement(tag); Object.entries(attrs || {}).forEach(([k, v]) => k === "class" ? (e.className = v) : e.setAttribute(k, v)); kids.flat().forEach((k) => e.append(k)); return e; };
   const getJson = async (p) => { try { const r = await fetch(chrome.runtime.getURL(p)); return r.ok ? await r.json() : null; } catch (e) { return null; } };
+  // Optional on-device AI (Chrome's built-in model). The button appears only when the browser offers it; nothing runs or downloads before a click.
+  function aiButton(kind, label, getText, afterOut) {
+    const wrap = h("div", { class: "ai", hidden: "" }), out = h("div", { class: "small" }), b = h("button", { class: "btn", "data-ai": kind }, label);
+    JC_ai.status().then((st) => { if (st === "unavailable") return; wrap.hidden = false; if (st !== "available") b.textContent = label + " (Chrome downloads a model first)"; });
+    b.onclick = async () => { const text = getText(); b.disabled = true; out.textContent = "Working on this device…";
+      const r = await JC_ai.run(kind, text, { onProgress: (n) => { out.textContent = "Chrome is preparing the model: " + n + "%"; } }); b.disabled = false;
+      if (!r.ok) { out.textContent = r.reason; return; }
+      const ta = h("textarea", { rows: "8", "data-ai-out": kind }); ta.value = r.text; const cp = h("button", { class: "btn" }, "Copy"); cp.onclick = async () => { try { await navigator.clipboard.writeText(ta.value); cp.textContent = "Copied"; } catch (e) { cp.textContent = "Copy not allowed here"; } };
+      out.replaceChildren(ta, cp, h("p", { class: "small muted" }, r.label)); if (afterOut) afterOut(ta); };
+    wrap.append(b, out); return wrap;
+  }
   const withTimeout = (p, ms, fb) => Promise.race([p, new Promise((r) => setTimeout(() => r(fb), ms))]);
   const FETCH = (u) => fetch(u, { credentials: "omit" });
   const store = { get: (k) => chrome.storage.local.get(k), set: (o) => chrome.storage.local.set(o) };
@@ -141,6 +152,7 @@
       if (t.sectionHints.length) tailorCard.append(h("ul", {}, t.sectionHints.map((q) => h("li", { class: "small" }, q))));
       if (t.upskilling.length) tailorCard.append(h("p", { class: "small" }, h("b", {}, "Ways to learn: ")), h("ul", {}, t.upskilling.map((u) => h("li", { class: "small" }, u.skill + ": " + u.how))));
       tailorCard.append(h("p", { class: "small muted" }, t.note)); } catch (e) { tailorCard.append(h("p", { class: "small" }, x.resumeText ? "Tips not available for this page." : "Add your resume to get tips for this job.")); }
+    if (job.description) tailorCard.append(aiButton("summary", "Summarise this posting with on-device AI (draft)", () => job.description));
     const qcBtn = h("button", { class: "btn", id: "quick-copy" }, "Quick copy"); const qcBox = h("div", { id: "qc-box" });
     qcBtn.onclick = async () => { qcBox.replaceChildren(); const qs = JC_quickcopy.createStore(JC_quickcopy.chromeStorage()); const prof = (await qs.load()) || {}; const items = JC_quickcopy.build(prof, job);
       const edit = h("details", {}, h("summary", { class: "small" }, "Edit my details (saved on this device)"), ...["name", "email", "phone", "linkedin", "github", "portfolio", "summary"].map((k) => { const i = h(k === "summary" ? "textarea" : "input", { placeholder: k, "data-k": k }); i.value = prof[k] || ""; return i; }), (() => { const b = h("button", { class: "btn", id: "qc-save" }, "Save"); b.onclick = async () => { const np = {}; edit.querySelectorAll("[data-k]").forEach((i) => (np[i.getAttribute("data-k")] = i.value)); await qs.save(np); qcBtn.onclick(); }; return b; })());
@@ -156,7 +168,7 @@
       qcBox.append(edit, ansBox, ...items.map((it) => { const b = h("button", { class: "btn", "data-id": it.id }, "Copy " + it.label); b.onclick = async () => { try { await navigator.clipboard.writeText(it.text); b.textContent = "Copied"; } catch (e) { b.textContent = "Copy not allowed here"; } }; return h("p", { class: "small" }, b, " ", it.text.length > 60 ? it.text.slice(0, 57) + "…" : it.text); })); };
     const contactsBtn = h("button", { class: "btn", id: "find-people" }, "Find people"), letterBtn = h("button", { class: "btn", id: "cover-letter" }, "Cover letter draft"); const [fillBtn, fillOut] = fillControls(); const toolBox = h("div", { id: "tool-box" });
     contactsBtn.onclick = () => { const ls = JC_contacts.links(job); toolBox.replaceChildren(...(ls.length ? ls.map((l) => h("p", { class: "small" }, h("a", { href: l.url, target: "_blank", rel: "noopener noreferrer" }, l.label))) : [h("p", { class: "small" }, "No company name was found on this page.")]), h("p", { class: "small muted" }, JC_contacts.note)); };
-    letterBtn.onclick = async () => { const prof = (await JC_quickcopy.createStore(JC_quickcopy.chromeStorage()).load()) || {}; const d = JC_coverletter.draft({ profile: prof, job, matched: fit && fit.matched, years: x.years }); const ta = h("textarea", { id: "letter-text", rows: "12" }); ta.value = d.text; const cp = h("button", { class: "btn", id: "letter-copy" }, "Copy letter"); cp.onclick = async () => { try { await navigator.clipboard.writeText(ta.value); cp.textContent = "Copied"; } catch (e) { cp.textContent = "Copy not allowed here"; } }; toolBox.replaceChildren(ta, cp, h("p", { class: "small muted" }, d.note)); };
+    letterBtn.onclick = async () => { const prof = (await JC_quickcopy.createStore(JC_quickcopy.chromeStorage()).load()) || {}; const d = JC_coverletter.draft({ profile: prof, job, matched: fit && fit.matched, years: x.years }); const ta = h("textarea", { id: "letter-text", rows: "12" }); ta.value = d.text; const cp = h("button", { class: "btn", id: "letter-copy" }, "Copy letter"); cp.onclick = async () => { try { await navigator.clipboard.writeText(ta.value); cp.textContent = "Copied"; } catch (e) { cp.textContent = "Copy not allowed here"; } }; toolBox.replaceChildren(ta, cp, aiButton("polish", "Polish with on-device AI (draft)", () => ta.value), h("p", { class: "small muted" }, d.note)); };
     const listBtn = h("button", { class: "btn", id: "open-tracker" }, "My saved jobs"); listBtn.onclick = () => chrome.tabs.create({ url: chrome.runtime.getURL("tracker.html") });
     if (fit.level !== "unknown" && fit.missing && fit.missing.length) { const cp = h("button", { class: "btn", id: "copy-missing" }, "Copy missing words"); cp.onclick = async () => { try { await navigator.clipboard.writeText(fit.missing.join(", ")); cp.textContent = "Copied"; } catch (e) { cp.textContent = "Copy not allowed here"; } }; fitCard.append(cp); }
     show(h("h1", {}, job.title), h("p", { class: "muted small" }, [job.company, where].filter(Boolean).join(" · ")), nextStep(res, fit, !!x.resumeText), advCard, h("div", { class: "row" }, saveBtn, listBtn, permitBtn, qcBtn), qcBox, h("div", { class: "row" }, contactsBtn, letterBtn, fillBtn), fillOut, toolBox,

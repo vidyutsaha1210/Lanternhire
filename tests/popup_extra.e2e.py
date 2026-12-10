@@ -36,10 +36,12 @@ with sync_playwright() as p:
     ctx.route("**/boards-api.greenhouse.io/**", lambda r: r.fulfill(status=404, body="{}")); ctx.route("**/api.lever.co/**", lambda r: r.fulfill(status=404, body="{}")); ctx.route("**/api.ashbyhq.com/**", lambda r: r.fulfill(status=404, body="{}"))
     sw = ctx.service_workers[0] if ctx.service_workers else ctx.wait_for_event("serviceworker", timeout=15000)
     ext_id = sw.url.split("/")[2]; errs = []
-    def open_popup(name):
+    def open_popup(name, init=None):
         job = ctx.new_page(); job.goto(f"http://127.0.0.1:{port}/{name}")
         tid = sw.evaluate("async () => { const t = await chrome.tabs.query({}); return Math.max(...t.map(x => x.id)); }")
-        pop = ctx.new_page(); pop.on("pageerror", lambda e: errs.append(str(e))); pop.goto(f"chrome-extension://{ext_id}/popup.html?tabId={tid}")
+        pop = ctx.new_page(); pop.on("pageerror", lambda e: errs.append(str(e)))
+        if init: pop.add_init_script(init)
+        pop.goto(f"chrome-extension://{ext_id}/popup.html?tabId={tid}")
         pop.wait_for_selector(".verdict, #app h1", timeout=20000); pop.wait_for_timeout(600); return pop
     pop = open_popup("us.html"); pop.check("#needs-sponsor"); pop.wait_for_selector(".verdict"); pop.wait_for_timeout(1200); t = pop.inner_text("#app")
     check("US job: company found in the US sponsor list", "appears in an official sponsor list" in t, t[:600])
@@ -82,6 +84,14 @@ with sync_playwright() as p:
     lt = pop.input_value("#letter-text")
     check("Cover letter draft names the company and keeps prompts", "Acme Robotics Ltd" in lt and "[" in lt, lt[:200])
     check("Cover letter has a copy button and an honesty note", pop.locator("#letter-copy").count() == 1 and "not written by AI" in pop.inner_text("#tool-box"))
+    # optional on-device AI: hidden when the browser has no model, works (and is labelled a draft) when it does
+    check("no AI buttons are shown when the browser has no on-device model", pop.locator("[data-ai]:visible").count() == 0)
+    FAKE = "window.LanguageModel = { availability: async () => 'available', create: async () => ({ prompt: async (p) => p.includes('POSTING:') ? '- Builds data pipelines' : 'Polished letter text', destroy() {} }) };"
+    ai = open_popup("uk.html", FAKE); ai.wait_for_selector("[data-ai=summary]:visible", timeout=10000)
+    ai.click("[data-ai=summary]"); ai.wait_for_selector("[data-ai-out=summary]", timeout=10000)
+    check("AI summary shows the draft and the check-every-word label", "Builds data pipelines" in ai.input_value("[data-ai-out=summary]") and "Check every word" in ai.inner_text("#tailor"))
+    ai.click("#cover-letter"); ai.wait_for_selector("[data-ai=polish]:visible", timeout=10000); ai.click("[data-ai=polish]"); ai.wait_for_selector("[data-ai-out=polish]", timeout=10000)
+    check("AI letter polish returns a separate editable draft (original kept)", ai.input_value("[data-ai-out=polish]") == "Polished letter text" and "Acme Robotics Ltd" in ai.input_value("#letter-text"))
     # fill my details on a plain application form
     sw.evaluate("() => chrome.storage.local.set({ jc_profile: { name: 'Jane Example', email: 'jane@example.com', phone: '+48 600 100 200', linkedin: 'https://linkedin.com/in/jane', github: '', portfolio: '', summary: '' } })")
     formpg = ctx.new_page(); formpg.goto(f"http://127.0.0.1:{port}/form.html")

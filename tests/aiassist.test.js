@@ -1,0 +1,16 @@
+const assert = require("assert"); const AI = require("../extension/lib/aiassist.js");
+let f = 0; const t = async (n, fn) => { try { await fn(); console.log("ok  ", n); } catch (e) { f++; console.log("FAIL", n, e.message); } };
+const fake = (o) => ({ LanguageModel: { availability: async () => o.avail || "available", create: async (opt) => { if (o.createThrows) throw o.createThrows; if (opt.monitor && o.progress) opt.monitor({ addEventListener: (_, cb) => cb({ loaded: o.progress }) }); return { prompt: async (p) => { fake.last = p; return o.reply === undefined ? "- bullet" : o.reply; }, destroy() { fake.destroyed = true; } }; } } });
+(async () => {
+  await t("unsupported when the API is missing", async () => { assert.strictEqual(AI.supported({}), false); assert.strictEqual(await AI.status({}), "unavailable"); const r = await AI.run("summary", "A real job posting text here", { root: {} }); assert.strictEqual(r.ok, false); });
+  await t("available -> ok, labelled as a draft, session destroyed", async () => { fake.destroyed = false; const r = await AI.run("summary", "Senior engineer. Build things. Remote.", { root: fake({}) }); assert.strictEqual(r.ok, true); assert(r.label.includes("Check every word")); assert(fake.destroyed); });
+  await t("polish prompt forbids new facts and keeps brackets", async () => { await AI.run("polish", "Dear team, I built [project]. Regards", { root: fake({}) }); assert(/do not add any new claim/.test(fake.last) && /square brackets/.test(fake.last) && fake.last.includes("[project]")); });
+  await t("summary prompt forbids verdicts and sponsorship claims", () => assert(/Do not judge whether the job is real or whether the company sponsors/.test(AI.summaryPrompt("x".repeat(20)))));
+  await t("unavailable model -> clear reason", async () => { const r = await AI.run("polish", "some letter text here", { root: fake({ avail: "unavailable" }) }); assert.strictEqual(r.ok, false); assert(/not available/.test(r.reason)); });
+  await t("download progress reported", async () => { let p = 0; await AI.run("summary", "posting text goes here", { root: fake({ avail: "downloadable", progress: 0.5 }), onProgress: (x) => (p = x) }); assert.strictEqual(p, 50); });
+  await t("unsupported language is explained, not thrown", async () => { const e = new Error("x"); e.name = "NotSupportedError"; const r = await AI.run("summary", "ein stellenangebot text", { root: fake({ createThrows: e }) }); assert.strictEqual(r.ok, false); assert(/language/.test(r.reason)); });
+  await t("abort is reported as stopped", async () => { const e = new Error("x"); e.name = "AbortError"; const r = await AI.run("summary", "posting text goes here", { root: fake({ createThrows: e }) }); assert.strictEqual(r.reason, "Stopped."); });
+  await t("empty output and empty input are refused", async () => { assert.strictEqual((await AI.run("summary", "posting text goes here", { root: fake({ reply: "  " }) })).ok, false); assert.strictEqual((await AI.run("summary", "", { root: fake({}) })).ok, false); assert.strictEqual((await AI.run("other", "text text text text", { root: fake({}) })).ok, false); });
+  await t("input is clipped", () => { assert(AI.summaryPrompt("a".repeat(50000)).length < 8400); });
+  console.log(f ? f + " failed" : "all passed"); process.exit(f ? 1 : 0);
+})();

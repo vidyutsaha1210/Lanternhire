@@ -14,6 +14,7 @@ import build_sponsors_us as us
 import build_sponsors_nl as nl
 import build_sponsors_fi as fi
 import build_sponsors_dk as dk
+import build_sponsors_ie as ie
 import datetime
 
 
@@ -126,6 +127,24 @@ class T(unittest.TestCase):
         self.assertEqual(len(r), 2)
         with self.assertRaises(RuntimeError):
             dk.parse_names("<table><tr><td>x</td></tr></table>")
+
+
+    def test_ie_company_statistics(self):
+        base = "https://www.enterprise.gov.ie/en/publications/employment-permit-statistics-2026.html"
+        html = ('<a href="/en/publications/publication-files/employment-permits-issued-to-companies-2026.xlsx">x</a>'
+                '<a href="/en/publications/publication-files/permits-by-county-2026.xlsx">y</a>')
+        self.assertEqual(ie.company_links(html, base),
+                         ["https://www.enterprise.gov.ie/en/publications/publication-files/employment-permits-issued-to-companies-2026.xlsx"])
+        p = os.path.join(self.d.name, "ie.xlsx")
+        wb = openpyxl.Workbook(); ws = wb.active
+        ws.append(["Permits issued to companies 2026"]); ws.append(["Employer Name", "Permits"])
+        ws.append(["Google Ireland Limited", 5]); ws.append(["Google Ireland Limited", 2]); ws.append(["Intel Ireland Ltd", 1])
+        wb.save(p)
+        r = ie.aggregate(p)
+        self.assertEqual(sum(v["n"] for v in r.values()), 3)
+        ws2 = openpyxl.Workbook(); ws2.active.append(["a", "b"]); q = os.path.join(self.d.name, "bad.xlsx"); ws2.save(q)
+        with self.assertRaises(ValueError):
+            ie.aggregate(q)
 
 
 if __name__ == "__main__":

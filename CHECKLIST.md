@@ -4,7 +4,6 @@ Pending items only. Zero-cost rules are in docs/ZERO-COST-RULES.md.
 ## Immediate / Unfinished tasks
 
 ### Vidyut
-- Search the India trademark register (IP India, or WIPO Global Brand Database) for "Lanternhire" before paying the developer fee. The Chrome Web Store search showed no results, and USPTO and EUIPO TMView found nothing. The word LANTERN has existing software trademarks, so do not file a trademark until the India search is done.
 
 ### Claude
 - Fill my details checked on real Greenhouse, Lever and Ashby forms (no wrong fills; Name field fixed after that test and shipped in the full package; recheck on a real form). Find people and Cover letter draft not yet seen in the real popup; fix anything Vidyut reports.

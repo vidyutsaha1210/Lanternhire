@@ -10,6 +10,7 @@ def page(title, company, country, city):
     return f'<html><head><meta charset="utf-8"><title>{title}</title><script type="application/ld+json">{json.dumps(ld)}</script></head><body><h1>{title}</h1></body></html>'
 open(f"{tmp}/us.html", "w").write(page("Data Engineer", "10 Bits, Inc.", "US", "Austin"))
 open(f"{tmp}/uk.html", "w").write(page("Data Engineer", "Acme Robotics Ltd", "GB", "London"))
+open(f"{tmp}/ie.html", "w").write(page("Data Engineer", "Google Ireland Limited", "IE", "Dublin"))
 open(f"{tmp}/uk2.html", "w").write(page("Data Engineer", "Unknown Startup Ltd", "GB", "London"))
 open(f"{tmp}/form.html", "w").write('<html><head><meta charset="utf-8"><title>Apply</title></head><body><form>'
   '<label for="f">First name</label><input id="f" name="fn">'
@@ -45,7 +46,7 @@ with sync_playwright() as p:
         pop.wait_for_selector(".verdict, #app h1", timeout=20000); pop.wait_for_timeout(600); return pop
     pop = open_popup("us.html"); pop.check("#needs-sponsor"); pop.wait_for_selector(".verdict"); pop.wait_for_timeout(1200); t = pop.inner_text("#app")
     check("US job: company found in the US sponsor list", "appears in an official sponsor list" in t, t[:600])
-    check("sponsor card shows when each list was last updated", "Lists last updated" in t and "2026-12-09" in t, t[-600:])
+    check("sponsor card shows when each list was last updated", "Lists last updated" in t and __import__("re").search(r"United Kingdom 20\d\d-\d\d-\d\d", t), t[-600:])
     check("US job: not told the company is missing", "was not found in the official sponsor list" not in t, t[:400])
     pop = open_popup("uk.html"); pop.check("#needs-sponsor"); pop.wait_for_selector(".verdict"); pop.wait_for_timeout(1200); t = pop.inner_text("#app")
     check("UK job: company found in the UK list (suffix Ltd ignored)", "appears in an official sponsor list" in t, t[:500])
@@ -55,6 +56,8 @@ with sync_playwright() as p:
     pop.click("#save-job"); pop.wait_for_timeout(300)
     with ctx.expect_page() as np: pop.click("#open-tracker")
     tr = np.value; tr.wait_for_load_state(); tr.wait_for_timeout(800); tt = tr.inner_text("body")
+    pop = open_popup("ie.html"); pop.wait_for_selector(".verdict"); pop.wait_for_timeout(1200); t = pop.inner_text("#app")
+    check("Irish job: found in the permit statistics, worded as statistics not a sponsor register", "Ireland:" in t and "not a sponsor register" in t, t[-700:])
     check("My saved jobs shows the saved job", "Data Engineer" in tt and "Unknown Startup" in tt, tt[:300])
     # Permit finder
     with ctx.expect_page() as np2: pop.click("#open-permit")

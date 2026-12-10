@@ -1,0 +1,7 @@
+/* Lanternhire shared look: midnight/glow in dark, soft lavender-white in light. Fonts ship in the package (no network). */
+@font-face{font-family:"Inter";src:url(fonts/inter.woff2) format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:"Space Grotesk";src:url(fonts/space-grotesk.woff2) format("woff2");font-weight:300 700;font-display:swap}
+:root{--bg:#f6f7fc;--fg:#141a33;--mut:#4b5578;--line:rgba(20,28,60,.12);--good:#047857;--caut:#b45309;--bad:#b91c1c;--info:#4b5578;--card:#fff;--accent:#b45309;--btn:#16345a;--btntx:#fff;--chip:rgba(20,28,60,.05);--glow:radial-gradient(120% 50% at 80% -10%,rgba(139,92,246,.14),transparent 60%);--hero:linear-gradient(135deg,#fff3d6,#efe9ff);--heroline:rgba(180,83,9,.30);--ico:#b45309;--font:"Inter",system-ui,sans-serif;--head:"Space Grotesk","Inter",system-ui,sans-serif}
+@media (prefers-color-scheme:dark){:root{--bg:#0b1020;--fg:#eef1ff;--mut:#a4acd0;--line:rgba(255,255,255,.12);--good:#34d399;--caut:#fbbf24;--bad:#f87171;--info:#a4acd0;--card:rgba(255,255,255,.05);--accent:#ffc857;--btn:#ffc857;--btntx:#1a1405;--chip:rgba(255,255,255,.07);--glow:radial-gradient(120% 60% at 80% -10%,rgba(139,92,246,.35),transparent 60%),radial-gradient(90% 50% at 0% 0%,rgba(34,211,238,.14),transparent 55%);--hero:linear-gradient(135deg,rgba(255,200,87,.20),rgba(139,92,246,.16));--heroline:rgba(255,200,87,.40);--ico:#ffc857}}
+body{background:var(--glow),var(--bg);font-family:var(--font)}
+h1,h2,.verdict,.action,.score{font-family:var(--head)}

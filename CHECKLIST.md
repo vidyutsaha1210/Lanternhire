@@ -4,6 +4,7 @@ Pending items only. Zero-cost rules are in docs/ZERO-COST-RULES.md.
 ## Immediate / Unfinished tasks
 
 ### Vidyut
+- Approve the redesign once more from the real screenshots (sent in chat), then submit to the Chrome Web Store with the new zip.
 
 ### Claude
 - Fill my details checked on real Greenhouse, Lever and Ashby forms (no wrong fills; Name field fixed after that test and shipped in the full package; recheck on a real form). Find people and Cover letter draft not yet seen in the real popup; fix anything Vidyut reports.

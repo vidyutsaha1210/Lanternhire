@@ -24,7 +24,6 @@ Pending items only. Zero-cost rules are in docs/ZERO-COST-RULES.md.
 - Claude: accessibility check (keyboard, screen reader, contrast, both themes).
 - Claude: website pages per country, built from the official packs, plus support and terms pages.
 - Claude: permission and store-policy recheck before every release.
-- Vidyut: if you decide to file the Lanternhire trademark, get a lawyer's check first (other companies hold "Lantern" software marks).
 - Decide later, with real users: a paid layer (see docs/ROADMAP.md).
 
 ### After approval

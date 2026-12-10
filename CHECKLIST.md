@@ -15,6 +15,18 @@ Pending items only. Zero-cost rules are in docs/ZERO-COST-RULES.md.
 
 ## Future / Upcoming tasks
 
+### Later, after version 1.1 (full list and reasons in docs/ROADMAP.md)
+- Claude: publish the same package to Microsoft Edge Add-ons and Firefox Add-ons (both free).
+- Claude: translate the popup (Spanish, German, French, Portuguese, Hindi first).
+- Claude: add sponsor lists and permit packs from official public lists, New Zealand and Australia first.
+- Claude: read more job sites and application systems (Workday, SmartRecruiters, iCIMS).
+- Claude: export and import saved jobs (CSV) and follow-up reminders on saved jobs.
+- Claude: accessibility check (keyboard, screen reader, contrast, both themes).
+- Claude: website pages per country, built from the official packs, plus support and terms pages.
+- Claude: permission and store-policy recheck before every release.
+- Vidyut: if you decide to file the Lanternhire trademark, get a lawyer's check first (other companies hold "Lantern" software marks).
+- Decide later, with real users: a paid layer (see docs/ROADMAP.md).
+
 ### After approval
 - Claude: check the live listing, then change the website button from "Coming to the Chrome Web Store" to the real store link and redeploy getlanternhire.com; then decide on making the repo public.
 

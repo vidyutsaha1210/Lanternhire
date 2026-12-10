@@ -12,6 +12,8 @@ import build_sponsors_uk as uk
 import build_sponsors_ca as ca
 import build_sponsors_us as us
 import build_sponsors_nl as nl
+import build_sponsors_fi as fi
+import datetime
 
 
 class T(unittest.TestCase):
@@ -101,6 +103,17 @@ class T(unittest.TestCase):
         self.assertIn("samhwa", r)
         with self.assertRaises(RuntimeError):
             nl.parse_names("<table><tr><td>x</td></tr></table>")
+
+    def test_fi_certified_employers(self):
+        html = ('<table><tr><th>Employer</th><th>Business ID</th><th>Date of issue</th><th>Date of expiry</th></tr>'
+                '<tr><td>Nokia Oyj</td><td>0112038-9</td><td>1.3.2024</td><td>1.3.2029</td></tr>'
+                '<tr><td>Old Oy</td><td>1</td><td>1.1.2019</td><td>1.1.2024</td></tr>'
+                '<tr><td>Nokia  Oyj</td><td>0112038-9</td><td>2.3.2024</td><td>2.3.2029</td></tr></table>')
+        r = fi.aggregate(html, today=datetime.date(2026, 12, 10))
+        self.assertEqual(r["nokia oyj"]["n"], 2)
+        self.assertNotIn("old", r); self.assertNotIn("old oy", r)
+        with self.assertRaises(RuntimeError):
+            fi.parse_rows("<table><tr><td>x</td></tr></table>")
 
 
 if __name__ == "__main__":

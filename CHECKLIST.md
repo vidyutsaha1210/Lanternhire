@@ -4,7 +4,6 @@ Pending items only. Zero-cost rules are in docs/ZERO-COST-RULES.md.
 ## Immediate / Unfinished tasks
 
 ### Vidyut
-- Reload Lanternhire in chrome://extensions (unzip Downloads\lanternhire-extension-full.zip; the old Joyvia entry can be removed there), then send me screenshots of Find people and Cover letter draft from the real popup, and of Fill my details on one real application form.
 - Search "Lanternhire" once in the Chrome Web Store in your own Chrome before paying the developer fee (Chrome blocks my tools there). Also search the India trademark register (IP India or WIPO Global Brand Database). USPTO and EUIPO TMView searches found no "lanternhire"; the word LANTERN has existing software trademarks, so do not file a trademark until this is checked.
 
 ### Claude

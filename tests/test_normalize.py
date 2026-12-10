@@ -12,7 +12,7 @@ class T(unittest.TestCase):
     def test_cases(self):
         with open(os.path.join(HERE, "normalize_cases.json"), encoding="utf-8") as f:
             cases = json.load(f)
-        self.assertEqual(len(cases), 24)
+        self.assertEqual(len(cases), 31)
         for c in cases:
             self.assertEqual(normalize_company(c["in"]), c["out"], c["in"])
 

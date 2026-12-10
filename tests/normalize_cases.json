@@ -22,5 +22,12 @@
   {"in": "Philips N.V.", "out": "philips"},
   {"in": "Acme Pte Ltd", "out": "acme"},
   {"in": "Acme Incorporated", "out": "acme"},
-  {"in": "Rock and Roll Inc", "out": "rock roll"}
+  {"in": "Rock and Roll Inc", "out": "rock roll"},
+  {"in": "Nokia Oyj", "out": "nokia"},
+  {"in": "Wärtsilä Abp", "out": "wartsila"},
+  {"in": "3Shape A/S", "out": "3shape"},
+  {"in": "Agreena ApS", "out": "agreena"},
+  {"in": "Equinor ASA", "out": "equinor"},
+  {"in": "Intel Ireland DAC", "out": "intel ireland"},
+  {"in": "Telenor AS", "out": "telenor"}
 ]

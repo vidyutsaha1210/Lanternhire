@@ -112,8 +112,8 @@ class T(unittest.TestCase):
                 '<tr><td>Old Oy</td><td>1</td><td>1.1.2019</td><td>1.1.2024</td></tr>'
                 '<tr><td>Nokia  Oyj</td><td>0112038-9</td><td>2.3.2024</td><td>2.3.2029</td></tr></table>')
         r = fi.aggregate(html, today=datetime.date(2026, 12, 10))
-        self.assertEqual(r["nokia oyj"]["n"], 2)
-        self.assertNotIn("old", r); self.assertNotIn("old oy", r)
+        self.assertEqual(r["nokia"]["n"], 2)
+        self.assertNotIn("old", r);
         with self.assertRaises(RuntimeError):
             fi.parse_rows("<table><tr><td>x</td></tr></table>")
 

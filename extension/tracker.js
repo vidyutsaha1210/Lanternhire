@@ -13,7 +13,7 @@
     const fu = h("input", { type: "date", "aria-label": "Follow-up date" }); fu.value = j.followUp || ""; fu.onchange = () => apply((s) => T.setFollowUp(s, j.id, fu.value, Date.now()));
     const del = h("button", { class: "btn small" }, "Remove"); del.onclick = () => apply((s) => T.remove(s, j.id));
     const el = h("div", { class: "job", "data-id": j.id }, h("b", {}, href ? h("a", { href, target: "_blank", rel: "noopener" }, j.title) : j.title),
-      h("span", { class: "muted small" }, j.company || ""), h("br", {}), j.verdict ? h("span", { class: "tag" }, j.verdict) : "",
+      h("span", { class: "muted small" }, j.company || ""), h("br", {}), j.verdict ? h("span", { class: "tag" }, j.verdict) : "", typeof j.match === "number" ? h("span", { class: "tag", "data-match": String(j.match) }, "Key-word match " + j.match + "%") : "",
       j.liveState === "gone" ? h("span", { class: "flag" }, " Looks closed") : "", due ? h("span", { class: "flag due" }, " Follow up due") : "",
       sel, h("label", { class: "f" }, "Follow up on", fu), note, h("p", { class: "small muted" }, "Saved " + new Date(j.savedAt).toISOString().slice(0, 10) + (j.lastChecked ? " - checked " + new Date(j.lastChecked).toISOString().slice(0, 10) : ""), " ", del));
     return el;
@@ -31,8 +31,16 @@
     return h("div", { class: "srch", "data-id": x.id }, h("b", {}, lbl), stale ? h("span", { class: "flag due" }, "Check again - not opened for " + AL.STALE_DAYS + "+ days") : "", links,
       h("span", { class: "small muted" }, x.lastOpened ? "last opened " + new Date(x.lastOpened).toISOString().slice(0, 10) : "never opened"), del);
   }
+  function renderGoal(s, now) {
+    const p = T.weekProgress(s, now), txt = document.getElementById("goal-text"), meter = document.getElementById("goal-meter"), n = document.getElementById("goal-n");
+    if (document.activeElement !== n) n.value = p.goal || "";
+    meter.hidden = !p.goal;
+    if (!p.goal) { txt.textContent = p.applied + " application" + (p.applied === 1 ? "" : "s") + " this week. Set a weekly goal below if you want a target."; return; }
+    txt.textContent = p.applied + " of " + p.goal + " applications this week" + (p.remaining ? " - " + p.remaining + " to go." : " - goal reached.");
+    document.getElementById("goal-fill").style.width = Math.min(100, Math.round((100 * p.applied) / p.goal)) + "%";
+  }
   async function renderExtras(now) {
-    const s = await load(), nd = NG.due(s, now), box = document.getElementById("nudges");
+    const s = await load(), nd = NG.due(s, now), box = document.getElementById("nudges"); renderGoal(s, now);
     box.hidden = !nd.length; document.getElementById("nudge-list").replaceChildren(...nd.map((j) => nudgeRow(j, now)));
     const ss = AL.list(await loadSearches()); document.getElementById("search-list").replaceChildren(...(ss.length ? ss.map((x) => searchRow(x, now)) : [h("p", { class: "small muted" }, "No saved searches yet.")]));
   }
@@ -46,6 +54,7 @@
     const blob = new Blob(["﻿" + T.toCsv(await load())], { type: "text/csv;charset=utf-8" }), a = h("a", { href: URL.createObjectURL(blob), download: "lanternhire-jobs.csv" });
     document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 2000);
   };
+  document.getElementById("goal-form").onsubmit = async (ev) => { ev.preventDefault(); const v = document.getElementById("goal-n").value; await apply((s) => T.setGoal(s, v)); };
   const daily = document.getElementById("daily");
   chrome.storage.local.get("settings").then(({ settings }) => { daily.checked = !!(settings && settings.dailyCheck === true); });
   daily.onchange = async () => {

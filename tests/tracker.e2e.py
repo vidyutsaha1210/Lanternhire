@@ -33,6 +33,14 @@ with sync_playwright() as p:
     check("markup in title not executed", pg.evaluate("() => window.__pwn === undefined") and "<img" in pg.inner_text(".col[data-status=applied]") and pg.locator("#board img").count() == 0)
     check("due follow-up flagged", "Follow up due" in pg.inner_text(".job[data-id=a]"))
     pg.select_option(".job[data-id=a] select", "interview"); pg.wait_for_selector(".col[data-status=interview] .job[data-id=a]")
+    # weekly goal and applied counting (the status change above moved job "a" to interview, which counts as applied)
+    pg.fill("#goal-n", "3"); pg.click("#goal-form button");
+    for _ in range(20):
+        if "of 3" in pg.inner_text("#goal-text"): break
+        pg.wait_for_timeout(250)
+    check("goal set: progress line shows applications this week", "1 of 3 applications this week" in pg.inner_text("#goal-text"), pg.inner_text("#goal-text"))
+    check("goal meter visible", pg.locator("#goal-meter").is_visible())
+    check("goal stored on the device", sw.evaluate("async () => (await chrome.storage.local.get('tracker')).tracker.goal.perWeek") == 3)
     check("status change moves the job", sw.evaluate("async () => (await chrome.storage.local.get('tracker')).tracker.jobs.find(j => j.id==='a').status") == "interview")
     pg.fill(".job[data-id=a] textarea", "call Sam"); pg.locator(".job[data-id=a] textarea").blur(); pg.wait_for_timeout(300)
     check("note saved", sw.evaluate("async () => (await chrome.storage.local.get('tracker')).tracker.jobs.find(j => j.id==='a').note") == "call Sam")

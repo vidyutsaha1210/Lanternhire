@@ -6,6 +6,9 @@
 <div class="bar"><button class="btn primary" id="export">Export CSV</button>
 <label class="small"><input type="checkbox" id="daily"> Check my saved jobs daily</label></div>
 <p class="small muted" id="daily-note">Off by default. When on, once a day your browser re-opens each saved job link to see if it is still there. Nothing is sent to us.</p></header>
+<section id="goal"><h2>This week</h2><p class="small" id="goal-text"></p><div class="meter" id="goal-meter" hidden><div id="goal-fill"></div></div>
+<form id="goal-form" class="bar"><label class="small" for="goal-n">Applications I want to send each week</label><input id="goal-n" type="number" min="0" max="100" inputmode="numeric" aria-label="Weekly goal"><button class="btn" type="submit">Set goal</button></form>
+<p class="small muted">Counted when you move a job to Applied. Weeks start on Monday. A goal is yours alone; nothing is sent anywhere.</p></section>
 <section id="nudges" hidden><h2>Time to follow up</h2><div id="nudge-list"></div></section>
 <section id="alerts"><h2>Saved searches</h2>
 <form id="search-form" class="bar"><input id="s-kw" placeholder="Keywords" aria-label="Keywords" maxlength="120"><input id="s-loc" placeholder="Location" aria-label="Location" maxlength="80"><input id="s-co" placeholder="Company (optional)" aria-label="Company" maxlength="80"><button class="btn primary" type="submit">Save search</button></form>

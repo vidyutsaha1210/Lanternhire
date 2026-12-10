@@ -22,11 +22,13 @@
   function validDate(d) { if (typeof d !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(d)) return false; const t = new Date(d + "T00:00:00Z"); return !isNaN(t) && t.toISOString().slice(0, 10) === d; }
   function localDay(now) { const d = new Date(now); const p = (n) => String(n).padStart(2, "0"); return d.getFullYear() + "-" + p(d.getMonth() + 1) + "-" + p(d.getDate()); }
 
-  function save(store, job, verdictLabel, now) {
+  // match (optional): the key-word match percent shown on the job page when a resume was added (a real count, never a guess), else null.
+  const cleanMatch = (m) => (typeof m === "number" && isFinite(m) ? Math.max(0, Math.min(100, Math.round(m))) : null);
+  function save(store, job, verdictLabel, now, match) {
     if (!job || !job.title || !job.url) return store || empty();
     const id = idOf(keyOf(job)), arr = jobs(store);
     if (arr.some((j) => j.id === id)) return withJobs(store, arr.slice());
-    const rec = { id, url: clip(job.url, 500), title: clip(job.title, 200), company: clip(job.company, 120), savedAt: now, status: "saved", verdict: clip(verdictLabel, 60), note: "", followUp: null, lastChecked: null, liveState: "unknown" };
+    const rec = { id, url: clip(job.url, 500), title: clip(job.title, 200), company: clip(job.company, 120), savedAt: now, status: "saved", verdict: clip(verdictLabel, 60), match: cleanMatch(match), note: "", followUp: null, lastChecked: null, liveState: "unknown" };
     let next = arr.concat([rec]);
     while (next.length > MAX) { // drop the oldest finished job first, else the oldest of all
       const pool = next.filter((j) => j.id !== id), fin = pool.filter((j) => j.status === "closed" || j.status === "rejected"); const from = fin.length ? fin : pool;
@@ -37,9 +39,18 @@
   const isSaved = (store, job) => !!job && jobs(store).some((j) => j.id === idOf(keyOf(job)));
   // Optional last argument "now" stamps updatedAt (the user's last edit), used by follow-up nudges.
   const stamp = (j, now) => { if (now != null) j.updatedAt = now; return j; };
-  const setStatus = (store, id, status, now) => STATUSES.includes(status) ? update(store, id, (j) => { j.status = status; return stamp(j, now); }) : store || empty();
+  // appliedAt is set the first time a job moves to Applied (or later), so the weekly goal counts each application once.
+  const setStatus = (store, id, status, now) => STATUSES.includes(status) ? update(store, id, (j) => { j.status = status; if (now != null && !j.appliedAt && (status === "applied" || status === "interview" || status === "offer")) j.appliedAt = now; return stamp(j, now); }) : store || empty();
   const addNote = (store, id, note, now) => update(store, id, (j) => { j.note = clip(note, 2000); return stamp(j, now); });
   function setFollowUp(store, id, iso, now) { const v = iso ? String(iso).slice(0, 10) : null; if (v && !validDate(v)) return store || empty(); return update(store, id, (j) => { j.followUp = v; return stamp(j, now); }); }
+  // Weekly goal: how many applications the user wants to send per week (1-100). Weeks start on Monday, local time.
+  function setGoal(store, perWeek) { const n = Math.round(Number(perWeek)); const s = Object.assign({}, store || empty()); if (n >= 1 && n <= 100) s.goal = { perWeek: n }; else delete s.goal; return s; }
+  function weekStart(now) { const d = new Date(now); d.setHours(0, 0, 0, 0); d.setDate(d.getDate() - ((d.getDay() + 6) % 7)); return d.getTime(); }
+  function weekProgress(store, now) {
+    const from = weekStart(now), applied = jobs(store).filter((j) => j.appliedAt && j.appliedAt >= from && j.appliedAt <= now).length;
+    const goal = store && store.goal && store.goal.perWeek ? store.goal.perWeek : 0;
+    return { goal, applied, remaining: goal ? Math.max(0, goal - applied) : 0, from };
+  }
   const remove = (store, id) => withJobs(store, jobs(store).filter((j) => j.id !== id));
   const markLive = (store, id, state, now) => update(store, id, (j) => { j.liveState = STATES.includes(state) ? state : "unknown"; j.lastChecked = now; return j; });
   const open = (j) => j.status !== "closed" && j.status !== "rejected";
@@ -67,11 +78,11 @@
 
   function csvCell(v) { let s = String(v == null ? "" : v); if (/^[=+\-@\t\r]/.test(s)) s = "'" + s; return /[",\r\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s; }
   function toCsv(store) {
-    const cols = ["title", "company", "status", "verdict", "savedAt", "followUp", "liveState", "lastChecked", "url", "note"];
-    const rows = list(store).map((j) => cols.map((c) => csvCell((c === "savedAt" || c === "lastChecked") && j[c] ? new Date(j[c]).toISOString().slice(0, 10) : j[c])).join(","));
+    const cols = ["title", "company", "status", "verdict", "match", "savedAt", "appliedAt", "followUp", "liveState", "lastChecked", "url", "note"];
+    const rows = list(store).map((j) => cols.map((c) => csvCell((c === "savedAt" || c === "lastChecked" || c === "appliedAt") && j[c] ? new Date(j[c]).toISOString().slice(0, 10) : j[c])).join(","));
     return [cols.join(",")].concat(rows).join("\r\n") + "\r\n";
   }
 
-  const api = { MAX, STATUSES, empty, save, isSaved, setStatus, addNote, setFollowUp, remove, markLive, dueFollowUps, flagged, badgeCount, list, counts, toCheck, assess, toCsv, keyOf, idOf };
+  const api = { MAX, STATUSES, empty, save, isSaved, setStatus, addNote, setFollowUp, setGoal, weekProgress, weekStart, remove, markLive, dueFollowUps, flagged, badgeCount, list, counts, toCheck, assess, toCsv, keyOf, idOf };
   if (typeof module !== "undefined" && module.exports) module.exports = api; else root.JC_tracker = api;
 })(typeof self !== "undefined" ? self : this);

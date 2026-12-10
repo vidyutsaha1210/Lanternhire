@@ -83,6 +83,46 @@
     return [cols.join(",")].concat(rows).join("\r\n") + "\r\n";
   }
 
-  const api = { MAX, STATUSES, empty, save, isSaved, setStatus, addNote, setFollowUp, setGoal, weekProgress, weekStart, remove, markLive, dueFollowUps, flagged, badgeCount, list, counts, toCheck, assess, toCsv, keyOf, idOf };
+  // CSV import: reads a file made by toCsv (also tolerant of spreadsheet re-saves). Only http(s) links are accepted, duplicates are skipped,
+  // the leading apostrophe that export adds to formula-like cells is removed, unknown statuses become "saved", and live checks start over.
+  const IMPORT_MAX_CHARS = 2000000, IMPORT_MAX_ROWS = 2000;
+  function parseCsv(text) {
+    const t = String(text || "").replace(/^\uFEFF/, ""), rows = []; let row = [], cell = "", q = false;
+    for (let i = 0; i < t.length; i++) { const c = t[i];
+      if (q) { if (c === '"') { if (t[i + 1] === '"') { cell += '"'; i++; } else q = false; } else cell += c; }
+      else if (c === '"') q = true; else if (c === ",") { row.push(cell); cell = ""; }
+      else if (c === "\n" || c === "\r") { if (c === "\r" && t[i + 1] === "\n") i++; row.push(cell); cell = ""; if (row.some((x) => x !== "")) rows.push(row); row = []; if (rows.length > IMPORT_MAX_ROWS + 1) break; }
+      else cell += c; }
+    if (cell !== "" || row.length) { row.push(cell); if (row.some((x) => x !== "")) rows.push(row); }
+    return rows;
+  }
+  const unguard = (v) => String(v == null ? "" : v).replace(/^'(?=[=+\-@\t\r])/, "");
+  const dayMs = (v) => { const d = String(v || "").slice(0, 10); return validDate(d) ? new Date(d + "T12:00:00").getTime() : null; };
+  function importCsv(store, text, now) {
+    const out = { store: store || empty(), added: 0, skipped: 0, error: null, full: false };
+    if (String(text || "").length > IMPORT_MAX_CHARS) { out.error = "That file is too large to import."; return out; }
+    const rows = parseCsv(text); if (rows.length < 2) { out.error = "No saved jobs found in that file."; return out; }
+    const head = rows[0].map((h) => String(h).trim().toLowerCase()), col = (n) => head.indexOf(n);
+    if (col("title") < 0 || col("url") < 0) { out.error = "This does not look like a Lanternhire export (needs title and url columns)."; return out; }
+    const get = (r, n) => (col(n) >= 0 ? unguard(r[col(n)]) : "");
+    let st = out.store;
+    rows.slice(1, IMPORT_MAX_ROWS + 1).forEach((r) => {
+      const url = get(r, "url").trim(), title = get(r, "title").trim();
+      if (!title || !/^https?:\/\//i.test(url)) { out.skipped++; return; }
+      const job = { title, company: get(r, "company"), url };
+      if (isSaved(st, job)) { out.skipped++; return; }
+      if (jobs(st).length >= MAX) { out.skipped++; out.full = true; return; } // never push out jobs the user already has
+      const m = get(r, "match"), id = idOf(keyOf(job));
+      st = save(st, job, get(r, "verdict"), dayMs(get(r, "savedat")) || now, m !== "" && isFinite(Number(m)) ? Number(m) : null);
+      const status = get(r, "status").toLowerCase(); if (STATUSES.includes(status)) st = update(st, id, (j) => { j.status = status; return j; });
+      const ap = dayMs(get(r, "appliedat")); if (ap) st = update(st, id, (j) => { j.appliedAt = ap; return j; });
+      const fu = get(r, "followup").slice(0, 10); if (fu) st = setFollowUp(st, id, fu, now);
+      const note = get(r, "note"); if (note) st = addNote(st, id, note, now);
+      out.added++;
+    });
+    out.store = st; return out;
+  }
+
+  const api = { parseCsv, importCsv, MAX, STATUSES, empty, save, isSaved, setStatus, addNote, setFollowUp, setGoal, weekProgress, weekStart, remove, markLive, dueFollowUps, flagged, badgeCount, list, counts, toCheck, assess, toCsv, keyOf, idOf };
   if (typeof module !== "undefined" && module.exports) module.exports = api; else root.JC_tracker = api;
 })(typeof self !== "undefined" ? self : this);

@@ -54,6 +54,12 @@
     const blob = new Blob(["﻿" + T.toCsv(await load())], { type: "text/csv;charset=utf-8" }), a = h("a", { href: URL.createObjectURL(blob), download: "lanternhire-jobs.csv" });
     document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 2000);
   };
+  document.getElementById("import-btn").onclick = () => document.getElementById("import-csv").click();
+  document.getElementById("import-csv").onchange = async (ev) => { const f = ev.target.files && ev.target.files[0], msg = document.getElementById("import-msg"); ev.target.value = ""; if (!f) return;
+    if (f.size > 2000000) { msg.textContent = "That file is too large to import."; return; }
+    const r = T.importCsv(await load(), await f.text(), Date.now());
+    if (r.error) { msg.textContent = r.error; return; }
+    await apply(() => r.store); msg.textContent = "Imported " + r.added + " job" + (r.added === 1 ? "" : "s") + (r.skipped ? ", skipped " + r.skipped + (r.full ? " (already saved, no valid link, or your list is full)." : " (already saved, or no valid link).") : "."); };
   document.getElementById("goal-form").onsubmit = async (ev) => { ev.preventDefault(); const v = document.getElementById("goal-n").value; await apply((s) => T.setGoal(s, v)); };
   const daily = document.getElementById("daily");
   chrome.storage.local.get("settings").then(({ settings }) => { daily.checked = !!(settings && settings.dailyCheck === true); });

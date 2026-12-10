@@ -84,6 +84,14 @@ with sync_playwright() as p:
     check("opening a link marks the search as opened", sw.evaluate("async () => (await chrome.storage.local.get('searches')).searches.searches.find(x => x.id==='s1').lastOpened") is not None and "Check again" not in pg.inner_text(".srch[data-id=s1]"))
     sw.evaluate("async () => { await chrome.storage.local.set({settings: {dailyCheck: false}}); }"); pg.wait_for_timeout(500)
     check("alarm cleared when switched off", sw.evaluate("async () => !(await chrome.alarms.get('lanternhire-daily'))"))
+    # CSV import through the real file picker (the page's own export format)
+    csv = "title,company,url,status,match,note\r\nImported Role,Imp Co,https://imp.example.com/1,applied,55,from file\r\nBad,Co,javascript:alert(1),saved,,\r\n"
+    open("/tmp/imp.csv", "w").write(csv); pg.set_input_files("#import-csv", "/tmp/imp.csv")
+    for _ in range(20):
+        if "Imported" in pg.inner_text("#import-msg"): break
+        pg.wait_for_timeout(250)
+    check("CSV import adds the valid job and skips the unsafe link", "Imported 1 job" in pg.inner_text("#import-msg") and "skipped 1" in pg.inner_text("#import-msg"), pg.inner_text("#import-msg"))
+    pg.wait_for_timeout(500); check("Imported job appears on the board with its match", "Imported Role" in pg.inner_text("body") and "Key-word match 55%" in pg.inner_text("body"))
     check("no page errors", not errs, errs)
     ctx.close()
 srv.shutdown(); bad = [r for r in R if not r[1]]; print(f"{len(R)-len(bad)}/{len(R)} passed"); sys.exit(1 if bad else 0)

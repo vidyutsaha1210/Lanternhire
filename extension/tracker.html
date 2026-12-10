@@ -2,8 +2,8 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Lanternhire - my jobs</title><link rel="stylesheet" href="theme.css"><link rel="stylesheet" href="tracker.css"></head>
 <body><main>
-<header><h1>My saved jobs</h1><p class="muted small" id="counts"></p>
-<div class="bar"><button class="btn primary" id="export">Export CSV</button>
+<header><h1>My saved jobs</h1><p class="muted small" id="counts"></p><p class="small" id="import-msg" role="status" aria-live="polite"></p>
+<div class="bar"><button class="btn primary" id="export">Export CSV</button><button class="btn" id="import-btn" type="button">Import CSV</button><input type="file" id="import-csv" accept=".csv,text/csv" hidden>
 <label class="small"><input type="checkbox" id="daily"> Check my saved jobs daily</label></div>
 <p class="small muted" id="daily-note">Off by default. When on, once a day your browser re-opens each saved job link to see if it is still there. Nothing is sent to us.</p></header>
 <section id="goal"><h2>This week</h2><p class="small" id="goal-text"></p><div class="meter" id="goal-meter" hidden><div id="goal-fill"></div></div>

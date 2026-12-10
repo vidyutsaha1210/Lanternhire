@@ -14,6 +14,7 @@ Build on a branch. Release only after the store approves 1.0, because a new uplo
 2. Tracker goals, notes and a match rate on each saved job.
 3. USCIS history in the US sponsor data, only if the public file can be fetched.
 4. Sector check: resume tips and job fit tested on non-tech jobs.
+5. Optional on-device AI assist (see AI section below), only where the user's Chrome supports it.
 
 ## Decided: leave out
 - 0-100 scores: they would be invented numbers.
@@ -39,3 +40,12 @@ Build on a branch. Release only after the store approves 1.0, because a new uplo
 - A paid layer could cover only what costs real money to run: AI answers, cloud sync across devices, bulk tools.
 - It needs a server, payments and a terms and privacy update first, and the store account would change from non-trader to trader.
 - Wait until there are real users. Keep it separate from Vidyut's other products.
+
+## AI (decided 10 Dec 2026)
+Use Chrome's built-in on-device model (Gemini Nano). It is free, needs no server and no key, and nothing leaves the device, so the privacy promise stays true.
+- Where: drafting answers to application questions from the user's saved answers, polishing the cover letter draft, rewriting resume bullets, and a plain-language summary of a posting.
+- Where NOT: verdicts, sponsorship, permits, document lists or any number. Those stay rule-based from official sources, because a language model can invent facts.
+- Every AI output is labelled as a draft for the user to check, and the feature is off unless the user's Chrome supports it. Everything works without it.
+- Limits: desktop Chrome only; needs about 22 GB free disk and either a GPU with more than 4 GB VRAM or 16 GB RAM with 4 or more CPU cores; model download on first use; input languages limited to English, Spanish, Japanese (German and French from Chrome 149).
+- Before building: check the current Chrome docs for whether extensions need a manifest permission for it, and keep the store privacy answers truthful.
+- Later, with real users: an optional paid cloud AI layer (see Monetising). A bring-your-own-key option is NOT planned, because it sends data off the device and changes the privacy promise.

@@ -11,5 +11,9 @@ t("nl optional/skipped, null = no_data", () => { assert.strictEqual(SP.lookup("x
 t("nl listed", () => assert.strictEqual(SP.lookup("Philips N.V.", "Netherlands", { nl: { philips: { n: 1 } } }).results[0].status, "listed"));
 t("proto key safe", () => assert.strictEqual(SP.lookup("constructor", "US", { us: {} }).results[0].status, "not_listed"));
 t("report url", () => { const u = SP.reportWrongMatchUrl({ company: "Acme & Co", results: SP.lookup("Acme India", "US", L).results }); assert.ok(u.startsWith("https://github.com/" + SP.REPORT_REPO + "/issues/new?")); const q = new URL(u).searchParams; assert.ok(q.get("title").includes("Acme & Co")); assert.ok(q.get("body").includes("us (variant: acme)")); });
-console.log(f ? f + " failed" : "all passed"); process.exit(f ? 1 : 0);
 
+t("fi dk ie keys and optional skip", () => { assert.strictEqual(SP.countryKey("Finland"), "fi"); assert.strictEqual(SP.countryKey("DK"), "dk"); assert.strictEqual(SP.countryKey("Ireland"), "ie"); assert.strictEqual(SP.lookup("x", "", L).results.length, 3);
+  assert.strictEqual(SP.lookup("Nokia Oyj", "Finland", { fi: { nokia: { n: 2, routes: ["Certified employer"] } } }).results[0].status, "listed");
+  assert.strictEqual(SP.lookup("3Shape A/S", "Denmark", { dk: { "3shape": { n: 1 } } }).results[0].status, "listed");
+  assert.strictEqual(SP.lookup("Google Ireland Ltd", "Ireland", { ie: { google: { n: 1 } } }).results[0].status, "listed"); });
+console.log(f ? f + " failed" : "all passed"); process.exit(f ? 1 : 0);

@@ -56,7 +56,7 @@
     const [onSite, hist] = await Promise.all([withTimeout(JC_ats.checkOnSite(job, FETCH), 9000, { status: "unknown", reason: "timed out" }), store.get("history")]);
     const rec = JC_history.record(hist.history || {}, job, Date.now()); await store.set({ history: rec.store });
     const res = JC_score.evaluate(job, { now: Date.now(), onSite, repost: rec.repost });
-    const lists = { us: await getJson("data/sponsors_us.json"), uk: await getJson("data/sponsors_uk.json"), ca: await getJson("data/sponsors_ca.json"), nl: await getJson("data/sponsors_nl.json") };
+    const lists = { us: await getJson("data/sponsors_us.json"), uk: await getJson("data/sponsors_uk.json"), ca: await getJson("data/sponsors_ca.json"), nl: await getJson("data/sponsors_nl.json"), fi: await getJson("data/sponsors_fi.json"), dk: await getJson("data/sponsors_dk.json"), ie: await getJson("data/sponsors_ie.json") };
     const sp = JC_sponsor.lookup(job.company, job.country, lists);
     const pindex = (await getJson("packs/countries/index.json")) || { countries: [] }; const packs = { index: pindex };
     const fit = resume ? JC_fit.fit(resume.text, job, resume.analysis.stats.years) : { level: "unknown", reason: "Add your resume (tab \"Add resume\") to see how you match this job." }; const internal = JC_internal.clues(job, { repost: rec.repost });
@@ -91,10 +91,21 @@
     spBox.append(h("label", { class: "small" }, cb, " I need visa sponsorship"));
     if (x.nosp.status !== "none") spBox.append(h("p", { class: "small " + (x.nosp.status === "no" ? "caution" : ""), id: "nosp" }, x.nosp.text), h("p", { class: "small muted" }, x.nosp.note));
     if (job.country && !sp.countryKnown) spBox.append(h("p", { class: "small", id: "no-list" }, "No official sponsor list is loaded for " + job.country + " yet. Check the country information below and the employer's own page."));
-    (job.country && !sp.countryKnown ? [] : sp.results).forEach((r) => { const name = { us: "United States", uk: "United Kingdom", ca: "Canada", nl: "Netherlands" }[r.country];
+    const NAMES = { us: "United States", uk: "United Kingdom", ca: "Canada", nl: "Netherlands", fi: "Finland", dk: "Denmark", ie: "Ireland" };
+    // What "listed" means differs by list, so the wording is per country (data level A = official employer list, B = permit statistics).
+    const LISTED = { fi: "Appears on Finland's list of certified employers (the fast-track route). This shows the employer is certified, not a promise for this job.",
+      dk: "Appears on Denmark's Fast-Track certified companies list. This shows the company may hire from outside the EU/EEA on the quick route, not a promise for this job.",
+      ie: "Appears in Ireland's published permits-issued-to-companies statistics. This is not a sponsor register: it only shows the company was issued work permits in that period." };
+    const NOT = { ie: "Not found under this exact name in the permit statistics. This does not mean the company never sponsors." };
+    const rows = job.country && !sp.countryKnown ? [] : sp.results.filter((r) => sp.countryKnown || r.status !== "no_data"); // lists that are not bundled are not counted as "loaded"
+    // Job country unknown: show only the lists where the company was found, plus one line for the rest (keeps the card short as countries grow).
+    const shown = !sp.countryKnown ? rows.filter((r) => r.status === "listed") : rows;
+    const skipped = rows.length - shown.length;
+    shown.forEach((r) => { const name = NAMES[r.country];
       const rel = r.status === "not_listed" && r.related && r.related.length ? " Similar listed names (check if it is the same company): " + r.related.join(", ") + "." : "";
-      const t = r.status === "listed" ? "Appears in the official list (" + r.n + " record" + (r.n === 1 ? "" : "s") + "). This shows past sponsorship, not a promise for this job." : r.status === "not_listed" ? "Not found under this exact name. The company may use another name, or may not sponsor." + rel : "Official list not loaded yet.";
+      const t = r.status === "listed" ? (LISTED[r.country] || "Appears in the official list (" + r.n + " record" + (r.n === 1 ? "" : "s") + "). This shows past sponsorship, not a promise for this job.") + (LISTED[r.country] ? " (" + r.n + " record" + (r.n === 1 ? "" : "s") + ")" : "") : r.status === "not_listed" ? (NOT[r.country] || "Not found under this exact name. The company may use another name, or may not sponsor.") + rel : "Official list not loaded yet.";
       spBox.append(h("p", { class: "small" }, h("b", {}, name + ": "), t, r.status === "listed" && r.matchType === "variant" ? h("span", { class: "caution" }, " Matched on a similar company name, so check it is the same company.") : "")); });
+    if (skipped > 0) spBox.append(h("p", { class: "small muted", id: "sp-rest" }, shown.length ? "Not found in the " + skipped + " other loaded list" + (skipped === 1 ? "" : "s") + " (" + rows.filter((r) => r.status !== "listed").map((r) => NAMES[r.country]).join(", ") + ")." : "Not found under this exact name in any of the " + skipped + " loaded official lists (" + rows.map((r) => NAMES[r.country]).join(", ") + ")."));
     if (job.company && x.sp && x.sp.results && x.sp.results.some((r) => r.status === "listed")) { const rp = h("a", { href: JC_sponsor.reportWrongMatchUrl({ company: job.company, country: job.country, results: x.sp.results }), target: "_blank", rel: "noopener", id: "report-match", class: "small" }, "Report a wrong match"); spBox.append(h("p", {}, rp)); }
     spBox.append(srcLine("official government sponsor lists shipped with the extension"));
     const sel = h("select", { id: "country-sel" }, packs.index.countries.map((c) => h("option", { value: c.code }, c.name)));

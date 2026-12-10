@@ -3,10 +3,10 @@
 //
 // EXPORTED API (window.JC_sponsor / module.exports):
 //   lookup(company, country, lists) -> { key, variants:[...], results:[{country, status, ...entry, matchType?, matchedKey?}], countryKnown }
-//       lists: {us, uk, ca, nl?}: object keyed by normalised name, null = no data. "nl" is skipped when undefined.
+//       lists: {us, uk, ca, nl?, fi?, dk?, ie?}: object keyed by normalised name, null = no data. nl/fi/dk/ie are skipped when undefined.
 //       status: "listed" | "not_listed" | "no_data". matchType: "exact" | "variant" (variant = looser, show a caution).
 //       not_listed results also carry related:[up to 5 listed names that start with the searched name] (a hint only, never counted as a match).
-//   countryKey(c) -> "us"|"uk"|"ca"|"nl"|null
+//   countryKey(c) -> "us"|"uk"|"ca"|"nl"|"fi"|"dk"|"ie"|null
 //   nameVariants(company) -> [normalised key, then safe fallbacks...]
 //   reportWrongMatchUrl(info) -> GitHub "new issue" URL string (no network call). info: {company, country?, lists?:[..]|results?:[..]}
 //   buildReport(info) -> {title, body} used by the URL builder. Only the company name and the matched lists are included.
@@ -15,10 +15,12 @@
   const N = (typeof module !== "undefined" && module.exports) ? require("./normalize.js") : root.JC_normalize;
   const REPORT_REPO = "vidyutsaha1210/lanternhire";
   const COUNTRY = { US: "us", USA: "us", "UNITED STATES": "us", GB: "uk", UK: "uk", "UNITED KINGDOM": "uk", CA: "ca", CAN: "ca", CANADA: "ca",
-    NL: "nl", NLD: "nl", NETHERLANDS: "nl", "THE NETHERLANDS": "nl", HOLLAND: "nl" };
-  const ORDER = ["us", "uk", "ca", "nl"];
+    NL: "nl", NLD: "nl", NETHERLANDS: "nl", "THE NETHERLANDS": "nl", HOLLAND: "nl",
+    FI: "fi", FIN: "fi", FINLAND: "fi", DK: "dk", DNK: "dk", DENMARK: "dk", IE: "ie", IRL: "ie", IRELAND: "ie" };
+  const ORDER = ["us", "uk", "ca", "nl", "fi", "dk", "ie"];
+  const OPTIONAL = new Set(["nl", "fi", "dk", "ie"]); // older bundles lack these files: skipped when the list is undefined
   // Trailing words that only say which regional arm / division a subsidiary is.
-  const GEO = new Set(["india", "uk", "usa", "us", "canada", "netherlands", "nederland", "europe", "emea", "apac", "global", "international", "worldwide", "americas"]);
+  const GEO = new Set(["india", "uk", "usa", "us", "canada", "netherlands", "nederland", "finland", "denmark", "ireland", "europe", "emea", "apac", "global", "international", "worldwide", "americas"]);
   const MIN_LEN = 3; // never fall back to a key shorter than this
   function countryKey(c) { return COUNTRY[String(c || "").trim().toUpperCase()] || null; }
   function nameVariants(company) {
@@ -41,7 +43,7 @@
     ORDER.forEach((c) => {
       if (want && c !== want) return;
       const list = lists[c];
-      if (list === undefined && c === "nl") return; // optional list: older bundles have no NL file
+      if (list === undefined && OPTIONAL.has(c)) return;
       if (!list) { out.push({ country: c, status: "no_data" }); return; }
       let hit = null, used = null;
       for (let i = 0; i < variants.length && !hit; i++) { const h = Object.prototype.hasOwnProperty.call(list, variants[i]) ? list[variants[i]] : null; if (h) { hit = h; used = variants[i]; } }

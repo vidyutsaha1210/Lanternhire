@@ -44,7 +44,24 @@
     nursing: S(["nursing", "patient care", "clinical"], "library"), teaching: S(["teaching", "lesson planning", "classroom management"], "library"),
     leadership: S(["leadership", "people management", "mentoring"], "comm"), communication: S(["communication", "presentation", "presentations"], "comm"),
     negotiation: S(["negotiation"], "comm"), "figma": S(["figma"], "practice"), "ux design": S(["ux", "user research", "wireframing"], "mooc"),
-    "forklift": S(["forklift"], "cert"), "first aid": S(["first aid", "cpr"], "cert"), "food safety": S(["food safety", "haccp"], "cert")
+    "forklift": S(["forklift"], "cert"), "first aid": S(["first aid", "cpr"], "cert"), "food safety": S(["food safety", "haccp", "food hygiene"], "cert"),
+    // Non-tech sectors (1.1): plain keyword lists only, so the same "do you have this? say it truthfully" prompts work outside tech.
+    "life support": S(["bls", "acls", "basic life support", "advanced cardiac life support"], "cert"), triage: S(["triage"], "library"),
+    "iv therapy": S(["iv therapy", "intravenous", "venepuncture", "cannulation"], "library"), "infection control": S(["infection control", "infection prevention"], "library"),
+    "patient assessment": S(["patient assessment", "clinical assessment", "vital signs"], "library"), "medication administration": S(["medication administration", "administering medication", "medicines management"], "library"),
+    "health records": S(["electronic health records", "ehr", "emr", "epic charting"], "practice"), "wound care": S(["wound care"], "library"),
+    "accounts payable": S(["accounts payable"], "library"), "accounts receivable": S(["accounts receivable"], "library"), reconciliation: S(["reconciliation", "reconciliations", "month-end close", "month end close"], "library"),
+    payroll: S(["payroll"], "library"), audit: S(["audit", "auditing"], "library"), tax: S(["tax", "taxation", "vat"], "library"), budgeting: S(["budgeting", "forecasting"], "library"),
+    "accounting software": S(["xero", "quickbooks", "sage", "sap"], "practice"), "accounting qualification": S(["cpa", "acca", "cima", "aat"], "cert"),
+    safeguarding: S(["safeguarding", "child protection"], "cert"), curriculum: S(["curriculum", "curriculum planning", "schemes of work"], "library"), differentiation: S(["differentiation", "differentiated"], "library"),
+    "special needs": S(["sen", "special educational needs", "special needs"], "library"), "teaching qualification": S(["qts", "pgce", "teaching licence", "teaching license"], "cert"),
+    "health and safety": S(["health and safety", "ohs", "whs"], "cert"), "inspection and testing": S(["inspection and testing", "pat testing"], "cert"), welding: S(["welding", "mig welding", "tig welding"], "practice"),
+    "technical drawings": S(["technical drawings", "blueprints", "blueprint reading", "schematics"], "library"), "trade card": S(["cscs", "nvq", "red seal", "journeyman"], "cert"),
+    "stock control": S(["stock control", "inventory management", "stocktake"], "practice"), "menu costing": S(["menu costing", "costing", "menu planning"], "library"), allergens: S(["allergen", "allergens", "allergen management"], "cert"),
+    merchandising: S(["merchandising", "visual merchandising"], "practice"), "point of sale": S(["point of sale", "pos", "till operation", "cash handling"], "practice"),
+    "supply chain": S(["supply chain", "logistics", "procurement"], "mooc"), warehouse: S(["warehouse", "picking", "packing", "dispatch"], "practice"),
+    compliance: S(["compliance", "regulatory", "gdpr", "aml"], "library"), "contract management": S(["contract management", "contracts", "contract drafting"], "library"),
+    "case management": S(["case management", "caseload", "care planning"], "library"), "customer care": S(["guest service", "front of house", "client service"], "comm")
   };
   const STOP = new Set("a an the and or of for to in on at with by from as is are be will can you your we our us they their this that these those it its into over under about across within including such other more most also not but if than then who what which when where how all any each per via etc able ability strong excellent good great new best well team teams work working role job position company candidate candidates looking join responsibilities responsibility required requirements preferred plus years year experience experienced skills skill knowledge understanding must should may have has had do does using use used make help helps need needs needed day days week weekly opportunity opportunities benefits salary apply application equal employer employment people business environment ensure provide providing support supporting".split(" "));
   const REQ_HEAD = /(requirements?|qualifications?|what you('|’)?ll need|must have|you have|who you are|about you|what we('|’)?re looking for|minimum)/i;

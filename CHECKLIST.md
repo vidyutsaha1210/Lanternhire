@@ -7,6 +7,7 @@ Pending items only. Zero-cost rules are in docs/ZERO-COST-RULES.md.
 - Watch your email and the developer dashboard for the Chrome Web Store review result (submitted 10 Dec 2026). Tell Claude when it is approved or rejected.
 
 ### Claude
+- Release plan (owner decision, 10 Dec 2026): build everything below on one branch, then run the full regression and the real-form test once, then upload as a single new version after the store approves 1.0 and go live only if every check passes. Items that are not extension code (Edge/Firefox publishing, website pages) follow once 1.1 is live.
 - Version 1.1 (build now on a branch, release only after the store approves 1.0, because a new upload would restart the review): (1) saved answers library plus multi-page autofill; (2) tracker goals, notes and a match rate on each saved job; (3) USCIS history added to the US sponsor data, only if the public file can be fetched; (4) check resume tips work for every sector, not only tech. New screens need screenshot approval from Vidyut before they are built. Left out for now: 0-100 scores, crowd reports, AI answers, auto-apply, list badges.
 - Find people and Cover letter draft not yet seen in the real popup; fix anything Vidyut reports. (Fill my details was tested on real Greenhouse, Lever and Ashby forms on 10 Dec 2026 and passed.)
 - Repo stays private until the store launch (owner decision); then make it public or move the privacy policy to a free host. Free Actions minutes on a private repo are capped, so check usage after the first month.

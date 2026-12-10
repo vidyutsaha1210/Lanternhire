@@ -13,6 +13,7 @@ import build_sponsors_ca as ca
 import build_sponsors_us as us
 import build_sponsors_nl as nl
 import build_sponsors_fi as fi
+import build_sponsors_dk as dk
 import datetime
 
 
@@ -114,6 +115,17 @@ class T(unittest.TestCase):
         self.assertNotIn("old", r); self.assertNotIn("old oy", r)
         with self.assertRaises(RuntimeError):
             fi.parse_rows("<table><tr><td>x</td></tr></table>")
+
+
+    def test_dk_certified_companies(self):
+        html = ('<table><tr><th>Name of company</th><th>CVR no.</th></tr>'
+                '<tr><td>3Shape A/S</td><td>25553489</td></tr><tr><td>&amp;TRADITION A/S</td><td>18169304</td></tr>'
+                '<tr><td>3Shape  A/S</td><td>25553489</td></tr></table>')
+        r = dk.aggregate(html)
+        self.assertEqual(sum(v["n"] for v in r.values()), 3)
+        self.assertEqual(len(r), 2)
+        with self.assertRaises(RuntimeError):
+            dk.parse_names("<table><tr><td>x</td></tr></table>")
 
 
 if __name__ == "__main__":

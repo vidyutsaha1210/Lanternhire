@@ -4,7 +4,7 @@ Pending items only. Zero-cost rules are in docs/ZERO-COST-RULES.md.
 ## Immediate / Unfinished tasks
 
 ### Vidyut
-- Search "Lanternhire" once in the Chrome Web Store in your own Chrome before paying the developer fee (Chrome blocks my tools there). Also search the India trademark register (IP India or WIPO Global Brand Database). USPTO and EUIPO TMView searches found no "lanternhire"; the word LANTERN has existing software trademarks, so do not file a trademark until this is checked.
+- Search the India trademark register (IP India, or WIPO Global Brand Database) for "Lanternhire" before paying the developer fee. The Chrome Web Store search showed no results, and USPTO and EUIPO TMView found nothing. The word LANTERN has existing software trademarks, so do not file a trademark until the India search is done.
 
 ### Claude
 - Fill my details checked on real Greenhouse, Lever and Ashby forms (no wrong fills; Name field fixed after that test and shipped in the full package; recheck on a real form). Find people and Cover letter draft not yet seen in the real popup; fix anything Vidyut reports.

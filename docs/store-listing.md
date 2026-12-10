@@ -1,7 +1,7 @@
-# Joyvia: Chrome Web Store listing
+# Lanternhire: Chrome Web Store listing
 
 ## Name
-Joyvia
+Lanternhire
 
 ## Short description (max 132 characters)
 Check if a job looks real, how old it is, whether the company sponsors visas, and what documents you need. Private, on-device.
@@ -10,12 +10,12 @@ Check if a job looks real, how old it is, whether the company sponsors visas, an
 Productivity (alternative: Workflow & Planning)
 
 ## Single purpose
-Joyvia helps job seekers evaluate a job posting they are viewing (legitimacy, age, visa sponsorship history, required documents) and track the jobs they apply to.
+Lanternhire helps job seekers evaluate a job posting they are viewing (legitimacy, age, visa sponsorship history, required documents) and track the jobs they apply to.
 
 ## Long description
-Joyvia tells you what a job page does not.
+Lanternhire tells you what a job page does not.
 
-On a job posting, click Joyvia to see:
+On a job posting, click Lanternhire to see:
 - Does it look real? Scam and ghost-job warning signs, in plain words.
 - How old is it? Posted date and age where the job board publishes it.
 - Has this company sponsored work visas before? Checked against public government sponsor lists.
@@ -41,7 +41,7 @@ Free guidance, not legal advice. Always confirm on the official source.
 
 ## Data use disclosures (Web Store form)
 - Collects user data: No. Sells/transfers data: No. Uses data for unrelated purposes: No. Used for creditworthiness or lending: No.
-- Privacy policy URL: https://vidyutsaha1210.github.io/joyvia/privacy-policy (GitHub Pages address of docs/privacy-policy)
+- Privacy policy URL: https://vidyutsaha1210.github.io/lanternhire/privacy-policy (GitHub Pages address of docs/privacy-policy)
 
 ## Screenshots checklist (1280x800 or 640x400, up to 5)
 - [ ] Popup on a job page showing the score and warnings

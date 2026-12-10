@@ -114,7 +114,7 @@
     const prompts = top.slice(0, mp).map((t, i) => ({ term: t.term, prompt: promptFor(t.term, t.kind, i) }));
     const upskilling = missing.filter((t) => t.kind === "skill").slice(0, mu).map((t) => learningFor(t.term));
     return { missing: top, present: present.slice(0, mx), prompts, sectionHints: sectionHints(resumeText, jobText, top), upskilling,
-      note: "These are suggestions only. Add something to your resume only if it is true for you. Joyvia does not write or change your resume." };
+      note: "These are suggestions only. Add something to your resume only if it is true for you. Lanternhire does not write or change your resume." };
   }
   const api = { analyze, extractTerms, promptFor, learningFor, SKILLS };
   if (typeof module !== "undefined" && module.exports) module.exports = api; else root.JC_tailor = api;

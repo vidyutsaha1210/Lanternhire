@@ -1,6 +1,6 @@
-/* Joyvia permit finder. Pure functions over country packs (UMD, no DOM, no network). */
-(function (root, factory) { if (typeof module === "object" && module.exports) module.exports = factory(); else root.JoyviaPermit = factory(); })(typeof self !== "undefined" ? self : this, function () {
-  var DISCLAIMER = "Free guidance, not legal advice. Joyvia summarises official pages and may be out of date or incomplete. Always confirm on the official source and, if needed, ask a licensed immigration adviser.";
+/* Lanternhire permit finder. Pure functions over country packs (UMD, no DOM, no network). */
+(function (root, factory) { if (typeof module === "object" && module.exports) module.exports = factory(); else root.LanternhirePermit = factory(); })(typeof self !== "undefined" ? self : this, function () {
+  var DISCLAIMER = "Free guidance, not legal advice. Lanternhire summarises official pages and may be out of date or incomplete. Always confirm on the official source and, if needed, ask a licensed immigration adviser.";
   var PURPOSES = ["work", "study", "visit"]; // only 'work' has data today; others return [] until packs add a purpose field
   var SELF = /(without a job offer|no job offer|job[- ]?seeker|self[- ]?sponsor|self[- ]?petition|points|own initiative|do not need (a|an) (employer|job)|not need an employer|opportunity card|golden|exceptional|talent|startup|start-up|founder|investor|graduate|residen)/i;
   var EMP = /(employer|sponsor|job offer|offer of employment|sponsoring|hired|petition|transfer)/i;

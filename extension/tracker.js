@@ -43,7 +43,7 @@
       return h("section", { class: "col", "data-status": st }, h("h2", {}, LABEL[st] + " (" + items.length + ")"), items.length ? items.map((j) => card(j, now)) : h("p", { class: "small muted" }, "Nothing here.")); }));
   }
   document.getElementById("export").onclick = async () => {
-    const blob = new Blob(["﻿" + T.toCsv(await load())], { type: "text/csv;charset=utf-8" }), a = h("a", { href: URL.createObjectURL(blob), download: "joyvia-jobs.csv" });
+    const blob = new Blob(["﻿" + T.toCsv(await load())], { type: "text/csv;charset=utf-8" }), a = h("a", { href: URL.createObjectURL(blob), download: "lanternhire-jobs.csv" });
     document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 2000);
   };
   const daily = document.getElementById("daily");

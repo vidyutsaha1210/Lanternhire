@@ -1,15 +1,17 @@
-# Joyvia checklist
+# Lanternhire checklist
 Pending items only. Zero-cost rules are in docs/ZERO-COST-RULES.md.
 
 ## Immediate / Unfinished tasks
 
 ### Vidyut
-- Run update-joyvia.ps1 (builds Downloads\joyvia-extension-full.zip with the Name-field fix), reload Joyvia in chrome://extensions, then send me screenshots of Find people and Cover letter draft from the real popup, and of Fill my details on one real application form.
-- Search "Joyvia" once in the Chrome Web Store in your own Chrome before paying the developer fee (Chrome blocks my tools on the Web Store). TMView, USPTO-listed marks, Firefox add-ons and GitHub are checked: no exact Joyvia in software or job services; keep the name. Do not file a trademark until the near names JOUVIA (EU, classes 9/42/45, filed Sept 2026), JORVIA (Spain, 9/42) and JOBVIA (Germany, 35/41/42) are rechecked. Fallback: Zoravo (no exact mark found in TMView).
+- Reload Lanternhire in chrome://extensions (use Downloads\lanternhire-extension-full.zip, unzipped), then send me screenshots of Find people and Cover letter draft from the real popup, and of Fill my details on one real application form.
+- Search "Lanternhire" once in the Chrome Web Store in your own Chrome before paying the developer fee (Chrome blocks my tools on the Web Store). Then search the official trademark registers yourself (USPTO, EUIPO/TMView, India): only web searches were done, and the word LANTERN has existing software trademarks (LANTERN, PBC, registered US). Do not file a trademark until that is checked.
+- On GitHub, rename the repo vidyutsaha1210/joyvia to lanternhire (Settings, General, Repository name). The code and privacy-policy address already use the new name.
+- In OneDrive\Documents\Project-Backups, delete the old folder Joyvia (the full copy now lives in Lanternhire next to it) and the old Windows scheduled task "Joyvia keep 2 backups" (Task Scheduler), then run keep-two-backups.ps1 from the Lanternhire folder to create the new task.
+- Point getlanternhire.com (bought on Cloudflare) at the privacy-policy page once the repo is public or the policy is hosted free elsewhere.
 
 ### Claude
-- Fill my details checked on real Greenhouse, Lever and Ashby forms (no wrong fills; Name field fixed after that test, recheck after the rebuild). Find people and Cover letter draft not yet seen in the real popup; fix anything Vidyut reports.
-- Name change (Vidyut dislikes "Joyvia"): only on his say, after the code is finished.
+- Fill my details checked on real Greenhouse, Lever and Ashby forms (no wrong fills; Name field fixed after that test and shipped in the full package; recheck on a real form). Find people and Cover letter draft not yet seen in the real popup; fix anything Vidyut reports.
 - Repo stays private until the store launch (owner decision); then make it public or move the privacy policy to a free host. Free Actions minutes on a private repo are capped, so check usage after the first month.
 - Store listing: add the 5 screenshots in docs/screenshots to the listing when you open the developer account; check the text once more against what ships.
 - Refresh the US sponsor list each time DOL publishes a new quarterly H-1B (LCA) file (the automatic download is refused by the DOL site; the current list of 22,452 employers was built by hand from the FY2026 Q4 file). Needs your yes before each download.

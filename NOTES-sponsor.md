@@ -9,7 +9,7 @@
 
 ## Report wrong match
 - `JC_sponsor.reportWrongMatchUrl({company, country?, results?|lists?})` returns a prefilled GitHub new-issue URL (no network call). Open it with chrome.tabs.create / a link target=_blank.
-- Content: company name + matched list names only. Repo is the single constant `REPORT_REPO = "vidyutsaha1210/joyvia"` at top of sponsor.js (also exported). Change it there only.
+- Content: company name + matched list names only. Repo is the single constant `REPORT_REPO = "vidyutsaha1210/lanternhire"` at top of sponsor.js (also exported). Change it there only.
 - `buildReport(info)` returns {title, body}.
 
 ## Netherlands

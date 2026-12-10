@@ -1,9 +1,9 @@
 # Test guide for 8 Dec (about 20 minutes, Chrome on your laptop)
 
 ## Set up
-1. Unzip `joyvia-extension.zip`.
+1. Unzip `lanternhire-extension.zip`.
 2. In Chrome open `chrome://extensions`, switch on **Developer mode** (top right), click **Load unpacked** and pick the `extension` folder.
-3. Click the puzzle-piece icon and pin **Joyvia**.
+3. Click the puzzle-piece icon and pin **Lanternhire**.
 
 ## Try it
 1. Click the button on any page. It asks for your resume first. Upload your real resume (PDF or DOCX) or paste the text.

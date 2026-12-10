@@ -10,10 +10,10 @@
 //   nameVariants(company) -> [normalised key, then safe fallbacks...]
 //   reportWrongMatchUrl(info) -> GitHub "new issue" URL string (no network call). info: {company, country?, lists?:[..]|results?:[..]}
 //   buildReport(info) -> {title, body} used by the URL builder. Only the company name and the matched lists are included.
-//   REPORT_REPO -> the single config constant ("vidyutsaha1210/joyvia"); change it here only.
+//   REPORT_REPO -> the single config constant ("vidyutsaha1210/lanternhire"); change it here only.
 (function (root) {
   const N = (typeof module !== "undefined" && module.exports) ? require("./normalize.js") : root.JC_normalize;
-  const REPORT_REPO = "vidyutsaha1210/joyvia";
+  const REPORT_REPO = "vidyutsaha1210/lanternhire";
   const COUNTRY = { US: "us", USA: "us", "UNITED STATES": "us", GB: "uk", UK: "uk", "UNITED KINGDOM": "uk", CA: "ca", CAN: "ca", CANADA: "ca",
     NL: "nl", NLD: "nl", NETHERLANDS: "nl", "THE NETHERLANDS": "nl", HOLLAND: "nl" };
   const ORDER = ["us", "uk", "ca", "nl"];

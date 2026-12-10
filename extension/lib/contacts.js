@@ -14,7 +14,7 @@
     out.push({ id: "web", label: "Search the web for the team", url: web('"' + c + '" ' + (t ? t + " " : "") + "team site:linkedin.com/in") });
     return out;
   }
-  const note = "These open a search in a new tab. Joyvia does not collect contacts or message anyone. Be polite and honest when you reach out.";
+  const note = "These open a search in a new tab. Lanternhire does not collect contacts or message anyone. Be polite and honest when you reach out.";
   const api = { links, note };
   if (typeof module !== "undefined" && module.exports) module.exports = api; else root.JC_contacts = api;
 })(typeof self !== "undefined" ? self : this);

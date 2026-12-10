@@ -1,4 +1,4 @@
-# Joyvia
+# Lanternhire
 Free job-seeker browser extension (Chrome, Manifest V3). Everything runs on the user's device: no server, no account, no AI tokens, no tracking. Rules: `docs/ZERO-COST-RULES.md`. Privacy policy: `docs/privacy-policy.md`. Store text: `docs/store-listing.md`.
 
 ## What it does (popup, on a job page)
@@ -13,7 +13,7 @@ Free job-seeker browser extension (Chrome, Manifest V3). Everything runs on the 
 ## Layout
 - `extension/` the extension. `lib/` is the logic, one small file per feature: extract, score, advice, history, internal, ats, atsdetect, nosponsor, scam, salary, resume, filetext, fit, tailor, sponsor, normalize, countries, permit, tracker, nudges, alerts, quickcopy, autofill, contacts, coverletter.
 - `packs/countries/` visa document checklists with official sources, plus an index. `tools/` builds the sponsor lists and checks packs weekly (GitHub Actions, `.github/workflows/`).
-- `update-joyvia.ps1` (owner's PC) pushes the code and builds `Downloads\joyvia-extension-full.zip`. `keep-two-backups.ps1` keeps the latest 2 backups.
+- `update-lanternhire.ps1` (owner's PC) pushes the code and builds `Downloads\lanternhire-extension-full.zip`. `keep-two-backups.ps1` keeps the latest 2 backups.
 
 ## Tests
 - `node tests/*.test.js` for the unit tests.

@@ -1,7 +1,7 @@
 // Service worker. Daily saved-job check runs ONLY if the user switched on "check my saved jobs daily" (settings.dailyCheck === true).
 importScripts("lib/normalize.js", "lib/tracker.js", "lib/nudges.js", "lib/alerts.js");
-const ALARM = "joyvia-daily";
-const BADGE_ALARM = "joyvia-badge"; // always on: only refreshes the icon badge from saved data, no network
+const ALARM = "lanternhire-daily";
+const BADGE_ALARM = "lanternhire-badge"; // always on: only refreshes the icon badge from saved data, no network
 async function ensureBadgeAlarm() { if (!(await chrome.alarms.get(BADGE_ALARM))) chrome.alarms.create(BADGE_ALARM, { delayInMinutes: 1, periodInMinutes: 720 }); }
 async function syncAlarm() {
   const { settings } = await chrome.storage.local.get("settings"); const on = !!(settings && settings.dailyCheck === true);

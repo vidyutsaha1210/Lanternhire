@@ -19,7 +19,7 @@ def readable(html):
     p = Text(); p.feed(html); t = re.sub(r"\s+", " ", " ".join(p.out)).strip()
     return t
 def fetch(url, timeout=25):
-    req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0 (compatible; JoyviaPackCheck/1.0)"})
+    req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0 (compatible; LanternhirePackCheck/1.0)"})
     with urllib.request.urlopen(req, timeout=timeout) as r:
         if r.status != 200: raise IOError(f"HTTP {r.status}")
         return r.read(3_000_000).decode("utf-8", "replace")

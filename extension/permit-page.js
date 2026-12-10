@@ -1,5 +1,5 @@
 (function () {
-  var P = window.JoyviaPermit, sel = document.getElementById("country"), out = document.getElementById("results");
+  var P = window.LanternhirePermit, sel = document.getElementById("country"), out = document.getElementById("results");
   document.getElementById("disclaimer").textContent = P.DISCLAIMER;
   function h(tag, attrs, kids) { var e = document.createElement(tag); for (var k in (attrs || {})) e.setAttribute(k, attrs[k]); [].concat(kids || []).forEach(function (c) { e.append(c); }); return e; }
   function link(text, url) { var u = P.safeUrl(url); return u ? h("a", { href: u, target: "_blank", rel: "noopener noreferrer" }, text) : document.createTextNode(""); }

@@ -19,7 +19,7 @@ def check(path):
         for k in ("text", "source_url", "as_of", "kind"):
             if k not in p: err.append(f"{rid}: processing missing {k}")
         if p.get("kind") not in KINDS: err.append(f"{rid}: processing kind {p.get('kind')}")
-        if p.get("kind") != "not_published" and not re.search(r"\d", p.get("text", "")): warn.append(f"{rid}: processing text has no number")
+        if p.get("kind") not in ("not_published", "varies") and not re.search(r"\d|immediate", p.get("text", ""), re.I): warn.append(f"{rid}: processing text has no number")
         urls = [p.get("source_url")] + [x.get("source_url") for x in r.get("steps", []) + r.get("documents", [])] + [r.get("official_url")]
         for x in r.get("steps", []) + r.get("documents", []):
             if not x.get("text") or not x.get("source_url"): err.append(f"{rid}: item without text/source_url")

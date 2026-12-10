@@ -45,6 +45,7 @@ with sync_playwright() as p:
         pop.wait_for_selector(".verdict, #app h1", timeout=20000); pop.wait_for_timeout(600); return pop
     pop = open_popup("us.html"); pop.check("#needs-sponsor"); pop.wait_for_selector(".verdict"); pop.wait_for_timeout(1200); t = pop.inner_text("#app")
     check("US job: company found in the US sponsor list", "appears in an official sponsor list" in t, t[:600])
+    check("sponsor card shows when each list was last updated", "Lists last updated" in t and "2026-12-09" in t, t[-600:])
     check("US job: not told the company is missing", "was not found in the official sponsor list" not in t, t[:400])
     pop = open_popup("uk.html"); pop.check("#needs-sponsor"); pop.wait_for_selector(".verdict"); pop.wait_for_timeout(1200); t = pop.inner_text("#app")
     check("UK job: company found in the UK list (suffix Ltd ignored)", "appears in an official sponsor list" in t, t[:500])

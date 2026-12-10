@@ -20,7 +20,7 @@
   async function activeTabId() { const q = new URLSearchParams(location.search).get("tabId"); if (q) return Number(q); const [t] = await chrome.tabs.query({ active: true, currentWindow: true }); return t && t.id; }
   function fillControls() {
     const out = h("div", { id: "fill-out", class: "small" }); const btn = h("button", { class: "btn", id: "fill-details" }, "Fill my details");
-    const keep = h("input", { type: "checkbox", id: "keep-filling" }); const keepLbl = h("label", { class: "small", id: "keep-label" }, keep, " Keep filling on the next pages of this site (asks permission for this site only; stops after 30 minutes or when you close the tab)");
+    const keep = h("input", { type: "checkbox", id: "keep-filling" }); const keepLbl = h("label", { class: "small", id: "keep-label" }, keep, " Keep filling on this site's next pages"); keepLbl.title = "Asks permission for this site only. Stops after 30 minutes or when you close the tab. Nothing is submitted.";
     btn.onclick = async () => { out.textContent = "Working…"; try {
       const tabId = await activeTabId(); let origin = null;
       if (keep.checked) { // permission is requested first, straight from the click
@@ -76,12 +76,12 @@
     const rec = JC_history.record(hist.history || {}, job, Date.now()); await store.set({ history: rec.store });
     const res = JC_score.evaluate(job, { now: Date.now(), onSite, repost: rec.repost });
     const lists = { us: await getJson("data/sponsors_us.json"), uk: await getJson("data/sponsors_uk.json"), ca: await getJson("data/sponsors_ca.json"), nl: await getJson("data/sponsors_nl.json"), fi: await getJson("data/sponsors_fi.json"), dk: await getJson("data/sponsors_dk.json"), ie: await getJson("data/sponsors_ie.json") };
-    const sp = JC_sponsor.lookup(job.company, job.country, lists);
+    const sp = JC_sponsor.lookup(job.company, job.country, lists); const man = (await getJson("data/manifest.json")) || {};
     const pindex = (await getJson("packs/countries/index.json")) || { countries: [] }; const packs = { index: pindex };
     const fit = resume ? JC_fit.fit(resume.text, job, resume.analysis.stats.years) : { level: "unknown", reason: "Add your resume (tab \"Add resume\") to see how you match this job." }; const internal = JC_internal.clues(job, { repost: rec.repost });
     const nosp = JC_nosponsor.check(job); const adv = JC_advice.decide({ job: res, fit, internal, needsSponsorship: needs, sponsor: sp, hasResume: !!resume, nosponsor: nosp });
     const scam = JC_scam.flags(job); const { tracker } = await store.get("tracker");
-    render(job, res, sp, packs, fit, internal, adv, needs, { sp, resumeText: resume ? resume.text : "", years: resume ? resume.analysis.stats.years : 0, nosp, scam, tracker: tracker || { jobs: [] }, res });
+    render(job, res, sp, packs, fit, internal, adv, needs, { sp, lists, man, resumeText: resume ? resume.text : "", years: resume ? resume.analysis.stats.years : 0, nosp, scam, tracker: tracker || { jobs: [] }, res });
   }
   const REPORT_MAIL = "mailto:vidyut.saha12@gmail.com?subject=" + encodeURIComponent("Lanternhire: mistake report") + "&body=" + encodeURIComponent("What looks wrong, and what is right (please do not include personal details):\n\n");
   function srcLine(text) { return h("div", { class: "src" }, h("span", {}, "Source: " + text), h("a", { href: REPORT_MAIL, target: "_blank", rel: "noopener" }, "Report a mistake")); }
@@ -126,7 +126,9 @@
       spBox.append(h("p", { class: "small" }, h("b", {}, name + ": "), t, r.status === "listed" && r.matchType === "variant" ? h("span", { class: "caution" }, " Matched on a similar company name, so check it is the same company.") : "")); });
     if (skipped > 0) spBox.append(h("p", { class: "small muted", id: "sp-rest" }, shown.length ? "Not found in the " + skipped + " other loaded list" + (skipped === 1 ? "" : "s") + " (" + rows.filter((r) => r.status !== "listed").map((r) => NAMES[r.country]).join(", ") + ")." : "Not found under this exact name in any of the " + skipped + " loaded official lists (" + rows.map((r) => NAMES[r.country]).join(", ") + ")."));
     if (job.company && x.sp && x.sp.results && x.sp.results.some((r) => r.status === "listed")) { const rp = h("a", { href: JC_sponsor.reportWrongMatchUrl({ company: job.company, country: job.country, results: x.sp.results }), target: "_blank", rel: "noopener", id: "report-match", class: "small" }, "Report a wrong match"); spBox.append(h("p", {}, rp)); }
-    spBox.append(srcLine("official government sponsor lists shipped with the extension"));
+    const man = x.man || {}; // when each bundled list was built (written by the daily data bot)
+    const upd = Object.keys(NAMES).filter((c) => x.lists && x.lists[c]).map((c) => NAMES[c] + " " + ((man["sponsors_" + c + ".json"] || {}).date || "(date not recorded)"));
+    spBox.append(srcLine("official government sponsor lists shipped with the extension" + (upd.length ? ". Lists last updated: " + upd.join(", ") : "")));
     const sel = h("select", { id: "country-sel" }, packs.index.countries.map((c) => h("option", { value: c.code }, c.name)));
     const guess = JC_countries.guess(job.country, packs.index); if (guess) sel.value = guess;
     const docs = h("div", { id: "docs" });

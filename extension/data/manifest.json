@@ -1,0 +1,17 @@
+{
+ "sponsors_ca.json": {
+  "date": "2026-12-09",
+  "rows": 6502,
+  "source_url": "https://open.canada.ca/data/dataset/90fed587-1364-4f33-a9ee-208181dc0b97/resource/2b94f80d-fa27-4d2e-9b90-6f67fe69bf50/download/tfwp_2026q2_pos_en.xlsx"
+ },
+ "sponsors_nl.json": {
+  "date": "2026-12-09",
+  "rows": 13152,
+  "source_url": "https://ind.nl/en/public-register-recognised-sponsors/public-register-work"
+ },
+ "sponsors_uk.json": {
+  "date": "2026-12-09",
+  "rows": 126501,
+  "source_url": "https://assets.publishing.service.gov.uk/media/6b191bc3011dafcc5116683c/SP_-_Worker_and_Temporary_Worker_Web_Register_-_2026-12-09.csv"
+ }
+}

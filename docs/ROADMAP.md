@@ -14,7 +14,8 @@ Build on a branch. Release only after the store approves 1.0, because a new uplo
 2. Tracker goals, notes and a match rate on each saved job.
 3. USCIS history in the US sponsor data, only if the public file can be fetched.
 4. Sector check: resume tips and job fit tested on non-tech jobs.
-5. Optional on-device AI assist (see AI section below), only where the user's Chrome supports it.
+5. European employer lists, from official public sources only (findings 10 Dec 2026): Finland (Migri list of certified employers, updated weekly), Denmark (SIRI list of Fast-Track certified companies; a separate certification scheme starts 1 Jan 2027, check whether it gets its own list), Ireland (Department of Enterprise yearly spreadsheet "Permits issued to companies"; this shows companies that were issued permits, not a sponsor register, so the wording must say that). Sweden is not possible: its certification process was discontinued on 15 Dec 2023. Norway, Poland, Germany and the rest: no official employer list found yet; research each one and add only where one exists. Wording must match what each list really means.
+6. Optional on-device AI assist (see AI section below), only where the user's Chrome supports it.
 
 ## Decided: leave out
 - 0-100 scores: they would be invented numbers.

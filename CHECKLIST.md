@@ -5,9 +5,7 @@ Pending items only. Zero-cost rules are in docs/ZERO-COST-RULES.md.
 
 ### Vidyut
 - Reload Lanternhire in chrome://extensions (unzip Downloads\lanternhire-extension-full.zip; the old Joyvia entry can be removed there), then send me screenshots of Find people and Cover letter draft from the real popup, and of Fill my details on one real application form.
-- Search "Lanternhire" once in the Chrome Web Store in your own Chrome before paying the developer fee (Chrome blocks my tools on the Web Store). Then search the official trademark registers yourself (USPTO, EUIPO/TMView, India): only web searches were done, and the word LANTERN has existing software trademarks (LANTERN, PBC, registered US). Do not file a trademark until that is checked.
-- In Task Scheduler, delete the old Windows task "Joyvia keep 2 backups" if it is still listed (the new task "Lanternhire keep 2 backups" is already running).
-- Point getlanternhire.com (bought on Cloudflare) at the privacy-policy page once the repo is public or the policy is hosted free elsewhere.
+- Search "Lanternhire" once in the Chrome Web Store in your own Chrome before paying the developer fee (Chrome blocks my tools there). Also search the India trademark register (IP India or WIPO Global Brand Database). USPTO and EUIPO TMView searches found no "lanternhire"; the word LANTERN has existing software trademarks, so do not file a trademark until this is checked.
 
 ### Claude
 - Fill my details checked on real Greenhouse, Lever and Ashby forms (no wrong fills; Name field fixed after that test and shipped in the full package; recheck on a real form). Find people and Cover letter draft not yet seen in the real popup; fix anything Vidyut reports.

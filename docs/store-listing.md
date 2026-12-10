@@ -41,7 +41,7 @@ Free guidance, not legal advice. Always confirm on the official source.
 
 ## Data use disclosures (Web Store form)
 - Collects user data: No. Sells/transfers data: No. Uses data for unrelated purposes: No. Used for creditworthiness or lending: No.
-- Privacy policy URL: https://vidyutsaha1210.github.io/lanternhire/privacy-policy (GitHub Pages address of docs/privacy-policy)
+- Privacy policy URL: https://getlanternhire.com/privacy-policy (hosted free on Cloudflare Pages from the site/ folder)
 
 ## Screenshots checklist (1280x800 or 640x400, up to 5)
 - [ ] Popup on a job page showing the score and warnings

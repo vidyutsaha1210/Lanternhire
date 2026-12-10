@@ -50,3 +50,22 @@ Use Chrome's built-in on-device model (Gemini Nano). It is free, needs no server
 - Limits: desktop Chrome only; needs about 22 GB free disk and either a GPU with more than 4 GB VRAM or 16 GB RAM with 4 or more CPU cores; model download on first use; input languages limited to English, Spanish, Japanese (German and French from Chrome 149).
 - Before building: check the current Chrome docs for whether extensions need a manifest permission for it, and keep the store privacy answers truthful.
 - Later, with real users: an optional paid cloud AI layer (see Monetising). A bring-your-own-key option is NOT planned, because it sends data off the device and changes the privacy promise.
+
+## Coverage model: every country, the user decides (decided 10 Dec 2026)
+Goal: a result for every country, built only from facts. Each country is given a data level, shown plainly in the popup, so the user knows how much evidence there is and decides for themselves:
+- Level A, official employer list: we match the company (US, UK, Canada, Netherlands, Finland, Denmark, and others where a list exists).
+- Level B, official permit statistics by company: we say "was issued permits" and never "sponsors" (for example Ireland).
+- Level C, no public employer list: we show the official route, documents, processing time and links, plus the posting's own wording (flags "no sponsorship" text) and say plainly that no list exists.
+- Level D, no permit needed for the user's own citizenship (for example EU free movement): shown as such.
+Waves: EU/EEA and the main destinations first, then the rest, region by region. Each country is added only from official sources, and a country is never shown as Level A without a real list.
+
+## Keeping facts right all the time (decided 10 Dec 2026)
+Already running: weekly check of every official page behind each country pack (flags changes and unreadable pages, opens an issue, never edits facts by itself); daily data refresh; a "may be out of date" banner after 30 days unreviewed; quarterly full re-read; a "report a mistake" link on each result.
+To add:
+1. Every employer list and every fact gets a visible "source and last checked" date in the popup (the source line already exists; extend it to show the date the list itself was published).
+2. A freshness check on each employer list: compare its publication date and size with the last run; flag a list that has not updated when it should (for example Finland weekly, UK daily, Netherlands monthly) or that shrank suddenly.
+3. A facts register (one file per country): every fact with its official source, the date checked, who or what checked it, and its status (verified, needs recheck, unverifiable). Unverifiable facts are removed, not guessed.
+4. Automatic tests that fail a release if a fact has no source, a source link is dead, a number has no unit, or a list is older than its allowed age.
+5. A monthly summary issue listing everything flagged, so nothing sits unnoticed.
+6. Pages blocked by a bot check are never bypassed; they stay marked "unverifiable" until an official file or page can be read.
+Free automation uses GitHub Actions. Free minutes are capped on a private repo, so when the repo goes public after the store launch, move the checks there.

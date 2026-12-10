@@ -16,8 +16,10 @@ jobs:
       - run: python3 -I tools/build_pack_index.py
       - run: python3 -I tools/validate_packs.py
         continue-on-error: true
+      - run: python3 -I tools/check_facts.py   # writes docs/FACTS.md; a failing line is a stale or flagged fact
+        continue-on-error: true
       - name: Commit flags
         run: |
           git config user.name "data-bot"; git config user.email "data-bot@users.noreply.github.com"
-          git add extension/packs/countries
+          git add extension/packs/countries docs/FACTS.md
           git diff --cached --quiet || (git commit -m "Weekly check of official pages" && git push)

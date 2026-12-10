@@ -7,7 +7,8 @@ import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-BUILDERS = ["build_sponsors_uk", "build_sponsors_us", "build_sponsors_ca", "build_sponsors_nl"]
+BUILDERS = ["build_sponsors_uk", "build_sponsors_us", "build_sponsors_ca", "build_sponsors_nl",
+            "build_sponsors_fi", "build_sponsors_dk", "build_sponsors_ie"]
 
 
 def main():
@@ -31,7 +32,7 @@ def main():
             print("FAIL", name, repr(e), file=sys.stderr)
     with open(mpath, "w") as f:
         json.dump(manifest, f, indent=1, sort_keys=True)
-    return 1 if len(failed) == len(BUILDERS) else 0
+    return 1 if len(failed) == len(BUILDERS) else 0  # new lists may fail until their real first run is checked
 
 
 if __name__ == "__main__":

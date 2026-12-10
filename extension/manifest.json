@@ -3,14 +3,38 @@
   "name": "Lanternhire",
   "version": "0.1.0",
   "description": "On a job page, shows whether the job looks real, how old it is, whether the company has sponsored visas before, and what documents are usually needed. Runs on your device.",
-  "action": { "default_title": "Check this job", "default_popup": "popup.html" },
-  "background": { "service_worker": "background.js" },
-  "permissions": ["activeTab", "scripting", "storage", "alarms"],
-  "optional_host_permissions": ["https://*/*"],
+  "action": {
+    "default_title": "Check this job",
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "permissions": [
+    "activeTab",
+    "scripting",
+    "storage",
+    "alarms"
+  ],
+  "optional_host_permissions": [
+    "https://*/*"
+  ],
   "host_permissions": [
     "https://boards-api.greenhouse.io/*",
     "https://api.lever.co/*",
     "https://api.ashbyhq.com/*"
   ],
-  "content_security_policy": { "extension_pages": "script-src 'self'; object-src 'self'" }
+  "content_security_policy": {
+    "extension_pages": "script-src 'self'; object-src 'self'"
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  }
 }

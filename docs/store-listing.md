@@ -49,5 +49,5 @@ Free guidance, not legal advice. Always confirm on the official source.
 - [ ] Document checklist for a country
 - [ ] Permit finder page with results
 - [ ] Tracker page
-- [ ] Small promo tile 440x280
-- [ ] Icon 128x128 present in package
+- [x] Small promo tile 440x280
+- [x] Icon 128x128 present in package

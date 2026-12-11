@@ -26,6 +26,9 @@ On a job posting, click Lanternhire to see:
 - Track your applications in one place.
 - Fill my details: one click fills your name, email, phone, links and your saved answers into an application form. Passwords, uploads and the submit button are never touched.
 - Saved answers library, weekly goals and key-word match in the tracker, CSV import and export of saved jobs.
+- Changes since you saved: when its data is updated, Lanternhire repeats the sponsor-list and country checks on your saved jobs and lists what is different.
+- A dated record for each saved job that you can download as a text note.
+- Compare countries: work-permit routes, processing times and official links side by side.
 - Optional on-device AI help (letter polish, posting summary) when Chrome offers its built-in model. Nothing is uploaded.
 
 Private by design: everything runs on your device. No account, no server, no analytics, nothing uploaded. Free.

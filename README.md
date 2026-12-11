@@ -19,3 +19,5 @@ Free job-seeker browser extension (Chrome, Manifest V3). Everything runs on the 
 - `node tests/*.test.js` for the unit tests.
 - `python3 -I tests/<name>.e2e.py` for the browser tests (e2e, tracker, greenhouse, filetext, readers, popup_extra). They load the extension in Chromium.
 - Before packaging run `tools/sync_extension_data.sh`. `TEST-GUIDE.md` is the manual test for a real Chrome; `CHECKLIST.md` lists what is pending.
+
+License: all rights reserved, see `LICENSE`. The code is public so you can read and check it; copying or reuse needs written permission.

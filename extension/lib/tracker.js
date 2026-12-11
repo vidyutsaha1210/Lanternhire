@@ -123,6 +123,9 @@
     out.store = st; return out;
   }
 
-  const api = { parseCsv, importCsv, MAX, STATUSES, empty, save, isSaved, setStatus, addNote, setFollowUp, setGoal, weekProgress, weekStart, remove, markLive, dueFollowUps, flagged, badgeCount, list, counts, toCheck, assess, toCsv, keyOf, idOf };
+  // Evidence record (see evidence.js). Kept small and plain; replaced as a whole. Never part of the CSV.
+  function setEvidence(store, id, ev, now) { return update(store, id, (j) => { j.evidence = ev && typeof ev === "object" ? ev : undefined; if (!ev) delete j.evidence; return j; }); }
+  function acceptWatch(store, id, ev) { return setEvidence(store, id, ev); }
+  const api = { setEvidence, acceptWatch, parseCsv, importCsv, MAX, STATUSES, empty, save, isSaved, setStatus, addNote, setFollowUp, setGoal, weekProgress, weekStart, remove, markLive, dueFollowUps, flagged, badgeCount, list, counts, toCheck, assess, toCsv, keyOf, idOf };
   if (typeof module !== "undefined" && module.exports) module.exports = api; else root.JC_tracker = api;
 })(typeof self !== "undefined" ? self : this);

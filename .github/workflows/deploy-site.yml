@@ -1,0 +1,22 @@
+name: deploy-site
+on:
+  push:
+    branches: [main]
+    paths: ["site/**"]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    # Does nothing until the repo secret CLOUDFLARE_API_TOKEN exists (token template: Edit Cloudflare Pages).
+    if: ${{ vars.CF_DEPLOY != 'off' }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Deploy site/ to Cloudflare Pages
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: 72c8a2dac963bb59090a65caa6e3b12d
+        run: |
+          if [ -z "$CLOUDFLARE_API_TOKEN" ]; then echo "No CLOUDFLARE_API_TOKEN secret yet: skipping deploy."; exit 0; fi
+          npx --yes wrangler@3 pages deploy site --project-name=lanternhire --branch=main --commit-dirty=true

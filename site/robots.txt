@@ -1,3 +1,4 @@
 User-agent: *
 Allow: /
 Sitemap: https://getlanternhire.com/sitemap.xml
+# Lanternhire site, deployed automatically from GitHub

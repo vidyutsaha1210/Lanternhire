@@ -49,3 +49,9 @@ General, published information that is the same for everyone is safe. An opinion
 | Ireland (DETE) | Page links a copyright and re-use notice, contents not read | Source credited. Still to confirm. |
 
 Other checks: no trademark for the exact name "Lanternhire" turned up in a general web search, but "Lantern" is registered by others in software classes, so a search of the official EU and UK trademark databases is still advised before promoting the name. A web search cannot prove a name is free.
+
+## Trademark search for "Lanternhire" (2026-12-11, done by the owner in the official databases)
+- EU (EUIPO eSearch): 0 trade marks for the exact word "lanternhire". A control search for "lantern" returned 79, so the search works.
+- UK (IPO): no mark "Lanternhire". The search listed 6 marks starting with "Lantern": LanternLITE (class 20), LANTERNFISH (classes 9, 35, 38, 42, registered 2018), LANTERN TREE (class 28), LANTERN RICHES (classes 9, 41), plus one expired and one dead mark.
+- Closest to watch: LANTERNFISH, because it covers software and online-service classes. It is a different word, so a conflict looks unlikely, but it is the one a trademark lawyer would look at first.
+- Not searched: the United States (USPTO) and other countries. A search is not clearance.

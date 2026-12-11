@@ -5,6 +5,10 @@
   const apply = async (fn) => { const s = fn(await load()); await chrome.storage.local.set({ tracker: s }); };
   const LABEL = { saved: "Saved", applied: "Applied", interview: "Interview", offer: "Offer", rejected: "Rejected", closed: "Closed" };
   const safeHref = (u) => /^https?:\/\//i.test(u) ? u : null;
+  const getJson = async (p) => { try { const r = await fetch(chrome.runtime.getURL(p)); return r.ok ? await r.json() : null; } catch (e) { return null; } };
+  let watchRes = {};
+  async function refreshWatch() { try { watchRes = await JC_watchrun.run(await load(), getJson); } catch (e) { watchRes = {}; } await chrome.storage.local.set({ watchCount: Object.keys(watchRes).length }); render(); }
+  function download(name, text) { const a = h("a", { href: URL.createObjectURL(new Blob([text], { type: "text/plain;charset=utf-8" })), download: name }); document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 2000); }
   function card(j, now) {
     const href = safeHref(j.url), due = T.dueFollowUps({ jobs: [j] }, now).length > 0;
     const sel = h("select", { "aria-label": "Status" }, T.STATUSES.map((s) => { const o = h("option", { value: s }, LABEL[s]); if (s === j.status) o.selected = true; return o; }));
@@ -12,10 +16,13 @@
     const note = h("textarea", { placeholder: "Notes", "aria-label": "Notes" }); note.value = j.note || ""; note.onchange = () => apply((s) => T.addNote(s, j.id, note.value, Date.now()));
     const fu = h("input", { type: "date", "aria-label": "Follow-up date" }); fu.value = j.followUp || ""; fu.onchange = () => apply((s) => T.setFollowUp(s, j.id, fu.value, Date.now()));
     const del = h("button", { class: "btn small" }, "Remove"); del.onclick = () => apply((s) => T.remove(s, j.id));
+    const w = watchRes[j.id];
+    const wbox = w ? h("div", { class: "watch", "data-watch": j.id }, h("ul", {}, w.lines.map((l) => h("li", { class: "small" }, l))), (() => { const b = h("button", { class: "btn small", "data-act": "got-it" }, "Got it"); b.onclick = async () => { await apply((s) => T.setEvidence(s, j.id, JC_evidence.accept(j.evidence, w.cur))); refreshWatch(); }; return b; })()) : "";
+    const rec = j.evidence ? (() => { const b = h("button", { class: "btn small", "data-act": "record" }, "Download record"); b.title = "A text note of what Lanternhire showed on the day you saved this job."; b.onclick = () => download("lanternhire-record-" + j.evidence.day + ".txt", JC_evidence.toText(j, j.evidence)); return b; })() : "";
     const el = h("div", { class: "job", "data-id": j.id }, h("b", {}, href ? h("a", { href, target: "_blank", rel: "noopener" }, j.title) : j.title),
       h("span", { class: "muted small" }, j.company || ""), h("br", {}), j.verdict ? h("span", { class: "tag" }, j.verdict) : "", typeof j.match === "number" ? h("span", { class: "tag", "data-match": String(j.match) }, "Key-word match " + j.match + "%") : "",
       j.liveState === "gone" ? h("span", { class: "flag" }, " Looks closed") : "", due ? h("span", { class: "flag due" }, " Follow up due") : "",
-      sel, h("label", { class: "f" }, "Follow up on", fu), note, h("p", { class: "small muted" }, "Saved " + new Date(j.savedAt).toISOString().slice(0, 10) + (j.lastChecked ? " - checked " + new Date(j.lastChecked).toISOString().slice(0, 10) : ""), " ", del));
+      sel, h("label", { class: "f" }, "Follow up on", fu), note, wbox, h("p", { class: "small muted" }, "Saved " + new Date(j.savedAt).toISOString().slice(0, 10) + (j.lastChecked ? " - checked " + new Date(j.lastChecked).toISOString().slice(0, 10) : ""), " ", rec, " ", del));
     return el;
   }
   const loadSearches = async () => (await chrome.storage.local.get("searches")).searches || AL.empty();
@@ -46,6 +53,7 @@
   }
   async function render() {
     const s = await load(), c = T.counts(s), now = Date.now(); renderExtras(now);
+    const wsec = document.getElementById("watch"), wn = Object.keys(watchRes).length; wsec.hidden = !wn; wsec.querySelector("h2").textContent = "Changes since you saved (" + wn + ")";
     counts.textContent = c.total + " saved - " + T.STATUSES.map((k) => LABEL[k] + " " + c[k]).join(" - ") + " - " + T.dueFollowUps(s, now).length + " follow-ups due - " + T.flagged(s).length + " look closed";
     board.replaceChildren(...T.STATUSES.map((st) => { const items = T.list(s, { status: st });
       return h("section", { class: "col", "data-status": st }, h("h2", {}, LABEL[st] + " (" + items.length + ")"), items.length ? items.map((j) => card(j, now)) : h("p", { class: "small muted" }, "Nothing here.")); }));
@@ -73,5 +81,5 @@
   document.getElementById("search-form").onsubmit = async (ev) => { ev.preventDefault(); const f = (id) => document.getElementById(id);
     await applyS((s) => AL.add(s, { keywords: f("s-kw").value, location: f("s-loc").value, company: f("s-co").value }, Date.now())); f("s-kw").value = f("s-loc").value = f("s-co").value = ""; };
   chrome.storage.onChanged.addListener((ch, area) => { if (area === "local" && (ch.tracker || ch.searches)) render(); });
-  render();
+  render(); refreshWatch();
 })();

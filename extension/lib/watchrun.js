@@ -14,7 +14,7 @@
       const sp = S.lookup(j.company, "", lists); const cur = { sponsor: E.sponsorStates(sp.results, {}), pack: null };
       const pc = j.evidence.pack && idx.countries.find((c) => c.code === j.evidence.pack.country);
       if (pc) cur.pack = { country: pc.code, updated: pc.updated, checked: pc.checked, review: !!pc.review };
-      const ch = E.changes(j.evidence, cur); if (ch.length) out[j.id] = ch;
+      const ch = E.changes(j.evidence, cur); if (ch.length) out[j.id] = { lines: ch, cur };
     });
     return out;
   }

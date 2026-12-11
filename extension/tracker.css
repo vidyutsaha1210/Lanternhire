@@ -15,3 +15,5 @@ textarea{min-height:56px}label.f{display:block;font-size:12px;color:var(--mut);m
 
 .meter{height:8px;border-radius:6px;background:var(--chip);border:1px solid var(--line);overflow:hidden;margin:6px 0}.meter>div{height:100%;background:var(--accent,#2a7);width:0}
 #goal-n{width:80px}
+
+.watch{border:1px solid var(--caut);border-radius:8px;padding:6px 8px;margin-top:8px}.watch ul{margin:0 0 6px;padding-left:16px}#watch[hidden]{display:none}

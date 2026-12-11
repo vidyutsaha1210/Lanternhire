@@ -1,0 +1,38 @@
+# Lanternhire legal-risk assessment (owner's working note)
+
+Written 2026-12-11 by Claude for the owner. This is a risk assessment, not legal advice, and Claude is not a lawyer. A lawyer should read it before any paid layer or any personal-guidance feature.
+
+## The line that keeps Lanternhire safe
+General, published information that is the same for everyone is safe. An opinion about one person's own case is not. UK rules treat advice about a specific person's options as regulated immigration advice, and only advice given from within the UK is covered (Immigration Advice Authority practice note, July 2025). Other countries have similar regimes that have not been researched.
+
+## What stays out, always
+- Any "you qualify", "you will be approved", or a chance or percentage.
+- Choosing a route for the user, or filling a government form for them.
+- Uploading or storing passports, visas or identity documents.
+- Scraping job sites or social networks in bulk, or contacting people for the user.
+- Automatic submission of job applications.
+- Any claim that a sponsor-list entry is a promise to sponsor this job.
+
+## How each 1.2 feature stays inside the line
+| Feature | Why it is general information | Wording rule |
+| --- | --- | --- |
+| Changes since you saved (sponsor-list and country-information watch) | Repeats a public-list lookup the user already sees; reports what differs. No opinion. | "found / not found on the current list". Never "you can no longer get a visa". |
+| Dated record per job | A note of what the extension showed on a day, kept on the user's device. | States it is not proof of any legal position. Stores no posting text and no personal documents. |
+| Compare countries | Official route titles, processing times and links, side by side. Same output for every user. | Always links the official page and says "general information only". |
+| On-device AI help (already in 1.1) | Letter and summary drafting. Not visa advice. | Stays optional and labelled a draft. |
+
+## Left out on purpose
+- Route Checklist (a plan for a chosen route and personal deadlines). It moves toward personal guidance. Not built until a lawyer says where the line is.
+
+## Other legal points
+- Data protection: nothing leaves the device, no account, no server. The privacy policy says so in general terms. If a server or a paid layer is ever added, the policy, the store disclosures and the consent flow change first.
+- Official lists: each is published by a government for public use. Before relying on a list as a change feed on a server, check its reuse terms. In 1.2 the lists are only read inside the extension, as before.
+- US list: certified labor applications are not approved visas. The extension already says it shows past sponsorship, not a promise.
+- Company names: the extension compares published names only and tells the user when a match is only similar.
+- Payments: none until volume justifies it. Free for now. Chrome Web Store payments are retired, so a paid layer needs a third-party payment service and a disclosure in the store listing.
+- The owner's employer: the project keeps the employer out of the product, as agreed with Compliance and HR. The personal-capacity disclaimer stays on the site.
+
+## Checks before every release
+1. No new wording that states a result for the user's own case.
+2. New permission? None allowed without a store-policy recheck. 1.2 adds none.
+3. Privacy policy still matches what the code stores and sends.

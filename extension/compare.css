@@ -1,0 +1,6 @@
+body{font:14px/1.45 var(--font);margin:0;color:var(--fg)}main{max-width:1200px;margin:0 auto;padding:20px}
+h1{font-family:var(--head);font-size:24px;margin:0 0 4px}.muted{color:var(--mut)}.small{font-size:12px}
+#picks{display:flex;flex-wrap:wrap;gap:6px 14px;margin:12px 0}#picks label{font-size:13px;display:flex;gap:4px;align-items:center}
+#out{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;margin:12px 0}
+.col{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px}.col h2{font-family:var(--head);font-size:17px;margin:0}
+.rt{border-top:1px solid var(--line);margin-top:10px;padding-top:8px}.rt b{display:block}.caut{color:var(--caut)}a{color:inherit}

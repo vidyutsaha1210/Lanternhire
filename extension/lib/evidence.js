@@ -36,6 +36,8 @@
     L.push("", "Lanternhire version " + (ev.appVersion || "?") + ". This is a note of what the extension showed on that day. It is general information, not legal advice, and not proof of a company's or government's position.");
     return L.join("\n");
   }
-  const api = { snapshot, changes, toText, sponsorStates, NAMES };
+  // Take the current state as the new baseline (the user pressed "Got it").
+  function accept(ev, cur) { const n = Object.assign({}, ev, { sponsor: Object.assign({}, ev.sponsor) }); Object.keys(n.sponsor).forEach((c) => { if (cur.sponsor && cur.sponsor[c]) n.sponsor[c] = cur.sponsor[c]; }); if (cur.pack) n.pack = Object.assign({}, n.pack, cur.pack); return n; }
+  const api = { accept, snapshot, changes, toText, sponsorStates, NAMES };
   if (typeof module !== "undefined" && module.exports) module.exports = api; else root.JC_evidence = api;
 })(typeof self !== "undefined" ? self : this);

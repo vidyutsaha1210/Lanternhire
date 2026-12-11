@@ -1,6 +1,6 @@
 # Lanternhire Privacy Policy
 
-Last updated: 2026-12-08
+Last updated: 2026-12-11
 
 Lanternhire is a Chrome extension that helps you check job postings and visa information. It is built to work on your device, with no Lanternhire server.
 
@@ -12,6 +12,8 @@ Lanternhire is a Chrome extension that helps you check job postings and visa inf
 
 ## What is stored, and where
 Lanternhire keeps your settings, saved or tracked jobs, check history and any resume text you give it in Chrome's extension storage (`chrome.storage`) on your device. You can delete it any time by clearing it in the extension or by removing the extension. If you turn on Chrome sync for extensions, Chrome itself may sync storage between your own devices under Google's policies; Lanternhire does not control or see that.
+
+Version 1.1 also keeps, in the same on-device storage: saved answers to common application questions and the personal details you enter for form filling (name, email, phone, links), which are typed into a form only when you click the button and never sent anywhere by Lanternhire. Saved jobs can be exported to, and imported from, a CSV file that you choose; the file stays on your device. Optional AI help (letter polish and posting summary) uses Chrome's built-in on-device model when your browser offers it; the text is processed by Chrome on your device and is not sent to Lanternhire or any server.
 
 ## Network requests
 Lanternhire has no server. It makes only these requests:

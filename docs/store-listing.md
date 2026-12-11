@@ -24,6 +24,9 @@ On a job posting, click Lanternhire to see:
 - Permit finder: pick a country and see work-permit routes, documents, processing times and official links.
 - How well does your resume fit? Rule-based match against the job.
 - Track your applications in one place.
+- Fill my details: one click fills your name, email, phone, links and your saved answers into an application form. Passwords, uploads and the submit button are never touched.
+- Saved answers library, weekly goals and key-word match in the tracker, CSV import and export of saved jobs.
+- Optional on-device AI help (letter polish, posting summary) when Chrome offers its built-in model. Nothing is uploaded.
 
 Private by design: everything runs on your device. No account, no server, no analytics, nothing uploaded. Free.
 
@@ -33,7 +36,7 @@ Free guidance, not legal advice. Always confirm on the official source.
 <!-- KEEP IN SYNC with extension/manifest.json -->
 - activeTab: read the job posting the user is on, only after they click the extension.
 - scripting: run the page reader on that tab after the click.
-- storage: keep settings, tracked jobs and history on the device.
+- storage: keep settings, tracked jobs, saved answers and history on the device.
 - alarms: local housekeeping and reminders; no data leaves the device.
 - Host permissions (boards-api.greenhouse.io, api.lever.co, api.ashbyhq.com): fetch public job listing details (e.g. posted date) for the job being checked.
 - Optional host permission (https://*/*): requested only when the user checks a job on another site; can be declined or revoked.

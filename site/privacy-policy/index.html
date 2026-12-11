@@ -6,7 +6,7 @@ nav{display:flex;align-items:center;gap:12px;flex-wrap:wrap}nav .brand{display:f
 .pill{padding:9px 16px;border-radius:12px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);color:#eef1ff;font-weight:600;font-size:14px}
 .muted{color:#a4acd0}footer{border-top:1px solid rgba(255,255,255,.12);margin-top:72px;padding-top:24px;color:#a4acd0;font-size:13px;display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
 a:focus-visible{outline:2px solid #ffc857;outline-offset:2px}.doc{max-width:46rem;margin:40px auto 0}.doc code{background:rgba(255,255,255,.08);padding:0 .25em;border-radius:4px}</style></head><body><div class="wrap"><nav><a class="brand" href="/"><img src="/favicon.svg" width="30" height="30" alt="">Lanternhire</a><div class="links"><a href="/#features">Features</a><a href="/privacy-policy">Privacy policy</a><span class="pill">Coming to Chrome</span></div></nav><div class="doc"><h1>Lanternhire Privacy Policy</h1>
-<p>Last updated: 2026-12-08</p>
+<p>Last updated: 2026-12-11</p>
 <p>Lanternhire is a Chrome extension that helps you check job postings and visa information. It is built to work on your device, with no Lanternhire server.</p>
 <h2>The short version</h2>
 <ul>
@@ -17,6 +17,7 @@ a:focus-visible{outline:2px solid #ffc857;outline-offset:2px}.doc{max-width:46re
 </ul>
 <h2>What is stored, and where</h2>
 <p>Lanternhire keeps your settings, saved or tracked jobs, check history and any resume text you give it in Chrome's extension storage (<code>chrome.storage</code>) on your device. You can delete it any time by clearing it in the extension or by removing the extension. If you turn on Chrome sync for extensions, Chrome itself may sync storage between your own devices under Google's policies; Lanternhire does not control or see that.</p>
+<p>Version 1.1 also keeps, in the same on-device storage: saved answers to common application questions and the personal details you enter for form filling (name, email, phone, links), which are typed into a form only when you click the button and never sent anywhere by Lanternhire. Saved jobs can be exported to, and imported from, a CSV file that you choose; the file stays on your device. Optional AI help (letter polish and posting summary) uses Chrome's built-in on-device model when your browser offers it; the text is processed by Chrome on your device and is not sent to Lanternhire or any server.</p>
 <h2>Network requests</h2>
 <p>Lanternhire has no server. It makes only these requests:
 - Public job-board data (Greenhouse, Lever, Ashby) for the posting you are viewing, to read the job's listing details (for example its posted date).

@@ -4,13 +4,11 @@ Pending items only. Zero-cost rules are in docs/ZERO-COST-RULES.md.
 ## Immediate / Unfinished tasks
 
 ### Vidyut
-- Create a Cloudflare API token (Cloudflare > My Profile > API Tokens > "Edit Cloudflare Pages" template) and add it to the GitHub repo as secret CLOUDFLARE_API_TOKEN (the account ID is already known to Claude). Then the website redeploys by itself on every push and you never do it by hand again. Until then the site shows the old pages.
-- When ready: upload `Lanternhire-store-upload-1.1.0.zip` to the Chrome Web Store (everything is built into 1.1). Edge Add-ons takes the same zip; Firefox takes `lanternhire-firefox-1.1.0.zip` (both in the backup folder). Developer accounts are yours.
+- When ready: upload `Lanternhire-store-upload-1.1.0.zip` to the Chrome Web Store (everything is built into 1.1; the website and privacy policy are live and match 1.1). Edge Add-ons takes the same zip; Firefox takes `lanternhire-firefox-1.1.0.zip` (both in the backup folder). Developer accounts are yours.
 - After 1.1 is installed, try "keep filling", the AI buttons, Find people and Cover letter draft in real Chrome. Report anything odd.
 - Say yes when ready for the US sponsor list refresh through your own browser.
 
 ### Claude
-- Redeploy getlanternhire.com once the token exists (36 new pages built 11 Dec 2026), then check the live pages.
 - Finland list (Migri blocks bots with 403): no other official route found; stays "not loaded", never bypassed. Denmark list: builder retries slow servers; confirm on the next bot run.
 - Pack gaps (US H-1B/L-1/O-1 times, Portugal, Saudi Arabia, South Korea E-7): only third-party figures exist, so they stay empty. Qatar pack: keep shipping (owner decision).
 - After 1.1 goes live: one deep scan of the live extension, then fix everything found in one batch.

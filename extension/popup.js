@@ -76,7 +76,7 @@
     const rec = JC_history.record(hist.history || {}, job, Date.now()); await store.set({ history: rec.store });
     const res = JC_score.evaluate(job, { now: Date.now(), onSite, repost: rec.repost });
     const lists = { us: await getJson("data/sponsors_us.json"), uk: await getJson("data/sponsors_uk.json"), ca: await getJson("data/sponsors_ca.json"), nl: await getJson("data/sponsors_nl.json"), fi: await getJson("data/sponsors_fi.json"), dk: await getJson("data/sponsors_dk.json"), ie: await getJson("data/sponsors_ie.json") };
-    const sp = JC_sponsor.lookup(job.company, job.country, lists); const man = (await getJson("data/manifest.json")) || {};
+    const sp = JC_sponsor.lookup(job.company, job.country, lists); const man = (await getJson("data/list-dates.json")) || {};
     const pindex = (await getJson("packs/countries/index.json")) || { countries: [] }; const packs = { index: pindex };
     const fit = resume ? JC_fit.fit(resume.text, job, resume.analysis.stats.years) : { level: "unknown", reason: "Add your resume (tab \"Add resume\") to see how you match this job." }; const internal = JC_internal.clues(job, { repost: rec.repost });
     const nosp = JC_nosponsor.check(job); const adv = JC_advice.decide({ job: res, fit, internal, needsSponsorship: needs, sponsor: sp, hasResume: !!resume, nosponsor: nosp });

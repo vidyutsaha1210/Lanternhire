@@ -12,10 +12,28 @@ from normalize import normalize_company  # noqa: E402,F401
 UA = "Mozilla/5.0 (compatible; sponsor-data-builder/1.0)"
 
 
-def http_get(url, timeout=120):
-    req = urllib.request.Request(url, headers={"User-Agent": UA})
-    with urllib.request.urlopen(req, timeout=timeout) as r:
-        return r.read()
+def http_get(url, timeout=120, tries=3, wait=20):
+    """Plain download. Slow or briefly failing servers (timeout, 429, 5xx) are retried politely; a 403 or any other
+    refusal is NEVER retried or worked around: the source stays 'not loaded' and is reported."""
+    import time
+    import urllib.error
+    last = None
+    for i in range(tries):
+        req = urllib.request.Request(url, headers={"User-Agent": UA})
+        try:
+            with urllib.request.urlopen(req, timeout=timeout) as r:
+                return r.read()
+        except urllib.error.HTTPError as e:
+            if e.code not in (429, 500, 502, 503, 504):
+                raise
+            last = e
+        except (TimeoutError, urllib.error.URLError, OSError) as e:
+            if isinstance(e, urllib.error.URLError) and "Tunnel connection failed" in str(e):
+                raise
+            last = e
+        if i < tries - 1:
+            time.sleep(wait * (i + 1))
+    raise last
 
 
 def download(url, dest):

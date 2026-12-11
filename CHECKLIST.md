@@ -4,7 +4,7 @@ Pending items only. Zero-cost rules are in docs/ZERO-COST-RULES.md.
 ## Immediate / Unfinished tasks
 
 ### Vidyut
-- Wait for the Chrome Web Store review of 1.1.0 (submitted 11 Dec 2026, status Pending review). When the approval email arrives, tell Claude.
+- Wait for the Chrome Web Store review of 1.2.0 (submitted 11 Dec 2026, status Pending review; it replaces the cancelled 1.1.0 review). When the approval email arrives, tell Claude.
 - After 1.1 is installed, try "keep filling", the AI buttons, Find people and Cover letter draft in real Chrome. Report anything odd.
 
 ### Claude
@@ -28,5 +28,5 @@ Pending items only. Zero-cost rules are in docs/ZERO-COST-RULES.md.
 - Vidyut: read the premium plan (https://claude.ai/artifact/UsJrM57mExRmW1VybEjjGA) and answer the four decisions at its end: radar as the flagship idea, how to charge, accepting a tiny license service, and a lawyer's view before the Route Checklist. Claude builds nothing premium until you answer and 1.1 is live and fixed.
 - Claude: the free 1.2.0 features are built and tested (changes since you saved, dated job record, compare countries, document checklist with steps in plain words, live data updates from the website). Legal assessment is in docs/LEGAL-ASSESSMENT.md. Paid layer waits until usage shows people rely on it. Personal route advice stays out until a lawyer has looked; Vidyut decided no lawyer is needed while nothing is charged.
 - Claude: confirm the Denmark (SIRI) and Ireland (DETE) reuse terms when those pages can be read.
-- Claude: after 1.1 is approved and the deep scan fixes are done, upload 1.2.0 (one release).
+- Claude, after 1.2.0 is approved: one deep scan of the live extension, then fix everything in one batch.
 - Vidyut: tell people (WhatsApp, LinkedIn) only after the premium version is ready. Claude drafts the messages when Vidyut says "draft". Until then, no announcements.

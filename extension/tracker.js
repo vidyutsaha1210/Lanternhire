@@ -5,7 +5,7 @@
   const apply = async (fn) => { const s = fn(await load()); await chrome.storage.local.set({ tracker: s }); };
   const LABEL = { saved: "Saved", applied: "Applied", interview: "Interview", offer: "Offer", rejected: "Rejected", closed: "Closed" };
   const safeHref = (u) => /^https?:\/\//i.test(u) ? u : null;
-  const getJson = async (p) => { try { const r = await fetch(chrome.runtime.getURL(p)); return r.ok ? await r.json() : null; } catch (e) { return null; } };
+  const getJson = JC_data.getJson;
   let watchRes = {};
   async function refreshWatch() { try { watchRes = await JC_watchrun.run(await load(), getJson); } catch (e) { watchRes = {}; } await chrome.storage.local.set({ watchCount: Object.keys(watchRes).length }); render(); }
   function download(name, text) { const a = h("a", { href: URL.createObjectURL(new Blob([text], { type: "text/plain;charset=utf-8" })), download: name }); document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 2000); }
@@ -69,6 +69,11 @@
     if (r.error) { msg.textContent = r.error; return; }
     await apply(() => r.store); msg.textContent = "Imported " + r.added + " job" + (r.added === 1 ? "" : "s") + (r.skipped ? ", skipped " + r.skipped + (r.full ? " (already saved, no valid link, or your list is full)." : " (already saved, or no valid link).") : "."); };
   document.getElementById("goal-form").onsubmit = async (ev) => { ev.preventDefault(); const v = document.getElementById("goal-n").value; await apply((s) => T.setGoal(s, v)); };
+  const ad = document.getElementById("auto-data"), dn = document.getElementById("data-note");
+  const showData = async () => { const { settings, dataStatus } = await chrome.storage.local.get(["settings", "dataStatus"]); ad.checked = !(settings && settings.autoData === false);
+    dn.textContent = !ad.checked ? "Off. Lanternhire uses the lists that came with this version." : dataStatus ? "Last checked " + new Date(dataStatus.checkedAt).toISOString().slice(0, 16).replace("T", " ") + (dataStatus.ok ? " (UTC)." : " (UTC). The last check could not reach the website, so the lists on this device are used.") : "Not checked yet. It runs when the browser starts and about twice a day."; };
+  ad.onchange = async () => { const { settings } = await chrome.storage.local.get("settings"); await chrome.storage.local.set({ settings: Object.assign({}, settings, { autoData: ad.checked }) }); showData(); };
+  showData(); chrome.storage.onChanged.addListener((ch, area) => { if (area === "local" && ch.dataStatus) { showData(); refreshWatch(); } });
   const daily = document.getElementById("daily");
   chrome.storage.local.get("settings").then(({ settings }) => { daily.checked = !!(settings && settings.dailyCheck === true); });
   daily.onchange = async () => {

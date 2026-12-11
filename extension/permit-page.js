@@ -4,7 +4,7 @@
   function h(tag, attrs, kids) { var e = document.createElement(tag); for (var k in (attrs || {})) e.setAttribute(k, attrs[k]); [].concat(kids || []).forEach(function (c) { e.append(c); }); return e; }
   function link(text, url) { var u = P.safeUrl(url); return u ? h("a", { href: u, target: "_blank", rel: "noopener noreferrer" }, text) : document.createTextNode(""); }
   function items(list) { return h("ul", {}, list.map(function (x) { return h("li", {}, [x.text + " ", link("(source)", x.source_url)]); })); }
-  function getJson(p) { return fetch(chrome.runtime.getURL(p)).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; }); }
+  function getJson(p) { return JC_data.getJson(p); }
   function render(res) {
     out.replaceChildren();
     if (!res.routes.length) { out.append(h("p", { class: "muted" }, "No routes found for this country yet.")); return; }

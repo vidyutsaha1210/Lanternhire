@@ -55,3 +55,10 @@ Other checks: no trademark for the exact name "Lanternhire" turned up in a gener
 - UK (IPO): no mark "Lanternhire". The search listed 6 marks starting with "Lantern": LanternLITE (class 20), LANTERNFISH (classes 9, 35, 38, 42, registered 2018), LANTERN TREE (class 28), LANTERN RICHES (classes 9, 41), plus one expired and one dead mark.
 - Closest to watch: LANTERNFISH, because it covers software and online-service classes. It is a different word, so a conflict looks unlikely, but it is the one a trademark lawyer would look at first.
 - Not searched: the United States (USPTO) and other countries. A search is not clearance.
+
+## Live data updates (added in 1.2.0)
+- The extension downloads static JSON (sponsor lists, country information, list dates) from getlanternhire.com/d/. It sends no cookies, no referrer and no data about the user. The request does reveal the user's IP address to the website host (Cloudflare), as any web request does.
+- Downloaded files are only parsed as data, checked for shape, and limited to a fixed list of file names. No code is ever downloaded, which keeps the extension inside the store's rule against remotely hosted code.
+- No new browser permission: the website allows these reads with a CORS header.
+- Sponsor-list republishing: the website now serves copies of the official lists. The licence and credit check above applies to this too. Denmark and Ireland terms are still to be confirmed.
+- Chrome Web Store privacy tab: the answers about user data stay "no user data collected"; mention automatic reference-data updates in the single-purpose or data-use explanation if asked.

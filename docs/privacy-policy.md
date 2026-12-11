@@ -1,6 +1,6 @@
 # Lanternhire Privacy Policy
 
-Last updated: 2026-12-11
+Last updated: 2026-12-12
 
 Lanternhire is a browser extension that helps people review job postings and read general visa information. It is designed to respect your privacy.
 
@@ -13,7 +13,7 @@ Lanternhire is a browser extension that helps people review job postings and rea
 Lanternhire keeps your settings and the items you choose to save in your browser's extension storage. This stays on your device. If you use browser sync, your browser may sync it between your own devices under its provider's policies. Lanternhire does not control or see that.
 
 ## Network requests
-Lanternhire has no server of its own. To read a job posting it may contact public job-board services directly from your browser. These requests do not include anything about you.
+Lanternhire has no user accounts and does not receive your data. To read a job posting it may contact public job-board services directly from your browser. It may also download published reference information, such as sponsor lists and country information, from the Lanternhire website. You can turn this off in the extension. These requests do not include anything about you.
 
 ## Permissions
 Lanternhire asks only for the browser permissions it needs to work with the page you choose, store your data on your device and show reminders. Any extra site access is optional and requested separately. You can decline or revoke it in your browser.

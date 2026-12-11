@@ -1,5 +1,5 @@
 // Service worker. Daily saved-job check runs ONLY if the user switched on "check my saved jobs daily" (settings.dailyCheck === true).
-importScripts("lib/normalize.js", "lib/tracker.js", "lib/nudges.js", "lib/alerts.js", "lib/quickcopy.js", "lib/answers.js", "lib/autofill.js", "lib/evidence.js", "lib/sponsor.js", "lib/watchrun.js", "lib/checklist.js");
+importScripts("lib/normalize.js", "lib/tracker.js", "lib/nudges.js", "lib/alerts.js", "lib/quickcopy.js", "lib/answers.js", "lib/autofill.js", "lib/evidence.js", "lib/sponsor.js", "lib/watchrun.js", "lib/checklist.js", "lib/data.js");
 const ALARM = "lanternhire-daily";
 const BADGE_ALARM = "lanternhire-badge"; // always on: only refreshes the icon badge from saved data, no network
 async function ensureBadgeAlarm() { if (!(await chrome.alarms.get(BADGE_ALARM))) chrome.alarms.create(BADGE_ALARM, { delayInMinutes: 1, periodInMinutes: 720 }); }
@@ -18,8 +18,13 @@ async function updateBadge() {
 }
 // Saved-job watch: repeats the checks on files shipped inside the extension (no network), keeps only a count for the badge.
 async function refreshWatch() {
-  try { const { tracker } = await chrome.storage.local.get("tracker"); const getJson = async (p) => { try { const r = await fetch(chrome.runtime.getURL(p)); return r.ok ? await r.json() : null; } catch (e) { return null; } };
+  try { const { tracker } = await chrome.storage.local.get("tracker"); const getJson = JC_data.getJson;
     const res = await JC_watchrun.run(tracker, getJson); await chrome.storage.local.set({ watchCount: Object.keys(res).length }); } catch (e) {}
+}
+// Live data: downloads newer sponsor lists and country information (static JSON from the Lanternhire website) unless the user turned it off.
+async function refreshData() {
+  const { settings } = await chrome.storage.local.get("settings"); if (settings && settings.autoData === false) return;
+  const r = await JC_data.update(); await chrome.storage.local.set({ dataStatus: { checkedAt: r.checked, ok: !!r.ok, updated: r.updated || 0 } });
 }
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 async function checkOne(url) {
@@ -42,9 +47,9 @@ async function runDailyCheck(opts) {
   }
   await updateBadge(); return todo.length;
 }
-chrome.runtime.onInstalled.addListener(() => { syncAlarm(); ensureBadgeAlarm(); refreshWatch().finally(updateBadge); });
-chrome.runtime.onStartup.addListener(() => { syncAlarm(); ensureBadgeAlarm(); refreshWatch().finally(updateBadge); });
-chrome.alarms.onAlarm.addListener((a) => { if (a.name === ALARM) runDailyCheck().finally(updateBadge); else if (a.name === BADGE_ALARM) refreshWatch().finally(updateBadge); });
+chrome.runtime.onInstalled.addListener(async (d) => { if (d && d.reason === "update") await JC_data.clearSaved(); syncAlarm(); ensureBadgeAlarm(); refreshData().finally(() => refreshWatch().finally(updateBadge)); }); // a new version ships newer data than any saved copy
+chrome.runtime.onStartup.addListener(() => { syncAlarm(); ensureBadgeAlarm(); refreshData().finally(() => refreshWatch().finally(updateBadge)); });
+chrome.alarms.onAlarm.addListener((a) => { if (a.name === ALARM) runDailyCheck().finally(updateBadge); else if (a.name === BADGE_ALARM) refreshData().finally(() => refreshWatch().finally(updateBadge)); });
 chrome.storage.onChanged.addListener((ch, area) => { if (area !== "local") return; if (ch.settings) syncAlarm(); if (ch.tracker || ch.searches || ch.watchCount || ch.checklists) updateBadge(); });
 
 // "Keep filling on the next pages": the user ticks the box in the popup and grants access to that one site. While the tab stays on that

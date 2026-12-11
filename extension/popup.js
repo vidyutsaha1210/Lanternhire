@@ -1,7 +1,7 @@
 (async function () {
   const app = document.getElementById("app"), nav = document.getElementById("nav");
   const h = (tag, attrs, ...kids) => { const e = document.createElement(tag); Object.entries(attrs || {}).forEach(([k, v]) => k === "class" ? (e.className = v) : e.setAttribute(k, v)); kids.flat().forEach((k) => e.append(k)); return e; };
-  const getJson = async (p) => { try { const r = await fetch(chrome.runtime.getURL(p)); return r.ok ? await r.json() : null; } catch (e) { return null; } };
+  const getJson = JC_data.getJson;
   // Optional on-device AI (Chrome's built-in model). The button appears only when the browser offers it; nothing runs or downloads before a click.
   function aiButton(kind, label, getText, afterOut) {
     const wrap = h("div", { class: "ai", hidden: "" }), out = h("div", { class: "small" }), b = h("button", { class: "btn", "data-ai": kind }, label);
@@ -138,9 +138,9 @@
       docs.append(h("p", { class: "small muted" }, "Information written " + p.updated + (p.checked ? "; official pages last checked " + p.checked : "") + "."));
       (p.routes || []).forEach((rt) => { const pr = rt.processing;
         docs.append(h("details", {}, h("summary", {}, rt.title), h("p", { class: "small muted" }, rt.summary || ""),
-          pr ? h("p", { class: "small" }, h("b", {}, "Processing time: "), pr.text, " ", h("span", { class: "muted" }, "(as of " + pr.as_of + ") "), pr.source_url ? h("a", { href: pr.source_url, target: "_blank", rel: "noopener" }, "source") : "") : "",
+          pr ? h("p", { class: "small" }, h("b", {}, "Processing time: "), pr.text, " ", h("span", { class: "muted" }, "(as of " + pr.as_of + ") "), /^https:\/\//.test(pr.source_url || "") ? h("a", { href: pr.source_url, target: "_blank", rel: "noopener" }, "source") : "") : "",
           rt.work_permit === true ? h("p", { class: "small" }, "Gives permission to work for an employer.") : "",
-          h("ul", {}, (rt.documents || []).map((d) => h("li", {}, d.text, " ", d.source_url ? h("a", { href: d.source_url, target: "_blank", rel: "noopener" }, "source") : ""))), rt.official_url ? h("p", { class: "small" }, h("a", { href: rt.official_url, target: "_blank", rel: "noopener" }, "Official page")) : "", h("p", { class: "small" }, h("a", { href: chrome.runtime.getURL("checklist.html?c=" + encodeURIComponent(sel.value) + "&r=" + encodeURIComponent(rt.id)), target: "_blank", rel: "noopener", "data-checklist": rt.id }, "Open checklist and steps in plain words")))); });
+          h("ul", {}, (rt.documents || []).map((d) => h("li", {}, d.text, " ", /^https:\/\//.test(d.source_url || "") ? h("a", { href: d.source_url, target: "_blank", rel: "noopener" }, "source") : ""))), /^https:\/\//.test(rt.official_url || "") ? h("p", { class: "small" }, h("a", { href: rt.official_url, target: "_blank", rel: "noopener" }, "Official page")) : "", h("p", { class: "small" }, h("a", { href: chrome.runtime.getURL("checklist.html?c=" + encodeURIComponent(sel.value) + "&r=" + encodeURIComponent(rt.id)), target: "_blank", rel: "noopener", "data-checklist": rt.id }, "Open checklist and steps in plain words")))); });
       docs.append(h("p", { class: "small muted" }, (p.caveats || ["Always confirm on the official page."]).join(" ")), srcLine("official government pages" + (p.checked ? ", checked " + p.checked : ""))); };
     sel.addEventListener("change", drawDocs); drawDocs();
     const ats = JC_atsdetect.detect(job.url || ""); const pay = JC_salary.format(job.salary);

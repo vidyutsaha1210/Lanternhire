@@ -2,7 +2,7 @@ name: deploy-site
 on:
   push:
     branches: [main]
-    paths: ["site/**"]
+    paths: ["site/**", "data/**", "packs/**"]
   workflow_dispatch:
 permissions:
   contents: read
@@ -13,6 +13,12 @@ jobs:
     if: ${{ vars.CF_DEPLOY != 'off' }}
     steps:
       - uses: actions/checkout@v4
+      - name: Publish reference data for live updates
+        run: |
+          cp data/sponsors_*.json extension/data/
+          [ -f data/manifest.json ] && cp data/manifest.json extension/data/list-dates.json || true
+          python3 tools/build_pack_index.py
+          python3 tools/publish_site_data.py
       - name: Deploy site/ to Cloudflare Pages
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}

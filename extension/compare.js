@@ -1,6 +1,6 @@
 (async function () {
   const h = (tag, attrs, ...kids) => { const e = document.createElement(tag); Object.entries(attrs || {}).forEach(([k, v]) => k === "class" ? (e.className = v) : e.setAttribute(k, v)); kids.flat().forEach((k) => e.append(k)); return e; };
-  const getJson = async (p) => { try { const r = await fetch(chrome.runtime.getURL(p)); return r.ok ? await r.json() : null; } catch (e) { return null; } };
+  const getJson = JC_data.getJson;
   const safe = (u) => (/^https:\/\//i.test(u || "") ? u : null);
   const idx = (await getJson("packs/countries/index.json")) || { countries: [] }, picks = document.getElementById("picks"), out = document.getElementById("out"), msg = document.getElementById("msg"), MAX = 4;
   const start = new URLSearchParams(location.search).get("c"); const chosen = new Set(start && idx.countries.some((c) => c.code === start) ? [start] : []);

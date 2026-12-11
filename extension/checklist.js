@@ -1,6 +1,6 @@
 (async function () {
   const C = JC_checklist, h = (tag, attrs, ...kids) => { const e = document.createElement(tag); Object.entries(attrs || {}).forEach(([k, v]) => k === "class" ? (e.className = v) : e.setAttribute(k, v)); kids.flat().forEach((k) => e.append(k)); return e; };
-  const getJson = async (p) => { try { const r = await fetch(chrome.runtime.getURL(p)); return r.ok ? await r.json() : null; } catch (e) { return null; } };
+  const getJson = JC_data.getJson;
   const safe = (u) => (/^https:\/\//i.test(u || "") ? u : null), src = (u) => (safe(u) ? h("a", { href: u, target: "_blank", rel: "noopener" }, "official source") : "");
   const load = async () => (await chrome.storage.local.get("checklists")).checklists || C.empty(), save = (s) => chrome.storage.local.set({ checklists: s });
   const idx = (await getJson("packs/countries/index.json")) || { countries: [] }, csel = document.getElementById("country"), rsel = document.getElementById("route"), out = document.getElementById("out");

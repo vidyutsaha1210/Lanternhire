@@ -5,6 +5,8 @@
 <header><h1>My saved jobs</h1><p class="muted small" id="counts"></p><p class="small" id="import-msg" role="status" aria-live="polite"></p>
 <div class="bar"><button class="btn primary" id="export">Export CSV</button><button class="btn" id="import-btn" type="button">Import CSV</button><input type="file" id="import-csv" accept=".csv,text/csv" hidden>
 <label class="small"><input type="checkbox" id="daily"> Check my saved jobs daily</label></div>
+<label class="small"><input type="checkbox" id="auto-data" checked> Keep sponsor lists and country information up to date</label>
+<p class="small muted" id="data-note">When on, Lanternhire downloads newer published lists from its website about twice a day. Nothing about you is sent.</p>
 <p class="small muted" id="daily-note">Off by default. When on, once a day your browser re-opens each saved job link to see if it is still there. Nothing is sent to us.</p></header>
 <section id="goal"><h2>This week</h2><p class="small" id="goal-text"></p><div class="meter" id="goal-meter" hidden><div id="goal-fill"></div></div>
 <form id="goal-form" class="bar"><label class="small" for="goal-n">Applications I want to send each week</label><input id="goal-n" type="number" min="0" max="100" inputmode="numeric" aria-label="Weekly goal"><button class="btn" type="submit">Set goal</button></form>
@@ -18,4 +20,4 @@
 <div id="board"></div>
 <p class="small muted">Stored only in this browser. Nothing is uploaded.</p>
 </main>
-<script src="lib/normalize.js"></script><script src="lib/tracker.js"></script><script src="lib/evidence.js"></script><script src="lib/sponsor.js"></script><script src="lib/watchrun.js"></script><script src="lib/nudges.js"></script><script src="lib/alerts.js"></script><script src="tracker.js"></script></body></html>
+<script src="lib/data.js"></script><script src="lib/normalize.js"></script><script src="lib/tracker.js"></script><script src="lib/evidence.js"></script><script src="lib/sponsor.js"></script><script src="lib/watchrun.js"></script><script src="lib/nudges.js"></script><script src="lib/alerts.js"></script><script src="tracker.js"></script></body></html>

@@ -9,7 +9,7 @@ Pending items only. Zero-cost rules are in docs/ZERO-COST-RULES.md.
 - Say yes when ready for the US sponsor list refresh through your own browser.
 
 ### Claude
-- Finland list (Migri blocks bots with 403): no other official route found; stays "not loaded", never bypassed. Denmark list: builder retries slow servers; confirm on the next bot run.
+- Finland list (Migri blocks bots with 403) and US list (DOL blocks automated download): stay "not loaded"/as built, never bypassed. Denmark list loaded on 11 Dec 2026 (991 companies) and is in the 1.1 zip.
 - Pack gaps (US H-1B/L-1/O-1 times, Portugal, Saudi Arabia, South Korea E-7): only third-party figures exist, so they stay empty. Qatar pack: keep shipping (owner decision).
 - After 1.1 goes live: one deep scan of the live extension, then fix everything found in one batch.
 

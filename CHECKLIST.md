@@ -25,5 +25,6 @@ Pending items only. Zero-cost rules are in docs/ZERO-COST-RULES.md.
 - Claude, when an official downloadable employer list appears: New Zealand (the INZ list is search-only today), Australia, Norway, Poland, Germany have none, so they stay Level C.
 - Claude, only if the layout stays stable: Workday, SmartRecruiters and iCIMS detail readers beyond the page's own job data.
 - Claude, before every release: permission and store-policy recheck.
-- Claude, after 1.1 is live and fixed (can start earlier in a fresh chat): premium plan. Vidyut's definition: something no other job tool offers, built for ten years ahead, with features that look impossible today. Claude researches what existing job tools offer, finds the gap, and proposes the plan for Vidyut's approval. Must keep the rules: on-device and private, official sources only, free guidance not legal advice.
+- Vidyut: read the premium plan (https://claude.ai/artifact/UsJrM57mExRmW1VybEjjGA) and answer the four decisions at its end: radar as the flagship idea, how to charge, accepting a tiny license service, and a lawyer's view before the Route Checklist. Claude builds nothing premium until you answer and 1.1 is live and fixed.
+- Claude, after the answers: start stage 2 of the plan (Sponsor Watch), after checking each list's reuse terms.
 - Vidyut: tell people (WhatsApp, LinkedIn) only after the premium version is ready. Claude drafts the messages when Vidyut says "draft". Until then, no announcements.

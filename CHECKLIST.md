@@ -4,13 +4,13 @@ Pending items only. Zero-cost rules are in docs/ZERO-COST-RULES.md.
 ## Immediate / Unfinished tasks
 
 ### Vidyut
-- When ready: upload `Lanternhire-store-upload-1.1.0.zip` to the Chrome Web Store (everything is built into 1.1; the website and privacy policy are live and match 1.1). Edge Add-ons takes the same zip; Firefox takes `lanternhire-firefox-1.1.0.zip` (both in the backup folder). Developer accounts are yours.
+- Wait for the Chrome Web Store review of 1.1.0 (submitted 11 Dec 2026, status Pending review). When the approval email arrives, tell Claude.
 - After 1.1 is installed, try "keep filling", the AI buttons, Find people and Cover letter draft in real Chrome. Report anything odd.
 
 ### Claude
 - Finland list (Migri blocks bots with 403) and US list: DOL blocks the bot, so it was refreshed on 11 Dec 2026 through Vidyut's own browser (FY2026 file, 22,452 employers) and is in the 1.1 zip. Denmark list loaded on 11 Dec 2026 (991 companies) and is in the 1.1 zip.
 - Pack gaps (US H-1B/L-1/O-1 times, Portugal, Saudi Arabia, South Korea E-7): only third-party figures exist, so they stay empty. Qatar pack: keep shipping (owner decision).
-- After 1.1 goes live: one deep scan of the live extension, then fix everything found in one batch.
+- After the 1.1 approval email: one deep scan of the live extension, then fix everything found in one batch.
 
 ## Future / Upcoming tasks
 

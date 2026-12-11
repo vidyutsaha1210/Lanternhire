@@ -1,22 +1,27 @@
 {
  "sponsors_ca.json": {
-  "date": "2026-12-10",
-  "rows": 6502,
+  "date": "2026-12-11",
+  "rows": 6501,
   "source_url": "https://open.canada.ca/data/dataset/90fed587-1364-4f33-a9ee-208181dc0b97/resource/2b94f80d-fa27-4d2e-9b90-6f67fe69bf50/download/tfwp_2026q2_pos_en.xlsx"
  },
+ "sponsors_dk.json": {
+  "date": "2026-12-11",
+  "rows": 991,
+  "source_url": "https://www.nyidanmark.dk/en-GB/Words-and-concepts/SIRI/Certified-companies"
+ },
  "sponsors_ie.json": {
-  "date": "2026-12-10",
+  "date": "2026-12-11",
   "rows": 9083,
   "source_url": "https://www.enterprise.gov.ie/en/publications/publication-files/employment-permits-issued-to-companies-2026.xlsx"
  },
  "sponsors_nl.json": {
-  "date": "2026-12-10",
+  "date": "2026-12-11",
   "rows": 13152,
   "source_url": "https://ind.nl/en/public-register-recognised-sponsors/public-register-work"
  },
  "sponsors_uk.json": {
-  "date": "2026-12-10",
-  "rows": 126481,
-  "source_url": "https://assets.publishing.service.gov.uk/media/6b1a9b1c03ce23c9c0f8b36d/SP_-_Worker_and_Temporary_Worker_Web_Register_-_2026-12-10.csv"
+  "date": "2026-12-11",
+  "rows": 126467,
+  "source_url": "https://assets.publishing.service.gov.uk/media/6b1bbe9432c9f5eec411ede7/SP_-_Worker_and_Temporary_Worker_Web_Register_-_2026-12-11.csv"
  }
 }

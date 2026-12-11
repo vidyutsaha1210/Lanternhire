@@ -66,17 +66,35 @@ try {
 # Clean up only after a good backup, so a failure never leaves you with fewer copies.
 if ($backupOk) { try { Cleanup } catch { Log ("cleanup FAILED: " + $_.Exception.Message) } }
 
-# Register the schedule (first run only; re-running just refreshes it).
+# Register the schedule (re-running just refreshes it). Needs no administrator rights.
 if (-not $env:LANTERNHIRE_NO_TASK) {
-  try {
-    $me  = Join-Path $bk "backup-lanternhire.ps1"
+  $me = Join-Path $bk "backup-lanternhire.ps1"
+  $ok = $false
+  try {   # preferred: Task Scheduler, at sign-in and every 6 hours
     $act = New-ScheduledTaskAction -Execute "powershell.exe" -Argument "-NoProfile -WindowStyle Hidden -ExecutionPolicy Bypass -File `"$me`""
     $t1  = New-ScheduledTaskTrigger -Once -At (Get-Date).AddMinutes(5) -RepetitionInterval (New-TimeSpan -Hours 6) -RepetitionDuration (New-TimeSpan -Days 3650)
-    $t2  = New-ScheduledTaskTrigger -AtLogOn
+    $t2  = New-ScheduledTaskTrigger -AtLogOn -User $env:USERNAME
     $set = New-ScheduledTaskSettingsSet -StartWhenAvailable -AllowStartIfOnBatteries -DontStopIfGoingOnBatteries -ExecutionTimeLimit (New-TimeSpan -Minutes 20)
-    Register-ScheduledTask -TaskName "Lanternhire automatic backup" -Action $act -Trigger @($t1, $t2) -Settings $set -User $env:USERNAME -Force | Out-Null
-    Unregister-ScheduledTask -TaskName "Lanternhire keep 2 backups" -Confirm:$false -ErrorAction SilentlyContinue   # replaced by this task
-    Log "task registered ok"
-    if ($Host.Name -eq "ConsoleHost") { Write-Host "Done. Backups now run by themselves at every sign-in and every 6 hours; only the newest $keep are kept. Log: $log" }
-  } catch { Log ("task FAILED: " + $_.Exception.Message); Write-Host "Backup ran, but the schedule could not be created. Tell Claude." }
+    $pr  = New-ScheduledTaskPrincipal -UserId $env:USERNAME -LogonType Interactive -RunLevel Limited
+    Register-ScheduledTask -TaskName "Lanternhire automatic backup" -Action $act -Trigger @($t1, $t2) -Settings $set -Principal $pr -Force -ErrorAction Stop | Out-Null
+    $ok = $true; Log "task registered ok (Task Scheduler, sign-in + every 6 hours)"
+  } catch {
+    Log ("task via PowerShell FAILED: " + $_.Exception.Message + " - trying schtasks")
+    try {   # fallback: plain schtasks, every 6 hours, current user only
+      $cmd = "powershell.exe -NoProfile -WindowStyle Hidden -ExecutionPolicy Bypass -File `"$me`""
+      schtasks.exe /Create /TN "Lanternhire automatic backup" /TR $cmd /SC HOURLY /MO 6 /F | Out-Null
+      if ($LASTEXITCODE -eq 0) { $ok = $true; Log "task registered ok (schtasks, every 6 hours)" } else { throw "schtasks exit $LASTEXITCODE" }
+    } catch { Log ("task via schtasks FAILED: " + $_.Exception.Message) }
+  }
+  try {   # also run at every sign-in through the Startup folder (works without any task rights)
+    $startup = [Environment]::GetFolderPath("Startup")
+    $cmdFile = Join-Path $startup "Lanternhire-backup.cmd"
+    Set-Content $cmdFile ("@echo off`r`nstart `"`" /min powershell.exe -NoProfile -WindowStyle Hidden -ExecutionPolicy Bypass -File `"$me`"") -Encoding ASCII
+    $ok = $true; Log "startup entry ok"
+  } catch { Log ("startup entry FAILED: " + $_.Exception.Message) }
+  try { Unregister-ScheduledTask -TaskName "Lanternhire keep 2 backups" -Confirm:$false -ErrorAction Stop; Log "old cleanup task removed" } catch { }
+  if ($Host.Name -eq "ConsoleHost") {
+    if ($ok) { Write-Host "Done. Backups run by themselves; only the newest $keep are kept. Log: $log" }
+    else { Write-Host "Backup ran, but no schedule could be created. Tell Claude." }
+  }
 }

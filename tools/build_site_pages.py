@@ -24,10 +24,11 @@ def contact():
     m = re.search(r"[\w.+-]+@[\w-]+\.[\w.]+", s)
     if not m:
         raise SystemExit("no contact address found on the privacy page")
-    return m.group(0)
+    return m.group(0).rstrip(".")
 
 
 EMAIL = contact()
+LINKEDIN = "https://www.linkedin.com/in/vidyut-saha-5b85833b/"
 
 
 def template_parts():
@@ -46,7 +47,7 @@ def page(css, title, desc, path, body):
            '<div class="links"><a href="/#features">Features</a><a href="/countries/">Countries</a><a href="/privacy-policy">Privacy policy</a>'
            f'<a class="pill" href="{STORE}" rel="noopener">Get it on Chrome</a></div></nav>')
     foot = ('<footer><span>Free guidance, not legal advice. Always confirm on the official source.</span>'
-            f'<span>Owner: Vidyut Saha &middot; <a href="mailto:{EMAIL}">{EMAIL}</a> &middot; <a href="/support/">Support</a> &middot; <a href="/terms/">Terms</a></span></footer>')
+            f'<span>Owner: Vidyut Saha &middot; <a href="mailto:{EMAIL}">{EMAIL}</a> &middot; <a href="{LINKEDIN}" target="_blank" rel="noopener">LinkedIn</a> &middot; <a href="/support/">Support</a> &middot; <a href="/terms/">Terms</a></span></footer>')
     return ('<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
             f'<title>{E(title)}</title><meta name="description" content="{E(desc)}"><link rel="canonical" href="{canon}">'
             '<link rel="icon" href="/favicon.svg" type="image/svg+xml">' + css +
@@ -129,7 +130,7 @@ def main():
                "<h2>Something looks wrong</h2><ul>"
                "<li>A wrong sponsor match: use <b>Report a wrong match</b> on the result in the extension. It opens a prefilled report.</li>"
                "<li>A wrong or outdated fact: every fact has a source link. Check it, then email the country and the link.</li></ul>"
-               f'<h2>Contact</h2><p><a href="mailto:{EMAIL}">{EMAIL}</a>. Owner: Vidyut Saha. This is run by one person, so please allow a few days for a reply.</p>'
+               f'<h2>Contact</h2><p><a href="mailto:{EMAIL}">{EMAIL}</a>. Owner: Vidyut Saha (<a href="{LINKEDIN}" target="_blank" rel="noopener">LinkedIn</a>). This is run by one person, so please allow a few days for a reply.</p>'
                '<h2>Your data</h2><p>Everything is stored on your own device. Remove the extension, or clear its storage, and it is gone. See the <a href="/privacy-policy">privacy policy</a>.</p>')
     write("support/index.html", page(css, "Support | Lanternhire", "How to report a mistake or get help with Lanternhire.", "/support/", support))
 

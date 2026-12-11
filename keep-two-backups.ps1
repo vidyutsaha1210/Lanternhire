@@ -3,7 +3,7 @@ $bk = Split-Path -Parent $MyInvocation.MyCommand.Path
 $log = Join-Path $bk "keep-two-backups.log"
 function Log($m) { Add-Content $log ("{0}  {1}" -f (Get-Date -Format "yyyy-MM-dd HH:mm:ss"), $m) }
 try {
-  $old = Get-ChildItem $bk -Filter "Lanternhire-*.zip" | Sort-Object Name -Descending | Select-Object -Skip 2
+  $old = Get-ChildItem $bk -File | Where-Object { $_.Name -match "^Lanternhire-\d{8}-\d{6}\.zip$" } | Sort-Object Name -Descending | Select-Object -Skip 2
   $old | Remove-Item -Force
   Log ("cleanup ok, removed " + @($old).Count)
 } catch { Log ("cleanup FAILED: " + $_.Exception.Message) }

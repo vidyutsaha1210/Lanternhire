@@ -14,7 +14,7 @@ Pending items only. Zero-cost rules are in docs/ZERO-COST-RULES.md.
 
 ## Future / Upcoming tasks
 
-- Vidyut, after 1.1 is live on Chrome: submit the same zip to Microsoft Edge Add-ons (free developer account), then `lanternhire-firefox-1.1.0.zip` to Firefox Add-ons (free account). Brave, Opera and Vivaldi install from the Chrome store, so they need nothing.
+- Vidyut, later (after the product has a premium layer; Chrome first): submit the same zip to Microsoft Edge Add-ons (free developer account), then `lanternhire-firefox-1.1.0.zip` to Firefox Add-ons (free account). Brave, Opera and Vivaldi install from the Chrome store, so they need nothing.
 - Claude, with those two submissions: write the Edge and Firefox store listings (same text, browser names changed), add the store links to the website, and fix anything Firefox review flags. The Firefox build has only been tested by unit tests, not in a real Firefox.
 - Claude, later: Safari is a separate Mac app (needs a Mac, Xcode and a paid Apple developer account), so it waits for real users.
 

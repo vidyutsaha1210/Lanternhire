@@ -37,3 +37,15 @@ General, published information that is the same for everyone is safe. An opinion
 1. No new wording that states a result for the user's own case.
 2. New permission? None allowed without a store-policy recheck. 1.2 adds none.
 3. Privacy policy still matches what the code stores and sends.
+
+## Licence and credit check of the sponsor lists (2026-12-11)
+| List | What the source page says | Done |
+| --- | --- | --- |
+| UK | "All content is available under the Open Government Licence v3.0" | Credit added (site page and popup) |
+| Canada | Licence listed as Open Government Licence - Canada | Credit added |
+| Netherlands (IND) | Proclaimer: "Reuse of content is allowed, if you mention the source." | Source credited |
+| United States (DOL) | Federal government materials are generally public domain; may not imply DOL endorsement | Source credited, "not affiliated" stated |
+| Denmark (SIRI) | Page could not be read (robots.txt unreachable); terms not confirmed | Source credited. Still to confirm. |
+| Ireland (DETE) | Page links a copyright and re-use notice, contents not read | Source credited. Still to confirm. |
+
+Other checks: no trademark for the exact name "Lanternhire" turned up in a general web search, but "Lantern" is registered by others in software classes, so a search of the official EU and UK trademark databases is still advised before promoting the name. A web search cannot prove a name is free.

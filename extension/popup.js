@@ -129,6 +129,7 @@
     const man = x.man || {}; // when each bundled list was built (written by the daily data bot)
     const upd = Object.keys(NAMES).filter((c) => x.lists && x.lists[c]).map((c) => NAMES[c] + " " + ((man["sponsors_" + c + ".json"] || {}).date || "(date not recorded)"));
     spBox.append(srcLine("official government sponsor lists shipped with the extension" + (upd.length ? ". Lists last updated: " + upd.join(", ") : "")));
+    spBox.append(h("p", { class: "small muted", id: "credits" }, "Credits: UK list under the Open Government Licence v3.0; Canada list under the Open Government Licence - Canada; Netherlands: IND; United States: Department of Labor; Denmark: SIRI; Ireland: Department of Enterprise, Trade and Employment. ", h("a", { href: "https://getlanternhire.com/data-sources/", target: "_blank", rel: "noopener" }, "Details")));
     const sel = h("select", { id: "country-sel", "aria-label": "Country for documents" }, packs.index.countries.map((c) => h("option", { value: c.code }, c.name)));
     const guess = JC_countries.guess(job.country, packs.index); if (guess) sel.value = guess;
     const docs = h("div", { id: "docs" });

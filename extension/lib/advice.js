@@ -16,7 +16,7 @@
     else if (x.internal && x.internal.level === "some") { score -= 1; reasons.push("One clue suggests it may be filled from inside."); }
     if (x.needsSponsorship && x.sponsor) {
       const listed = x.sponsor.results.some((r) => r.status === "listed"), data = x.sponsor.results.some((r) => r.status !== "no_data");
-      if (listed) { score += 1; reasons.push("The company appears in an official sponsor list."); } else if (data) { score = Math.min(score, 0); reasons.push("The company was not found in the official sponsor list, so check that it sponsors before you spend time on this."); }
+      if (listed) { score += 1; reasons.push("The company appears in an official sponsor list. This shows past sponsorship, not a promise for this job."); } else if (data) { score = Math.min(score, 0); reasons.push("The company was not found under this name in the loaded official sponsor lists. That does not mean it never sponsors, so check the employer's own page."); }
     }
     if (x.needsSponsorship && x.nosponsor && x.nosponsor.status === "no") { score = Math.min(score, -1); reasons.push("The job text says it does not offer visa sponsorship."); }
     const strongFit = !x.fit || x.fit.level === "strong";

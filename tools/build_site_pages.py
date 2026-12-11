@@ -47,7 +47,7 @@ def page(css, title, desc, path, body):
            '<div class="links"><a href="/#features">Features</a><a href="/countries/">Countries</a><a href="/privacy-policy">Privacy policy</a>'
            f'<a class="pill" href="{STORE}" rel="noopener">Get it on Chrome</a></div></nav>')
     foot = ('<footer><span>Free guidance, not legal advice. Always confirm on the official source.</span>'
-            f'<span>Owner: Vidyut Saha &middot; <a href="mailto:{EMAIL}">{EMAIL}</a> &middot; <a href="{LINKEDIN}" target="_blank" rel="noopener">LinkedIn</a> &middot; <a href="/support/">Support</a> &middot; <a href="/terms/">Terms</a></span></footer>')
+            f'<span>Owner: Vidyut Saha &middot; <a href="mailto:{EMAIL}">{EMAIL}</a> &middot; <a href="{LINKEDIN}" target="_blank" rel="noopener">LinkedIn</a> &middot; <a href="/support/">Support</a> &middot; <a href="/terms/">Terms</a> &middot; <a href="/data-sources/">Data sources</a></span></footer>')
     return ('<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
             f'<title>{E(title)}</title><meta name="description" content="{E(desc)}"><link rel="canonical" href="{canon}">'
             '<link rel="icon" href="/favicon.svg" type="image/svg+xml">' + css +
@@ -144,7 +144,21 @@ def main():
              f'<h2>Contact</h2><p><a href="mailto:{EMAIL}">{EMAIL}</a></p>')
     write("terms/index.html", page(css, "Terms of use | Lanternhire", "Terms of use for Lanternhire.", "/terms/", terms))
 
-    urls = ["/", "/privacy-policy", "/countries/", "/support/", "/terms/"] + [f"/countries/{c}/" for _, c in countries]
+    srcs = ('<h1>Data sources and credits</h1><p class="muted">Last updated: 2026-12-11</p>'
+            "<p>Lanternhire reads published government information. It is not affiliated with or endorsed by any of these bodies.</p>"
+            "<h2>Sponsor lists</h2><ul>"
+            '<li><b>United Kingdom:</b> Home Office, Register of licensed sponsors: workers. Contains public sector information licensed under the Open Government Licence v3.0.</li>'
+            '<li><b>Canada:</b> Employment and Social Development Canada. Contains information licensed under the Open Government Licence &ndash; Canada.</li>'
+            '<li><b>Netherlands:</b> Source: Immigratie- en Naturalisatiedienst (IND), public register of recognised sponsors.</li>'
+            '<li><b>United States:</b> Source: U.S. Department of Labor, Office of Foreign Labor Certification, LCA disclosure data. Certified labor applications are not approved visas.</li>'
+            '<li><b>Denmark:</b> Source: Danish Immigration Service (SIRI), certified companies list.</li>'
+            '<li><b>Ireland:</b> Source: Department of Enterprise, Trade and Employment, employment permit statistics.</li>'
+            "</ul><h2>Country information</h2><p>Each route, document and fee line links to the official government page it comes from. The wording is Lanternhire's own.</p>"
+            "<h2>Report a mistake</h2>"
+            f'<p>If a credit or a fact is wrong, write to <a href="mailto:{EMAIL}">{EMAIL}</a>.</p>')
+    write("data-sources/index.html", page(css, "Data sources and credits | Lanternhire", "Where Lanternhire's information comes from, with credits.", "/data-sources/", srcs))
+
+    urls = ["/", "/privacy-policy", "/countries/", "/support/", "/terms/", "/data-sources/"] + [f"/countries/{c}/" for _, c in countries]
     write("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join(f"<url><loc>{BASE}{u}</loc></url>\n" for u in urls) + "</urlset>\n")
     write("robots.txt", f"User-agent: *\nAllow: /\nSitemap: {BASE}/sitemap.xml\n")
     print("pages:", len(countries) + 4, "countries:", len(countries))

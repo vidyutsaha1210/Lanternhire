@@ -6,10 +6,9 @@ Pending items only. Zero-cost rules are in docs/ZERO-COST-RULES.md.
 ### Vidyut
 - When ready: upload `Lanternhire-store-upload-1.1.0.zip` to the Chrome Web Store (everything is built into 1.1; the website and privacy policy are live and match 1.1). Edge Add-ons takes the same zip; Firefox takes `lanternhire-firefox-1.1.0.zip` (both in the backup folder). Developer accounts are yours.
 - After 1.1 is installed, try "keep filling", the AI buttons, Find people and Cover letter draft in real Chrome. Report anything odd.
-- Say yes when ready for the US sponsor list refresh through your own browser.
 
 ### Claude
-- Finland list (Migri blocks bots with 403) and US list (DOL blocks automated download): stay "not loaded"/as built, never bypassed. Denmark list loaded on 11 Dec 2026 (991 companies) and is in the 1.1 zip.
+- Finland list (Migri blocks bots with 403) and US list: DOL blocks the bot, so it was refreshed on 11 Dec 2026 through Vidyut's own browser (FY2026 file, 22,452 employers) and is in the 1.1 zip. Denmark list loaded on 11 Dec 2026 (991 companies) and is in the 1.1 zip.
 - Pack gaps (US H-1B/L-1/O-1 times, Portugal, Saudi Arabia, South Korea E-7): only third-party figures exist, so they stay empty. Qatar pack: keep shipping (owner decision).
 - After 1.1 goes live: one deep scan of the live extension, then fix everything found in one batch.
 

@@ -23,5 +23,10 @@
   "date": "2026-12-11",
   "rows": 126467,
   "source_url": "https://assets.publishing.service.gov.uk/media/6b1bbe9432c9f5eec411ede7/SP_-_Worker_and_Temporary_Worker_Web_Register_-_2026-12-11.csv"
+ },
+ "sponsors_us.json": {
+  "date": "2026-12-11",
+  "rows": 22452,
+  "source_url": "https://www.dol.gov/media/LCA_Disclosure_Data_FY2026_Q4.xlsx"
  }
 }

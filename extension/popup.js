@@ -139,7 +139,7 @@
         docs.append(h("details", {}, h("summary", {}, rt.title), h("p", { class: "small muted" }, rt.summary || ""),
           pr ? h("p", { class: "small" }, h("b", {}, "Processing time: "), pr.text, " ", h("span", { class: "muted" }, "(as of " + pr.as_of + ") "), pr.source_url ? h("a", { href: pr.source_url, target: "_blank", rel: "noopener" }, "source") : "") : "",
           rt.work_permit === true ? h("p", { class: "small" }, "Gives permission to work for an employer.") : "",
-          h("ul", {}, (rt.documents || []).map((d) => h("li", {}, d.text, " ", d.source_url ? h("a", { href: d.source_url, target: "_blank", rel: "noopener" }, "source") : ""))), rt.official_url ? h("p", { class: "small" }, h("a", { href: rt.official_url, target: "_blank", rel: "noopener" }, "Official page")) : "")); });
+          h("ul", {}, (rt.documents || []).map((d) => h("li", {}, d.text, " ", d.source_url ? h("a", { href: d.source_url, target: "_blank", rel: "noopener" }, "source") : ""))), rt.official_url ? h("p", { class: "small" }, h("a", { href: rt.official_url, target: "_blank", rel: "noopener" }, "Official page")) : "", h("p", { class: "small" }, h("a", { href: chrome.runtime.getURL("checklist.html?c=" + encodeURIComponent(sel.value) + "&r=" + encodeURIComponent(rt.id)), target: "_blank", rel: "noopener", "data-checklist": rt.id }, "Open checklist and steps in plain words")))); });
       docs.append(h("p", { class: "small muted" }, (p.caveats || ["Always confirm on the official page."]).join(" ")), srcLine("official government pages" + (p.checked ? ", checked " + p.checked : ""))); };
     sel.addEventListener("change", drawDocs); drawDocs();
     const ats = JC_atsdetect.detect(job.url || ""); const pay = JC_salary.format(job.salary);

@@ -1,5 +1,5 @@
 // Service worker. Daily saved-job check runs ONLY if the user switched on "check my saved jobs daily" (settings.dailyCheck === true).
-importScripts("lib/normalize.js", "lib/tracker.js", "lib/nudges.js", "lib/alerts.js", "lib/quickcopy.js", "lib/answers.js", "lib/autofill.js", "lib/evidence.js", "lib/sponsor.js", "lib/watchrun.js");
+importScripts("lib/normalize.js", "lib/tracker.js", "lib/nudges.js", "lib/alerts.js", "lib/quickcopy.js", "lib/answers.js", "lib/autofill.js", "lib/evidence.js", "lib/sponsor.js", "lib/watchrun.js", "lib/checklist.js");
 const ALARM = "lanternhire-daily";
 const BADGE_ALARM = "lanternhire-badge"; // always on: only refreshes the icon badge from saved data, no network
 async function ensureBadgeAlarm() { if (!(await chrome.alarms.get(BADGE_ALARM))) chrome.alarms.create(BADGE_ALARM, { delayInMinutes: 1, periodInMinutes: 720 }); }
@@ -10,10 +10,10 @@ async function syncAlarm() {
   if (!on && cur) await chrome.alarms.clear(ALARM);
 }
 async function updateBadge() {
-  const { tracker, searches, watchCount } = await chrome.storage.local.get(["tracker", "searches", "watchCount"]), now = Date.now();
+  const { tracker, searches, watchCount, checklists } = await chrome.storage.local.get(["tracker", "searches", "watchCount", "checklists"]), now = Date.now();
   // Badge = distinct jobs needing attention (due follow-up, looks closed, applied 14+ days quiet) + saved searches not opened for a week.
   const ids = new Set(JC_tracker.dueFollowUps(tracker, now).map((j) => j.id)); JC_tracker.flagged(tracker).forEach((j) => ids.add(j.id)); JC_nudges.due(tracker, now).forEach((j) => ids.add(j.id));
-  const n = ids.size + JC_alerts.staleCount(searches, now) + (Number.isInteger(watchCount) ? watchCount : 0);
+  const n = ids.size + JC_alerts.staleCount(searches, now) + (Number.isInteger(watchCount) ? watchCount : 0) + JC_checklist.dueCount(checklists, (() => { const d = new Date(), p = (x) => String(x).padStart(2, "0"); return d.getFullYear() + "-" + p(d.getMonth() + 1) + "-" + p(d.getDate()); })(), 3);
   await chrome.action.setBadgeText({ text: n ? String(Math.min(n, 999)) : "" }); if (n) await chrome.action.setBadgeBackgroundColor({ color: "#c0392b" });
 }
 // Saved-job watch: repeats the checks on files shipped inside the extension (no network), keeps only a count for the badge.
@@ -45,7 +45,7 @@ async function runDailyCheck(opts) {
 chrome.runtime.onInstalled.addListener(() => { syncAlarm(); ensureBadgeAlarm(); refreshWatch().finally(updateBadge); });
 chrome.runtime.onStartup.addListener(() => { syncAlarm(); ensureBadgeAlarm(); refreshWatch().finally(updateBadge); });
 chrome.alarms.onAlarm.addListener((a) => { if (a.name === ALARM) runDailyCheck().finally(updateBadge); else if (a.name === BADGE_ALARM) refreshWatch().finally(updateBadge); });
-chrome.storage.onChanged.addListener((ch, area) => { if (area !== "local") return; if (ch.settings) syncAlarm(); if (ch.tracker || ch.searches || ch.watchCount) updateBadge(); });
+chrome.storage.onChanged.addListener((ch, area) => { if (area !== "local") return; if (ch.settings) syncAlarm(); if (ch.tracker || ch.searches || ch.watchCount || ch.checklists) updateBadge(); });
 
 // "Keep filling on the next pages": the user ticks the box in the popup and grants access to that one site. While the tab stays on that
 // site (max 30 minutes) each finished page load fills EMPTY fields again with the same details and saved answers. Nothing is submitted.

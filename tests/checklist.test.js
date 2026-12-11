@@ -1,0 +1,12 @@
+const assert = require("assert"); const C = require("../extension/lib/checklist.js");
+let pass = 0, fail = 0; const t = (n, f) => { try { f(); pass++; } catch (e) { fail++; console.log("FAIL", n, "-", e.message); } };
+const k = C.keyFor("PL", "pl-work-permit"), h1 = C.hashText("Passport copy"), h2 = C.hashText("Photo");
+t("key is lower case and safe", () => assert.strictEqual(k, "pl|pl-work-permit"));
+t("hash ignores case and spacing, differs by text", () => { assert.strictEqual(C.hashText("  Passport   COPY "), h1); assert.notStrictEqual(h1, h2); });
+t("toggle and progress", () => { let s = C.toggle(C.empty(), k, h1, true); assert.deepStrictEqual(C.progress(s, k, [h1, h2]), { done: 1, total: 2 }); s = C.toggle(s, k, h1, false); assert.strictEqual(C.progress(s, k, [h1, h2]).done, 0); });
+t("state is not mutated", () => { const s0 = C.empty(); C.toggle(s0, k, h1, true); assert.deepStrictEqual(s0, { routes: {} }); });
+t("bad dates are refused", () => { let s = C.setDue(C.empty(), k, h1, "2026-02-31"); assert.ok(!C.get(s, k).items[h1].due); s = C.setDue(s, k, h1, "2026-12-20"); assert.strictEqual(C.get(s, k).items[h1].due, "2026-12-20"); s = C.setTarget(s, k, "nope"); assert.strictEqual(C.get(s, k).target, ""); });
+t("due count: passed or within window, not ticked, plus target", () => { let s = C.setDue(C.empty(), k, h1, "2026-12-12"); s = C.setDue(s, k, h2, "2026-12-30"); assert.strictEqual(C.dueCount(s, "2026-12-11", 3), 1); s = C.toggle(s, k, h1, true); assert.strictEqual(C.dueCount(s, "2026-12-11", 3), 0); s = C.setTarget(s, k, "2026-12-10"); assert.strictEqual(C.dueCount(s, "2026-12-11", 3), 1); });
+t("route cap keeps memory small", () => { let s = C.empty(); for (let i = 0; i < 230; i++) s = C.toggle(s, "x|r" + i, h1, true); assert.ok(Object.keys(s.routes).length <= 200); });
+t("null state is safe", () => { assert.strictEqual(C.dueCount(null, "2026-12-11", 3), 0); assert.deepStrictEqual(C.get(undefined, k), { items: {}, target: "" }); });
+console.log("checklist tests: pass=" + pass + " fail=" + fail); process.exit(fail ? 1 : 0);

@@ -19,10 +19,11 @@ General, published information that is the same for everyone is safe. An opinion
 | Changes since you saved (sponsor-list and country-information watch) | Repeats a public-list lookup the user already sees; reports what differs. No opinion. | "found / not found on the current list". Never "you can no longer get a visa". |
 | Dated record per job | A note of what the extension showed on a day, kept on the user's device. | States it is not proof of any legal position. Stores no posting text and no personal documents. |
 | Compare countries | Official route titles, processing times and links, side by side. Same output for every user. | Always links the official page and says "general information only". |
+| Document checklist and steps in plain words | Copies the documents, steps and fees an official page lists, each with its source link. Same for every user; the user's ticks and dates are reminders only. | Always shows the official link and "confirm on the official page". No "you need", no choosing a route for the user. |
 | On-device AI help (already in 1.1) | Letter and summary drafting. Not visa advice. | Stays optional and labelled a draft. |
 
 ## Left out on purpose
-- Route Checklist (a plan for a chosen route and personal deadlines). It moves toward personal guidance. Not built until a lawyer says where the line is.
+- A planner that picks a route for the user or tells them what they need. The checklist above only repeats an official page. Personal route advice waits for a lawyer.
 
 ## Other legal points
 - Data protection: nothing leaves the device, no account, no server. The privacy policy says so in general terms. If a server or a paid layer is ever added, the policy, the store disclosures and the consent flow change first.

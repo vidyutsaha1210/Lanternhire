@@ -26,6 +26,6 @@ Pending items only. Zero-cost rules are in docs/ZERO-COST-RULES.md.
 - Claude, only if the layout stays stable: Workday, SmartRecruiters and iCIMS detail readers beyond the page's own job data.
 - Claude, before every release: permission and store-policy recheck.
 - Vidyut: read the premium plan (https://claude.ai/artifact/UsJrM57mExRmW1VybEjjGA) and answer the four decisions at its end: radar as the flagship idea, how to charge, accepting a tiny license service, and a lawyer's view before the Route Checklist. Claude builds nothing premium until you answer and 1.1 is live and fixed.
-- Claude: the free 1.2.0 features are built and tested (changes since you saved, dated job record, compare countries). Legal assessment is in docs/LEGAL-ASSESSMENT.md. Paid layer waits until usage shows people rely on it. Route Checklist stays out until a lawyer has looked.
+- Claude: the free 1.2.0 features are built and tested (changes since you saved, dated job record, compare countries, document checklist with steps in plain words). Legal assessment is in docs/LEGAL-ASSESSMENT.md. Paid layer waits until usage shows people rely on it. Personal route advice stays out until a lawyer has looked; Vidyut decided no lawyer is needed while nothing is charged.
 - Claude: after 1.1 is approved and the deep scan fixes are done, upload 1.2.0 (one release).
 - Vidyut: tell people (WhatsApp, LinkedIn) only after the premium version is ready. Claude drafts the messages when Vidyut says "draft". Until then, no announcements.

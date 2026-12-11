@@ -14,7 +14,7 @@
       (p.routes || []).forEach((rt) => { const pr = rt.processing, u = safe(rt.official_url);
         col.append(h("div", { class: "rt" }, h("b", {}, rt.title), h("span", { class: "small" }, rt.work_permit === true ? "Gives permission to work for an employer. " : ""),
           h("p", { class: "small" }, h("b", {}, "Processing time: "), pr ? pr.text + " (as of " + pr.as_of + ")" : "not published"),
-          h("p", { class: "small" }, (rt.documents || []).length + " document" + ((rt.documents || []).length === 1 ? "" : "s") + " listed. ", u ? h("a", { href: u, target: "_blank", rel: "noopener" }, "Official page") : ""))); });
+          h("p", { class: "small" }, (rt.documents || []).length + " document" + ((rt.documents || []).length === 1 ? "" : "s") + " listed. ", u ? h("a", { href: u, target: "_blank", rel: "noopener" }, "Official page") : "", " ", h("a", { href: "checklist.html?c=" + encodeURIComponent(code) + "&r=" + encodeURIComponent(rt.id) }, "Checklist")))); });
     }
   }
   idx.countries.forEach((c) => { const cb = h("input", { type: "checkbox", value: c.code, "aria-label": c.name }); cb.checked = chosen.has(c.code);

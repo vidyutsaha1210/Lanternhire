@@ -13,7 +13,11 @@ HTML = """<html><body style="margin:0"><form onsubmit="return false">
 <input id="cp" type="email" aria-label="Email" style="clip-path:inset(50%)">
 <div style="overflow:hidden;width:200px;height:30px"><div style="height:100px"></div><input id="scr" type="email" aria-label="Email"></div>
 <div style="position:relative"><input id="cov" type="email" aria-label="Email" style="width:150px;height:24px"><div style="position:absolute;left:0;top:0;width:150px;height:24px;background:#fff"></div></div>
-</form></body></html>"""
+<input id="right" type="email" aria-label="Email" style="position:fixed;left:9999px;top:10px">
+<input id="below" type="email" aria-label="Email" style="position:fixed;top:9999px;left:0">
+<input id="absr" type="email" aria-label="Email" style="position:absolute;left:5000px;top:0">
+<input id="absb" type="email" aria-label="Email" style="position:absolute;left:0;top:9000px">
+</form><div style="height:1500px"></div><label for="low">Email</label><input id="low" type="email"></body></html>"""
 R = []
 def check(n, ok, d=""): R.append(bool(ok)); print(("PASS " if ok else "FAIL ") + n + (" - " + str(d) if d and not ok else ""))
 with sync_playwright() as p:
@@ -22,7 +26,11 @@ with sync_playwright() as p:
     pg.evaluate("() => JC_autofill.fill({ name: 'Test Person', email: 'test@example.com' })")
     v = lambda i: pg.eval_on_selector("#" + i, "e => e.value")
     check("visible field is filled", v("ok") == "test@example.com", v("ok"))
-    for i in ["op", "vh", "off", "tiny", "par", "clip", "dn", "cp", "scr", "cov"]:
+    check("a real field far down the page (normal flow) is still filled", v("low") == "test@example.com", v("low"))
+    pg.evaluate("() => { document.querySelectorAll('input').forEach(e => e.value='') }")
+    r = pg.evaluate("() => JC_autofill.fill({ name: 'T', email: 'a@b.co' }, [], 'https://other.example')")
+    check("fill refuses a page that is not the approved site", r["count"] == 0 and v("ok") == "", r)
+    for i in ["op", "vh", "off", "tiny", "par", "clip", "dn", "cp", "scr", "cov", "right", "below", "absr", "absb"]:
         check("hidden field '%s' is not filled" % i, v(i) == "", v(i))
     b.close()
 print(sum(R), "of", len(R)); sys.exit(0 if all(R) else 1)

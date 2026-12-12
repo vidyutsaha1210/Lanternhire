@@ -38,8 +38,8 @@ async function readCapped(r, max) {
 function publicHttps(url) {
   let u; try { u = new URL(url); } catch (e) { return false; }
   if (u.protocol !== "https:" && u.protocol !== "http:") return false;
-  const h = u.hostname.toLowerCase().replace(/^\[|\]$/g, "");
-  if (!h.includes(".") && !h.includes(":")) return false; if (/(^|\.)(localhost|local|internal|lan|home|corp)$/.test(h)) return false;
+  const h = u.hostname.toLowerCase().replace(/^\[|\]$/g, "").replace(/\.+$/, ""); // a trailing dot ("localhost.") names the same host
+  if (!h.includes(".") && !h.includes(":")) return false; if (/(^|\.)(localhost|local|localdomain|internal|intranet|private|lan|home|corp|arpa|test|invalid|example|nip\.io|sslip\.io|xip\.io|localtest\.me|lvh\.me)$/.test(h)) return false;
   if (h.includes(":")) return !/^(::1?$|f[cd]|fe[89ab]|::ffff:)/.test(h);
   const m = /^(\d+)\.(\d+)\.(\d+)\.(\d+)$/.exec(h); if (!m) return true;
   const a = +m[1], b = +m[2]; return !(a === 0 || a === 10 || a === 127 || (a === 169 && b === 254) || (a === 172 && b >= 16 && b <= 31) || (a === 192 && b === 168) || a >= 224 || (a === 100 && b >= 64 && b <= 127));
@@ -102,7 +102,10 @@ chrome.tabs.onUpdated.addListener(async (tabId, info, tab) => {
   if (Date.now() > x.until || origin !== x.origin) return endFillSession(tabId);
   try {
     const [profile, answers] = await Promise.all([JC_quickcopy.createStore(JC_quickcopy.chromeStorage()).load(), JC_answers.createStore(JC_quickcopy.chromeStorage()).load()]);
-    await chrome.scripting.executeScript({ target: { tabId }, func: JC_autofill.fill, args: [profile, answers] });
+    // The tab may have moved on while the details were loading: look again, and the page itself refuses to fill unless it is still on the approved site.
+    let now = ""; try { now = new URL((await chrome.tabs.get(tabId)).url).origin; } catch (e) {}
+    if (now !== x.origin) return endFillSession(tabId);
+    await chrome.scripting.executeScript({ target: { tabId }, func: JC_autofill.fill, args: [profile, answers, x.origin] });
   } catch (e) {}
 });
 chrome.tabs.onRemoved.addListener((tabId) => { endFillSession(tabId); });

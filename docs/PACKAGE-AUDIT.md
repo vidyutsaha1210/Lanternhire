@@ -1,6 +1,6 @@
 # Package and entitlement audit (standing task)
 
-Run on the owner's `audit` keyword, quarterly (see CHECKLIST.md), and as a light check inside `status`.
+Run on the owner's `audit` keyword, monthly (see CHECKLIST.md), and as a light check inside `status`.
 Read-only: never change a subscription, plan, token or setting without the owner's explicit yes.
 Scope: Lanternhire only. Other products run this in their own sessions.
 

@@ -15,7 +15,7 @@ Pending items only. Zero-cost rules are in docs/ZERO-COST-RULES.md.
 - Release 1.3.0: merged, site live and live-checked at phone width, package submitted to the Chrome Web Store (pending review). Still to do: check the store status until it is Published. Fixes from the extension deep scan (waits for Vidyut's Greenhouse screenshot) go into the next release.
 - Next release batch (one branch, tested once): sign the data files in /d/ with a key kept in GitHub secrets, and make the extension verify the signature with a public key built in, so a taken-over website or Cloudflare account cannot push false data.
 - Review and merge the monthly Dependabot pull requests for the pinned workflow versions once the tests pass.
-- Finland list (Migri blocks bots with 403) and US list: DOL blocks the bot, so the US list was refreshed on 11 Dec 2026 through Vidyut's own browser (FY2026 file, 22,452 employers). Denmark list loaded on 11 Dec 2026 (991 companies). Both are in 1.2.0.
+- Finland list: loaded on 12 Dec 2026 (68 certified employers) through Vidyut's browser pane, because Migri blocks the bot. The daily refresh cannot update it: re-load it the same way on each weekly pack check (Migri updates its page weekly). US list was refreshed the same way on 11 Dec 2026 (FY2026 file, 22,452 employers). Denmark list loaded on 11 Dec 2026 (991 companies).
 - Pack gaps (US H-1B/L-1/O-1 times, Portugal, Saudi Arabia, South Korea E-7): only third-party figures exist, so they stay empty. Qatar pack: keep shipping (owner decision).
 
 ## Future / Upcoming tasks

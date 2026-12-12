@@ -5,6 +5,20 @@
   const BASE = "https://getlanternhire.com/d/";
   const ALLOWED = [/^data\/sponsors_[a-z]{2}\.json$/, /^data\/list-dates\.json$/, /^packs\/countries\/(index|[a-z]{2})\.json$/];
   const MAX_BYTES = 25 * 1024 * 1024, MAX_FILES = 80;
+  // Public half of the key that signs every update. The private half never leaves the site's build.
+  // Downloaded data is used only when manifest.json carries a valid signature from this key.
+  const PUBKEY = {"kty":"EC","crv":"P-256","x":"m4Cod1ZtSqViP8Gj6PhHr_HEk49UtAdcxqQR2ZicFBQ","y":"X5EIapOvxT7n4YAsnd2J4HfBfkkZxickZuVXuwyiqEM"};
+  const subtle = () => (root.crypto && root.crypto.subtle) || (typeof require !== "undefined" ? require("crypto").webcrypto.subtle : null);
+  function b64bytes(s) { const t = String(s || "").trim().replace(/-/g, "+").replace(/_/g, "/"); if (!/^[A-Za-z0-9+/]+={0,2}$/.test(t)) return null; const bin = typeof atob === "function" ? atob(t) : Buffer.from(t, "base64").toString("binary"); const u = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) u[i] = bin.charCodeAt(i); return u; }
+  // True only for a correct ECDSA P-256 / SHA-256 signature (raw 64-byte r||s, base64) over exactly these bytes.
+  async function verifySig(bytes, sigB64, jwk) {
+    try {
+      const sig = b64bytes(sigB64); if (!sig || sig.length !== 64) return false;
+      const key = await subtle().importKey("jwk", jwk || PUBKEY, { name: "ECDSA", namedCurve: "P-256" }, false, ["verify"]);
+      return await subtle().verify({ name: "ECDSA", hash: "SHA-256" }, key, sig, bytes);
+    } catch (e) { return false; }
+  }
+  async function sha256hex(bytes) { const d = new Uint8Array(await subtle().digest("SHA-256", bytes)); return Array.prototype.map.call(d, (b) => b.toString(16).padStart(2, "0")).join(""); }
   const allowed = (k) => typeof k === "string" && ALLOWED.some((r) => r.test(k));
   // Is a downloaded file the right shape for its name? Anything else is thrown away.
   function valid(key, json) {
@@ -32,22 +46,35 @@
     try { const r = await fetch(chrome.runtime.getURL(path)); return r.ok ? await r.json() : null; } catch (e) { return null; }
   }
   const NOSEND = { credentials: "omit", cache: "no-store", referrerPolicy: "no-referrer", redirect: "error" };
+  const SEQ_KEY = "dataSeq";
+  async function getSeq() { try { return ((await chrome.storage.local.get(SEQ_KEY))[SEQ_KEY]) || 0; } catch (e) { return 0; } }
+  async function setSeq(n) { try { await chrome.storage.local.set({ [SEQ_KEY]: n }); } catch (e) {} }
   // Downloads newer files. Never throws. Returns {ok, updated, checked}.
+  // Safety checks, in order: the manifest must carry a valid signature, must not be older than the last one accepted,
+  // and every file must match the full SHA-256 listed in the signed manifest. Anything else is ignored and the data already on the device stays.
   async function update(opts) {
-    const base = (opts && opts.base) || BASE, now = (opts && opts.now) || Date.now();
+    const base = (opts && opts.base) || BASE, now = (opts && opts.now) || Date.now(), key = opts && opts.key;
     try {
       const shipped = await (async () => { try { const r = await fetch(chrome.runtime.getURL("data/data-shas.json")); return r.ok ? (await r.json()).files || {} : {}; } catch (e) { return {}; } })();
       const saved = await allSaved(); const local = {}; Object.keys(shipped).forEach((k) => (local[k] = shipped[k].sha)); Object.keys(saved).forEach((k) => (local[k] = saved[k]));
       const mr = await fetch(base + "manifest.json", NOSEND); if (!mr.ok) return { ok: false, checked: now, why: "manifest " + mr.status };
-      const man = await mr.json(); const todo = plan(man && man.files, local); let n = 0;
+      const mbytes = new Uint8Array(await mr.arrayBuffer()); if (mbytes.length > 1024 * 1024) return { ok: false, checked: now, why: "manifest size" };
+      const sr = await fetch(base + "manifest.sig", NOSEND); if (!sr.ok) return { ok: false, checked: now, why: "no signature" };
+      if (!(await verifySig(mbytes, (await sr.text()).slice(0, 200), key))) return { ok: false, checked: now, why: "bad signature" };
+      const man = JSON.parse(new TextDecoder().decode(mbytes));
+      const seq = await getSeq(); if (!Number.isInteger(man.t) || man.t < seq) return { ok: false, checked: now, why: "older than the last update" };
+      const todo = plan(man && man.files, local); let n = 0;
       for (const k of todo) {
-        const r = await fetch(base + k, NOSEND); if (!r.ok) continue; const text = await r.text(); if (text.length > MAX_BYTES) continue;
-        let json; try { json = JSON.parse(text); } catch (e) { continue; } if (!valid(k, json)) continue;
+        const want = man.files[k].h; if (typeof want !== "string" || !/^[0-9a-f]{64}$/.test(want)) continue;
+        const r = await fetch(base + k, NOSEND); if (!r.ok) continue; const buf = new Uint8Array(await r.arrayBuffer()); if (buf.length > MAX_BYTES) continue;
+        if ((await sha256hex(buf)) !== want) continue;
+        let json; try { json = JSON.parse(new TextDecoder().decode(buf)); } catch (e) { continue; } if (!valid(k, json)) continue;
         await putSaved(k, { sha: man.files[k].sha, json }); n++;
       }
+      await setSeq(man.t);
       return { ok: true, updated: n, checked: now };
     } catch (e) { return { ok: false, checked: now, why: String((e && e.message) || e).slice(0, 80) }; }
   }
-  const api = { BASE, allowed, valid, plan, getJson, update, clearSaved };
+  const api = { BASE, PUBKEY, allowed, valid, plan, verifySig, sha256hex, getJson, update, clearSaved };
   if (typeof module !== "undefined" && module.exports) module.exports = api; else root.JC_data = api;
 })(typeof self !== "undefined" ? self : this);

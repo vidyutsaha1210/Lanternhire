@@ -14,7 +14,7 @@ jobs:
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: "3.12"
-      - run: pip install openpyxl
+      - run: pip install openpyxl cryptography
       - run: python3 -I -m unittest discover -s tests -p "test_*.py"
       - name: JavaScript unit tests
         run: |
@@ -37,6 +37,15 @@ jobs:
           [ -f data/manifest.json ] && cp data/manifest.json extension/data/list-dates.json || true
           python3 tools/build_pack_index.py
           python3 tools/publish_site_data.py
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+      - name: Sign the published data
+        env:
+          DATA_SIGNING_KEY: ${{ secrets.DATA_SIGNING_KEY }}
+        run: |
+          pip install cryptography
+          python3 tools/sign_site_data.py
       - name: Deploy site/ to Cloudflare Pages
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}

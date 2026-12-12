@@ -5,12 +5,12 @@ Pending items only. Zero-cost rules are in docs/ZERO-COST-RULES.md.
 
 ### Vidyut
 - Check on github.com/settings/billing that the budget for additional Copilot AI credits is $0, so the AI scan can never cost more than the credits included in Pro+. Claude cannot see billing and will not change it.
-- Open https://job-boards.greenhouse.io/anthropic/jobs/5183044008 in your Chrome, click the Lanternhire icon and send Claude a screenshot of the popup. Claude cannot see the toolbar popup, so this is the only way to confirm 1.2.0 flags an old posting.
 - Protect your Google account, which owns the Chrome Web Store listing: sign in with a passkey or security key, turn on Google's Advanced Protection, and save the recovery codes somewhere safe. Only you can do this (it needs your login).
 - Cloudflare account (Claude read it on 12 Dec 2026): two-step sign-in is on and the domain auto-renews. Still open: save or regenerate the backup codes, add a hardware security key or passkey, and note that Cloudflare signs in through your Google account, so protecting Google (item above) protects Cloudflare too.
 - GitHub account: save the recovery codes, add a second passkey, and look over your authorised apps, tokens and active sessions. Claude can open those pages in the browser and you confirm any removal.
 
 ### Claude
+- Extension deep scan of 1.3.0: capture the Greenhouse job page (https://job-boards.greenhouse.io/anthropic/jobs/5183044008) through the browser pane, run the popup in the test Chrome, fix every defect in the next release. No screenshot needed from Vidyut.
 - GitHub security: read the AI Scan findings (the 3 CodeQL alerts are fixed; confirm they close after the next scan) and fix anything real in the next release batch. Leave AI Scan for pull requests, Scan for AI applications, agentic autofix and Copilot code review off.
 - Release 1.3.0: merged, site live and live-checked at phone width, package submitted to the Chrome Web Store (pending review). Still to do: check the store status until it is Published. Fixes from the extension deep scan (waits for Vidyut's Greenhouse screenshot) go into the next release.
 - Extension deep scan of 1.2.0 (live data updates, popup on a real job page): waits for Vidyut's screenshot above; fix anything found in the same batch.

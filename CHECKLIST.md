@@ -4,12 +4,12 @@ Pending items only. Zero-cost rules are in docs/ZERO-COST-RULES.md.
 ## Immediate / Unfinished tasks
 
 ### Vidyut
-- Upload the 1.5.3 package (the file Claude just sent) to the Chrome Web Store: Items, Lanternhire, Package, Upload new package, Submit for review. It replaces any pending earlier submission, which is fine. This is the last release of this round.
+- Upload the 1.5.5 package (the file Claude just sent) to the Chrome Web Store: Items, Lanternhire, Package, Upload new package, Submit for review. It replaces any pending earlier submission, which is fine. This is the last release of this round.
 
 ### Claude
-- Chrome Web Store: 1.4.0 is Published (store email, 12 Dec 2026). When Vidyut has submitted 1.5.3, check the store's email in Gmail until it says Published.
-- Release 1.5.3 (merged, tagged v1.5.3, site re-deployed; one package covering every 1.5 change): the fifth AI Scan found one high issue (fully transparent fields) and two medium ones; all fixed with tests. GitHub keeps the older alerts open until a scan re-reads the code (their text describes code that no longer exists). Run one more free AI Scan after the store publishes 1.5.3, fix only high-severity findings, and ask Vidyut before dismissing anything. Leave AI Scan for pull requests, Scan for AI applications, agentic autofix and Copilot code review off.
-- Backup: the automatic backup copies GitHub main whenever the version changes (every 2 hours while the PC is on). Confirm `backup-log.txt` shows 1.5.3 after the next run.
+- Chrome Web Store: 1.4.0 is Published (store email, 12 Dec 2026). When Vidyut has submitted 1.5.5, check the store's email in Gmail until it says Published.
+- Release 1.5.5 (merged, tagged v1.5.5, site re-deployed; one package covering every 1.5 change): seven AI Scans so far. Every scan now only finds new ways to hide a form field from the fill heuristic (the same class each time); all found so far are fixed with tests. GitHub keeps older alerts open until a scan re-reads the code (their text describes code that no longer exists). Ask Vidyut whether to stop scanning for this class and dismiss the stale alerts with an explanation. Leave AI Scan for pull requests, Scan for AI applications, agentic autofix and Copilot code review off.
+- Backup: the automatic backup copies GitHub main whenever the version changes (every 2 hours while the PC is on). Confirm `backup-log.txt` shows 1.5.5 after the next run.
 - Review and merge the monthly Dependabot pull requests for the pinned workflow versions once the tests pass.
 - Lists loaded by hand because the sources block the bot: Finland (68 employers, 12 Dec 2026), US (FY2026 file, 22,452 employers, 11 Dec 2026), Denmark (991 companies, 11 Dec 2026). Finland is re-loaded through Vidyut's browser pane on each weekly pack check.
 - Pack gaps (US H-1B/L-1/O-1 times, Portugal, Saudi Arabia, South Korea E-7): only third-party figures exist, so they stay empty. Qatar pack: keep shipping (owner decision).

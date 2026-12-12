@@ -4,13 +4,12 @@ Pending items only. Zero-cost rules are in docs/ZERO-COST-RULES.md.
 ## Immediate / Unfinished tasks
 
 ### Vidyut
-- Upload the 1.4.0 package (the second file Claude sent, the one marked correct) to the Chrome Web Store: Items, Lanternhire, Package, Upload new package, Submit for review. Needs your login.
 - Protect your Google account, which owns the Chrome Web Store listing: sign in with a passkey or security key, turn on Google's Advanced Protection, and save the recovery codes somewhere safe. Only you can do this (it needs your login).
 - Cloudflare account (Claude read it on 12 Dec 2026): two-step sign-in is on and the domain auto-renews. Still open: save or regenerate the backup codes, add a hardware security key or passkey, and note that Cloudflare signs in through your Google account, so protecting Google (item above) protects Cloudflare too.
 - GitHub account: save the recovery codes, add a second passkey, and look over your authorised apps, tokens and active sessions. Claude can open those pages in the browser and you confirm any removal.
 
 ### Claude
-- Release 1.4.0: merged, tagged v1.4.0, site deployed. Still to do: deep scan of the live site, and confirm the 4 AI Scan and CodeQL items close on the next scans.
+- Release 1.4.0: merged, tagged v1.4.0, site deployed, package submitted to the Chrome Web Store on 12 Dec 2026 (pending review). Still to do: check the store status until it is Published (the browser pane cannot open the dashboard, so read the store's email through the Gmail connection if it is connected, otherwise ask Vidyut for a screenshot), deep scan of the live site, and confirm the AI Scan and CodeQL items close on the next scans.
 - GitHub security: AI Scan (run 12 Dec 2026, free) found 3 medium items, all fixed and tested on branch release-1.4: daily page check now has a time limit and read cap; autofill skips hidden fields; an old signed data copy is refused on a fresh install. They close on the next scan after release 1.4 is merged. Leave AI Scan for pull requests, Scan for AI applications, agentic autofix and Copilot code review off.
 - Release 1.3.0: merged, site live and live-checked at phone width, package submitted to the Chrome Web Store (pending review). Still to do: check the store status until it is Published. Fixes from the extension deep scan (waits for Vidyut's Greenhouse screenshot) go into the next release.
 - Next release batch (one branch, tested once): sign the data files in /d/ with a key kept in GitHub secrets, and make the extension verify the signature with a public key built in, so a taken-over website or Cloudflare account cannot push false data.

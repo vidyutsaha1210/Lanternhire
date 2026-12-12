@@ -22,4 +22,3 @@ Compress-Archive -Path (Join-Path $repo "extension") -DestinationPath $out -Forc
 $n = (Get-ChildItem (Join-Path $repo "extension\data") -Filter "sponsors_*.json").Count
 Write-Host "Done. Sponsor lists in the extension: $n (expect 4: us, uk, ca, nl). Package: $out"
 Write-Host "Tell Claude."
-& (Join-Path $bk "keep-two-backups.ps1")

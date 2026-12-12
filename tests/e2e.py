@@ -56,7 +56,7 @@ with sync_playwright() as p:
     pop.click("#save-job"); pop.wait_for_timeout(300)
     check("save button turns to Saved", "Saved" in pop.inner_text("#save-job"))
     evd = pop.evaluate("new Promise(r=>chrome.storage.local.get('tracker',(o)=>r(o.tracker.jobs[0].evidence||null)))")
-    check("saving also keeps a dated record on this device", evd and evd["day"] and evd["appVersion"] == "1.2.0" and "sponsor" in evd, evd)
+    check("saving also keeps a dated record on this device", evd and evd["day"] and evd["appVersion"] == json.load(open(os.path.join(os.path.dirname(__file__), "..", "extension", "manifest.json")))["version"] and "sponsor" in evd, evd)
     check("compare button present", pop.locator("#open-compare").count() == 1)
     check("copy-missing button present", pop.locator("#copy-missing").count() == 1)
     pop.click("#needs-sponsor"); pop.wait_for_selector(".verdict"); pop.wait_for_timeout(400)

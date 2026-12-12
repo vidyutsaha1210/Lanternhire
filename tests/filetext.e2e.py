@@ -18,7 +18,7 @@ with sync_playwright() as p:
         r = run(n); check(n + " text", r["ok"] and "Jane Example" in r["text"] and "Experience" in r["text"], r)
     for n in ["scanned.pdf", "malware.exe"]:
         r = run(n); check(n + " friendly error", (not r["ok"]) and len(r["msg"]) > 10, r); print("   ", r.get("msg"))
-    big = tempfile.mktemp(suffix=".txt"); open(big, "wb").write(b"a" * (5 * 1024 * 1024 + 1))
+    fd, big = tempfile.mkstemp(suffix=".txt"); os.write(fd, b"a" * (5 * 1024 * 1024 + 1)); os.close(fd)
     pg.set_input_files("#f", big); r = pg.evaluate(JS); check("over 5MB rejected", not r["ok"] and "5 MB" in r["msg"], r)
     check("no page errors", not errs, errs); ctx.close()
 sys.exit(0 if all(R) else 1)

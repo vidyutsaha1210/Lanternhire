@@ -17,8 +17,8 @@ t("free email", () => has("Send your resume to hr.acmecorp@gmail.com today.", "f
 t("easy money", () => has("No experience needed. Earn $500 per day working from home.", "easy_money"));
 t("no interview", () => has("Apply now or lose your spot. No interview required.", "pressure"));
 t("tasks and recruit", () => has("Complete simple tasks to earn commission.", "crypto_task"));
-t("several level + report link US", () => { const r = S.flags({ title: "x", country: "US", description: "Buy gift cards. Interview via Telegram." }); assert.strictEqual(r.level, "several"); assert(r.note.includes("reportfraud.ftc.gov")); assert(/not proof/.test(r.note)); });
-t("some level, CA link", () => { const r = S.flags({ title: "x", country: "CA", description: "A processing fee applies." }); assert.strictEqual(r.level, "some"); assert(r.note.includes("reportcyberandfraud.canada.ca")); });
+t("several level + report link US", () => { const r = S.flags({ title: "x", country: "US", description: "Buy gift cards. Interview via Telegram." }); assert.strictEqual(r.level, "several"); assert(/https:\/\/reportfraud\.ftc\.gov/.test(r.note)); assert(/not proof/.test(r.note)); });
+t("some level, CA link", () => { const r = S.flags({ title: "x", country: "CA", description: "A processing fee applies." }); assert.strictEqual(r.level, "some"); assert(/https:\/\/reportcyberandfraud\.canada\.ca/.test(r.note)); });
 t("unknown country no link", () => { const r = S.flags({ title: "x", country: "DE", description: "A processing fee applies." }); assert(!/https?:/.test(r.note)); });
 t("none level note still honest", () => { const r = S.flags({ title: "Nurse", description: "Great team." }); assert.strictEqual(r.level, "none"); assert(/not proof/.test(r.note)); assert(!/https?:/.test(r.note)); });
 t("empty job", () => assert.strictEqual(S.flags({}).level, "none"));

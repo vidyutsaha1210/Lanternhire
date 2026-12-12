@@ -4,7 +4,7 @@ Pending items only. Zero-cost rules are in docs/ZERO-COST-RULES.md.
 ## Immediate / Unfinished tasks
 
 ### Vidyut
-- Upload the 1.5.10 package (the file Claude just sent) to the Chrome Web Store: Items, Lanternhire, Package, Upload new package, Submit for review. It replaces any pending earlier submission, which is fine. This is the last release of this round.
+- Upload the 1.6.0 package (the file Claude just sent) to the Chrome Web Store: Items, Lanternhire, Package, Upload new package, Submit for review. It replaces any pending earlier submission, which is fine. This is the last release of this round.
 
 ### Claude
 - Chrome Web Store: 1.4.0 is Published (store email, 12 Dec 2026). When Vidyut has submitted 1.5.5, check the store's email in Gmail until it says Published.

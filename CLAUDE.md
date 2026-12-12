@@ -5,7 +5,7 @@ Lanternhire is a free Chrome extension (plus the site getlanternhire.com) that c
 ## The `status` keyword
 When the owner types just `status`, run the whole review without asking anything:
 1. Read `CHECKLIST.md` (it is the only list a new chat sees).
-2. Check what is due: store listing version against `extension/manifest.json`; the backup folder (see Backups); the weekly pack check and data refresh workflows (`gh run list`); the live site (links, phone, tablet and desktop widths).
+2. Check what is due: store listing version against `extension/manifest.json`; the backup folder (see Backups); the weekly pack check and data refresh workflows (`gh run list`), that the deploy-site and release workflows are green, that the current extension version has a release tag, and any open Dependabot pull requests; the live site (links, phone, tablet and desktop widths).
 3. Do everything that is due and that Claude can do, in parallel when jobs do not depend on each other.
 4. Update `CHECKLIST.md`, then report pending items only (format below). Do not re-audit finished items. `status` does not include a full fact review; that is a separate `review` task on request.
 

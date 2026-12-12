@@ -4,14 +4,13 @@ Pending items only. Zero-cost rules are in docs/ZERO-COST-RULES.md.
 ## Immediate / Unfinished tasks
 
 ### Vidyut
-- Check on github.com/settings/billing that the budget for additional Copilot AI credits is $0, so the AI scan can never cost more than the credits included in Pro+. Claude cannot see billing and will not change it.
 - Protect your Google account, which owns the Chrome Web Store listing: sign in with a passkey or security key, turn on Google's Advanced Protection, and save the recovery codes somewhere safe. Only you can do this (it needs your login).
 - Cloudflare account (Claude read it on 12 Dec 2026): two-step sign-in is on and the domain auto-renews. Still open: save or regenerate the backup codes, add a hardware security key or passkey, and note that Cloudflare signs in through your Google account, so protecting Google (item above) protects Cloudflare too.
 - GitHub account: save the recovery codes, add a second passkey, and look over your authorised apps, tokens and active sessions. Claude can open those pages in the browser and you confirm any removal.
 
 ### Claude
 - Extension deep scan of 1.3.0: done on the real Greenhouse page. Reading title, company, location and description works. Finding: new Greenhouse pages show no posting date, so an old posting was not flagged. Fix built and tested on branch release-1.4 (reads the date Greenhouse itself publishes for the job). Release 1.4 waits for the next batch of findings, then one full test, merge, and one Chrome Web Store upload by Vidyut.
-- GitHub security: read the AI Scan findings (all 4 CodeQL alerts are now closed) and fix anything real in the next release batch. Leave AI Scan for pull requests, Scan for AI applications, agentic autofix and Copilot code review off.
+- GitHub security: the AI Scan was run once on 12 Dec 2026 (included credits only; extra Copilot usage is not enabled, budget $0). Read its findings on the Code scanning page and fix anything real in the next release batch. Leave AI Scan for pull requests, Scan for AI applications, agentic autofix and Copilot code review off.
 - Release 1.3.0: merged, site live and live-checked at phone width, package submitted to the Chrome Web Store (pending review). Still to do: check the store status until it is Published. Fixes from the extension deep scan (waits for Vidyut's Greenhouse screenshot) go into the next release.
 - Next release batch (one branch, tested once): sign the data files in /d/ with a key kept in GitHub secrets, and make the extension verify the signature with a public key built in, so a taken-over website or Cloudflare account cannot push false data.
 - Review and merge the monthly Dependabot pull requests for the pinned workflow versions once the tests pass.

@@ -1,6 +1,6 @@
 # Changelog
 
-## 1.5 (store version 1.5.9: one package that covers every 1.5 change)
+## 1.5 (store version 1.5.10: one package that covers every 1.5 change)
 - The optional daily page check refuses local, private and look-alike local addresses (including names ending in a dot), never follows redirects, never fetches links from an imported file, reads pages in a way a hostile page cannot stall, and has time and size limits.
 - Data updates have size and time limits on every download, and signed data older than 90 days is refused. The site re-publishes its data every week.
 - "Keep filling" reads your saved details fresh at each step and checks again that the page is still the site you approved.
@@ -9,6 +9,7 @@
 - Reading a resume or a job post can no longer be slowed down by hostile text (long runs of letters, digits, dots or slashes), and autofill ignores labels hidden inside faded containers and fields whose visible label contradicts what they take (email versus phone).
 - A resume file is only accepted when its parts sit exactly where every reader expects them; autofill sets all values before telling the page anything and ignores labels that sit off screen; the job-post reader caps and bounds how it cleans a long description.
 - Autofill reads a label only from the words a person can see, and the resume tailoring tool no longer slows down on long runs of dots or slashes.
+- Autofill needs a real, visible part of a field, never matches saved answers on hidden aria-labels, and the scam checker is bounded on long text.
 - A job page can no longer fill the extension's storage with one very long job id.
 - A resume file (DOCX) that would unpack to an unreasonable size is refused before it is opened (it is checked by actually unpacking it into a counter, whatever sizes the file claims).
 

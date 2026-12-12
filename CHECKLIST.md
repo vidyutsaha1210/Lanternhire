@@ -4,7 +4,7 @@ Pending items only. Zero-cost rules are in docs/ZERO-COST-RULES.md.
 ## Immediate / Unfinished tasks
 
 ### Vidyut
-- Protect your Google account, which owns the Chrome Web Store listing: sign in with a passkey or security key, turn on Google's Advanced Protection, and save the recovery codes somewhere safe. Only you can do this (it needs your login).
+- Google account (checked by Claude on 12 Dec 2026): two-step sign-in, 2 passkeys, an authenticator app, recovery phone and email, and 10 backup codes are all in place. Only open item: make sure the backup codes are saved somewhere safe off the computer (Claude cannot see them). Advanced Protection is not needed.
 - Cloudflare account (Claude read it on 12 Dec 2026): two-step sign-in is on and the domain auto-renews. Still open: save or regenerate the backup codes, add a hardware security key or passkey, and note that Cloudflare signs in through your Google account, so protecting Google (item above) protects Cloudflare too.
 - GitHub account: save the recovery codes, add a second passkey, and look over your authorised apps, tokens and active sessions. Claude can open those pages in the browser and you confirm any removal.
 

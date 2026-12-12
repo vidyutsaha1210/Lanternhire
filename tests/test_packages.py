@@ -45,8 +45,11 @@ class SitePages(unittest.TestCase):
 class OnlyOneManifest(unittest.TestCase):
     def test_store_allows_one_manifest_json(self):
         # The Chrome Web Store rejects any package holding a second file named manifest.json.
-        import zipfile
-        z = zipfile.ZipFile(os.path.join(ROOT, "dist", "lanternhire-chrome-%s.zip" % json.load(open(os.path.join(ROOT, "extension", "manifest.json")))["version"]))
+        import zipfile, subprocess, sys
+        zp = os.path.join(ROOT, "dist", "lanternhire-chrome-%s.zip" % json.load(open(os.path.join(ROOT, "extension", "manifest.json")))["version"])
+        if not os.path.exists(zp):  # dist/ is not in git: build the package first (fresh checkout, CI)
+            subprocess.run([sys.executable, "-I", os.path.join(ROOT, "tools", "build_packages.py")], check=True, cwd=ROOT)
+        z = zipfile.ZipFile(zp)
         names = [n for n in z.namelist() if n.split("/")[-1].lower() == "manifest.json"]
         self.assertEqual(names, ["manifest.json"])
 

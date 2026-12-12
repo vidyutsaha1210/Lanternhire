@@ -96,7 +96,7 @@
       try { const x = r.left + r.width / 2, y = r.top + r.height / 2; if (x >= 0 && y >= 0 && x <= innerWidth && y <= innerHeight) { const top = document.elementFromPoint(x, y); if (top && top !== el && !el.contains(top) && !top.contains(el) && !(el.labels && [...el.labels].some((l) => l === top || l.contains(top)))) return false; } } catch (e) {}
       return true;
     };
-    const done = [], pend = []; let fromAnswers = 0; // values are all set first and the page is told only afterwards, so it cannot rearrange the page between two fields
+    const done = [], pend = [], plan = []; let fromAnswers = 0; // values are all set first and the page is told only afterwards, so it cannot rearrange the page between two fields
     const A = (Array.isArray(answers) ? answers : []).filter((a) => a && a.text && Array.isArray(a.match) && a.match.length);
     const esc = (x) => x.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
     const answerFor = (q) => A.find((a) => a.match.some((k) => k && new RegExp("(^|[^a-z0-9])" + esc(String(k).toLowerCase()) + "([^a-z0-9]|$)").test(q)));
@@ -123,19 +123,44 @@
           const okType = tag === "textarea" || /^(text|search|)$/.test(type);
           const a = q && okType ? answerFor(q.toLowerCase()) : null;
           if (a && !(el.maxLength > 0 && a.text.length > el.maxLength)) {
-            const pr = tag === "textarea" ? HTMLTextAreaElement.prototype : HTMLInputElement.prototype;
-            Object.getOwnPropertyDescriptor(pr, "value").set.call(el, String(a.text));
-            pend.push(el);
-            done.push("answer:" + (a.id || "")); fromAnswers++;
+            plan.push({ el, pr: tag === "textarea" ? HTMLTextAreaElement.prototype : HTMLInputElement.prototype, v: String(a.text), tag: "answer:" + (a.id || ""), ans: true });
           }
           return;
         }
-        const proto = tag === "textarea" ? HTMLTextAreaElement.prototype : HTMLInputElement.prototype;
-        Object.getOwnPropertyDescriptor(proto, "value").set.call(el, String(hit.val));
-        pend.push(el);
-        done.push(hit.id);
+        plan.push({ el, pr: tag === "textarea" ? HTMLTextAreaElement.prototype : HTMLInputElement.prototype, v: String(hit.val), tag: hit.id });
       } catch (e) {}
     });
+    // Final gate, the same for every field and independent of how the page is styled: bring the field into view, then write to it only if (1) the browser reports it as really visible
+    // (not covered, clipped, masked or see-through) and (2) a click on any of five points of the field would land on the field itself. A field that fails either test is never written to.
+    const sx0 = window.scrollX, sy0 = window.scrollY;
+    const verify = async (el) => {
+      try { el.scrollIntoView({ block: "center", inline: "nearest", behavior: "instant" }); } catch (e) {}
+      await new Promise((res) => setTimeout(res, 40));
+      const r = el.getBoundingClientRect(); if (r.width < 2 || r.height < 2) return false;
+      const vw = document.documentElement.clientWidth || innerWidth;
+      if (r.right <= 0 || r.left >= vw || r.bottom <= 0 || r.top >= innerHeight) return false;
+      const own = (t) => t === el || el.contains(t) || (el.labels && [...el.labels].some((l) => l === t || l.contains(t)));
+      for (const [px, py] of [[0.5, 0.5], [0.2, 0.5], [0.8, 0.5], [0.5, 0.25], [0.5, 0.75]]) {
+        const x = Math.min(Math.max(r.left + r.width * px, 0), vw - 1), y = Math.min(Math.max(r.top + r.height * py, 0), innerHeight - 1);
+        const t = document.elementFromPoint(x, y); if (!t || !own(t)) return false;
+      }
+      const seen = await new Promise((res) => {
+        let fin = false; const end = (v) => { if (!fin) { fin = true; res(v); } };
+        try {
+          const io = new IntersectionObserver((es) => { const en = es[es.length - 1]; try { io.disconnect(); } catch (e) {} end("isVisible" in en ? en.isIntersecting && en.isVisible : null); }, { threshold: [0.3], trackVisibility: true, delay: 100 });
+          io.observe(el); setTimeout(() => { try { io.disconnect(); } catch (e) {} end(null); }, 900);
+        } catch (e) { end(null); }
+      });
+      return seen !== false; // null only where the browser cannot say; the click-point test above still applied
+    };
+    for (const it of plan) {
+      try {
+        if (!(await verify(it.el))) continue;
+        Object.getOwnPropertyDescriptor(it.pr, "value").set.call(it.el, it.v);
+        pend.push(it.el); done.push(it.tag); if (it.ans) fromAnswers++;
+      } catch (e) {}
+    }
+    try { window.scrollTo({ left: sx0, top: sy0, behavior: "instant" }); } catch (e) {}
     pend.forEach((el) => { try { el.dispatchEvent(new Event("input", { bubbles: true })); el.dispatchEvent(new Event("change", { bubbles: true })); } catch (e) {} });
     return { count: done.length, filled: done, fromAnswers };
   }

@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.5.1
+- Autofill never fills a field that sits off to the side of the page or outside the screen, and "keep filling" checks again that the page is still the approved site right before it fills.
+- The optional daily page check ignores addresses ending in a dot ("localhost."), more local-network name endings and wildcard names that point to local addresses, and never fetches links that came from an imported file.
+- Signed data older than 90 days is refused; the site now republishes its data every week so the date stays fresh.
+
 ## 1.5.0
 - The optional daily page check no longer follows redirects, refuses local and private addresses, and reads pages in a way that cannot be stalled by a hostile page.
 - Data updates have a size limit and time limits on every download.

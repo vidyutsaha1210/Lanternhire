@@ -59,8 +59,8 @@
   const badgeCount = (store, now) => { const ids = new Set(dueFollowUps(store, now).map((j) => j.id)); flagged(store).forEach((j) => ids.add(j.id)); return ids.size; };
   function list(store, opts) { const st = opts && opts.status; return jobs(store).filter((j) => !st || j.status === st).sort((a, b) => b.savedAt - a.savedAt); }
   function counts(store) { const c = { total: 0 }; STATUSES.forEach((s) => (c[s] = 0)); jobs(store).forEach((j) => { c.total++; if (c[j.status] != null) c[j.status]++; }); return c; }
-  // Daily check: only toCheck is re-fetched (not closed, not rejected), least recently checked first, at most max.
-  function toCheck(store, max) { return jobs(store).filter(open).sort((a, b) => (a.lastChecked || 0) - (b.lastChecked || 0)).slice(0, max || 30); }
+  // Daily check: only toCheck is re-fetched (not closed, not rejected, and never a job that came from an imported file: a file can name any address, so those are only opened by the person),, least recently checked first, at most max.
+  function toCheck(store, max) { return jobs(store).filter((j) => open(j) && !j.imported).sort((a, b) => (a.lastChecked || 0) - (b.lastChecked || 0)).slice(0, max || 30); }
 
   // Page reading without regular expressions that can blow up on hostile pages: every step below moves forward through the text once.
   function scriptBlocks(src) {
@@ -135,6 +135,7 @@
       if (jobs(st).length >= MAX) { out.skipped++; out.full = true; return; } // never push out jobs the user already has
       const m = get(r, "match"), id = idOf(keyOf(job));
       st = save(st, job, get(r, "verdict"), dayMs(get(r, "savedat")) || now, m !== "" && isFinite(Number(m)) ? Number(m) : null);
+      st = update(st, id, (j) => { j.imported = true; return j; }); // address came from a file, not from a page the person visited: never fetched automatically
       const status = get(r, "status").toLowerCase(); if (STATUSES.includes(status)) st = update(st, id, (j) => { j.status = status; return j; });
       const ap = dayMs(get(r, "appliedat")); if (ap) st = update(st, id, (j) => { j.appliedAt = ap; return j; });
       const fu = get(r, "followup").slice(0, 10); if (fu) st = setFollowUp(st, id, fu, now);

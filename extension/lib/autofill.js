@@ -6,7 +6,8 @@
 //   (label, aria-label or placeholder) contains one of an answer's keywords as whole words gets that answer, only if it is empty and
 //   the answer fits maxlength. Radios, checkboxes, dropdowns, files and passwords are never touched.
 (function (root) {
-  function fill(profile, answers) {
+  function fill(profile, answers, onlyOrigin) {
+    if (onlyOrigin && location.origin !== onlyOrigin) return { count: 0, filled: [], fromAnswers: 0 }; // the page is no longer the site that was approved
     const P = profile || {}; const parts = String(P.name || "").trim().split(/\s+/).filter(Boolean);
     const first = parts[0] || "", last = parts.slice(1).join(" ");
     const rules = [
@@ -25,8 +26,12 @@
     const visibleToUser = (el) => {
       const r = el.getBoundingClientRect(); if (r.width < 2 || r.height < 2) return false;
       if (r.right + (window.scrollX || 0) <= 0 || r.bottom + (window.scrollY || 0) <= 0) return false;
+      const vw = document.documentElement.clientWidth || innerWidth, vh = innerHeight, inView = r.right > 0 && r.left < vw && r.bottom > 0 && r.top < vh;
+      if (r.left >= vw || r.right <= 0) return false; // never to the side of the page, even where the page can be scrolled sideways
+      if (r.top + (window.scrollY || 0) >= Math.max(document.documentElement.scrollHeight, document.body ? document.body.scrollHeight : 0)) return false;
       for (let n = el; n && n.nodeType === 1; n = n.parentElement) {
         const cs = getComputedStyle(n);
+        if (!inView && (cs.position === "fixed" || cs.position === "sticky" || cs.position === "absolute")) return false; // placed outside the screen on purpose
         if (cs.display === "none" || cs.visibility === "hidden" || cs.visibility === "collapse" || parseFloat(cs.opacity) < 0.1) return false;
         if ((cs.clipPath && cs.clipPath !== "none") || (cs.clip && cs.clip !== "auto" && cs.position !== "static") || cs.contentVisibility === "hidden") return false;
         if (n !== el && cs.overflow !== "visible") { // a box that clips its content: the field must overlap it

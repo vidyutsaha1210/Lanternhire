@@ -4,7 +4,7 @@
 (function (root) {
   const BASE = "https://getlanternhire.com/d/";
   const ALLOWED = [/^data\/sponsors_[a-z]{2}\.json$/, /^data\/list-dates\.json$/, /^packs\/countries\/(index|[a-z]{2})\.json$/];
-  const MAX_BYTES = 25 * 1024 * 1024, MAX_FILES = 80;
+  const MAX_BYTES = 25 * 1024 * 1024, MAX_FILES = 80, MAX_AGE_S = 90 * 86400;
   // Public half of the key that signs every update. The private half never leaves the site's build.
   // Downloaded data is used only when manifest.json carries a valid signature from this key.
   const PUBKEY = {"kty":"EC","crv":"P-256","x":"m4Cod1ZtSqViP8Gj6PhHr_HEk49UtAdcxqQR2ZicFBQ","y":"X5EIapOvxT7n4YAsnd2J4HfBfkkZxickZuVXuwyiqEM"};
@@ -77,6 +77,7 @@
       if (!(await verifySig(mbytes, new TextDecoder().decode(sr.bytes), key))) return { ok: false, checked: now, why: "bad signature" };
       const man = JSON.parse(new TextDecoder().decode(mbytes));
       const seq = await getSeq(); if (!Number.isInteger(man.t) || man.t < seq) return { ok: false, checked: now, why: "older than the last update" };
+      if (now / 1000 - man.t > MAX_AGE_S) return { ok: false, checked: now, why: "too old" }; // the site republishes weekly, so a signed copy more than 90 days old is a replay
       const todo = plan(man && man.files, local); let n = 0;
       for (const k of todo) {
         const want = man.files[k].h; if (typeof want !== "string" || !/^[0-9a-f]{64}$/.test(want)) continue;

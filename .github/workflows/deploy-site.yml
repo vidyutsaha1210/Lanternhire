@@ -3,6 +3,8 @@ on:
   push:
     branches: [main]
     paths: ["site/**", "data/**", "packs/**"]
+  schedule:
+    - cron: "41 3 * * 1" # weekly re-sign and re-publish, so the signed data in the extension always has a fresh date
   workflow_dispatch:
 permissions:
   contents: read

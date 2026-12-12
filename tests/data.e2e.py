@@ -4,6 +4,8 @@ from cryptography.hazmat.primitives import hashes
 from cryptography.hazmat.primitives.asymmetric import ec
 from cryptography.hazmat.primitives.asymmetric.utils import decode_dss_signature
 tmp = tempfile.mkdtemp(); EXT = tmp + "_ext"; shutil.copytree("extension", EXT)
+if os.environ.get("OLD"):  # a validly signed manifest older than 90 days is refused even though it is newer than the shipped data
+    _sh = json.load(open(EXT + "/data/data-shas.json")); _sh["t"] = 1; json.dump(_sh, open(EXT + "/data/data-shas.json", "w"))
 if os.environ.get("REPLAY"):  # the shipped data is newer than the signed manifest on the server: an old signed copy must be refused on a fresh install
     _sh = json.load(open(EXT + "/data/data-shas.json")); _sh["t"] = 2000000000; json.dump(_sh, open(EXT + "/data/data-shas.json", "w"))
 srvdir = tmp + "_srv"; os.makedirs(srvdir + "/d/data"); os.makedirs(srvdir + "/d/packs/countries")
@@ -30,7 +32,7 @@ pl = json.load(open("extension/packs/countries/pl.json")); pl["updated"] = "2099
 files["packs/countries/pl.json"] = put("packs/countries/pl.json", pl)
 files["background.js"] = put("background.js", {"a": 1})  # not an allowed name: must be ignored
 files["data/sponsors_ca.json"] = put("data/sponsors_ca.json", {"tampered inc": {"n": 1}}); files["data/sponsors_ca.json"]["h"] = "0" * 64  # content does not match the signed hash: must be ignored
-mb = json.dumps({"v": 1, "built": "2026-12-12", "t": 1900000000, "files": files}).encode(); open(srvdir + "/d/manifest.json", "wb").write(mb)
+mb = json.dumps({"v": 1, "built": "2026-12-12", "t": 1700000000 if os.environ.get("OLD") else 1900000000, "files": files}).encode(); open(srvdir + "/d/manifest.json", "wb").write(mb)
 _r, _s = decode_dss_signature(KEY.sign(mb, ec.ECDSA(hashes.SHA256()))); _sig = base64.b64encode(_r.to_bytes(32, "big") + _s.to_bytes(32, "big")).decode()
 if os.environ.get("BAD_SIG"): _sig = ("B" if _sig[0] != "B" else "C") + _sig[1:]  # corrupted signature: nothing may be applied
 open(srvdir + "/d/manifest.sig", "w").write(_sig)
@@ -51,6 +53,8 @@ with sync_playwright() as p:
         check("oversized manifest refused", st and (not st["ok"]) and st["updated"] == 0, st)
         why = sw.evaluate("async () => (await JC_data.update()).why"); check("reason is the size limit", why == "manifest size", why)
         ctx.close(); print(f"{sum(R)}/{len(R)} passed"); raise SystemExit(0 if all(R) else 1)
+    if os.environ.get("OLD"):
+        why = sw.evaluate("async () => (await JC_data.update()).why"); check("old signed manifest refused", st and (not st["ok"]) and st["updated"] == 0 and why == "too old", [st, why]); ctx.close(); print(f"{sum(R)}/{len(R)} passed"); raise SystemExit(0 if all(R) else 1)
     if os.environ.get("REPLAY"):
         check("replayed older signed manifest refused on a fresh install", st and (not st["ok"]) and st["updated"] == 0, st)
         uk = pg.evaluate("async () => Object.keys(await JC_data.getJson('data/sponsors_uk.json')).length")

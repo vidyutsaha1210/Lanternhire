@@ -7,6 +7,7 @@ Pending items only. Zero-cost rules are in docs/ZERO-COST-RULES.md.
 - Check on github.com/settings/billing that the budget for additional Copilot AI credits is $0, so the AI scan can never cost more than the credits included in Pro+. Claude cannot see billing and will not change it.
 - Open https://job-boards.greenhouse.io/anthropic/jobs/5183044008 in your Chrome, click the Lanternhire icon and send Claude a screenshot of the popup. Claude cannot see the toolbar popup, so this is the only way to confirm 1.2.0 flags an old posting.
 - Look at the phone header screenshots (current and proposed) when Claude shows them, and say yes or no. No UI change is built without it.
+- Decide whether to keep GitHub Pro ($4 a month, $48 a year). Lanternhire does not need it (public repo), but your other projects may. Tell Claude if any of your other repos are private; if none, cancel it before the renewal date shown on github.com/settings/billing.
 - Send Claude a screenshot of the Cloudflare billing page and the getlanternhire.com domain page (renewal date, auto-renew), so the package review can be finished. Claude cannot see billing.
 - Protect your Google account, which owns the Chrome Web Store listing: sign in with a passkey or security key, turn on Google's Advanced Protection, and save the recovery codes somewhere safe. Only you can do this (it needs your login).
 - Protect your Cloudflare account and the getlanternhire.com domain: two-step sign-in on, registrar lock on, auto-renew on, DNSSEC on, and check the deploy token can only edit Pages. Only you can do this (it needs your login).
@@ -18,7 +19,8 @@ Pending items only. Zero-cost rules are in docs/ZERO-COST-RULES.md.
 - Extension deep scan of 1.2.0 (live data updates, popup on a real job page): waits for Vidyut's screenshot above; fix anything found in the same batch.
 - Per-release regulatory and store-policy check on 1.2.0.
 - Next release batch (one branch, tested once): sign the data files in /d/ with a key kept in GitHub secrets, and make the extension verify the signature with a public key built in, so a taken-over website or Cloudflare account cannot push false data.
-- Lanternhire package and subscription review (asked 12 Dec 2026): list what Lanternhire uses (GitHub, Cloudflare Pages and domain, Chrome Web Store account), what each costs, what is unused, and renewal dates. Needs Vidyut's billing screens for Cloudflare and the domain (see Vidyut list). A review across all products belongs in each product's own chat.
+- Lanternhire package and subscription review (asked 12 Dec 2026): first pass done (GitHub, Cloudflare Pages, domain, Chrome Web Store). Finish it when Vidyut sends the Cloudflare billing and domain screenshots (renewal date, auto-renew).
+- Review and merge the monthly Dependabot pull requests for the pinned workflow versions once the tests pass.
 - Finland list (Migri blocks bots with 403) and US list: DOL blocks the bot, so the US list was refreshed on 11 Dec 2026 through Vidyut's own browser (FY2026 file, 22,452 employers). Denmark list loaded on 11 Dec 2026 (991 companies). Both are in 1.2.0.
 - Pack gaps (US H-1B/L-1/O-1 times, Portugal, Saudi Arabia, South Korea E-7): only third-party figures exist, so they stay empty. Qatar pack: keep shipping (owner decision).
 - Backups: the PC backup task is installed in OneDrive\Documents\Project-Backups\Lanternhire (first 1.2.0 backup made 12 Dec 2026). The repo's own backup-lanternhire.ps1 and keep-two-backups.ps1 do the same job; decide which one to keep and remove the other.
@@ -31,7 +33,7 @@ Pending items only. Zero-cost rules are in docs/ZERO-COST-RULES.md.
 
 - Claude, 14 Dec 2026 (then every Monday): review the weekly pack check and clear or fix flagged countries.
 - Claude, before 3 Jan 2027 (Copilot Pro+ ends): use the remaining AI credits once: fix the first CodeQL and AI Scan findings, and run one Copilot review on the next release as a single pull request. After 3 Jan 2027, check whether AI Scan still runs and switch it off if it needs paid credits.
-- Claude, 4 Mar 2027 (then every 3 months): full re-read of every country pack against its official pages.
+- Claude, 4 Mar 2027 (then every 3 months): full re-read of every country pack against its official pages, and the package and subscription review (GitHub, Cloudflare, domain, store account: cost, unused items, renewal dates).
 - Claude, each new DOL quarterly H-1B file: refresh the US sponsor list (needs Vidyut's yes first).
 - Claude, version 1.2 (needs its own regression): translate the popup (Spanish, German, French, Portuguese, Hindi). Held back from 1.1 because it touches every screen and a wrong translation of a permit fact is a real risk.
 - Claude, when an official downloadable employer list appears: New Zealand (the INZ list is search-only today), Australia, Norway, Poland, Germany have none, so they stay Level C.

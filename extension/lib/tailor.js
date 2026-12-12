@@ -66,11 +66,12 @@
   const STOP = new Set("a an the and or of for to in on at with by from as is are be will can you your we our us they their this that these those it its into over under about across within including such other more most also not but if than then who what which when where how all any each per via etc able ability strong excellent good great new best well team teams work working role job position company candidate candidates looking join responsibilities responsibility required requirements preferred plus years year experience experienced skills skill knowledge understanding must should may have has had do does using use used make help helps need needs needed day days week weekly opportunity opportunities benefits salary apply application equal employer employment people business environment ensure provide providing support supporting".split(" "));
   const REQ_HEAD = /(requirements?|qualifications?|what you('|’)?ll need|must have|you have|who you are|about you|what we('|’)?re looking for|minimum)/i;
   const esc = (s) => s.replace(/[.*+?^${}()|[\]\\\/]/g, "\\$&");
-  const norm = (t) => String(t || "").toLowerCase().normalize("NFKD").replace(/[̀-ͯ]/g, "");
+  const norm = (t) => String(t || "").slice(0, 400000).toLowerCase().normalize("NFKD").replace(/[̀-ͯ]/g, "");
   function aliasRe(a) { return new RegExp("(^|[^a-z0-9+#])" + esc(a) + "(?![a-z0-9+#])", "g"); }
   function countAlias(text, a) { const m = text.match(aliasRe(a)); return m ? m.length : 0; }
   const stem = (w) => w.replace(/(ing|ed|es|s)$/, "");
-  function toks(t) { return norm(t).replace(/[^a-z0-9+#./ ]+/g, " ").split(/\s+/).map((w) => w.replace(/^[.\/]+|[.\/]+$/g, "")).filter(Boolean); }
+  function trimDots(w) { let a = 0, b = w.length; while (a < b && (w[a] === "." || w[a] === "/")) a++; while (b > a && (w[b - 1] === "." || w[b - 1] === "/")) b--; return w.slice(a, b); }
+  function toks(t) { return norm(t).replace(/[^a-z0-9+#./ ]+/g, " ").split(/\s+/).map(trimDots).filter(Boolean); }
   const okw = (x) => x.length > 2 && !STOP.has(x) && !/^\d+$/.test(x);
 
   function extractTerms(jobText, title) {

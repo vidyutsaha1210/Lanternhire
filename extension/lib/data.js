@@ -47,7 +47,9 @@
   }
   const NOSEND = { credentials: "omit", cache: "no-store", referrerPolicy: "no-referrer", redirect: "error" };
   const SEQ_KEY = "dataSeq";
-  async function getSeq() { try { return ((await chrome.storage.local.get(SEQ_KEY))[SEQ_KEY]) || 0; } catch (e) { return 0; } }
+  // The oldest manifest we accept is the newer of: the last one accepted, and the build time of the data inside this extension (stops an old signed copy being replayed on a fresh install).
+  async function bundledT() { try { const r = await fetch(chrome.runtime.getURL("data/data-shas.json")); const t = r.ok ? (await r.json()).t : 0; return Number.isInteger(t) ? t : 0; } catch (e) { return 0; } }
+  async function getSeq() { let s = 0; try { s = ((await chrome.storage.local.get(SEQ_KEY))[SEQ_KEY]) || 0; } catch (e) {} return Math.max(s, await bundledT()); }
   async function setSeq(n) { try { await chrome.storage.local.set({ [SEQ_KEY]: n }); } catch (e) {} }
   // Downloads newer files. Never throws. Returns {ok, updated, checked}.
   // Safety checks, in order: the manifest must carry a valid signature, must not be older than the last one accepted,

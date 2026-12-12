@@ -3,7 +3,8 @@
   python3 tools/publish_site_data.py --bundle   writes extension/data/data-shas.json (fingerprints of the data shipped inside the extension)
   python3 tools/publish_site_data.py            also copies the same files to site/d/ with a manifest.json (full SHA-256 per file and a build time), so the extension can download newer data; tools/sign_site_data.py then signs the manifest
 Run tools/sync_extension_data.sh and tools/build_pack_index.py first. Only static JSON is published, never code."""
-import hashlib, json, os, re, shutil, sys, datetime
+import hashlib
+import time, json, os, re, shutil, sys, datetime
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 EXT = os.path.join(ROOT, "extension")
@@ -34,7 +35,7 @@ def fingerprints(full=False):
 
 def main():
     files = fingerprints()
-    json.dump({"v": 1, "files": files}, open(os.path.join(EXT, "data", "data-shas.json"), "w"), sort_keys=True, separators=(",", ":"))
+    json.dump({"v": 1, "t": int(time.time()), "files": files}, open(os.path.join(EXT, "data", "data-shas.json"), "w"), sort_keys=True, separators=(",", ":"))
     if "--bundle" in sys.argv:
         print("bundle fingerprints:", len(files)); return
     out = os.path.join(ROOT, "site", "d")

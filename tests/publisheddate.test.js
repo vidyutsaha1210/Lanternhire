@@ -1,0 +1,12 @@
+const assert = require("assert"); const A = require("../extension/lib/ats.js"); const S = require("../extension/lib/score.js");
+let pass = 0, fail = 0; const t = async (n, f) => { try { await f(); pass++; } catch (e) { fail++; console.log("FAIL", n, "-", e.message); } };
+const mk = (json, ok = true) => { const calls = []; const f = async (u) => { calls.push(u); return { ok, json: async () => json }; }; f.calls = calls; return f; };
+const gh = { url: "https://job-boards.greenhouse.io/anthropic/jobs/5183044008", title: "X" };
+(async () => {
+  await t("reads first_published from the Greenhouse job endpoint", async () => { const f = mk({ first_published: "2026-04-09T20:28:23-04:00" }); const d = await A.publishedDate(gh, f); assert.strictEqual(d, "2026-04-10T00:28:23.000Z"); assert.deepStrictEqual(f.calls, ["https://boards-api.greenhouse.io/v1/boards/anthropic/jobs/5183044008"]); });
+  await t("an old posting is then scored as old", async () => { const d = await A.publishedDate(gh, mk({ first_published: "2026-04-09T20:28:23-04:00" })); const r = S.evaluate({ ...gh, datePosted: d }, { now: Date.parse("2026-12-12"), onSite: { status: "found" } }); assert.ok(r.signals.some((s) => s.id === "age" || /days ago/.test(s.text || s.message || JSON.stringify(s))), JSON.stringify(r.signals)); });
+  await t("other hosts make no request", async () => { const f = mk({ first_published: "2026-04-09T00:00:00Z" }); assert.strictEqual(await A.publishedDate({ url: "https://example.com/anthropic/jobs/5183044008" }, f), ""); assert.strictEqual(f.calls.length, 0); });
+  await t("greenhouse page without a job number makes no request", async () => { const f = mk({}); assert.strictEqual(await A.publishedDate({ url: "https://job-boards.greenhouse.io/anthropic" }, f), ""); assert.strictEqual(f.calls.length, 0); });
+  await t("failed request, bad date, future date and old date give nothing", async () => { assert.strictEqual(await A.publishedDate(gh, mk({}, false)), ""); assert.strictEqual(await A.publishedDate(gh, mk({ first_published: "nope" })), ""); assert.strictEqual(await A.publishedDate(gh, mk({ first_published: "2099-01-01T00:00:00Z" })), ""); assert.strictEqual(await A.publishedDate(gh, mk({ first_published: "1999-01-01T00:00:00Z" })), ""); const bad = async () => { throw new Error("net"); }; assert.strictEqual(await A.publishedDate(gh, bad), ""); });
+  console.log(`${pass} pass, ${fail} fail`); process.exit(fail ? 1 : 0);
+})();

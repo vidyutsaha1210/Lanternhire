@@ -1,0 +1,25 @@
+"""Autofill must not fill fields the person cannot see (a page could hide inputs to collect saved details). Dummy data only."""
+import sys
+from playwright.sync_api import sync_playwright
+HTML = """<html><body style="margin:0"><form onsubmit="return false">
+<label for="ok">Email</label><input id="ok" type="email">
+<input id="op" type="email" aria-label="Email" style="opacity:0">
+<input id="vh" type="email" aria-label="Email" style="visibility:hidden">
+<input id="off" type="email" aria-label="Email" style="position:absolute;left:-9999px;top:0">
+<input id="tiny" type="email" aria-label="Email" style="box-sizing:border-box;padding:0;border:0;width:1px;height:1px">
+<div style="opacity:0"><input id="par" type="email" aria-label="Email"></div>
+<div style="overflow:hidden;width:0;height:0"><input id="clip" type="email" aria-label="Email"></div>
+<div style="display:none"><input id="dn" type="email" aria-label="Email"></div>
+</form></body></html>"""
+R = []
+def check(n, ok, d=""): R.append(bool(ok)); print(("PASS " if ok else "FAIL ") + n + (" - " + str(d) if d and not ok else ""))
+with sync_playwright() as p:
+    b = p.chromium.launch(); pg = b.new_page(viewport={"width": 800, "height": 600}); pg.set_content(HTML)
+    pg.add_script_tag(path="extension/lib/autofill.js")
+    pg.evaluate("() => JC_autofill.fill({ name: 'Test Person', email: 'test@example.com' })")
+    v = lambda i: pg.eval_on_selector("#" + i, "e => e.value")
+    check("visible field is filled", v("ok") == "test@example.com", v("ok"))
+    for i in ["op", "vh", "off", "tiny", "par", "clip", "dn"]:
+        check("hidden field '%s' is not filled" % i, v(i) == "", v(i))
+    b.close()
+print(sum(R), "of", len(R)); sys.exit(0 if all(R) else 1)

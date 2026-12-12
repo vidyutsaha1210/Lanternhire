@@ -21,6 +21,17 @@
     ].filter((r) => r.val);
     const skipType = /^(hidden|password|file|checkbox|radio|submit|button|image|reset|range|color|date|datetime-local|month|week|time|number)$/i;
     const bad = /company|employer|school|university|reference|referr|manager|supervisor|emergency|current.?title|job.?title/i;
+    // Only fill fields the person can actually see: a page can hide inputs (transparent, clipped, off-screen) to collect what gets filled.
+    const visibleToUser = (el) => {
+      const r = el.getBoundingClientRect(); if (r.width < 2 || r.height < 2) return false;
+      if (r.right + (window.scrollX || 0) <= 0 || r.bottom + (window.scrollY || 0) <= 0) return false;
+      for (let n = el; n && n.nodeType === 1; n = n.parentElement) {
+        const cs = getComputedStyle(n);
+        if (cs.display === "none" || cs.visibility === "hidden" || cs.visibility === "collapse" || parseFloat(cs.opacity) < 0.1) return false;
+        if (n !== el && cs.overflow !== "visible" && (n.clientWidth < 2 || n.clientHeight < 2)) return false;
+      }
+      return true;
+    };
     const done = []; let fromAnswers = 0;
     const A = (Array.isArray(answers) ? answers : []).filter((a) => a && a.text && Array.isArray(a.match) && a.match.length);
     const esc = (x) => x.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
@@ -29,7 +40,7 @@
       try {
         const tag = el.tagName.toLowerCase(), type = (el.getAttribute("type") || "text").toLowerCase();
         if (tag === "input" && skipType.test(type)) return; if (el.disabled || el.readOnly || String(el.value || "").trim()) return;
-        const r = el.getBoundingClientRect(); if (!r.width || !r.height) return;
+        if (!visibleToUser(el)) return;
         const lab = [...(el.labels || [])].map((l) => l.textContent).join(" ");
         const hint = [el.getAttribute("aria-label"), el.getAttribute("placeholder"), lab].map((s) => String(s || "").replace(/\s+/g, " ").trim()).filter(Boolean).join(" ");
         const key = [hint, el.name, el.id].join(" ");

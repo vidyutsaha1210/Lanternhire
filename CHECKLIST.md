@@ -4,11 +4,11 @@ Pending items only. Zero-cost rules are in docs/ZERO-COST-RULES.md.
 ## Immediate / Unfinished tasks
 
 ### Vidyut
-- None right now.
+- Upload the 1.5.0 package (the file Claude just sent) to the Chrome Web Store: Items, Lanternhire, Package, Upload new package, Submit for review. It replaces the 1.4.0 submission if that is still pending, which is fine.
 
 ### Claude
-- Release 1.4.0 (merged, tagged, site deployed, package submitted to the Chrome Web Store on 12 Dec 2026): check the store status until it is Published (read the store's email through Gmail if connected, otherwise ask Vidyut for a screenshot). Live-site deep scan is done and clean.
-- GitHub security: the second AI Scan (12 Dec 2026) closed 2 of the 3 earlier alerts and raised 5 follow-ups (daily page check redirects, slow page reading, data download size, keep-filling details copy, hidden-field detection). All 5 are fixed and tested on branch release-1.5 (not released: it needs another store upload, so it waits until 1.4.0 is Published and is released once, then one more AI Scan). The old replay alert (#6) is still open; it should close after release 1.5 and the next scan, otherwise dismiss it with an explanation. Leave AI Scan for pull requests, Scan for AI applications, agentic autofix and Copilot code review off.
+- Release 1.4.0 and 1.5.0 in the Chrome Web Store (1.4.0 submitted 12 Dec 2026): check the store status until it is Published (read the store's email through Gmail if connected, otherwise ask Vidyut for a screenshot). Live-site deep scan is done and clean.
+- Release 1.5.0 (merged, tagged v1.5.0, site deployed; hardening from the second AI Scan): after the store upload, run one more AI Scan (free) and confirm alerts 6 and 8 to 12 close. If #6 stays open, dismiss it with an explanation after asking Vidyut. Leave AI Scan for pull requests, Scan for AI applications, agentic autofix and Copilot code review off.
 - Review and merge the monthly Dependabot pull requests for the pinned workflow versions once the tests pass.
 - Lists loaded by hand because the sources block the bot: Finland (68 employers, 12 Dec 2026), US (FY2026 file, 22,452 employers, 11 Dec 2026), Denmark (991 companies, 11 Dec 2026). Finland is re-loaded through Vidyut's browser pane on each weekly pack check.
 - Pack gaps (US H-1B/L-1/O-1 times, Portugal, Saudi Arabia, South Korea E-7): only third-party figures exist, so they stay empty. Qatar pack: keep shipping (owner decision).

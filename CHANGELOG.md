@@ -1,6 +1,9 @@
 # Changelog
 
-## 1.5 (store version 1.5.10: one package that covers every 1.5 change)
+## 1.6.0
+- Autofill has one final check that does not depend on how a page is styled: each field is brought into view, and is filled only if the browser reports it as really visible and a click on any of five points of it would land on the field itself. Hidden, covered, clipped, masked or off-screen fields are never written to. The page is put back where it was scrolled.
+
+## 1.5 (store versions 1.5.1 to 1.5.10: one package that covers every 1.5 change)
 - The optional daily page check refuses local, private and look-alike local addresses (including names ending in a dot), never follows redirects, never fetches links from an imported file, reads pages in a way a hostile page cannot stall, and has time and size limits.
 - Data updates have size and time limits on every download, and signed data older than 90 days is refused. The site re-publishes its data every week.
 - "Keep filling" reads your saved details fresh at each step and checks again that the page is still the site you approved.

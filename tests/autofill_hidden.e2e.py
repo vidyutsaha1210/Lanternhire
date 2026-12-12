@@ -19,6 +19,8 @@ HTML = """<html><body style="margin:0"><form onsubmit="return false">
 <label for="hl" style="display:none">Email</label><input id="hl" type="text" placeholder="Hobbies">
 <div style="position:relative;width:200px"><input id="ovl" type="email" aria-label="Email" style="width:190px"><div style="position:absolute;pointer-events:none;background:rgba(255,255,255,.88);left:0;top:0;width:100%;height:100%;z-index:9"></div></div>
 <div style="height:2px;overflow:hidden"><input id="sl" type="text" placeholder="Hobbies" style="height:30px"></div><input id="ar" type="text" aria-label="Email address">
+<div style="position:relative;width:200px"><input id="tov" type="text" placeholder="Hobbies"><div style="position:absolute;inset:0;background:transparent"></div></div>
+<div style="transform:translateX(-3000px)"><input id="tsh" type="text" placeholder="Hobbies"></div>
 <label for="hw">Hobbies <span style="opacity:0">Email</span><span style="position:absolute;left:-5000px">Email</span></label><input id="hw" type="text">
 <div style="opacity:0"><label for="hl2">Email</label></div><input id="hl2" type="text" placeholder="Hobbies">
 <label for="mm">Email</label><input id="mm" type="text" autocomplete="tel">
@@ -46,7 +48,7 @@ with sync_playwright() as p:
     pg.evaluate("() => { document.querySelectorAll('input').forEach(e => e.value='') }")
     r = pg.evaluate("() => JC_autofill.fill({ name: 'T', email: 'a@b.co' }, [], 'https://other.example')")
     check("fill refuses a page that is not the approved site", r["count"] == 0 and v("ok") == "", r)
-    for i in ["op", "vh", "off", "tiny", "par", "clip", "dn", "cp", "scr", "cov", "sl", "ol", "hw", "hl2", "mm", "ovl", "pmask", "pov", "hl", "nest", "tr", "tr2", "msk", "flt", "right", "below", "absr", "absb"]:
+    for i in ["op", "vh", "off", "tiny", "par", "clip", "dn", "cp", "scr", "cov", "tov", "tsh", "sl", "ol", "hw", "hl2", "mm", "ovl", "pmask", "pov", "hl", "nest", "tr", "tr2", "msk", "flt", "right", "below", "absr", "absb"]:
         check("hidden field '%s' is not filled" % i, v(i) == "", v(i))
     b.close()
 print(sum(R), "of", len(R)); sys.exit(0 if all(R) else 1)

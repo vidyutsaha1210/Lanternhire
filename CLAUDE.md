@@ -10,7 +10,7 @@ When the owner types just `status`, run the whole review without asking anything
 4. Update `CHECKLIST.md`, then report pending items only (format below). Do not re-audit finished items. `status` does not include a full fact review; that is a separate `review` task on request.
 
 ## The `audit` keyword
-When the owner types `audit`, run the full package and entitlement audit in `docs/PACKAGE-AUDIT.md` (read-only, Lanternhire providers only) and report verified findings, data gaps and a prioritized action list. It also runs every 3 months from the checklist. Never change a subscription, plan, token or setting without his explicit yes.
+When the owner types `audit`, run the full package and entitlement audit in `docs/PACKAGE-AUDIT.md` (read-only, Lanternhire providers only) and report verified findings, data gaps and a prioritized action list. It also runs every month from the checklist. Never change a subscription, plan, token or setting without his explicit yes.
 
 ## Who does what
 - Everything is Claude's except what only the owner can give: logins and access, money, UI approvals, and major or legal decisions. Claude works out how to test from its own side.

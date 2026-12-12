@@ -78,7 +78,7 @@
       try { const x = r.left + r.width / 2, y = r.top + r.height / 2; if (x >= 0 && y >= 0 && x <= innerWidth && y <= innerHeight) { const top = document.elementFromPoint(x, y); if (top && top !== el && !el.contains(top) && !top.contains(el) && !(el.labels && [...el.labels].some((l) => l === top || l.contains(top)))) return false; } } catch (e) {}
       return true;
     };
-    const done = []; let fromAnswers = 0;
+    const done = [], pend = []; let fromAnswers = 0; // values are all set first and the page is told only afterwards, so it cannot rearrange the page between two fields
     const A = (Array.isArray(answers) ? answers : []).filter((a) => a && a.text && Array.isArray(a.match) && a.match.length);
     const esc = (x) => x.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
     const answerFor = (q) => A.find((a) => a.match.some((k) => k && new RegExp("(^|[^a-z0-9])" + esc(String(k).toLowerCase()) + "([^a-z0-9]|$)").test(q)));
@@ -87,7 +87,7 @@
         const tag = el.tagName.toLowerCase(), type = (el.getAttribute("type") || "text").toLowerCase();
         if (tag === "input" && skipType.test(type)) return; if (el.disabled || el.readOnly || String(el.value || "").trim()) return;
         if (!visibleToUser(el)) return;
-        const lab = [...(el.labels || [])].filter((l) => { try { if (typeof l.checkVisibility === "function" && !l.checkVisibility({ opacityProperty: true, visibilityProperty: true, contentVisibilityAuto: true })) return false; const c = getComputedStyle(l); return l.getClientRects().length > 0 && c.visibility !== "hidden" && parseFloat(c.opacity) > 0.1 && c.display !== "none" && alphaOf(c.color) > 0.1 && parseFloat(c.fontSize) >= 6; } catch (e) { return false; } }).map((l) => l.textContent).join(" "); // only a label the person can see
+        const lab = [...(el.labels || [])].filter((l) => { try { if (typeof l.checkVisibility === "function" && !l.checkVisibility({ opacityProperty: true, visibilityProperty: true, contentVisibilityAuto: true })) return false; const c = getComputedStyle(l); const lb = l.getBoundingClientRect(), vw0 = document.documentElement.clientWidth || innerWidth; if (lb.width < 2 || lb.height < 2 || lb.right <= 0 || lb.left >= vw0 || lb.bottom + (window.scrollY || 0) <= 0) return false; if (c.clipPath && c.clipPath !== "none") return false; return l.getClientRects().length > 0 && c.visibility !== "hidden" && parseFloat(c.opacity) > 0.1 && c.display !== "none" && alphaOf(c.color) > 0.1 && parseFloat(c.fontSize) >= 6; } catch (e) { return false; } }).map((l) => l.textContent).join(" "); // only a label the person can see
         const hint = [el.getAttribute("aria-label"), el.getAttribute("placeholder"), lab].map((s) => String(s || "").replace(/\s+/g, " ").trim()).filter(Boolean).join(" ");
         const key = [hint, el.name, el.id].join(" ");
         const ac = String(el.getAttribute("autocomplete") || "").toLowerCase().split(/\s+/).pop();
@@ -107,17 +107,18 @@
           if (a && !(el.maxLength > 0 && a.text.length > el.maxLength)) {
             const pr = tag === "textarea" ? HTMLTextAreaElement.prototype : HTMLInputElement.prototype;
             Object.getOwnPropertyDescriptor(pr, "value").set.call(el, String(a.text));
-            el.dispatchEvent(new Event("input", { bubbles: true })); el.dispatchEvent(new Event("change", { bubbles: true }));
+            pend.push(el);
             done.push("answer:" + (a.id || "")); fromAnswers++;
           }
           return;
         }
         const proto = tag === "textarea" ? HTMLTextAreaElement.prototype : HTMLInputElement.prototype;
         Object.getOwnPropertyDescriptor(proto, "value").set.call(el, String(hit.val));
-        el.dispatchEvent(new Event("input", { bubbles: true })); el.dispatchEvent(new Event("change", { bubbles: true }));
+        pend.push(el);
         done.push(hit.id);
       } catch (e) {}
     });
+    pend.forEach((el) => { try { el.dispatchEvent(new Event("input", { bubbles: true })); el.dispatchEvent(new Event("change", { bubbles: true })); } catch (e) {} });
     return { count: done.length, filled: done, fromAnswers };
   }
   const api = { fill };

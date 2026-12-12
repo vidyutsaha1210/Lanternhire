@@ -38,7 +38,11 @@
       for (var i = n - 22; i >= Math.max(0, n - 65557); i--) if (dv.getUint32(i, true) === 0x06054b50) { eocd = i; break; }
       if (eocd < 0) return false;
       var count = dv.getUint16(eocd + 10, true), off = dv.getUint32(eocd + 16, true), total = 0, k = 0;
+      // Only one reading of the file is possible: the list sits exactly in front of the end record, the end record ends the file, and the entries follow one another from the first byte
+      // with nothing in between, so every reader sees the same entries.
+      var cdSize = dv.getUint32(eocd + 12, true); if (eocd + 22 !== n || off + cdSize !== eocd) return false;
       if (count < 1 || count > 3000 || off >= eocd) return false;
+      var expect = 0, cd0 = off;
       // Walk every entry up to the end of the file list; do not trust the count the file states (a reader may keep going past it).
       while (off < eocd) {
         if (++k > 3000) return false;
@@ -46,12 +50,16 @@
         var method = dv.getUint16(off + 10, true), csize = dv.getUint32(off + 20, true), lho = dv.getUint32(off + 42, true);
         if (csize === 0xFFFFFFFF || lho + 30 > n || dv.getUint32(lho, true) !== 0x04034b50) return false;
         var start = lho + 30 + dv.getUint16(lho + 26, true) + dv.getUint16(lho + 28, true); if (start + csize > n) return false;
+        if (lho !== expect) return false; // entries must follow each other exactly
+        var flags = dv.getUint16(off + 8, true), end = start + csize;
+        if (flags & 8) { end += (end + 4 <= n && dv.getUint32(end, true) === 0x08074b50) ? 16 : 12; }
+        expect = end;
         var data = b.subarray(start, start + csize), real;
         if (method === 0) real = csize; else if (method === 8) real = await inflatedSize(data, ZIP_MAX - total); else return false;
         total += real; if (total > ZIP_MAX) return false;
         off += 46 + dv.getUint16(off + 28, true) + dv.getUint16(off + 30, true) + dv.getUint16(off + 32, true);
       }
-      return off === eocd && k === count;
+      return off === eocd && k === count && expect === cd0;
     } catch (e) { return false; }
   }
   async function fileToText(file) {

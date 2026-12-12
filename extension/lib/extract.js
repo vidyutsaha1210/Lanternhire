@@ -21,8 +21,8 @@ function __jcExtract() {
     const addr = (loc && loc.address) || {};
     out.city = text(addr.addressLocality); out.region = text(addr.addressRegion); out.country = text(addr.addressCountry);
     if (!out.country && jp.applicantLocationRequirements) out.country = text(jp.applicantLocationRequirements);
-    const raw = text(jp.description);
-    out.description = raw ? (new DOMParser().parseFromString(raw.replace(/<\/?(li|p|div|h[1-6]|br|tr|td|ul|ol|section|article)\b[^>]*>/gi, " "), "text/html").body.textContent || "").replace(/\s+/g, " ").trim().slice(0, 20000) : "";
+    const raw = text(jp.description).slice(0, 200000); // capped before any pattern runs on it
+    out.description = raw ? (new DOMParser().parseFromString(raw.replace(/<\/?(li|p|div|h[1-6]|br|tr|td|ul|ol|section|article)\b[^>]{0,300}>/gi, " "), "text/html").body.textContent || "").replace(/\s+/g, " ").trim().slice(0, 20000) : "";
     out.hasSalary = !!jp.baseSalary;
     // schema.org baseSalary: MonetaryAmount {currency, value: number | QuantitativeValue {value|minValue|maxValue, unitText}}
     try {

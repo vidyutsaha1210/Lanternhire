@@ -6,9 +6,13 @@ let fail = 0; const t = async (n, f) => { try { await f(); } catch (e) { fail++;
 const ab = (p) => { const b = fs.readFileSync(__dirname + "/fixtures/" + p); return b.buffer.slice(b.byteOffset, b.byteOffset + b.length); };
 (async () => {
 await t("a normal resume docx is accepted", async () => assert.strictEqual(await F.zipSafe(ab("resume.docx")), true));
+await t("a docx written by python-docx is accepted", async () => assert.strictEqual(await F.zipSafe(ab("writer_pythondocx.docx")), true));
+await t("a docx written by LibreOffice is accepted", async () => assert.strictEqual(await F.zipSafe(ab("writer_libreoffice.docx")), true));
 await t("an 80 MB bomb in 80 KB is refused", async () => assert.strictEqual(await F.zipSafe(ab("bomb.docx")), false));
 await t("a bomb that lies about its sizes is refused", async () => assert.strictEqual(await F.zipSafe(ab("bomb_lying.docx")), false));
 await t("a bomb that states zero entries is refused", async () => assert.strictEqual(await F.zipSafe(ab("bomb_count0.docx")), false));
+await t("bytes after the end record are refused", async () => assert.strictEqual(await F.zipSafe(ab("zip_trailing.docx")), false));
+await t("bytes in front of the first entry are refused", async () => assert.strictEqual(await F.zipSafe(ab("zip_prefix.docx")), false));
 await t("not a zip is refused", async () => assert.strictEqual(await F.zipSafe(new TextEncoder().encode("hello world, not a zip file at all").buffer), false));
 await t("history keeps every record small", () => {
   let st = {}; const big = "x".repeat(5000000);

@@ -6,8 +6,23 @@
 //   (label, aria-label or placeholder) contains one of an answer's keywords as whole words gets that answer, only if it is empty and
 //   the answer fits maxlength. Radios, checkboxes, dropdowns, files and passwords are never touched.
 (function (root) {
-  function fill(profile, answers, onlyOrigin) {
+  async function fill(profile, answers, onlyOrigin) {
     if (onlyOrigin && location.origin !== onlyOrigin) return { count: 0, filled: [], fromAnswers: 0 }; // the page is no longer the site that was approved
+    // Ask the browser itself which fields on screen can really be seen (it knows about overlays, filters, masks and clipping that no style check can list); a field it reports as not visible is skipped.
+    const iv = new Map();
+    {
+      const w = document.documentElement.clientWidth || innerWidth;
+      const cands = [...document.querySelectorAll("input, textarea")].filter((e) => { const r = e.getBoundingClientRect(); return r.width >= 2 && r.height >= 2 && r.bottom > 0 && r.top < innerHeight && r.right > 0 && r.left < w; });
+      if (cands.length && typeof IntersectionObserver === "function") await new Promise((res) => {
+        const left = new Set(cands); let io;
+        const end = () => { try { io.disconnect(); } catch (e) {} res(); };
+        try {
+          io = new IntersectionObserver((es) => { es.forEach((en) => { if ("isVisible" in en) iv.set(en.target, en.isIntersecting && en.isVisible); left.delete(en.target); try { io.unobserve(en.target); } catch (e) {} }); if (!left.size) end(); }, { threshold: [0.01], trackVisibility: true, delay: 100 });
+          cands.forEach((c) => io.observe(c));
+        } catch (e) { return res(); }
+        setTimeout(end, 1200);
+      });
+    }
     const P = profile || {}; const parts = String(P.name || "").trim().split(/\s+/).filter(Boolean);
     const first = parts[0] || "", last = parts.slice(1).join(" ");
     const rules = [
@@ -35,6 +50,7 @@
     };
     const visibleToUser = (el) => {
       const r = el.getBoundingClientRect(); if (r.width < 2 || r.height < 2) return false;
+      if (iv.get(el) === false) return false; // the browser says it cannot be seen
       if (r.right + (window.scrollX || 0) <= 0 || r.bottom + (window.scrollY || 0) <= 0) return false;
       const vw = document.documentElement.clientWidth || innerWidth, vh = innerHeight, inView = r.right > 0 && r.left < vw && r.bottom > 0 && r.top < vh;
       if (r.left >= vw || r.right <= 0) return false; // never to the side of the page, even where the page can be scrolled sideways

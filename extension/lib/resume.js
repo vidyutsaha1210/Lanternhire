@@ -19,7 +19,7 @@
     const words = (t.match(/\S+/g) || []).length; const sec = sections(t);
     const bullets = lines.filter((l) => /^[-•*·▪●–]\s*\S/.test(l)); const body = bullets.length ? bullets : lines.filter((l) => l.split(" ").length >= 6);
     const quant = body.filter((l) => /\d|%|\$|€|£/.test(l)).length; const verbs = body.filter((l) => VERBS.includes(l.replace(/^[-•*·▪●–\s]+/, "").split(" ")[0].toLowerCase())).length;
-    const yrs = yearsOfExperience(t, nowYear); const email = /[\w.+-]+@[\w-]+\.[\w.]+/.test(t), phone = /(\+?\d[\d\s().-]{8,}\d)/.test(t);
+    const yrs = yearsOfExperience(t, nowYear); const head = t.slice(0, 300000), email = /[\w.+-]{1,64}@[\w-]{1,63}\.[\w.]{1,63}/.test(head), phone = /(\+?\d[\d\s().-]{8,40}\d)/.test(head); // bounded, so a long run of letters or digits cannot make it slow
     const checks = []; let score = 0; const add = (id, label, pts, got, tip) => { score += got; checks.push({ id, label, points: pts, got, status: got >= pts ? "good" : got > 0 ? "partial" : "missing", tip }); };
     add("contact", "Contact details", 10, (email ? 6 : 0) + (phone ? 4 : 0), email && phone ? "" : "Add " + [!email && "an email address", !phone && "a phone number"].filter(Boolean).join(" and ") + ".");
     add("experience", "Work experience section", 10, sec.experience ? 10 : 0, sec.experience ? "" : "Add a clearly titled 'Experience' section.");

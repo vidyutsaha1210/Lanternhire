@@ -5,7 +5,7 @@ Pending items only. Zero-cost rules are in docs/ZERO-COST-RULES.md.
 
 ### Vidyut
 - Check on github.com/settings/billing that the budget for additional Copilot AI credits is $0, so the AI scan can never cost more than the credits included in Pro+. Claude cannot see billing and will not change it.
-- Add the data-signing key as a GitHub secret named DATA_SIGNING_KEY (waiting for your yes on how Claude hands you the key; see the chat). One paste in github.com settings, nothing else.
+- Add the data-signing key as a GitHub secret: open the file PRIVATE-Lanternhire-data-signing-key.pem in your Lanternhire backup folder with Notepad, copy all the text (including the BEGIN and END lines), then at github.com/vidyutsaha1210/Lanternhire go to Settings, Secrets and variables, Actions, New repository secret, name it DATA_SIGNING_KEY and paste. Tell Claude when done. Keep the file as your recovery copy.
 - Open https://job-boards.greenhouse.io/anthropic/jobs/5183044008 in your Chrome, click the Lanternhire icon and send Claude a screenshot of the popup. Claude cannot see the toolbar popup, so this is the only way to confirm 1.2.0 flags an old posting.
 - Protect your Google account, which owns the Chrome Web Store listing: sign in with a passkey or security key, turn on Google's Advanced Protection, and save the recovery codes somewhere safe. Only you can do this (it needs your login).
 - Cloudflare account (Claude read it on 12 Dec 2026): two-step sign-in is on and the domain auto-renews. Still open: save or regenerate the backup codes, add a hardware security key or passkey, and note that Cloudflare signs in through your Google account, so protecting Google (item above) protects Cloudflare too.

@@ -53,6 +53,18 @@
     }
     return { status: "unknown", reason: "no public hiring page found for this company name" };
   }
-  const api = { titleSimilarity, boardFromUrl, slugGuesses, checkOnSite };
+  // New Greenhouse job pages show no posting date. Greenhouse's own public job endpoint gives the date the job was first published.
+  async function publishedDate(job, fetchFn) {
+    let u; try { u = new URL(job.url); } catch (e) { return ""; }
+    const b = boardFromUrl(job.url); const m = /\/jobs\/(\d{4,15})\/?$/.exec(u.pathname);
+    if (!b || b.kind !== "greenhouse" || !m) return "";
+    try {
+      const r = await fetchFn("https://boards-api.greenhouse.io/v1/boards/" + encodeURIComponent(b.slug) + "/jobs/" + m[1]);
+      if (!r.ok) return "";
+      const j = await r.json(); const t = Date.parse(j && j.first_published);
+      return (isNaN(t) || t > Date.now() + 864e5 || t < Date.parse("2005-01-01")) ? "" : new Date(t).toISOString();
+    } catch (e) { return ""; }
+  }
+  const api = { titleSimilarity, boardFromUrl, slugGuesses, checkOnSite, publishedDate };
   if (typeof module !== "undefined" && module.exports) module.exports = api; else root.JC_ats = api;
 })(typeof self !== "undefined" ? self : this);

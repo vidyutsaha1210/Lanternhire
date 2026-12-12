@@ -70,6 +70,7 @@
     const got = await readJob();
     if (got.error) return show(h("p", {}, "This page can't be read by the extension (browser pages and some stores are blocked)."));
     const job = got.job;
+    if (job && job.source === "page" && !job.datePosted) { const d = await withTimeout(JC_ats.publishedDate(job, FETCH), 6000, ""); if (d) job.datePosted = d; }
     if (!job || (job.source !== "jsonld" && job.source !== "page") || !job.title) return show(h("h1", {}, "No job found on this page"), h("p", { class: "muted" }, "Open a single job posting and click the button again. Some sites don't publish the details this check needs."), h("p", { class: "small muted" }, "Your resume rating is under 'My resume'."), h("h2", {}, "Application form?"), ...fillControls());
     const needs = !!(settings && settings.needsSponsorship);
     const [onSite, hist] = await Promise.all([withTimeout(JC_ats.checkOnSite(job, FETCH), 9000, { status: "unknown", reason: "timed out" }), store.get("history")]);

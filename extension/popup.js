@@ -22,14 +22,14 @@
     const out = h("div", { id: "fill-out", class: "small" }); const btn = h("button", { class: "btn", id: "fill-details" }, "Fill my details");
     const keep = h("input", { type: "checkbox", id: "keep-filling" }); const keepLbl = h("label", { class: "small", id: "keep-label" }, keep, " Keep filling on this site's next pages"); keepLbl.title = "Asks permission for this site only. Stops after 30 minutes or when you close the tab. Nothing is submitted.";
     btn.onclick = async () => { out.textContent = "Working…"; try {
-      const tabId = await activeTabId(); let origin = null;
+      const tabId = await activeTabId(); let origin = null, startOrigin = ""; try { startOrigin = new URL((await chrome.tabs.get(tabId)).url).origin; } catch (e) {}
       if (keep.checked) { // permission is requested first, straight from the click
         const tab = await chrome.tabs.get(tabId); try { origin = new URL(tab.url).origin; } catch (e) {}
         if (!origin || origin.indexOf("https://") !== 0 || !(await chrome.permissions.request({ origins: [origin + "/*"] }))) { origin = null; out.textContent = "Permission for this site was not given, so I filled this page only. "; }
       }
       const prof = JC_quickcopy.cleanProfile((await JC_quickcopy.createStore(JC_quickcopy.chromeStorage()).load()) || {}); const answers = await JC_answers.createStore(JC_quickcopy.chromeStorage()).load();
       if (!prof.name && !prof.email && !prof.phone) { out.textContent = "Add your details first: open Quick copy on a job page and use Edit my details."; return; }
-      const res = await chrome.scripting.executeScript({ target: { tabId }, func: JC_autofill.fill, args: [prof, answers] });
+      const res = await chrome.scripting.executeScript({ target: { tabId }, func: JC_autofill.fill, args: [prof, answers, startOrigin || "about:blank"] }); // the page itself refuses if the tab moved to another site while the details were loading
       const r = (res && res[0] && res[0].result) || {}; const n = r.count || 0, m = r.fromAnswers || 0;
       const lead = out.textContent.indexOf("Permission") === 0 ? out.textContent : "";
       out.textContent = lead + (n ? "Filled " + n + " field" + (n === 1 ? "" : "s") + (m ? " (" + m + " from your saved answers)" : "") + ". Check every field before you submit. Nothing was submitted." : "No empty contact fields found on this page. Some sites hide forms in frames; use Quick copy there.");

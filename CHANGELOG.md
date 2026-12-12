@@ -1,10 +1,11 @@
 # Changelog
 
-## 1.5 (store version 1.5.3: one package that covers every 1.5 change)
+## 1.5 (store version 1.5.4: one package that covers every 1.5 change)
 - The optional daily page check refuses local, private and look-alike local addresses (including names ending in a dot), never follows redirects, never fetches links from an imported file, reads pages in a way a hostile page cannot stall, and has time and size limits.
 - Data updates have size and time limits on every download, and signed data older than 90 days is refused. The site re-publishes its data every week.
 - "Keep filling" reads your saved details fresh at each step and checks again that the page is still the site you approved.
-- Autofill fills only fields you can actually see: it skips fields that are hidden, clipped, covered, fully transparent, masked, off to the side of the page, outside the screen or hidden with a CSS filter.
+- Autofill fills only fields you can actually see: it skips fields that are hidden (including when several containers each fade them), clipped, covered, fully transparent, masked, off to the side of the page, outside the screen or hidden with a CSS filter.
+- Saved answers are matched only to the question you can see (the visible label, else the placeholder), and "Fill my details" refuses if the tab moved to another site while it was working.
 - A job page can no longer fill the extension's storage with one very long job id.
 - A resume file (DOCX) that would unpack to an unreasonable size is refused before it is opened (it is checked by actually unpacking it into a counter, whatever sizes the file claims).
 

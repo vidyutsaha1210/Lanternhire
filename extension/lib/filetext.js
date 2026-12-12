@@ -37,9 +37,11 @@
       var b = new Uint8Array(buf), n = b.length, dv = new DataView(b.buffer, b.byteOffset, b.byteLength), eocd = -1;
       for (var i = n - 22; i >= Math.max(0, n - 65557); i--) if (dv.getUint32(i, true) === 0x06054b50) { eocd = i; break; }
       if (eocd < 0) return false;
-      var count = dv.getUint16(eocd + 10, true), off = dv.getUint32(eocd + 16, true), total = 0;
-      if (count > 3000 || off >= n) return false;
-      for (var k = 0; k < count; k++) {
+      var count = dv.getUint16(eocd + 10, true), off = dv.getUint32(eocd + 16, true), total = 0, k = 0;
+      if (count < 1 || count > 3000 || off >= eocd) return false;
+      // Walk every entry up to the end of the file list; do not trust the count the file states (a reader may keep going past it).
+      while (off < eocd) {
+        if (++k > 3000) return false;
         if (off + 46 > n || dv.getUint32(off, true) !== 0x02014b50) return false;
         var method = dv.getUint16(off + 10, true), csize = dv.getUint32(off + 20, true), lho = dv.getUint32(off + 42, true);
         if (csize === 0xFFFFFFFF || lho + 30 > n || dv.getUint32(lho, true) !== 0x04034b50) return false;
@@ -49,7 +51,7 @@
         total += real; if (total > ZIP_MAX) return false;
         off += 46 + dv.getUint16(off + 28, true) + dv.getUint16(off + 30, true) + dv.getUint16(off + 32, true);
       }
-      return true;
+      return off === eocd && k === count;
     } catch (e) { return false; }
   }
   async function fileToText(file) {

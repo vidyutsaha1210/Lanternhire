@@ -8,6 +8,7 @@ const ab = (p) => { const b = fs.readFileSync(__dirname + "/fixtures/" + p); ret
 await t("a normal resume docx is accepted", async () => assert.strictEqual(await F.zipSafe(ab("resume.docx")), true));
 await t("an 80 MB bomb in 80 KB is refused", async () => assert.strictEqual(await F.zipSafe(ab("bomb.docx")), false));
 await t("a bomb that lies about its sizes is refused", async () => assert.strictEqual(await F.zipSafe(ab("bomb_lying.docx")), false));
+await t("a bomb that states zero entries is refused", async () => assert.strictEqual(await F.zipSafe(ab("bomb_count0.docx")), false));
 await t("not a zip is refused", async () => assert.strictEqual(await F.zipSafe(new TextEncoder().encode("hello world, not a zip file at all").buffer), false));
 await t("history keeps every record small", () => {
   let st = {}; const big = "x".repeat(5000000);

@@ -40,10 +40,11 @@
         let ok = false; for (let n = el.parentElement, i = 0; n && i < 3 && !ok; n = n.parentElement, i++) ok = paints(n) && near(n.getBoundingClientRect());
         if (!ok) return false;
       }
+      let eff = 1;
       for (let n = el; n && n.nodeType === 1; n = n.parentElement) {
         const cs = getComputedStyle(n);
         if (!inView && (cs.position === "fixed" || cs.position === "sticky" || cs.position === "absolute")) return false; // placed outside the screen on purpose
-        if (cs.display === "none" || cs.visibility === "hidden" || cs.visibility === "collapse" || parseFloat(cs.opacity) < 0.1) return false;
+        if (cs.display === "none" || cs.visibility === "hidden" || cs.visibility === "collapse" || (eff *= parseFloat(cs.opacity)) < 0.1) return false; // opacity multiplies down through the containers
         if (cs.filter && cs.filter !== "none") { const fo = /opacity\(\s*([\d.]+)(%?)\s*\)/.exec(cs.filter); if (fo && (fo[2] ? +fo[1] / 100 : +fo[1]) < 0.1) return false; } // filter:opacity(0) hides like opacity:0
         if ((cs.clipPath && cs.clipPath !== "none") || (cs.clip && cs.clip !== "auto" && cs.position !== "static") || cs.contentVisibility === "hidden") return false;
         if (n !== el && cs.overflow !== "visible") { // a box that clips its content: the field must overlap it
@@ -71,9 +72,10 @@
         if (!hit && !blocked) hit = rules.find((x) => x.id !== "name" && x.re.test(key)) || rules.find((x) => x.id === "name" && ([el.getAttribute("aria-label"), el.getAttribute("placeholder"), lab].some((t) => x.re.test(String(t || "").replace(/[*\u2731\u2217\s]+$/g, "").replace(/\s+/g, " ").trim())) || /^(_systemfield_)?(full_?)?name$/i.test(String(el.name || el.id || ""))));
         if (!hit || (tag === "textarea" && hit.id !== "portfolio")) {
           // Not a contact field: a saved answer may fit the question text (never the field's name/id, which can be arbitrary).
-          const q = [el.getAttribute("aria-label"), el.getAttribute("placeholder"), lab].map((s) => String(s || "").replace(/\s+/g, " ").trim()).filter(Boolean).join(" ").toLowerCase();
+          // Match only on the question the person can see: the visible label, else the placeholder, else the aria-label. Never a mix, so a hidden label cannot steer a saved answer.
+          const q = [lab, el.getAttribute("placeholder"), el.getAttribute("aria-label")].map((s) => String(s || "").replace(/\s+/g, " ").trim()).find(Boolean) || ""; 
           const okType = tag === "textarea" || /^(text|search|)$/.test(type);
-          const a = q && okType ? answerFor(q) : null;
+          const a = q && okType ? answerFor(q.toLowerCase()) : null;
           if (a && !(el.maxLength > 0 && a.text.length > el.maxLength)) {
             const pr = tag === "textarea" ? HTMLTextAreaElement.prototype : HTMLInputElement.prototype;
             Object.getOwnPropertyDescriptor(pr, "value").set.call(el, String(a.text));

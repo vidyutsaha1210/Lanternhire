@@ -4,13 +4,12 @@ Pending items only. Zero-cost rules are in docs/ZERO-COST-RULES.md.
 ## Immediate / Unfinished tasks
 
 ### Vidyut
-- In the Claude desktop app, open the browser pane (Ctrl+Shift+B), click "Use passkey" on the GitHub "Confirm access" box and approve. Then Claude creates the "Protect main" rule (blocks force pushes and deletion of `main`; no pull request needed).
 - Check on github.com/settings/billing that the budget for additional Copilot AI credits is $0, so the AI scan can never cost more than the credits included in Pro+. Claude cannot see billing and will not change it.
 - Open https://job-boards.greenhouse.io/anthropic/jobs/5183044008 in your Chrome, click the Lanternhire icon and send Claude a screenshot of the popup. Claude cannot see the toolbar popup, so this is the only way to confirm 1.2.0 flags an old posting.
 - Look at the phone header screenshots (current and proposed) when Claude shows them, and say yes or no. No UI change is built without it.
 
 ### Claude
-- GitHub security (12 Dec 2026): done: private vulnerability reporting, dependency graph, Dependabot alerts and security updates, CodeQL default setup (Actions, JavaScript, Python), AI Scan for the default branch, Copilot Autofix. Still to do: create the "Protect main" ruleset (waits for Vidyut's passkey); read the first CodeQL and AI Scan findings and fix them in one batch; leave AI Scan for pull requests, Scan for AI applications, agentic autofix and Copilot code review off (they only act on pull requests, and the repo has none).
+- GitHub security (12 Dec 2026): done: private vulnerability reporting, dependency graph, Dependabot alerts and security updates, CodeQL default setup (Actions, JavaScript, Python), AI Scan for the default branch, Copilot Autofix. "Protect main" ruleset is active (blocks force pushes and deletion of `main`). Still to do: read the first CodeQL and AI Scan findings and fix them in one batch; leave AI Scan for pull requests, Scan for AI applications, agentic autofix and Copilot code review off (they only act on pull requests, and the repo has none).
 - Site deep scan of getlanternhire.com done on 12 Dec 2026 (phone, tablet, desktop; all 39 internal links return 200; no overflow, no broken images). Two defects found, to be fixed in one batch with the next release: (1) footer on the home page, privacy page and country pages lacks the Support and Terms links that the countries, data-sources, support and terms pages have; (2) at phone width the "Get it on Chrome" header button wraps to four lines and "Privacy policy" wraps (needs Vidyut's approval first).
 - Extension deep scan of 1.2.0 (live data updates, popup on a real job page): waits for Vidyut's screenshot above; fix anything found in the same batch.
 - Per-release regulatory and store-policy check on 1.2.0.

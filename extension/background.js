@@ -27,12 +27,22 @@ async function refreshData() {
   const r = await JC_data.update(); await chrome.storage.local.set({ dataStatus: { checkedAt: r.checked, ok: !!r.ok, updated: r.updated || 0 } });
 }
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+// Reads at most `max` bytes of a response, then stops downloading (a hostile page cannot fill memory).
+async function readCapped(r, max) {
+  if (!r.body || !r.body.getReader) return (await r.text()).slice(0, max);
+  const rd = r.body.getReader(), dec = new TextDecoder(); let out = "", n = 0;
+  for (;;) { const c = await rd.read(); if (c.done) break; n += c.value.length; out += dec.decode(c.value, { stream: true }); if (n >= max) { try { await rd.cancel(); } catch (e) {} break; } }
+  return out.slice(0, max);
+}
 async function checkOne(url) {
   try {
-    const r = await fetch(url, { credentials: "omit", cache: "no-store", redirect: "follow" });
-    if (r.redirected) { try { if (new URL(r.url).pathname.replace(/\/+$/, "") !== new URL(url).pathname.replace(/\/+$/, "")) return "unknown"; } catch (e) { return "unknown"; } }
-    const body = r.status === 200 ? (await r.text()).slice(0, 600000) : "";
-    return JC_tracker.assess(r.status, body, Date.now());
+    const ctl = new AbortController(), timer = setTimeout(() => ctl.abort(), 15000); // one slow or endless page must not block the rest
+    try {
+      const r = await fetch(url, { credentials: "omit", cache: "no-store", redirect: "follow", signal: ctl.signal });
+      if (r.redirected) { try { if (new URL(r.url).pathname.replace(/\/+$/, "") !== new URL(url).pathname.replace(/\/+$/, "")) return "unknown"; } catch (e) { return "unknown"; } }
+      const body = r.status === 200 ? await readCapped(r, 600000) : "";
+      return JC_tracker.assess(r.status, body, Date.now());
+    } finally { clearTimeout(timer); }
   } catch (e) { return "unknown"; }
 }
 async function runDailyCheck(opts) {

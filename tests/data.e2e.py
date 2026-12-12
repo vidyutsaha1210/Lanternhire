@@ -4,6 +4,8 @@ from cryptography.hazmat.primitives import hashes
 from cryptography.hazmat.primitives.asymmetric import ec
 from cryptography.hazmat.primitives.asymmetric.utils import decode_dss_signature
 tmp = tempfile.mkdtemp(); EXT = tmp + "_ext"; shutil.copytree("extension", EXT)
+if os.environ.get("REPLAY"):  # the shipped data is newer than the signed manifest on the server: an old signed copy must be refused on a fresh install
+    _sh = json.load(open(EXT + "/data/data-shas.json")); _sh["t"] = 2000000000; json.dump(_sh, open(EXT + "/data/data-shas.json", "w"))
 srvdir = tmp + "_srv"; os.makedirs(srvdir + "/d/data"); os.makedirs(srvdir + "/d/packs/countries")
 class H(http.server.SimpleHTTPRequestHandler):
     def log_message(self, *a): pass
@@ -43,6 +45,10 @@ with sync_playwright() as p:
         st = sw.evaluate("async () => (await chrome.storage.local.get('dataStatus')).dataStatus || null")
         if st: break
         time.sleep(0.5)
+    if os.environ.get("REPLAY"):
+        check("replayed older signed manifest refused on a fresh install", st and (not st["ok"]) and st["updated"] == 0, st)
+        uk = pg.evaluate("async () => Object.keys(await JC_data.getJson('data/sponsors_uk.json')).length")
+        check("replay: shipped UK list kept", uk > 100, uk); ctx.close(); print(f"{sum(R)}/{len(R)} passed"); raise SystemExit(0 if all(R) else 1)
     if os.environ.get("BAD_SIG"):
         check("bad signature: update refused", st and (not st["ok"]) and st["updated"] == 0, st)
         uk = pg.evaluate("async () => Object.keys(await JC_data.getJson('data/sponsors_uk.json')).length")

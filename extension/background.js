@@ -34,12 +34,23 @@ async function readCapped(r, max) {
   for (;;) { const c = await rd.read(); if (c.done) break; n += c.value.length; out += dec.decode(c.value, { stream: true }); if (n >= max) { try { await rd.cancel(); } catch (e) {} break; } }
   return out.slice(0, max);
 }
+// Only public web addresses are fetched, and a redirect is never followed (the answer is then "unknown"), so a saved page cannot steer the extension to another host.
+function publicHttps(url) {
+  let u; try { u = new URL(url); } catch (e) { return false; }
+  if (u.protocol !== "https:" && u.protocol !== "http:") return false;
+  const h = u.hostname.toLowerCase().replace(/^\[|\]$/g, "");
+  if (!h.includes(".") && !h.includes(":")) return false; if (/(^|\.)(localhost|local|internal|lan|home|corp)$/.test(h)) return false;
+  if (h.includes(":")) return !/^(::1?$|f[cd]|fe[89ab]|::ffff:)/.test(h);
+  const m = /^(\d+)\.(\d+)\.(\d+)\.(\d+)$/.exec(h); if (!m) return true;
+  const a = +m[1], b = +m[2]; return !(a === 0 || a === 10 || a === 127 || (a === 169 && b === 254) || (a === 172 && b >= 16 && b <= 31) || (a === 192 && b === 168) || a >= 224 || (a === 100 && b >= 64 && b <= 127));
+}
 async function checkOne(url) {
+  if (!publicHttps(url)) return "unknown";
   try {
     const ctl = new AbortController(), timer = setTimeout(() => ctl.abort(), 15000); // one slow or endless page must not block the rest
     try {
-      const r = await fetch(url, { credentials: "omit", cache: "no-store", redirect: "follow", signal: ctl.signal });
-      if (r.redirected) { try { if (new URL(r.url).pathname.replace(/\/+$/, "") !== new URL(url).pathname.replace(/\/+$/, "")) return "unknown"; } catch (e) { return "unknown"; } }
+      const r = await fetch(url, { credentials: "omit", cache: "no-store", redirect: "manual", signal: ctl.signal });
+      if (r.type === "opaqueredirect" || r.redirected || (r.status >= 300 && r.status < 400)) return "unknown";
       const body = r.status === 200 ? await readCapped(r, 600000) : "";
       return JC_tracker.assess(r.status, body, Date.now());
     } finally { clearTimeout(timer); }
@@ -77,8 +88,7 @@ chrome.runtime.onMessage.addListener((m, sender, reply) => {
   if (m.type === "fillSession") {
     (async () => {
       if (!Number.isInteger(m.tabId) || typeof m.origin !== "string" || !/^https:\/\/[^\/]+$/.test(m.origin)) return reply({ ok: false });
-      const [profile, answers] = await Promise.all([JC_quickcopy.createStore(JC_quickcopy.chromeStorage()).load(), JC_answers.createStore(JC_quickcopy.chromeStorage()).load()]);
-      const all = await fillSessions(); all[String(m.tabId)] = { origin: m.origin, until: Date.now() + FILL_TTL, profile, answers };
+      const all = await fillSessions(); all[String(m.tabId)] = { origin: m.origin, until: Date.now() + FILL_TTL }; // no copy of the saved details is kept: they are read fresh at each fill, so edits and deletions apply at once
       await chrome.storage.session.set({ fillSessions: all }); reply({ ok: true });
     })().catch(() => reply({ ok: false }));
     return true;
@@ -90,6 +100,9 @@ chrome.tabs.onUpdated.addListener(async (tabId, info, tab) => {
   const x = (await fillSessions())[String(tabId)]; if (!x) return;
   let origin = ""; try { origin = new URL(tab.url).origin; } catch (e) {}
   if (Date.now() > x.until || origin !== x.origin) return endFillSession(tabId);
-  try { await chrome.scripting.executeScript({ target: { tabId }, func: JC_autofill.fill, args: [x.profile, x.answers] }); } catch (e) {}
+  try {
+    const [profile, answers] = await Promise.all([JC_quickcopy.createStore(JC_quickcopy.chromeStorage()).load(), JC_answers.createStore(JC_quickcopy.chromeStorage()).load()]);
+    await chrome.scripting.executeScript({ target: { tabId }, func: JC_autofill.fill, args: [profile, answers] });
+  } catch (e) {}
 });
 chrome.tabs.onRemoved.addListener((tabId) => { endFillSession(tabId); });

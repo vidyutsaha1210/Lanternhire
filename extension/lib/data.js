@@ -51,6 +51,18 @@
   async function bundledT() { try { const r = await fetch(chrome.runtime.getURL("data/data-shas.json")); const t = r.ok ? (await r.json()).t : 0; return Number.isInteger(t) ? t : 0; } catch (e) { return 0; } }
   async function getSeq() { let s = 0; try { s = ((await chrome.storage.local.get(SEQ_KEY))[SEQ_KEY]) || 0; } catch (e) {} return Math.max(s, await bundledT()); }
   async function setSeq(n) { try { await chrome.storage.local.set({ [SEQ_KEY]: n }); } catch (e) {} }
+  // Downloads at most `max` bytes with a time limit; returns null if the file is bigger, slow or not OK. Nothing is kept in memory beyond the limit.
+  async function getBytes(url, max, ms) {
+    const ctl = new AbortController(), timer = setTimeout(() => ctl.abort(), ms || 20000);
+    try {
+      const r = await fetch(url, { ...NOSEND, signal: ctl.signal }); if (!r.ok) return { status: r.status, bytes: null };
+      const cl = Number(r.headers.get("content-length")); if (cl > max) return { status: 200, bytes: null };
+      if (!r.body || !r.body.getReader) { const b = new Uint8Array(await r.arrayBuffer()); return { status: 200, bytes: b.length > max ? null : b }; }
+      const rd = r.body.getReader(), parts = []; let n = 0;
+      for (;;) { const c = await rd.read(); if (c.done) break; n += c.value.length; if (n > max) { try { await rd.cancel(); } catch (e) {} return { status: 200, bytes: null }; } parts.push(c.value); }
+      const out = new Uint8Array(n); let o = 0; parts.forEach((x) => { out.set(x, o); o += x.length; }); return { status: 200, bytes: out };
+    } finally { clearTimeout(timer); }
+  }
   // Downloads newer files. Never throws. Returns {ok, updated, checked}.
   // Safety checks, in order: the manifest must carry a valid signature, must not be older than the last one accepted,
   // and every file must match the full SHA-256 listed in the signed manifest. Anything else is ignored and the data already on the device stays.
@@ -59,16 +71,16 @@
     try {
       const shipped = await (async () => { try { const r = await fetch(chrome.runtime.getURL("data/data-shas.json")); return r.ok ? (await r.json()).files || {} : {}; } catch (e) { return {}; } })();
       const saved = await allSaved(); const local = {}; Object.keys(shipped).forEach((k) => (local[k] = shipped[k].sha)); Object.keys(saved).forEach((k) => (local[k] = saved[k]));
-      const mr = await fetch(base + "manifest.json", NOSEND); if (!mr.ok) return { ok: false, checked: now, why: "manifest " + mr.status };
-      const mbytes = new Uint8Array(await mr.arrayBuffer()); if (mbytes.length > 1024 * 1024) return { ok: false, checked: now, why: "manifest size" };
-      const sr = await fetch(base + "manifest.sig", NOSEND); if (!sr.ok) return { ok: false, checked: now, why: "no signature" };
-      if (!(await verifySig(mbytes, (await sr.text()).slice(0, 200), key))) return { ok: false, checked: now, why: "bad signature" };
+      const mr = await getBytes(base + "manifest.json", 262144); if (!mr.bytes) return { ok: false, checked: now, why: mr.status === 200 ? "manifest size" : "manifest " + mr.status };
+      const mbytes = mr.bytes;
+      const sr = await getBytes(base + "manifest.sig", 1024); if (!sr.bytes) return { ok: false, checked: now, why: "no signature" };
+      if (!(await verifySig(mbytes, new TextDecoder().decode(sr.bytes), key))) return { ok: false, checked: now, why: "bad signature" };
       const man = JSON.parse(new TextDecoder().decode(mbytes));
       const seq = await getSeq(); if (!Number.isInteger(man.t) || man.t < seq) return { ok: false, checked: now, why: "older than the last update" };
       const todo = plan(man && man.files, local); let n = 0;
       for (const k of todo) {
         const want = man.files[k].h; if (typeof want !== "string" || !/^[0-9a-f]{64}$/.test(want)) continue;
-        const r = await fetch(base + k, NOSEND); if (!r.ok) continue; const buf = new Uint8Array(await r.arrayBuffer()); if (buf.length > MAX_BYTES) continue;
+        const g = await getBytes(base + k, MAX_BYTES, 60000); const buf = g.bytes; if (!buf) continue;
         if ((await sha256hex(buf)) !== want) continue;
         let json; try { json = JSON.parse(new TextDecoder().decode(buf)); } catch (e) { continue; } if (!valid(k, json)) continue;
         await putSaved(k, { sha: man.files[k].sha, json }); n++;

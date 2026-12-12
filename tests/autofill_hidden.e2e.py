@@ -10,6 +10,9 @@ HTML = """<html><body style="margin:0"><form onsubmit="return false">
 <div style="opacity:0"><input id="par" type="email" aria-label="Email"></div>
 <div style="overflow:hidden;width:0;height:0"><input id="clip" type="email" aria-label="Email"></div>
 <div style="display:none"><input id="dn" type="email" aria-label="Email"></div>
+<input id="cp" type="email" aria-label="Email" style="clip-path:inset(50%)">
+<div style="overflow:hidden;width:200px;height:30px"><div style="height:100px"></div><input id="scr" type="email" aria-label="Email"></div>
+<div style="position:relative"><input id="cov" type="email" aria-label="Email" style="width:150px;height:24px"><div style="position:absolute;left:0;top:0;width:150px;height:24px;background:#fff"></div></div>
 </form></body></html>"""
 R = []
 def check(n, ok, d=""): R.append(bool(ok)); print(("PASS " if ok else "FAIL ") + n + (" - " + str(d) if d and not ok else ""))
@@ -19,7 +22,7 @@ with sync_playwright() as p:
     pg.evaluate("() => JC_autofill.fill({ name: 'Test Person', email: 'test@example.com' })")
     v = lambda i: pg.eval_on_selector("#" + i, "e => e.value")
     check("visible field is filled", v("ok") == "test@example.com", v("ok"))
-    for i in ["op", "vh", "off", "tiny", "par", "clip", "dn"]:
+    for i in ["op", "vh", "off", "tiny", "par", "clip", "dn", "cp", "scr", "cov"]:
         check("hidden field '%s' is not filled" % i, v(i) == "", v(i))
     b.close()
 print(sum(R), "of", len(R)); sys.exit(0 if all(R) else 1)

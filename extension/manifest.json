@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Lanternhire",
-  "version": "1.5.2",
+  "version": "1.5.3",
   "description": "Check if a job looks real, how old it is, whether the company sponsors visas, and what documents you need. Runs on your device.",
   "action": {
     "default_title": "Check this job",

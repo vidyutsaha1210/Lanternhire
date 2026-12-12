@@ -6,8 +6,10 @@
   // store: object {key:[{id,t}]}; returns {store, repost:{count}}
   function record(store, job, now) {
     const k = keyOf(job); if (!N.normalizeCompany(job.company) || !job.title) return { store, repost: { count: 0 } };
-    const id = job.identifier || job.url; const arr = (store[k] || []).slice();
+    const id = String(job.identifier || job.url || "").slice(0, 200); const arr = (store[k] || []).slice(); // a page can send any text: keep each record small
+    if (k.length > 200) return { store, repost: { count: 0 } };
     if (!arr.some((e) => e.id === id)) arr.push({ id, t: now });
+    while (arr.length > 20) arr.shift();
     store[k] = arr;
     const keys = Object.keys(store); if (keys.length > MAX) keys.sort((a, b) => Math.max(...store[a].map((e) => e.t)) - Math.max(...store[b].map((e) => e.t))).slice(0, keys.length - MAX).forEach((x) => delete store[x]);
     // a re-post = different posting ids for the same company and title first seen more than 14 days apart

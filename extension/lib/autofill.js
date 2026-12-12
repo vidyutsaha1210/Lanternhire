@@ -33,6 +33,7 @@
         const cs = getComputedStyle(n);
         if (!inView && (cs.position === "fixed" || cs.position === "sticky" || cs.position === "absolute")) return false; // placed outside the screen on purpose
         if (cs.display === "none" || cs.visibility === "hidden" || cs.visibility === "collapse" || parseFloat(cs.opacity) < 0.1) return false;
+        if (cs.filter && cs.filter !== "none") { const fo = /opacity\(\s*([\d.]+)(%?)\s*\)/.exec(cs.filter); if (fo && (fo[2] ? +fo[1] / 100 : +fo[1]) < 0.1) return false; } // filter:opacity(0) hides like opacity:0
         if ((cs.clipPath && cs.clipPath !== "none") || (cs.clip && cs.clip !== "auto" && cs.position !== "static") || cs.contentVisibility === "hidden") return false;
         if (n !== el && cs.overflow !== "visible") { // a box that clips its content: the field must overlap it
           const b = n.getBoundingClientRect(); if (b.width < 2 || b.height < 2 || r.right <= b.left || r.left >= b.right || r.bottom <= b.top || r.top >= b.bottom) return false;

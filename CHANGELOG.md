@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.5.2
+- Autofill also skips fields hidden with a CSS filter.
+- A job page can no longer fill the extension's storage with one very long job id.
+- A resume file (DOCX) that would unpack to an unreasonable size is refused before it is opened.
+
 ## 1.5.1
 - Autofill never fills a field that sits off to the side of the page or outside the screen, and "keep filling" checks again that the page is still the approved site right before it fills.
 - The optional daily page check ignores addresses ending in a dot ("localhost."), more local-network name endings and wildcard names that point to local addresses, and never fetches links that came from an imported file.

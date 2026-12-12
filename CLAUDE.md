@@ -1,0 +1,50 @@
+# Lanternhire: rules for every Claude session
+
+Lanternhire is a free Chrome extension (plus the site getlanternhire.com) that checks whether a job is real, how old it is, whether the company sponsors visas and which documents are needed. Owner: Vidyut Saha. Each product has its own sessions: work on Lanternhire only here.
+
+## The `status` keyword
+When the owner types just `status`, run the whole review without asking anything:
+1. Read `CHECKLIST.md` (it is the only list a new chat sees).
+2. Check what is due: store listing version against `extension/manifest.json`; the backup folder (see Backups); the weekly pack check and data refresh workflows (`gh run list`); the live site (links, phone, tablet and desktop widths).
+3. Do everything that is due and that Claude can do, in parallel when jobs do not depend on each other.
+4. Update `CHECKLIST.md`, then report pending items only (format below). Do not re-audit finished items. `status` does not include a full fact review; that is a separate `review` task on request.
+
+## Who does what
+- Everything is Claude's except what only the owner can give: logins and access, money, UI approvals, and major or legal decisions. Claude works out how to test from its own side.
+- Do a step yourself rather than leaving it to the owner. Automate anything he would otherwise repeat by hand.
+- Decide process questions as owner and automate them, so the same discussion does not repeat.
+- Never spend paid AI tokens without his approval. Zero-cost rules: `docs/ZERO-COST-RULES.md`.
+- Anything involving money, a login, or a legal or compliance risk goes to the owner as a plain-English decision before anything is done.
+
+## Checklist and reports
+- `CHECKLIST.md` has exactly two sections: Immediate / Unfinished tasks, and Future / Upcoming tasks. Bullets. Each item is labelled Vidyut or Claude (never Me/You). Anything for the owner goes under Vidyut.
+- Pending items only. No finished items. No dates or timeframes on immediate items. Future items carry a real calendar date, earliest first.
+- Only these belong on the list: recurring health and security work (scans, backups, restore tests), things the owner asked for or reported, and things required to keep the product running or compliant (including the per-release regulatory and store-policy check and the yearly compliance review). No speculative or nice-to-have items from Claude.
+- A new feature or release adds its pre-launch steps under Immediate.
+- Keep the list current at every step. Checklist-only, `docs/` and `CLAUDE.md` changes are committed straight to `main` as their own commit touching no other file, message ending `[skip ci]`.
+- Give steps and owner items in plain English, one step at a time. Keep discussion short to save tokens.
+
+## Releases (hard rule)
+- Build every feature, enhancement, fix and scan finding in the background, consolidate into one release, test once (end-to-end, regression, security, data integrity), and release only when all acceptance criteria pass. No partial releases. No release with open critical or high defects or failed tests. Rollback ready. Record scope, tests and outcome. Emergency exceptions need a written justification and the owner's explicit authorisation.
+- Every release gets a version number, changelog entry and tag. Do not make the owner upload zips or tag by hand; keep a copy of each release as a backup instead.
+- After every feature release run one deep scan of the live site and extension (all devices and resolutions). Find every defect at once and fix in one batch.
+- Before every release: permission and store-policy recheck.
+- A new thought from the owner mid-task never stops background work. Add it to the checklist and carry on.
+
+## UI/UX rule
+Before any UI/UX build, show screenshots of the current screen and the proposed one and get the owner's approval. Everything approved or awaiting approval is shown again with the checklist status before it is built. No UI/UX build starts without it.
+
+## Quality gate
+- Check every fact against the official source (government or employer page) in its current version, never third-party sources. Record the source and date next to the fact. If a fact cannot be guaranteed by an official source, it is not shown.
+- Original wording only. Nothing from the owner's employer: no time, data, systems or practices, and no employer name on the product or site.
+- Full regression suite in `tests/` must pass. Compare screenshots before and after. New items get unique IDs.
+- Independent review for high-stakes content (permit and visa facts).
+
+## Public wording
+- Site and store texts show only the owner's name, contact and LinkedIn page. No location. Keep wording generic. The privacy policy stays generic and does not describe how the product operates.
+- The product is free. No announcements (WhatsApp, LinkedIn or elsewhere) until the owner says so, and no LinkedIn posts after releases unless he asks. Chrome only for now.
+
+## Backups
+- Folder: `OneDrive\Documents\Project-Backups\Lanternhire` (one folder, no duplicates). Each full zip is named `Lanternhire-YYYYMMDD-HHMMSS.zip` and contains all code. Keep only the latest 2 full zips.
+- `Backup-Lanternhire.ps1` in that folder runs automatically (at sign-in and every 2 hours) and makes a backup when the extension version changes. `status` checks that `backup-log.txt` shows a recent OK and that `ATTENTION-backup-failed.txt` is absent. The repo's older `backup-lanternhire.ps1` and `keep-two-backups.ps1` duplicate it.
+- Before any production data change, run the backup first and check it is green.

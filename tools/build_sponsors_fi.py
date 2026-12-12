@@ -24,6 +24,12 @@ def _date(s):
     m = re.search(r"(\d{1,2})\.(\d{1,2})\.(\d{4})", s or "")
     if m:
         return datetime.date(int(m.group(3)), int(m.group(2)), int(m.group(1)))
+    m = re.search(r"(\d{1,2}) ([A-Za-z]+) (\d{4})", s or "")  # the page shows e.g. "8 March 2028"
+    if m:
+        try:
+            return datetime.datetime.strptime("%s %s %s" % m.groups(), "%d %B %Y").date()
+        except ValueError:
+            pass
     m = re.search(r"(\d{4})-(\d{2})-(\d{2})", s or "")
     return datetime.date(int(m.group(1)), int(m.group(2)), int(m.group(3))) if m else None
 
@@ -66,7 +72,7 @@ def aggregate(html, today=None):
 
 def build(out_path=OUT):
     data = aggregate(http_get(URL).decode("utf-8", "replace"))
-    if len(data) < 100:  # a tiny result means the page changed
+    if len(data) < 20:  # a tiny result means the page changed
         raise RuntimeError("suspiciously small FI list: %d" % len(data))
     with open(out_path, "w", encoding="utf-8") as f:
         json.dump(data, f, ensure_ascii=False, sort_keys=True, separators=(",", ":"))

@@ -2,7 +2,7 @@ const assert = require("assert"); const E = require("../extension/lib/evidence.j
 let pass = 0, fail = 0; const t = (n, f) => Promise.resolve().then(f).then(() => pass++, (e) => { fail++; console.log("FAIL", n, "-", e.message); });
 const NOW = Date.UTC(2026, 11, 11);
 const listed = { country: "uk", status: "listed" }, notl = { country: "dk", status: "not_listed" }, nod = { country: "us", status: "no_data" };
-const ev = () => E.snapshot({ now: NOW, verdict: "Looks active", posted: "2026-12-01", appVersion: "1.2.0", sponsorResults: [listed, notl, nod], listDates: { uk: "2026-12-11", dk: "2026-12-11" }, pack: { country: "pl", updated: "2026-12-04", checked: null, review: false } });
+const ev = () => E.snapshot({ now: NOW, verdict: "Looks active", posted: "2026-12-01", appVersion: "1.3.0", sponsorResults: [listed, notl, nod], listDates: { uk: "2026-12-11", dk: "2026-12-11" }, pack: { country: "pl", updated: "2026-12-04", checked: null, review: false } });
 (async () => {
 await t("snapshot keeps only loaded lists", () => { const e = ev(); assert.deepStrictEqual(Object.keys(e.sponsor).sort(), ["dk", "uk"]); assert.strictEqual(e.sponsor.uk.s, "listed"); assert.strictEqual(e.day, "2026-12-11"); });
 await t("no change gives no lines", () => assert.deepStrictEqual(E.changes(ev(), { sponsor: E.sponsorStates([listed, notl], {}), pack: { country: "pl", updated: "2026-12-04", review: false } }), []));

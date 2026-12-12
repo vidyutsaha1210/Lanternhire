@@ -1,0 +1,9 @@
+# Changelog
+
+## 1.3.0
+- Live data updates are now signed. The extension uses downloaded data only if its signature is valid, every file matches its recorded fingerprint, and the data is not older than what it already accepted. Otherwise it keeps the data it already has.
+- Site: the header fits on two tidy lines on phones, the footer shows Support, Terms and Data sources on every page, and long links no longer widen the page.
+- Tests, build and deploy checks tightened (all tests must pass before the site deploys).
+
+## 1.2.0
+- Live data updates, evidence record, visa and document checks (first public release).

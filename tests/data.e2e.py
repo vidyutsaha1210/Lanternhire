@@ -1,5 +1,8 @@
-import json, http.server, threading, tempfile, os, shutil, functools, hashlib, time
+import base64, json, http.server, threading, tempfile, os, shutil, functools, hashlib, time
 from playwright.sync_api import sync_playwright
+from cryptography.hazmat.primitives import hashes
+from cryptography.hazmat.primitives.asymmetric import ec
+from cryptography.hazmat.primitives.asymmetric.utils import decode_dss_signature
 tmp = tempfile.mkdtemp(); EXT = tmp + "_ext"; shutil.copytree("extension", EXT)
 srvdir = tmp + "_srv"; os.makedirs(srvdir + "/d/data"); os.makedirs(srvdir + "/d/packs/countries")
 class H(http.server.SimpleHTTPRequestHandler):
@@ -9,10 +12,14 @@ srv = http.server.ThreadingHTTPServer(("127.0.0.1", 0), functools.partial(H, dir
 threading.Thread(target=srv.serve_forever, daemon=True).start()
 BASE = f"http://127.0.0.1:{port}/d/"
 d = open(EXT + "/lib/data.js").read().replace('"https://getlanternhire.com/d/"', json.dumps(BASE)); open(EXT + "/lib/data.js", "w").write(d)
+KEY = ec.generate_private_key(ec.SECP256R1()); _n = KEY.public_key().public_numbers()
+_b = lambda i: base64.urlsafe_b64encode(i.to_bytes(32, "big")).rstrip(b"=").decode()
+import re
+d = open(EXT + "/lib/data.js").read(); d = re.sub(r"const PUBKEY = \{.*?\};", "const PUBKEY = " + json.dumps({"kty": "EC", "crv": "P-256", "x": _b(_n.x), "y": _b(_n.y)}) + ";", d, count=1); open(EXT + "/lib/data.js", "w").write(d)
 m = json.load(open(EXT + "/manifest.json")); m["host_permissions"].append("http://127.0.0.1/*"); json.dump(m, open(EXT + "/manifest.json", "w"))
 def put(key, obj):
     b = json.dumps(obj).encode(); p = srvdir + "/d/" + key; os.makedirs(os.path.dirname(p), exist_ok=True); open(p, "wb").write(b)
-    return {"sha": hashlib.sha256(b).hexdigest()[:16], "bytes": len(b)}
+    return {"sha": hashlib.sha256(b).hexdigest()[:16], "bytes": len(b), "h": hashlib.sha256(b).hexdigest()}
 files = {}
 files["data/sponsors_uk.json"] = put("data/sponsors_uk.json", {"liveupdate test ltd": {"n": 1, "routes": ["Skilled Worker"]}})
 files["data/sponsors_us.json"] = put("data/sponsors_us.json", {"x": "not an object"})  # invalid shape: must be ignored
@@ -20,7 +27,11 @@ bad = open(srvdir + "/d/data/sponsors_ie.json", "w"); bad.write("{not json"); ba
 pl = json.load(open("extension/packs/countries/pl.json")); pl["updated"] = "2099-01-01"
 files["packs/countries/pl.json"] = put("packs/countries/pl.json", pl)
 files["background.js"] = put("background.js", {"a": 1})  # not an allowed name: must be ignored
-json.dump({"v": 1, "built": "2026-12-12", "files": files}, open(srvdir + "/d/manifest.json", "w"))
+files["data/sponsors_ca.json"] = put("data/sponsors_ca.json", {"tampered inc": {"n": 1}}); files["data/sponsors_ca.json"]["h"] = "0" * 64  # content does not match the signed hash: must be ignored
+mb = json.dumps({"v": 1, "built": "2026-12-12", "t": 1900000000, "files": files}).encode(); open(srvdir + "/d/manifest.json", "wb").write(mb)
+_r, _s = decode_dss_signature(KEY.sign(mb, ec.ECDSA(hashes.SHA256()))); _sig = base64.b64encode(_r.to_bytes(32, "big") + _s.to_bytes(32, "big")).decode()
+if os.environ.get("BAD_SIG"): _sig = ("B" if _sig[0] != "B" else "C") + _sig[1:]  # corrupted signature: nothing may be applied
+open(srvdir + "/d/manifest.sig", "w").write(_sig)
 R = []
 def check(n, ok, d=""): R.append(bool(ok)); print(("PASS " if ok else "FAIL ") + n + (" - " + str(d)[:200] if d and not ok else ""))
 with sync_playwright() as p:
@@ -32,8 +43,14 @@ with sync_playwright() as p:
         st = sw.evaluate("async () => (await chrome.storage.local.get('dataStatus')).dataStatus || null")
         if st: break
         time.sleep(0.5)
+    if os.environ.get("BAD_SIG"):
+        check("bad signature: update refused", st and (not st["ok"]) and st["updated"] == 0, st)
+        uk = pg.evaluate("async () => Object.keys(await JC_data.getJson('data/sponsors_uk.json')).length")
+        check("bad signature: shipped UK list kept", uk > 100, uk); ctx.close(); print(f"{sum(R)}/{len(R)} passed"); raise SystemExit(0 if all(R) else 1)
     check("background ran the update after install", st and st["ok"], st)
     check("only the two valid files were downloaded", st and st["updated"] == 2, st)
+    ca = pg.evaluate("async () => Object.keys(await JC_data.getJson('data/sponsors_ca.json')).length")
+    check("file that does not match the signed hash is ignored, shipped CA list kept", ca > 100, ca)
     got = pg.evaluate("async () => (await JC_data.getJson('data/sponsors_uk.json'))")
     check("updated UK list is used instead of the shipped one", list(got.keys()) == ["liveupdate test ltd"], list(got.keys())[:3])
     idx = pg.evaluate("async () => { const p = await JC_data.getJson('packs/countries/pl.json'); return p.updated; }")

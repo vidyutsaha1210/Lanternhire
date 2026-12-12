@@ -8,7 +8,7 @@ Pending items only. Zero-cost rules are in docs/ZERO-COST-RULES.md.
 
 ### Claude
 - Chrome Web Store: 1.4.0 is Published (store email, 12 Dec 2026). When Vidyut has submitted 1.5.5, check the store's email in Gmail until it says Published.
-- Release 1.5.5 (merged, tagged v1.5.5, site re-deployed; one package covering every 1.5 change): seven AI Scans so far. Every scan now only finds new ways to hide a form field from the fill heuristic (the same class each time); all found so far are fixed with tests. GitHub keeps older alerts open until a scan re-reads the code (their text describes code that no longer exists). Ask Vidyut whether to stop scanning for this class and dismiss the stale alerts with an explanation. Leave AI Scan for pull requests, Scan for AI applications, agentic autofix and Copilot code review off.
+- Claude: keep AI Scan for pull requests, Scan for AI applications, agentic autofix and Copilot code review off. (All 42 AI Scan alerts were fixed and dismissed on 12 Dec 2026 with Vidyut's yes; no more repeated scans before the next release.)
 - Backup: the automatic backup copies GitHub main whenever the version changes (every 2 hours while the PC is on). Confirm `backup-log.txt` shows 1.5.5 after the next run.
 - Review and merge the monthly Dependabot pull requests for the pinned workflow versions once the tests pass.
 - Lists loaded by hand because the sources block the bot: Finland (68 employers, 12 Dec 2026), US (FY2026 file, 22,452 employers, 11 Dec 2026), Denmark (991 companies, 11 Dec 2026). Finland is re-loaded through Vidyut's browser pane on each weekly pack check.

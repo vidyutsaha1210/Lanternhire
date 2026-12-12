@@ -1,0 +1,23 @@
+name: release
+# Creates the version tag and a GitHub release (with the extension zip as a backup copy)
+# whenever extension/manifest.json carries a version that has no tag yet.
+on:
+  push:
+    branches: [main]
+    paths: ["extension/manifest.json"]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - name: Tag and release the current version
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          v=$(python3 -c "import json;print(json.load(open('extension/manifest.json'))['version'])")
+          if git ls-remote --exit-code --tags origin "refs/tags/v$v" >/dev/null 2>&1; then echo "v$v already tagged: nothing to do."; exit 0; fi
+          (cd extension && zip -qr "../lanternhire-chrome-$v.zip" . -x "*.DS_Store")
+          gh release create "v$v" "lanternhire-chrome-$v.zip" --target "$GITHUB_SHA" --title "Lanternhire $v" --notes "Lanternhire $v. Extension package attached as a backup copy."

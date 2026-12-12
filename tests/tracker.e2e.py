@@ -79,7 +79,7 @@ with sync_playwright() as p:
     pg.fill("#s-kw", "<b>python</b> dev"); pg.fill("#s-loc", "Remote"); pg.fill("#s-co", "Acme"); pg.click("#search-form button"); pg.wait_for_timeout(400)
     check("search saved and listed", pg.locator(".srch").count() == 2)
     hrefs = pg.locator(".srch:not([data-id=s1]) .links a").evaluate_all("els => els.map(e => e.href)")
-    check("board links are https and encoded", len(hrefs) >= 5 and all(h.startswith("https://") for h in hrefs) and any((urlparse(h).hostname or "").endswith("linkedin.com") for h in hrefs) and not any("<b>" in h for h in hrefs), hrefs)
+    check("board links are https and encoded", len(hrefs) >= 5 and all(h.startswith("https://") for h in hrefs) and any((urlparse(h).hostname or "") in ("linkedin.com", "www.linkedin.com") for h in hrefs) and not any("<b>" in h for h in hrefs), hrefs)
     pg.evaluate("() => document.querySelectorAll('.srch .links a').forEach(a => a.addEventListener('click', e => e.preventDefault()))")
     pg.click(".srch[data-id=s1] .links a"); pg.wait_for_timeout(400)
     check("opening a link marks the search as opened", sw.evaluate("async () => (await chrome.storage.local.get('searches')).searches.searches.find(x => x.id==='s1').lastOpened") is not None and "Check again" not in pg.inner_text(".srch[data-id=s1]"))

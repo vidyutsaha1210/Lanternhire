@@ -1,20 +1,12 @@
 # Changelog
 
-## 1.5.2
-- Autofill also skips fields hidden with a CSS filter.
+## 1.5 (store version 1.5.2: one package that covers every 1.5 change)
+- The optional daily page check refuses local, private and look-alike local addresses (including names ending in a dot), never follows redirects, never fetches links from an imported file, reads pages in a way a hostile page cannot stall, and has time and size limits.
+- Data updates have size and time limits on every download, and signed data older than 90 days is refused. The site re-publishes its data every week.
+- "Keep filling" reads your saved details fresh at each step and checks again that the page is still the site you approved.
+- Autofill fills only fields you can actually see: it skips fields that are hidden, clipped, covered, off to the side of the page, outside the screen or hidden with a CSS filter.
 - A job page can no longer fill the extension's storage with one very long job id.
 - A resume file (DOCX) that would unpack to an unreasonable size is refused before it is opened.
-
-## 1.5.1
-- Autofill never fills a field that sits off to the side of the page or outside the screen, and "keep filling" checks again that the page is still the approved site right before it fills.
-- The optional daily page check ignores addresses ending in a dot ("localhost."), more local-network name endings and wildcard names that point to local addresses, and never fetches links that came from an imported file.
-- Signed data older than 90 days is refused; the site now republishes its data every week so the date stays fresh.
-
-## 1.5.0
-- The optional daily page check no longer follows redirects, refuses local and private addresses, and reads pages in a way that cannot be stalled by a hostile page.
-- Data updates have a size limit and time limits on every download.
-- "Keep filling" reads your saved details fresh at each step instead of keeping a copy.
-- Autofill skips more kinds of hidden fields.
 
 ## 1.4.0
 - Greenhouse job pages that show no date now get their posting age from Greenhouse's own published date, so old postings are flagged.

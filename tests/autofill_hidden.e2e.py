@@ -14,6 +14,9 @@ HTML = """<html><body style="margin:0"><form onsubmit="return false">
 <div style="overflow:hidden;width:200px;height:30px"><div style="height:100px"></div><input id="scr" type="email" aria-label="Email"></div>
 <div style="position:relative"><input id="cov" type="email" aria-label="Email" style="width:150px;height:24px"><div style="position:absolute;left:0;top:0;width:150px;height:24px;background:#fff"></div></div>
 <div style="opacity:.3"><div style="opacity:.3"><input id="nest" type="email" aria-label="Email"></div></div>
+<div style="-webkit-mask-image:linear-gradient(transparent,transparent);mask-image:linear-gradient(transparent,transparent)"><input id="pmask" type="email" aria-label="Email"></div>
+<div style="position:relative;width:200px"><input id="pov" type="email" aria-label="Email" style="width:190px"><div style="position:absolute;pointer-events:none;background:#fff;left:0;top:0;width:100%;height:100%;z-index:9"></div></div>
+<label for="hl" style="display:none">Email</label><input id="hl" type="text" placeholder="Hobbies">
 <input id="tr" type="email" aria-label="Email" style="background:transparent;border:0;outline:0;color:transparent;-webkit-text-fill-color:transparent;box-shadow:none">
 <input id="tr2" type="email" aria-label="Email" style="background:transparent;border:0;outline:0;box-shadow:none">
 <input id="msk" type="email" aria-label="Email" style="-webkit-mask-image:linear-gradient(transparent,transparent);mask-image:linear-gradient(transparent,transparent)">
@@ -37,7 +40,7 @@ with sync_playwright() as p:
     pg.evaluate("() => { document.querySelectorAll('input').forEach(e => e.value='') }")
     r = pg.evaluate("() => JC_autofill.fill({ name: 'T', email: 'a@b.co' }, [], 'https://other.example')")
     check("fill refuses a page that is not the approved site", r["count"] == 0 and v("ok") == "", r)
-    for i in ["op", "vh", "off", "tiny", "par", "clip", "dn", "cp", "scr", "cov", "nest", "tr", "tr2", "msk", "flt", "right", "below", "absr", "absb"]:
+    for i in ["op", "vh", "off", "tiny", "par", "clip", "dn", "cp", "scr", "cov", "pmask", "pov", "hl", "nest", "tr", "tr2", "msk", "flt", "right", "below", "absr", "absb"]:
         check("hidden field '%s' is not filled" % i, v(i) == "", v(i))
     b.close()
 print(sum(R), "of", len(R)); sys.exit(0 if all(R) else 1)

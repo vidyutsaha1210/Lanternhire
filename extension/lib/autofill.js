@@ -26,6 +26,13 @@
     const alphaOf = (c) => { c = String(c || "").trim().toLowerCase(); if (!c || c === "transparent") return 0; const i = c.indexOf("("); if (i < 0) return 1; const inner = c.slice(i + 1, c.lastIndexOf(")")); let a; if (inner.indexOf("/") >= 0) a = inner.split("/").pop().trim(); else { const p = inner.split(/[,\s]+/).filter(Boolean); a = p.length === 4 ? p[3] : "1"; } const v = parseFloat(a); if (!isFinite(v)) return 1; return /%\s*$/.test(a) ? v / 100 : v; };
     // Something the eye can see: a coloured background or image, a border, a shadow or an outline.
     const paints = (n) => { const c = getComputedStyle(n); if (alphaOf(c.backgroundColor) > 0.05 || (c.backgroundImage && c.backgroundImage !== "none") || (c.boxShadow && c.boxShadow !== "none") || (c.outlineStyle !== "none" && parseFloat(c.outlineWidth) > 0 && alphaOf(c.outlineColor) > 0.05)) return true; return ["Top", "Right", "Bottom", "Left"].some((d) => c["border" + d + "Style"] !== "none" && parseFloat(c["border" + d + "Width"]) > 0 && alphaOf(c["border" + d + "Color"]) > 0.05); };
+    // Opaque layers that let clicks pass through (pointer-events:none) are invisible to elementFromPoint, so find them once and treat a field under one as covered.
+    let inert = null;
+    const coveredByInert = (el, r) => {
+      if (!inert) { inert = []; document.querySelectorAll("body *").forEach((n) => { try { const c = getComputedStyle(n); if (c.pointerEvents === "none" && c.display !== "none" && c.visibility !== "hidden" && parseFloat(c.opacity) > 0.5 && (alphaOf(c.backgroundColor) > 0.9 || (c.backgroundImage && c.backgroundImage !== "none"))) inert.push(n); } catch (e) {} }); }
+      const x = r.left + r.width / 2, y = r.top + r.height / 2;
+      return inert.some((n) => { if (n === el || n.contains(el) || el.contains(n)) return false; const b = n.getBoundingClientRect(); return x >= b.left && x <= b.right && y >= b.top && y <= b.bottom; });
+    };
     const visibleToUser = (el) => {
       const r = el.getBoundingClientRect(); if (r.width < 2 || r.height < 2) return false;
       if (r.right + (window.scrollX || 0) <= 0 || r.bottom + (window.scrollY || 0) <= 0) return false;
@@ -40,10 +47,11 @@
         let ok = false; for (let n = el.parentElement, i = 0; n && i < 3 && !ok; n = n.parentElement, i++) ok = paints(n) && near(n.getBoundingClientRect());
         if (!ok) return false;
       }
-      let eff = 1;
+      let eff = 1; if (coveredByInert(el, r)) return false;
       for (let n = el; n && n.nodeType === 1; n = n.parentElement) {
         const cs = getComputedStyle(n);
         if (!inView && (cs.position === "fixed" || cs.position === "sticky" || cs.position === "absolute")) return false; // placed outside the screen on purpose
+        if ((cs.maskImage && cs.maskImage !== "none") || (cs.webkitMaskImage && cs.webkitMaskImage !== "none")) return false; // a mask on any container can hide what is inside
         if (cs.display === "none" || cs.visibility === "hidden" || cs.visibility === "collapse" || (eff *= parseFloat(cs.opacity)) < 0.1) return false; // opacity multiplies down through the containers
         if (cs.filter && cs.filter !== "none") { const fo = /opacity\(\s*([\d.]+)(%?)\s*\)/.exec(cs.filter); if (fo && (fo[2] ? +fo[1] / 100 : +fo[1]) < 0.1) return false; } // filter:opacity(0) hides like opacity:0
         if ((cs.clipPath && cs.clipPath !== "none") || (cs.clip && cs.clip !== "auto" && cs.position !== "static") || cs.contentVisibility === "hidden") return false;
@@ -63,7 +71,7 @@
         const tag = el.tagName.toLowerCase(), type = (el.getAttribute("type") || "text").toLowerCase();
         if (tag === "input" && skipType.test(type)) return; if (el.disabled || el.readOnly || String(el.value || "").trim()) return;
         if (!visibleToUser(el)) return;
-        const lab = [...(el.labels || [])].map((l) => l.textContent).join(" ");
+        const lab = [...(el.labels || [])].filter((l) => { try { const c = getComputedStyle(l); return l.getClientRects().length > 0 && c.visibility !== "hidden" && parseFloat(c.opacity) > 0.1 && c.display !== "none" && alphaOf(c.color) > 0.1 && parseFloat(c.fontSize) >= 6; } catch (e) { return false; } }).map((l) => l.textContent).join(" "); // only a label the person can see
         const hint = [el.getAttribute("aria-label"), el.getAttribute("placeholder"), lab].map((s) => String(s || "").replace(/\s+/g, " ").trim()).filter(Boolean).join(" ");
         const key = [hint, el.name, el.id].join(" ");
         const ac = String(el.getAttribute("autocomplete") || "").toLowerCase().split(/\s+/).pop();

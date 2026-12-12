@@ -4,9 +4,7 @@ Pending items only. Zero-cost rules are in docs/ZERO-COST-RULES.md.
 ## Immediate / Unfinished tasks
 
 ### Vidyut
-- Google account (checked by Claude on 12 Dec 2026): two-step sign-in, 2 passkeys, an authenticator app, recovery phone and email, and 10 backup codes are all in place. Only open item: make sure the backup codes are saved somewhere safe off the computer (Claude cannot see them). Advanced Protection is not needed.
-- Cloudflare account (Claude read it on 12 Dec 2026): two-step sign-in is on and the domain auto-renews. Still open: save or regenerate the backup codes, add a hardware security key or passkey, and note that Cloudflare signs in through your Google account, so protecting Google (item above) protects Cloudflare too.
-- GitHub account: save the recovery codes, add a second passkey, and look over your authorised apps, tokens and active sessions. Claude can open those pages in the browser and you confirm any removal.
+- None right now.
 
 ### Claude
 - Release 1.4.0: merged, tagged v1.4.0, site deployed, package submitted to the Chrome Web Store on 12 Dec 2026 (pending review). Still to do: check the store status until it is Published (the browser pane cannot open the dashboard, so read the store's email through the Gmail connection if it is connected, otherwise ask Vidyut for a screenshot), and confirm the 3 AI Scan alerts close (second AI scan started 12 Dec 2026). Live-site deep scan done on 12 Dec 2026 at phone, tablet and desktop widths: clean.

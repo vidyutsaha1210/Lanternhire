@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.4.0
+- Greenhouse job pages that show no date now get their posting age from Greenhouse's own published date, so old postings are flagged.
+- Autofill fills only fields you can see.
+- The optional daily page check has a time limit and a size limit.
+- An older signed data copy can no longer be replayed on a fresh install.
+- Finland certified-employer list added (loaded from the official Migri page).
+
 ## 1.3.0
 - Live data updates are now signed. The extension uses downloaded data only if its signature is valid, every file matches its recorded fingerprint, and the data is not older than what it already accepted. Otherwise it keeps the data it already has.
 - Site: the header fits on two tidy lines on phones, the footer shows Support, Terms and Data sources on every page, and long links no longer widen the page.

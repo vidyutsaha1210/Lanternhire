@@ -23,12 +23,23 @@
     const skipType = /^(hidden|password|file|checkbox|radio|submit|button|image|reset|range|color|date|datetime-local|month|week|time|number)$/i;
     const bad = /company|employer|school|university|reference|referr|manager|supervisor|emergency|current.?title|job.?title/i;
     // Only fill fields the person can actually see: a page can hide inputs (transparent, clipped, off-screen) to collect what gets filled.
+    const alphaOf = (c) => { c = String(c || "").trim().toLowerCase(); if (!c || c === "transparent") return 0; const i = c.indexOf("("); if (i < 0) return 1; const inner = c.slice(i + 1, c.lastIndexOf(")")); let a; if (inner.indexOf("/") >= 0) a = inner.split("/").pop().trim(); else { const p = inner.split(/[,\s]+/).filter(Boolean); a = p.length === 4 ? p[3] : "1"; } const v = parseFloat(a); if (!isFinite(v)) return 1; return /%\s*$/.test(a) ? v / 100 : v; };
+    // Something the eye can see: a coloured background or image, a border, a shadow or an outline.
+    const paints = (n) => { const c = getComputedStyle(n); if (alphaOf(c.backgroundColor) > 0.05 || (c.backgroundImage && c.backgroundImage !== "none") || (c.boxShadow && c.boxShadow !== "none") || (c.outlineStyle !== "none" && parseFloat(c.outlineWidth) > 0 && alphaOf(c.outlineColor) > 0.05)) return true; return ["Top", "Right", "Bottom", "Left"].some((d) => c["border" + d + "Style"] !== "none" && parseFloat(c["border" + d + "Width"]) > 0 && alphaOf(c["border" + d + "Color"]) > 0.05); };
     const visibleToUser = (el) => {
       const r = el.getBoundingClientRect(); if (r.width < 2 || r.height < 2) return false;
       if (r.right + (window.scrollX || 0) <= 0 || r.bottom + (window.scrollY || 0) <= 0) return false;
       const vw = document.documentElement.clientWidth || innerWidth, vh = innerHeight, inView = r.right > 0 && r.left < vw && r.bottom > 0 && r.top < vh;
       if (r.left >= vw || r.right <= 0) return false; // never to the side of the page, even where the page can be scrolled sideways
       if (r.top + (window.scrollY || 0) >= Math.max(document.documentElement.scrollHeight, document.body ? document.body.scrollHeight : 0)) return false;
+      const own = getComputedStyle(el);
+      if (alphaOf(own.color) < 0.1 || alphaOf(own.webkitTextFillColor) < 0.1) return false; // text that cannot be seen
+      if ((own.maskImage && own.maskImage !== "none") || (own.webkitMaskImage && own.webkitMaskImage !== "none")) return false;
+      if (!paints(el)) { // no visible box of its own: it must sit tightly inside one that is drawn around it (a styled wrapper)
+        const near = (b) => Math.abs(b.left - r.left) <= 24 && Math.abs(b.right - r.right) <= 24 && Math.abs(b.top - r.top) <= 24 && Math.abs(b.bottom - r.bottom) <= 24;
+        let ok = false; for (let n = el.parentElement, i = 0; n && i < 3 && !ok; n = n.parentElement, i++) ok = paints(n) && near(n.getBoundingClientRect());
+        if (!ok) return false;
+      }
       for (let n = el; n && n.nodeType === 1; n = n.parentElement) {
         const cs = getComputedStyle(n);
         if (!inView && (cs.position === "fixed" || cs.position === "sticky" || cs.position === "absolute")) return false; // placed outside the screen on purpose

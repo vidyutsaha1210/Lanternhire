@@ -87,13 +87,17 @@
         const tag = el.tagName.toLowerCase(), type = (el.getAttribute("type") || "text").toLowerCase();
         if (tag === "input" && skipType.test(type)) return; if (el.disabled || el.readOnly || String(el.value || "").trim()) return;
         if (!visibleToUser(el)) return;
-        const lab = [...(el.labels || [])].filter((l) => { try { const c = getComputedStyle(l); return l.getClientRects().length > 0 && c.visibility !== "hidden" && parseFloat(c.opacity) > 0.1 && c.display !== "none" && alphaOf(c.color) > 0.1 && parseFloat(c.fontSize) >= 6; } catch (e) { return false; } }).map((l) => l.textContent).join(" "); // only a label the person can see
+        const lab = [...(el.labels || [])].filter((l) => { try { if (typeof l.checkVisibility === "function" && !l.checkVisibility({ opacityProperty: true, visibilityProperty: true, contentVisibilityAuto: true })) return false; const c = getComputedStyle(l); return l.getClientRects().length > 0 && c.visibility !== "hidden" && parseFloat(c.opacity) > 0.1 && c.display !== "none" && alphaOf(c.color) > 0.1 && parseFloat(c.fontSize) >= 6; } catch (e) { return false; } }).map((l) => l.textContent).join(" "); // only a label the person can see
         const hint = [el.getAttribute("aria-label"), el.getAttribute("placeholder"), lab].map((s) => String(s || "").replace(/\s+/g, " ").trim()).filter(Boolean).join(" ");
         const key = [hint, el.name, el.id].join(" ");
         const ac = String(el.getAttribute("autocomplete") || "").toLowerCase().split(/\s+/).pop();
         const blocked = bad.test(key) && !rules.some((x) => x.ac && x.ac.includes(ac)); // contact rules skip employer/school/etc. fields; saved answers use their own keywords
         let hit = blocked ? null : rules.find((x) => x.ac && x.ac.includes(ac)) || rules.find((x) => x.types && x.types.includes(type));
         if (!hit && !blocked) hit = rules.find((x) => x.id !== "name" && x.re.test(key)) || rules.find((x) => x.id === "name" && ([el.getAttribute("aria-label"), el.getAttribute("placeholder"), lab].some((t) => x.re.test(String(t || "").replace(/[*\u2731\u2217\s]+$/g, "").replace(/\s+/g, " ").trim())) || /^(_systemfield_)?(full_?)?name$/i.test(String(el.name || el.id || ""))));
+        if (hit && (hit.id === "email" || hit.id === "phone")) { // the question the person reads must not contradict what the field is set up to take
+          const seen = String(lab || el.getAttribute("placeholder") || "").replace(/\s+/g, " ").trim(), other = hit.id === "email" ? "phone" : "email", ro = rules.find((x) => x.id === other);
+          if (seen && ro && ro.re.test(seen) && !hit.re.test(seen)) return;
+        }
         if (!hit || (tag === "textarea" && hit.id !== "portfolio")) {
           // Not a contact field: a saved answer may fit the question text (never the field's name/id, which can be arbitrary).
           // Match only on the question the person can see: the visible label, else the placeholder, else the aria-label. Never a mix, so a hidden label cannot steer a saved answer.

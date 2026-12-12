@@ -3,10 +3,12 @@
   const STOP = new Set("a an the and or of for to in on at with by from as is are be will can you your we our us they their this that these those it its into over under about across within including such other more most also not but if than then who what which when where how all any each per via etc able ability strong excellent good great new best well team teams work working role job position company candidate candidates looking join responsibilities responsibility required requirements preferred plus years year experience experienced skills skill knowledge understanding must should may have has had do does using use used make help helps need needs needed day days week weekly opportunity opportunities benefits salary apply application equal employer employment people business environment ensure provide providing support supporting".split(" "));
   const REQ_HEAD = /(requirements?|qualifications?|what you('|’)?ll need|must have|you have|who you are|about you|skills|what we('|’)?re looking for|minimum)/i;
   const stem = (w) => w.replace(/(ing|ed|es|s)$/, "");
-  function words(t) { return String(t || "").toLowerCase().normalize("NFKD").replace(/[̀-ͯ]/g, "").replace(/[^a-z0-9+#./ ]+/g, " ").split(/\s+/).filter(Boolean).map((w) => w.replace(/^[.\/]+|[.\/]+$/g, "")).filter(Boolean); }
+  // Trim dots and slashes from both ends of a word without a pattern that can be slow on a hostile run of them.
+  function trimDots(w) { let a = 0, b = w.length; while (a < b && (w[a] === "." || w[a] === "/")) a++; while (b > a && (w[b - 1] === "." || w[b - 1] === "/")) b--; return w.slice(a, b); }
+  function words(t) { return String(t || "").slice(0, 400000).toLowerCase().normalize("NFKD").replace(/[̀-ͯ]/g, "").replace(/[^a-z0-9+#./ ]+/g, " ").split(/\s+/).filter(Boolean).map(trimDots).filter(Boolean); }
   const DISP = new Map();
   function terms(job) {
-    const desc = String(job.description || ""); const w = words(desc); const tw = words(job.title || "");
+    const desc = String(job.description || ""); const w = words(desc); const tw = words(String(job.title || "").slice(0, 300));
     // find the part of the text after a requirements-style heading
     let reqStart = -1; const m = desc.search(REQ_HEAD); if (m >= 0) reqStart = words(desc.slice(0, m)).length;
     const weight = new Map(); const bump = (k, v, shown) => { weight.set(k, (weight.get(k) || 0) + v); if (shown && !DISP.has(k)) DISP.set(k, shown); };

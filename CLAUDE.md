@@ -5,9 +5,12 @@ Lanternhire is a free Chrome extension (plus the site getlanternhire.com) that c
 ## The `status` keyword
 When the owner types just `status`, run the whole review without asking anything:
 1. Read `CHECKLIST.md` (it is the only list a new chat sees).
-2. Check what is due: store listing version against `extension/manifest.json`; the backup folder (see Backups); the weekly pack check and data refresh workflows (`gh run list`), that the deploy-site and release workflows are green, that the current extension version has a release tag, and any open Dependabot pull requests; the live site (links, phone, tablet and desktop widths).
+2. Check what is due: store listing version against `extension/manifest.json`; the backup folder (see Backups); the weekly pack check and data refresh workflows (`gh run list`), that the deploy-site and release workflows are green, that the current extension version has a release tag, and any open Dependabot pull requests; the live site (links, phone, tablet and desktop widths); the light package check in `docs/PACKAGE-AUDIT.md` (renewals or expiries in the next 60 days, plan changes, quotas near their limit).
 3. Do everything that is due and that Claude can do, in parallel when jobs do not depend on each other.
 4. Update `CHECKLIST.md`, then report pending items only (format below). Do not re-audit finished items. `status` does not include a full fact review; that is a separate `review` task on request.
+
+## The `audit` keyword
+When the owner types `audit`, run the full package and entitlement audit in `docs/PACKAGE-AUDIT.md` (read-only, Lanternhire providers only) and report verified findings, data gaps and a prioritized action list. It also runs every 3 months from the checklist. Never change a subscription, plan, token or setting without his explicit yes.
 
 ## Who does what
 - Everything is Claude's except what only the owner can give: logins and access, money, UI approvals, and major or legal decisions. Claude works out how to test from its own side.

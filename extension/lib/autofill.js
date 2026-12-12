@@ -48,6 +48,24 @@
       const x = r.left + r.width / 2, y = r.top + r.height / 2;
       return inert.some((n) => { if (n === el || n.contains(el) || el.contains(n)) return false; const b = n.getBoundingClientRect(); return x >= b.left && x <= b.right && y >= b.top && y <= b.bottom; });
     };
+    // Text of a label that a person can actually read: every text piece is checked on its own, so invisible words hidden inside a visible label never count.
+    const labelText = (l) => {
+      try {
+        const vw0 = document.documentElement.clientWidth || innerWidth; let out = "", len = 0;
+        const w = document.createTreeWalker(l, NodeFilter.SHOW_TEXT);
+        for (let nd = w.nextNode(); nd && len < 2000; nd = w.nextNode()) {
+          const e = nd.parentElement; if (!e || !nd.data.trim()) continue;
+          if (typeof e.checkVisibility === "function" && !e.checkVisibility({ opacityProperty: true, visibilityProperty: true, contentVisibilityAuto: true })) continue;
+          const c = getComputedStyle(e); if (c.visibility === "hidden" || c.display === "none" || (c.clipPath && c.clipPath !== "none")) continue;
+          if (!(parseFloat(c.opacity) > 0.1) || !(alphaOf(c.color) > 0.1) || !(parseFloat(c.fontSize) >= 6) || alphaOf(c.webkitTextFillColor || c.color) < 0.1) continue;
+          if (c.maskImage && c.maskImage !== "none") continue;
+          const r = document.createRange(); r.selectNodeContents(nd); const b = r.getBoundingClientRect();
+          if (b.width < 2 || b.height < 2 || b.right <= 0 || b.left >= vw0 || b.bottom + (window.scrollY || 0) <= 0) continue;
+          out += " " + nd.data; len += nd.data.length;
+        }
+        return out;
+      } catch (e) { return ""; }
+    };
     const visibleToUser = (el) => {
       const r = el.getBoundingClientRect(); if (r.width < 2 || r.height < 2) return false;
       if (iv.get(el) === false) return false; // the browser says it cannot be seen
@@ -87,7 +105,7 @@
         const tag = el.tagName.toLowerCase(), type = (el.getAttribute("type") || "text").toLowerCase();
         if (tag === "input" && skipType.test(type)) return; if (el.disabled || el.readOnly || String(el.value || "").trim()) return;
         if (!visibleToUser(el)) return;
-        const lab = [...(el.labels || [])].filter((l) => { try { if (typeof l.checkVisibility === "function" && !l.checkVisibility({ opacityProperty: true, visibilityProperty: true, contentVisibilityAuto: true })) return false; const c = getComputedStyle(l); const lb = l.getBoundingClientRect(), vw0 = document.documentElement.clientWidth || innerWidth; if (lb.width < 2 || lb.height < 2 || lb.right <= 0 || lb.left >= vw0 || lb.bottom + (window.scrollY || 0) <= 0) return false; if (c.clipPath && c.clipPath !== "none") return false; return l.getClientRects().length > 0 && c.visibility !== "hidden" && parseFloat(c.opacity) > 0.1 && c.display !== "none" && alphaOf(c.color) > 0.1 && parseFloat(c.fontSize) >= 6; } catch (e) { return false; } }).map((l) => l.textContent).join(" "); // only a label the person can see
+        const lab = [...(el.labels || [])].map(labelText).join(" "); // only a label the person can see
         const hint = [el.getAttribute("aria-label"), el.getAttribute("placeholder"), lab].map((s) => String(s || "").replace(/\s+/g, " ").trim()).filter(Boolean).join(" ");
         const key = [hint, el.name, el.id].join(" ");
         const ac = String(el.getAttribute("autocomplete") || "").toLowerCase().split(/\s+/).pop();

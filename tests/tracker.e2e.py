@@ -6,6 +6,7 @@ tmp = tempfile.mkdtemp(); EXT = tmp + "_ext"; shutil.copytree("extension", EXT)
 m = json.load(open(EXT + "/manifest.json")); m["host_permissions"].append("http://127.0.0.1/*")
 m["permissions"] += ["alarms"]; m["optional_host_permissions"] = ["https://*/*"]; m["web_accessible_resources"] = m.get("web_accessible_resources", [])
 json.dump(m, open(EXT + "/manifest.json", "w"))
+_bg = open(EXT + "/background.js").read(); assert "if (!publicHttps(url)) return \"unknown\";" in _bg; open(EXT + "/background.js", "w").write(_bg.replace("if (!publicHttps(url)) return \"unknown\";", ""))  # test-only: the local test server is not a public address; the address check itself is tested in publichttps.test.js
 ld = lambda extra: '<html><head><script type="application/ld+json">' + json.dumps(dict({"@type": "JobPosting", "title": "T"}, **extra)) + "</script></head><body>x</body></html>"
 open(f"{tmp}/live.html", "w").write(ld({"validThrough": "2099-01-01"}))
 open(f"{tmp}/expired.html", "w").write(ld({"validThrough": "2020-01-01"}))

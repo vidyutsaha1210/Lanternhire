@@ -62,16 +62,37 @@
   // Daily check: only toCheck is re-fetched (not closed, not rejected), least recently checked first, at most max.
   function toCheck(store, max) { return jobs(store).filter(open).sort((a, b) => (a.lastChecked || 0) - (b.lastChecked || 0)).slice(0, max || 30); }
 
+  // Page reading without regular expressions that can blow up on hostile pages: every step below moves forward through the text once.
+  function scriptBlocks(src) {
+    const low = src.toLowerCase(), out = []; let i = 0;
+    for (;;) {
+      const s = low.indexOf("<script", i); if (s < 0) break; const gt = low.indexOf(">", s); if (gt < 0) break;
+      const e = low.indexOf("</script", gt); if (e < 0) break;
+      out.push({ tag: src.slice(s, gt + 1), body: src.slice(gt + 1, e) }); i = e + 8;
+    }
+    return out;
+  }
+  function visibleText(src) {
+    const low = src.toLowerCase(); let out = "", i = 0;
+    for (;;) {
+      const s = low.indexOf("<", i); if (s < 0) { out += src.slice(i); break; }
+      out += src.slice(i, s) + " ";
+      const isScript = low.startsWith("<script", s), isStyle = low.startsWith("<style", s);
+      if (isScript || isStyle) { const e = low.indexOf(isScript ? "</script" : "</style", s); if (e < 0) break; const gt = low.indexOf(">", e); if (gt < 0) break; i = gt + 1; continue; }
+      const gt = low.indexOf(">", s); if (gt < 0) break; i = gt + 1;
+    }
+    return out.replace(/\s+/g, " ");
+  }
   // Decide from an HTTP status and page text. Conservative: "unknown" unless sure.
   function assess(httpStatus, html, now) {
     if (httpStatus === 404 || httpStatus === 410) return "gone";
     if (httpStatus !== 200) return "unknown";
     const src = String(html || ""); let posting = false, valid = null;
-    const re = /<script[^>]*type\s*=\s*["']?application\/ld\+json["']?[^>]*>([\s\S]*?)<\/script>/gi; let m;
     const walk = (o) => { if (!o || typeof o !== "object") return; if (Array.isArray(o)) return o.forEach(walk); const t = o["@type"]; if (t === "JobPosting" || (Array.isArray(t) && t.includes("JobPosting"))) { posting = true; if (o.validThrough && valid == null) { const d = Date.parse(o.validThrough); if (!isNaN(d)) valid = d; } } walk(o["@graph"]); };
-    while ((m = re.exec(src))) { try { walk(JSON.parse(m[1])); } catch (e) { /* ignore */ } }
+    const scripts = scriptBlocks(src);
+    scripts.forEach((b) => { if (/type\s*=\s*["']?application\/ld\+json/i.test(b.tag)) { try { walk(JSON.parse(b.body)); } catch (e) { /* ignore */ } } });
     if (valid != null && valid < now) return "gone";
-    const text = src.replace(/<script[\s\S]*?<\/script>/gi, " ").replace(/<style[\s\S]*?<\/style>/gi, " ").replace(/<[^>]+>/g, " ").replace(/\s+/g, " ");
+    const text = visibleText(src);
     if (/no longer accepting|position has been filled|this job is no longer available|job (posting )?has expired/i.test(text)) return "gone";
     return posting ? "live" : "unknown";
   }

@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.5.0
+- The optional daily page check no longer follows redirects, refuses local and private addresses, and reads pages in a way that cannot be stalled by a hostile page.
+- Data updates have a size limit and time limits on every download.
+- "Keep filling" reads your saved details fresh at each step instead of keeping a copy.
+- Autofill skips more kinds of hidden fields.
+
 ## 1.4.0
 - Greenhouse job pages that show no date now get their posting age from Greenhouse's own published date, so old postings are flagged.
 - Autofill fills only fields you can see.

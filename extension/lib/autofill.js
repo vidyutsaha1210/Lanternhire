@@ -28,8 +28,12 @@
       for (let n = el; n && n.nodeType === 1; n = n.parentElement) {
         const cs = getComputedStyle(n);
         if (cs.display === "none" || cs.visibility === "hidden" || cs.visibility === "collapse" || parseFloat(cs.opacity) < 0.1) return false;
-        if (n !== el && cs.overflow !== "visible" && (n.clientWidth < 2 || n.clientHeight < 2)) return false;
+        if ((cs.clipPath && cs.clipPath !== "none") || (cs.clip && cs.clip !== "auto" && cs.position !== "static") || cs.contentVisibility === "hidden") return false;
+        if (n !== el && cs.overflow !== "visible") { // a box that clips its content: the field must overlap it
+          const b = n.getBoundingClientRect(); if (b.width < 2 || b.height < 2 || r.right <= b.left || r.left >= b.right || r.bottom <= b.top || r.top >= b.bottom) return false;
+        }
       }
+      try { const x = r.left + r.width / 2, y = r.top + r.height / 2; if (x >= 0 && y >= 0 && x <= innerWidth && y <= innerHeight) { const top = document.elementFromPoint(x, y); if (top && top !== el && !el.contains(top) && !top.contains(el) && !(el.labels && [...el.labels].some((l) => l === top || l.contains(top)))) return false; } } catch (e) {}
       return true;
     };
     const done = []; let fromAnswers = 0;

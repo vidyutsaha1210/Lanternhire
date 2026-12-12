@@ -34,6 +34,8 @@ mb = json.dumps({"v": 1, "built": "2026-12-12", "t": 1900000000, "files": files}
 _r, _s = decode_dss_signature(KEY.sign(mb, ec.ECDSA(hashes.SHA256()))); _sig = base64.b64encode(_r.to_bytes(32, "big") + _s.to_bytes(32, "big")).decode()
 if os.environ.get("BAD_SIG"): _sig = ("B" if _sig[0] != "B" else "C") + _sig[1:]  # corrupted signature: nothing may be applied
 open(srvdir + "/d/manifest.sig", "w").write(_sig)
+if os.environ.get("BIG"):  # a huge manifest from a hostile server must be refused without being downloaded in full
+    open(srvdir + "/d/manifest.json", "wb").write(b"{" + b" " * 3000000 + b"}")
 R = []
 def check(n, ok, d=""): R.append(bool(ok)); print(("PASS " if ok else "FAIL ") + n + (" - " + str(d)[:200] if d and not ok else ""))
 with sync_playwright() as p:
@@ -45,6 +47,10 @@ with sync_playwright() as p:
         st = sw.evaluate("async () => (await chrome.storage.local.get('dataStatus')).dataStatus || null")
         if st: break
         time.sleep(0.5)
+    if os.environ.get("BIG"):
+        check("oversized manifest refused", st and (not st["ok"]) and st["updated"] == 0, st)
+        why = sw.evaluate("async () => (await JC_data.update()).why"); check("reason is the size limit", why == "manifest size", why)
+        ctx.close(); print(f"{sum(R)}/{len(R)} passed"); raise SystemExit(0 if all(R) else 1)
     if os.environ.get("REPLAY"):
         check("replayed older signed manifest refused on a fresh install", st and (not st["ok"]) and st["updated"] == 0, st)
         uk = pg.evaluate("async () => Object.keys(await JC_data.getJson('data/sponsors_uk.json')).length")

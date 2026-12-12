@@ -30,8 +30,8 @@ Pending items only. Zero-cost rules are in docs/ZERO-COST-RULES.md.
 - Claude, later: Safari is a separate Mac app (needs a Mac, Xcode and a paid Apple developer account), so it waits for real users.
 
 - Claude, 14 Dec 2026 (then every Monday): review the weekly pack check and clear or fix flagged countries.
+- Claude, 2 Jan 2027 (then the 2nd of every month): full package and entitlement audit (`docs/PACKAGE-AUDIT.md`; also runs any time Vidyut types `audit`).
 - Claude, before 3 Jan 2027 (Copilot Pro+ ends): use the remaining AI credits once: fix the first CodeQL and AI Scan findings, and run one Copilot review on the next release as a single pull request. After 3 Jan 2027, check whether AI Scan still runs and switch it off if it needs paid credits.
-- Claude, 12 Jan 2027 (then every month): full package and entitlement audit (`docs/PACKAGE-AUDIT.md`; also runs any time Vidyut types `audit`).
 - Claude, 4 Mar 2027 (then every 3 months): full re-read of every country pack against its official pages.
 - Claude, each new DOL quarterly H-1B file: refresh the US sponsor list (needs Vidyut's yes first).
 - Claude, version 1.2 (needs its own regression): translate the popup (Spanish, German, French, Portuguese, Hindi). Held back from 1.1 because it touches every screen and a wrong translation of a permit fact is a real risk.

@@ -5,7 +5,6 @@ Pending items only. Zero-cost rules are in docs/ZERO-COST-RULES.md.
 
 ### Vidyut
 - Check on github.com/settings/billing that the budget for additional Copilot AI credits is $0, so the AI scan can never cost more than the credits included in Pro+. Claude cannot see billing and will not change it.
-- Upload the 1.3.0 extension package to the Chrome Web Store (Claude builds the zip and sends it to you; a release zip is also on the GitHub release v1.3.0). Needs your login.
 - Open https://job-boards.greenhouse.io/anthropic/jobs/5183044008 in your Chrome, click the Lanternhire icon and send Claude a screenshot of the popup. Claude cannot see the toolbar popup, so this is the only way to confirm 1.2.0 flags an old posting.
 - Protect your Google account, which owns the Chrome Web Store listing: sign in with a passkey or security key, turn on Google's Advanced Protection, and save the recovery codes somewhere safe. Only you can do this (it needs your login).
 - Cloudflare account (Claude read it on 12 Dec 2026): two-step sign-in is on and the domain auto-renews. Still open: save or regenerate the backup codes, add a hardware security key or passkey, and note that Cloudflare signs in through your Google account, so protecting Google (item above) protects Cloudflare too.
@@ -13,7 +12,7 @@ Pending items only. Zero-cost rules are in docs/ZERO-COST-RULES.md.
 
 ### Claude
 - GitHub security: read the AI Scan findings (the 3 CodeQL alerts are fixed; confirm they close after the next scan) and fix anything real in the next release batch. Leave AI Scan for pull requests, Scan for AI applications, agentic autofix and Copilot code review off.
-- Release 1.3.0 is merged and the site is live with signed data. Still to do: deep scan of the live site, and fixes from the extension deep scan (waits for Vidyut's Greenhouse screenshot, those go into the next release).
+- Release 1.3.0: merged, site live, package submitted to the Chrome Web Store (pending review). Still to do: deep scan of the live site, and check the store status until it is Published. Fixes from the extension deep scan (waits for Vidyut's Greenhouse screenshot) go into the next release.
 - Extension deep scan of 1.2.0 (live data updates, popup on a real job page): waits for Vidyut's screenshot above; fix anything found in the same batch.
 - Confirm DNSSEC for getlanternhire.com changes from "pending" to active (turned on 12 Dec 2026; Cloudflare adds the registrar record itself). If still pending after 2 days, look at the registrar page and fix.
 - Next release batch (one branch, tested once): sign the data files in /d/ with a key kept in GitHub secrets, and make the extension verify the signature with a public key built in, so a taken-over website or Cloudflare account cannot push false data.

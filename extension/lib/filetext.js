@@ -25,6 +25,21 @@
     if (text.replace(/\s/g, '').length < 20) throw fail('This PDF has no readable text; try a DOCX or paste the text.');
     return { text: text, kind: 'pdf', pages: doc.numPages };
   }
+  // A DOCX is a zip. Read the file list at the end of the zip and refuse one that claims to unpack to far more than a resume could be (a "zip bomb"), before anything is unpacked.
+  function zipSafe(buf) {
+    var b = new Uint8Array(buf), n = b.length, dv = new DataView(b.buffer, b.byteOffset, b.byteLength), eocd = -1;
+    for (var i = n - 22; i >= Math.max(0, n - 65557); i--) if (dv.getUint32(i, true) === 0x06054b50) { eocd = i; break; }
+    if (eocd < 0) return false;
+    var count = dv.getUint16(eocd + 10, true), off = dv.getUint32(eocd + 16, true), total = 0;
+    if (count > 3000 || off >= n) return false;
+    for (var k = 0; k < count; k++) {
+      if (off + 46 > n || dv.getUint32(off, true) !== 0x02014b50) return false;
+      var size = dv.getUint32(off + 24, true); if (size === 0xFFFFFFFF) return false;
+      total += size; if (total > 60 * 1024 * 1024) return false;
+      off += 46 + dv.getUint16(off + 28, true) + dv.getUint16(off + 30, true) + dv.getUint16(off + 32, true);
+    }
+    return true;
+  }
   async function fileToText(file) {
     if (!file) throw fail('No file chosen.');
     var name = (file.name || '').toLowerCase(), ext = (name.match(/\.([a-z0-9]+)$/) || [])[1];
@@ -32,8 +47,9 @@
     if (file.size > MAX) throw fail('This file is over 5 MB. Please use a smaller file or paste the text.');
     if (ext === 'pdf') return pdfText(await file.arrayBuffer());
     if (ext === 'docx') {
-      var r;
-      try { r = await g.mammoth.extractRawText({ arrayBuffer: await file.arrayBuffer() }); }
+      var r, ab = await file.arrayBuffer();
+      if (!zipSafe(ab)) throw fail('This DOCX could not be read. Try a PDF or paste the text.');
+      try { r = await g.mammoth.extractRawText({ arrayBuffer: ab }); }
       catch (e) { throw fail('This DOCX could not be read. Try a PDF or paste the text.'); }
       var t = (r.value || '').trim();
       if (!t) throw fail('This document has no readable text; paste the text instead.');
@@ -43,5 +59,5 @@
     if (!tx) throw fail('This file is empty.');
     return { text: tx, kind: ext };
   }
-  g.JC_filetext = { fileToText: fileToText };
+  g.JC_filetext = { fileToText: fileToText, zipSafe: zipSafe };
 })(typeof self !== 'undefined' ? self : window);

@@ -13,6 +13,7 @@ HTML = """<html><body style="margin:0"><form onsubmit="return false">
 <input id="cp" type="email" aria-label="Email" style="clip-path:inset(50%)">
 <div style="overflow:hidden;width:200px;height:30px"><div style="height:100px"></div><input id="scr" type="email" aria-label="Email"></div>
 <div style="position:relative"><input id="cov" type="email" aria-label="Email" style="width:150px;height:24px"><div style="position:absolute;left:0;top:0;width:150px;height:24px;background:#fff"></div></div>
+<input id="flt" type="email" aria-label="Email" style="filter:opacity(0)">
 <input id="right" type="email" aria-label="Email" style="position:fixed;left:9999px;top:10px">
 <input id="below" type="email" aria-label="Email" style="position:fixed;top:9999px;left:0">
 <input id="absr" type="email" aria-label="Email" style="position:absolute;left:5000px;top:0">
@@ -30,7 +31,7 @@ with sync_playwright() as p:
     pg.evaluate("() => { document.querySelectorAll('input').forEach(e => e.value='') }")
     r = pg.evaluate("() => JC_autofill.fill({ name: 'T', email: 'a@b.co' }, [], 'https://other.example')")
     check("fill refuses a page that is not the approved site", r["count"] == 0 and v("ok") == "", r)
-    for i in ["op", "vh", "off", "tiny", "par", "clip", "dn", "cp", "scr", "cov", "right", "below", "absr", "absb"]:
+    for i in ["op", "vh", "off", "tiny", "par", "clip", "dn", "cp", "scr", "cov", "flt", "right", "below", "absr", "absb"]:
         check("hidden field '%s' is not filled" % i, v(i) == "", v(i))
     b.close()
 print(sum(R), "of", len(R)); sys.exit(0 if all(R) else 1)

@@ -12,7 +12,7 @@ Pending items only. Zero-cost rules are in docs/ZERO-COST-RULES.md.
 - GitHub account: save the recovery codes, add a second passkey, and look over your authorised apps, tokens and active sessions. Claude can open those pages in the browser and you confirm any removal.
 
 ### Claude
-- GitHub security (12 Dec 2026): done: private vulnerability reporting, dependency graph, Dependabot alerts and security updates, CodeQL default setup (Actions, JavaScript, Python), AI Scan for the default branch, Copilot Autofix. "Protect main" ruleset is active (blocks force pushes and deletion of `main`). Still to do: read the first CodeQL and AI Scan findings and fix them in one batch; leave AI Scan for pull requests, Scan for AI applications, agentic autofix and Copilot code review off (they only act on pull requests, and the repo has none).
+- GitHub security: read the AI Scan findings (the 3 CodeQL alerts are fixed; confirm they close after the next scan) and fix anything real in the next release batch. Leave AI Scan for pull requests, Scan for AI applications, agentic autofix and Copilot code review off.
 - Site deep scan of getlanternhire.com done on 12 Dec 2026 (phone, tablet, desktop; all 39 internal links return 200; no overflow, no broken images). Two defects found, to be fixed in one batch with the next release: (1) footer on the home page, privacy page and country pages lacks the Support and Terms links that the countries, data-sources, support and terms pages have; (2) at phone width the "Get it on Chrome" header button wraps to four lines and "Privacy policy" wraps (needs Vidyut's approval first).
 - Extension deep scan of 1.2.0 (live data updates, popup on a real job page): waits for Vidyut's screenshot above; fix anything found in the same batch.
 - Per-release regulatory and store-policy check on 1.2.0.
@@ -21,7 +21,6 @@ Pending items only. Zero-cost rules are in docs/ZERO-COST-RULES.md.
 - Review and merge the monthly Dependabot pull requests for the pinned workflow versions once the tests pass.
 - Finland list (Migri blocks bots with 403) and US list: DOL blocks the bot, so the US list was refreshed on 11 Dec 2026 through Vidyut's own browser (FY2026 file, 22,452 employers). Denmark list loaded on 11 Dec 2026 (991 companies). Both are in 1.2.0.
 - Pack gaps (US H-1B/L-1/O-1 times, Portugal, Saudi Arabia, South Korea E-7): only third-party figures exist, so they stay empty. Qatar pack: keep shipping (owner decision).
-- Backups: the PC backup task is installed in OneDrive\Documents\Project-Backups\Lanternhire (first 1.2.0 backup made 12 Dec 2026). The repo's own backup-lanternhire.ps1 and keep-two-backups.ps1 do the same job; decide which one to keep and remove the other.
 
 ## Future / Upcoming tasks
 

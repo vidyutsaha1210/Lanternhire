@@ -9,7 +9,7 @@ Pending items only. Zero-cost rules are in docs/ZERO-COST-RULES.md.
 ### Claude
 - Claude: keep AI Scan for pull requests, Scan for AI applications, agentic autofix and Copilot code review off. (All 42 AI Scan alerts were fixed and dismissed on 12 Dec 2026 with Vidyut's yes; no more repeated scans before the next release.)
 - Review and merge the monthly Dependabot pull requests for the pinned workflow versions once the tests pass.
-- Lists loaded by hand because the sources block the bot: Finland (68 employers, 12 Dec 2026), US (FY2026 file, 22,452 employers, 11 Dec 2026), Denmark (991 companies, 11 Dec 2026). Finland is re-loaded through Vidyut's browser pane on each weekly pack check.
+- Lists loaded by hand because the sources block the bot: Finland (68 employers, checked 13 Dec 2026, unchanged), US (FY2026 file, 22,452 employers, 11 Dec 2026), Denmark (991 companies, 11 Dec 2026). Finland is re-loaded through Vidyut's browser pane on each weekly pack check.
 - Pack gaps (US H-1B/L-1/O-1 times, Portugal, Saudi Arabia, South Korea E-7): only third-party figures exist, so they stay empty. Qatar pack: keep shipping (owner decision).
 
 ## Future / Upcoming tasks
@@ -29,5 +29,4 @@ Pending items only. Zero-cost rules are in docs/ZERO-COST-RULES.md.
 - Claude, before every release: permission and store-policy recheck.
 - Vidyut: read the premium plan (https://claude.ai/artifact/UsJrM57mExRmW1VybEjjGA) and answer the four decisions at its end: radar as the flagship idea, how to charge, accepting a tiny license service, and a lawyer's view before the Route Checklist. Claude builds nothing premium until you answer and real users have tried the free version.
 - Claude: the paid layer waits until usage shows people rely on the free version. Personal route advice stays out until a lawyer has looked; Vidyut decided no lawyer is needed while nothing is charged. Legal assessment: docs/LEGAL-ASSESSMENT.md.
-- Claude: confirm the Denmark (SIRI) and Ireland (DETE) reuse terms when those pages can be read.
 - Vidyut: tell people (WhatsApp, LinkedIn) only after the premium version is ready. Claude drafts the messages when Vidyut says "draft". Until then, no announcements.

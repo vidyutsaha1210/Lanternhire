@@ -1,0 +1,56 @@
+name: tests
+# The mandatory checks. Runs on every pull request, on every change to the extension, tests, tools or packs, and before a release is tagged.
+on:
+  pull_request:
+  push:
+    branches: [main]
+    paths: ["extension/**", "tests/**", "tools/**", "packs/**", ".github/workflows/tests.yml"]
+  workflow_call:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+      - run: pip install openpyxl cryptography
+      - name: JavaScript unit tests
+        run: |
+          fail=0
+          for t in tests/*.test.js; do
+            out=$(node "$t" 2>&1) || { echo "$out"; echo "FAILED: $t"; fail=1; continue; }
+            if echo "$out" | grep -q '^FAIL'; then echo "$out"; echo "FAILED: $t"; fail=1; fi
+          done
+          exit $fail
+      - name: Python unit tests
+        run: python3 -I -m unittest discover -s tests -p "test_*.py"
+      - name: Country-pack validation (malformed or unsourced facts fail here)
+        run: python3 -I tools/validate_packs.py
+      - name: Fact freshness (a pack flagged for review still publishes, with its notice; stale or unsourced facts fail)
+        run: python3 -I tools/check_facts.py --allow-review --no-write
+      - name: Package integrity
+        run: |
+          python3 -I tools/build_packages.py
+          python3 - <<'PY'
+          import json, os, zipfile
+          want = json.load(open("extension/manifest.json"))["version"]
+          skip = ("_hashes.json",)
+          files = set()
+          for base, dirs, names in os.walk("extension"):
+              dirs[:] = [d for d in dirs if d != "__pycache__"]
+              for n in names:
+                  if n.endswith(".map") or n in skip: continue
+                  files.add(os.path.relpath(os.path.join(base, n), "extension").replace(os.sep, "/"))
+          for kind in ("chrome", "firefox"):
+              z = zipfile.ZipFile("dist/lanternhire-%s-%s.zip" % (kind, want))
+              names = set(z.namelist())
+              assert names == files, (kind, sorted(names ^ files)[:10])
+              v = json.loads(z.read("manifest.json"))["version"]
+              assert v == want, (kind, v, want)
+              assert z.testzip() is None, kind
+          print("packages match the extension folder, version", want)
+          PY

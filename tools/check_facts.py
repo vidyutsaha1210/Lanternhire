@@ -5,7 +5,7 @@ Rules (the numbers are the project's own limits, see docs/ROADMAP.md "Keeping fa
         flagged the pack for review, or the weekly check has not run for FAIL_DAYS (when it ever ran)
   WARN  older than WARN_DAYS; or a sponsor list is older than LIST_WARN_DAYS
   Unsourced items and non-official links are already errors/warnings in validate_packs.py and counted here too.
-Exit code 1 on any FAIL so a release cannot ship with stale facts. Usage: check_facts.py [--today YYYY-MM-DD] [--no-write]"""
+Exit code 1 on any FAIL so a release cannot ship with stale facts. Usage: check_facts.py [--today YYYY-MM-DD] [--no-write] [--allow-review]"""
 import datetime
 import glob
 import json
@@ -18,6 +18,7 @@ sys.path.insert(0, HERE)
 import validate_packs  # noqa: E402
 
 WARN_DAYS, FAIL_DAYS, LIST_WARN_DAYS = 90, 180, 45
+ALLOW_REVIEW = False  # --allow-review: a pack the weekly check flagged for review is a warning, because the extension shows users that notice
 # Data level of the employer list we bundle (A official list, B permit statistics by company). Packs with none are level C.
 LEVEL = {"us": "A", "uk": "A", "ca": "A", "nl": "A", "fi": "A", "dk": "A", "ie": "B"}
 
@@ -50,7 +51,7 @@ def check_pack(path, today):
     if checked and (today - checked).days > FAIL_DAYS:
         fail.append("weekly page check last ran %s" % checked)
     if d.get("review"):
-        fail.append("weekly check flagged this pack for review")
+        (warn if ALLOW_REVIEW else fail).append("weekly check flagged this pack for review")
     return {"code": code, "name": d["name"], "routes": len(d.get("routes", [])), "oldest": oldest, "checked": checked,
             "level": LEVEL.get(code, "C"), "non_official": non_official, "fail": fail, "warn": warn}
 
@@ -101,6 +102,7 @@ def run(today, write=True, root=ROOT):
 
 if __name__ == "__main__":
     args = sys.argv[1:]
+    ALLOW_REVIEW = "--allow-review" in args
     today = _d(args[args.index("--today") + 1]) if "--today" in args else datetime.date.today()
     packs, lists = run(today, write="--no-write" not in args)
     bad = [p for p in packs + lists if p["fail"]]

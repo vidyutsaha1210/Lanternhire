@@ -23,6 +23,12 @@
   const GEO = new Set(["india", "uk", "usa", "us", "canada", "netherlands", "nederland", "finland", "denmark", "ireland", "europe", "emea", "apac", "global", "international", "worldwide", "americas"]);
   const MIN_LEN = 3; // never fall back to a key shorter than this
   function countryKey(c) { return COUNTRY[String(c || "").trim().toUpperCase()] || null; }
+  // Which sponsor lists the popup needs to read for a job. A known country with a list: only that list. A known country without one: none. Country unknown: all, to be read together.
+  function listsToLoad(country) {
+    const k = countryKey(country);
+    if (k) return [k];
+    return String(country || "").trim() ? [] : ORDER.slice();
+  }
   function nameVariants(company) {
     const key = N.normalizeCompany(company); if (!key) return [];
     const out = [key]; let w = key.split(" ");
@@ -66,6 +72,6 @@
     const r = buildReport(info);
     return "https://github.com/" + REPORT_REPO + "/issues/new?labels=" + encodeURIComponent("wrong-match") + "&title=" + encodeURIComponent(r.title) + "&body=" + encodeURIComponent(r.body);
   }
-  const api = { lookup, countryKey, nameVariants, buildReport, reportWrongMatchUrl, REPORT_REPO };
+  const api = { lookup, countryKey, listsToLoad, nameVariants, buildReport, reportWrongMatchUrl, REPORT_REPO };
   if (typeof module !== "undefined" && module.exports) module.exports = api; else root.JC_sponsor = api;
 })(typeof self !== "undefined" ? self : this);

@@ -77,7 +77,8 @@
     const [onSite, hist] = await Promise.all([withTimeout(JC_ats.checkOnSite(job, FETCH), 9000, { status: "unknown", reason: "timed out" }), store.get("history")]);
     const rec = JC_history.record(hist.history || {}, job, Date.now()); await store.set({ history: rec.store });
     const res = JC_score.evaluate(job, { now: Date.now(), onSite, repost: rec.repost });
-    const lists = { us: await getJson("data/sponsors_us.json"), uk: await getJson("data/sponsors_uk.json"), ca: await getJson("data/sponsors_ca.json"), nl: await getJson("data/sponsors_nl.json"), fi: await getJson("data/sponsors_fi.json"), dk: await getJson("data/sponsors_dk.json"), ie: await getJson("data/sponsors_ie.json") };
+    const need = JC_sponsor.listsToLoad(job.country); const lists = {}; // only the lists this job needs, read together
+    (await Promise.all(need.map((k) => getJson("data/sponsors_" + k + ".json")))).forEach((d, i) => { lists[need[i]] = d; });
     const sp = JC_sponsor.lookup(job.company, job.country, lists); const man = (await getJson("data/list-dates.json")) || {};
     const pindex = (await getJson("packs/countries/index.json")) || { countries: [] }; const packs = { index: pindex };
     const fit = resume ? JC_fit.fit(resume.text, job, resume.analysis.stats.years) : { level: "unknown", reason: "Add your resume (tab \"Add resume\") to see how you match this job." }; const internal = JC_internal.clues(job, { repost: rec.repost });
@@ -129,7 +130,7 @@
     if (skipped > 0) spBox.append(h("p", { class: "small muted", id: "sp-rest" }, shown.length ? "Not found in the " + skipped + " other loaded list" + (skipped === 1 ? "" : "s") + " (" + rows.filter((r) => r.status !== "listed").map((r) => NAMES[r.country]).join(", ") + ")." : "Not found under this exact name in any of the " + skipped + " loaded official lists (" + rows.map((r) => NAMES[r.country]).join(", ") + ")."));
     if (job.company && x.sp && x.sp.results && x.sp.results.some((r) => r.status === "listed")) { const rp = h("a", { href: JC_sponsor.reportWrongMatchUrl({ company: job.company, country: job.country, results: x.sp.results }), target: "_blank", rel: "noopener", id: "report-match", class: "small" }, "Report a wrong match"); spBox.append(h("p", {}, rp)); }
     const man = x.man || {}; // when each bundled list was built (written by the daily data bot)
-    const upd = Object.keys(NAMES).filter((c) => x.lists && x.lists[c]).map((c) => NAMES[c] + " " + ((man["sponsors_" + c + ".json"] || {}).date || "(date not recorded)"));
+    const upd = Object.keys(NAMES).filter((c) => man["sponsors_" + c + ".json"]).map((c) => NAMES[c] + " " + ((man["sponsors_" + c + ".json"] || {}).date || "(date not recorded)"));
     spBox.append(srcLine("official government sponsor lists shipped with the extension" + (upd.length ? ". Lists last updated: " + upd.join(", ") : "")));
     spBox.append(h("p", { class: "small muted", id: "credits" }, "Credits: UK list under the Open Government Licence v3.0; Canada list under the Open Government Licence - Canada; Netherlands: IND; United States: Department of Labor; Denmark: SIRI; Ireland: Department of Enterprise, Trade and Employment. ", h("a", { href: "https://getlanternhire.com/data-sources/", target: "_blank", rel: "noopener" }, "Details")));
     const sel = h("select", { id: "country-sel", "aria-label": "Country for documents" }, packs.index.countries.map((c) => h("option", { value: c.code }, c.name)));

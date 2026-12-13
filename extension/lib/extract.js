@@ -41,6 +41,7 @@ function __jcExtract() {
     } catch (e) {}
     out.directApply = jp.directApply === true || jp.directApply === "true";
   } else {
+    const clean = (t) => String(t || "").replace(/\s+/g, " ").trim();
     const og = (p) => { const m = document.querySelector(`meta[property="${p}"]`); return m ? m.content : ""; };
     out.title = og("og:title") || document.title || "";
     out.company = og("og:site_name") || "";
@@ -52,12 +53,16 @@ function __jcExtract() {
       if (title) {
         out.source = "page"; out.title = title;
         const m = /^Job Application for .+? at (.+)$/.exec(document.title || ""); out.company = m ? m[1].trim() : out.company;
+        if (!out.company) { // some pages carry a placeholder page title: use the logo text, then the company name in the board address
+          const lg = [...document.querySelectorAll("img[alt]")].map((i) => clean(i.alt)).find((a) => /\bLogo$/i.test(a) && a.length > 6);
+          const sl = (/^\/([^/]+)\/jobs\//.exec(location.pathname) || [])[1];
+          out.company = (lg ? lg.replace(/\s*Logo$/i, "").trim() : "") || (sl ? sl.replace(/[-_]+/g, " ").replace(/\d+$/, "").trim() : "");
+        }
         out.city = q(".job__location") || q(".job__title").replace(title, "").trim(); out.region = ""; out.country = ""; out.datePosted = ""; out.validThrough = ""; out.remote = /remote/i.test(out.city);
         out.description = q(".job__description").slice(0, 20000); out.hasSalary = false; out.directApply = false;
       }
     }
     // LinkedIn and Indeed publish no schema.org data on job pages: read the visible page and the page title instead.
-    const clean = (t) => String(t || "").replace(/\s+/g, " ").trim();
     const qa = (sel) => { try { const e = document.querySelector(sel); return e ? clean(e.textContent) : ""; } catch (e) { return ""; } };
     const relDate = (t) => { const m = /(\d+)\s*(minute|hour|day|week|month|year)s?\s+ago/i.exec(t || ""); if (!m) return /\b(just now|today)\b/i.test(t || "") ? new Date().toISOString().slice(0, 10) : /\byesterday\b/i.test(t || "") ? new Date(Date.now() - 864e5).toISOString().slice(0, 10) : ""; const days = { minute: 0, hour: 0, day: 1, week: 7, month: 30, year: 365 }[m[2].toLowerCase()] * Number(m[1]); return new Date(Date.now() - days * 864e5).toISOString().slice(0, 10); };
     const host = location.hostname;

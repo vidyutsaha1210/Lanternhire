@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.6.5
+Found by reading about 500 more real postings (Greenhouse and Lever company boards).
+- Greenhouse pages that carry a placeholder page title no longer lose the company name; it is now taken from the page logo text, then from the board address. Sponsor lookup needs the company.
+- Country from the place text is much more complete: US states by name, Canadian provinces, more countries, "- Remote", "or Remote" and "US" endings, and about 100 large cities that almost always mean one country. A text that points to two countries, or to none, stays blank.
+- Tests added for both.
+
 ## 1.6.4
 Fixes for the three findings of the GitHub AI scan on 1.6.3.
 - Fill now ignores a label whose text is almost the same colour as its background, sits inside a clipped box, or has another element on top of it. Labels on gradients or images are also not used (the field can still be filled from its placeholder, name or autocomplete hint).

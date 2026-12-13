@@ -1,6 +1,6 @@
 const test = require("node:test"); const assert = require("node:assert");
 const c = require("../extension/lib/countries.js");
 const cases = [["Foster City, CA", "US"], ["Houston, TX", "US"], ["Warsaw, Mazowieckie, Poland", "PL"], ["Toronto, ON", "CA"], ["Berlin, Germany", "DE"], ["Chicago, IL 60601", "US"], ["Remote - United Kingdom", "GB"], ["Dublin, Ireland", "IE"],
-  ["London, UK; Ontario, CAN", null], ["Remote - EMEA", null], ["", null], ["San Francisco Bay Area or Remote", null], ["Indiana", null]];
+  ["London, UK; Ontario, CAN", null], ["Remote - EMEA", null], ["", null], ["San Francisco Bay Area or Remote", "US"], ["New York, NY or Remote", "US"], ["Atlanta, GA - Remote", "US"], ["Birmingham, England - Remote", "GB"], ["Abu Dhabi, United Arab Emirates", "AE"], ["Vilnius, Lithuania", "LT"], ["Taiwan, Taipei", "TW"], ["Seattle", "US"], ["London", "GB"], ["London, ON", null], ["Paris, TX", null], ["Hyderabad", "IN"], ["Prague", "CZ"], ["Kraków, Poland", "PL"], ["North America", null], ["Georgia", null], ["Utah | Remote", "US"], ["Remote - US", "US"], ["Remote - Ontario, Canada", "CA"], ["Remote - The Netherlands", "NL"], ["Austin, Texas", "US"], ["Remote, Poland; Remote, United Kingdom", null], ["Remote (West Coast)", null], ["Washington, D.C.", "US"], ["Indiana", "US"]];
 for (const [t, w] of cases) test("fromLocation " + JSON.stringify(t), () => assert.strictEqual(c.fromLocation(t), w));
 test("fromLocation is bounded", () => { const t0 = Date.now(); c.fromLocation("a, ".repeat(100000)); assert.ok(Date.now() - t0 < 200); });

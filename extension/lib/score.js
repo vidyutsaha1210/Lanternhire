@@ -16,12 +16,12 @@
       job._age = age;
     } else add("age", "info", "The page does not say when the job was posted.");
     const os = ctx.onSite || { status: "unknown" };
-    const v = os.verification || {}; const high = v.confidence === "high";
-    const how = v.text ? " Evidence: " + v.text + "." : "";
-    let level; // none | name (found, medium evidence) | verified (found, high evidence) | absent (certain not_found) | unknown
-    if (os.status === "found" && high) { level = "verified"; add("onsite", "good", "Found on the company's own hiring page" + (os.where ? " (" + os.where + ")" : "") + "." + how); }
-    else if (os.status === "found") { level = "name"; add("onsite", "info", "Found on a hiring page" + (os.where ? " (" + os.where + ")" : "") + " that may be the company's, but ownership is not confirmed." + how); }
-    else if (os.status === "not_found" && os.certain !== false) { level = "absent"; add("onsite", job._age != null && job._age > 30 ? "bad" : "caution", "The company's own hiring page was checked and does not list this job" + (os.where ? " (" + os.where + ")" : "") + "." + how); }
+    const v = os.verification || {}; const how = v.text ? " Evidence: " + v.text + "." : "";
+    let level; // verified (found, high) | name (found, medium) | board (found, low or no ownership proof) | absent | unknown
+    if (os.status === "found" && v.confidence === "high") { level = "verified"; add("onsite", "good", "Found on the company's own hiring page" + (os.where ? " (" + os.where + ")" : "") + "." + how); }
+    else if (os.status === "found" && v.confidence === "medium") { level = "name"; add("onsite", "info", "Found on a hiring page" + (os.where ? " (" + os.where + ")" : "") + " that may be the company's, but ownership is not confirmed." + how); }
+    else if (os.status === "found") { level = "board"; add("onsite", "info", "The job is listed on a hiring board" + (os.where ? " (" + os.where + ")" : "") + ", but it is not confirmed that the board belongs to the company." + how); }
+    else if (os.status === "not_found" && os.certain !== false) { level = "absent"; add("onsite", job._age != null && job._age > 30 ? "bad" : "caution", (v.confidence === "high" ? "The company's own hiring page was checked and does not list this job" : "The hiring board this page is on no longer lists this job") + (os.where ? " (" + os.where + ")" : "") + "." + how); }
     else { level = "unknown"; add("onsite", "info", "Could not confirm on the company's own hiring page" + (os.reason ? " (" + os.reason + ")" : "") + "."); }
     if (ctx.repost && ctx.repost.count >= 2) add("repost", "caution", "You have seen this company post this title " + ctx.repost.count + " times, weeks apart. Re-posting is a common ghost-job sign.");
     const expired = signals.some((x) => x.id === "expired");
@@ -35,6 +35,7 @@
     else if (level === "absent" || repost) { verdict = "look"; label = "Needs a closer look"; }
     else if (level === "verified") { verdict = "active"; label = "Looks active"; }
     else if (level === "name") { verdict = "listed"; label = "Listed on a hiring page matching the company name"; }
+    else if (level === "board") { verdict = "listed"; label = "Listed on its hiring board \u2014 company not confirmed"; }
     else if (recent) { verdict = "recent"; label = "Recently posted \u2014 verification incomplete"; }
     else { verdict = "unclear"; label = "Can't verify"; }
     return { verdict, label, signals, note: "This is a judgement from public clues, not proof. A job can be real and old, or fake and new." };

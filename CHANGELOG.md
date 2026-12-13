@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.7.3
+Security fix found in review of 1.7.2.
+- Fixed: the company-website check accepted look-alike addresses such as `acme.com.evil` and `acme.evil` as the company's own, which could turn a link on an untrusted page into high-confidence evidence. Domains are now read with the browser's URL parser and the Public Suffix List (bundled, ICANN section, `extension/vendor/psl.min.js`). A site counts as the company's only when its registered domain name equals the company name; unlisted endings, malformed names, IP addresses, other companies' subdomains and hosting platforms (acme.github.io) never count.
+- A job page hosted on Greenhouse, Lever or Ashby no longer counts as proof that the board belongs to the company. Result: low confidence ("job is listed there, owner not confirmed"), or medium when a Greenhouse board's published name matches. The job being missing from that board is still treated as a real sign it was taken down. Only a registered domain named like the company that links to the board gives high confidence ("Looks active").
+- New label for low-confidence listings: "Listed on its hiring board \u2014 company not confirmed". Unchanged: recent but unverified wording, old jobs never counted against, explicit end dates, resume checklist wording.
+- Permissions and network behaviour unchanged. New file `tools/build_psl.sh` rebuilds the list (about twice a year).
+
 ## 1.7.2
 Accuracy and transparency. The aim is more honest results, not more positive ones.
 - "Looks active" now needs evidence about the company's hiring page. A recent posting date alone shows "Recently posted \u2014 verification incomplete". Other levels are kept apart: listed on a board that only matches the company name, verified listing, end date passed, missing from the company's own page.

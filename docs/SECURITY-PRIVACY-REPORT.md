@@ -51,3 +51,6 @@ Every network request in the code was listed in section 2 and compared with `doc
 
 Consistent with the code: no accounts, no analytics, no data sold or shared, requests to job boards and the Lanternhire site carry nothing about the user, extra site access is optional and separate, removal by uninstalling and by the new "Erase all my saved data" (1.7.0).
 Wording the policy does not say but the code does (network metadata): the receiving services see the normal web metadata (IP address, time, address requested), the job boards see the company name as part of the address. Whether to add that is the owner's decision (generic-policy rule).
+
+## 9. 1.7.3 note: domain identity
+Company-website checks use the browser URL parser and the Public Suffix List, bundled in the extension (`extension/vendor/psl.min.js`, no network request, ICANN section only, rebuilt by `tools/build_psl.sh`). A page counts as the company's own site only if its registered domain name equals the company name. This is still a name match, not legal proof of ownership, which is why the result text says so. Direct job pages on Greenhouse, Lever or Ashby are low or medium confidence, never high. Tests: `tests/unit.test.js` (domain table and eight full-flow cases).

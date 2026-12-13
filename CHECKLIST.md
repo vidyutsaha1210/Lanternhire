@@ -5,14 +5,12 @@ Pending items only. Zero-cost rules are in docs/ZERO-COST-RULES.md.
 
 ### Vidyut
 - Upload the two new store screenshots and the updated store text (`docs/store-listing.md`) in the Web Store dashboard.
+- Approve or change the two UI items in 1.7.4 (before and after image sent in chat): the new icon on "Compare countries", and the autofill rule that a saved answer is matched on a placeholder only when it is really visible.
+- Run the human Chrome smoke test in `docs/qa/LANTERNHIRE_BETA_SMOKE_TEST.md` on the 1.7.4 zip (needs a real Chrome), then say "release 1.7.4". The QA decision today is NOT READY only because this test has not been done (`docs/qa/LANTERNHIRE_RELEASE_READINESS.md`).
 
 ### Claude
-- Fix in the next planned release, in one batch with tests (no release just for these). AI Scan on 13 Dec 2026 found 3 open alerts, all judged real and low in practice; none dismissed:
-  - #47 (`ats.js`): a page on a shared host such as `tenant.vercel.app` counts as that host's company ("Vercel"), because the public suffix list used leaves out shared hosting domains. Fix: use the full list, so a tenant name never counts as the company.
-  - #46 (`autofill.js`): a page could swap a field to a password field between the visibility check and the write. Fix: check type and label again right before writing.
-  - #48 (`autofill.js`): a saved answer can be matched on a placeholder that the page hides with styling. Fix: only match a placeholder that is really visible. It changes how autofill behaves, so I will show Vidyut first (UI rule).
-- Fix in the same release: the "Compare countries" button in the popup has no icon and shows as a solid orange square. Show Vidyut the before and after first.
-- Deep scan of the live site (13 Dec 2026): no sideways scrolling or broken layout at phone width on the home, countries, support, data-sources, privacy and a country page; privacy policy dated 13 Dec with the two removed sentences gone. Only 3 small tap targets (under 24px) on the countries page: fix in the same release.
+- 1.7.4 is built and fully tested on branch `release-1.7.4` (not released). On "release 1.7.4": merge, tag, deploy the site data once, check live data, then the one AI Scan and the deep scan (include the new tap-area CSS on the live site).
+- Open QA notes (P3): accented company names never match their own domain (by design); popup at 320 px width scrolls sideways by 80 px (check in the smoke test); reposted and conflicting-date cases have no dedicated test.
 
 ## Future / Upcoming tasks
 

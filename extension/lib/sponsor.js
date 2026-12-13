@@ -46,6 +46,7 @@
   function lookup(company, country, lists) {
     const variants = nameVariants(company); const key = variants[0] || ""; const out = [];
     const want = countryKey(country);
+    if (!want && String(country || "").trim()) return { key, variants, results: [], countryKnown: false }; // a job in a country with no list: a listing in another country says nothing about it
     ORDER.forEach((c) => {
       if (want && c !== want) return;
       const list = lists[c];

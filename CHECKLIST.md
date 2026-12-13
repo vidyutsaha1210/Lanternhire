@@ -7,7 +7,7 @@ Pending items only. Zero-cost rules are in docs/ZERO-COST-RULES.md.
 - Nothing pending. When you are ready, share 1.6.5 with a small group of trusted people and pass their reports to Claude (no public announcement until you say so).
 
 ### Claude
-- Live testing: about 830 real postings read by 13 Dec 2026 (Greenhouse 257+228, Lever 243+60, Teamtailor 17, a few Ashby, LinkedIn, Indeed, Personio, Recruitee). Still untested: SmartRecruiters, Workable, Workday, Ashby at volume, permit documents and scam flags on live postings. LinkedIn stays at a handful of pages (account safety). Known gaps: Greenhouse and Personio publish no posting date.
+- Live testing: about 830 real postings read by 13 Dec 2026 (Greenhouse 257+228, Lever 243+60, Teamtailor 17, Workday 16, a few Ashby, LinkedIn, Indeed, Personio, Recruitee, SmartRecruiters). Still untested: Workable, Ashby at volume, permit documents and scam flags on live postings. LinkedIn stays at a handful of pages (account safety). Known gaps: Greenhouse and Personio publish no posting date.
 - Claude: keep AI Scan for pull requests, Scan for AI applications, agentic autofix and Copilot code review off. (All 42 AI Scan alerts were fixed and dismissed on 12 Dec 2026 with Vidyut's yes; no more repeated scans before the next release.)
 - Review and merge the monthly Dependabot pull requests for the pinned workflow versions once the tests pass.
 - Lists loaded by hand because the sources block the bot: Finland (68 employers, 12 Dec 2026), US (FY2026 file, 22,452 employers, 11 Dec 2026), Denmark (991 companies, 11 Dec 2026). Finland is re-loaded through Vidyut's browser pane on each weekly pack check.
@@ -26,7 +26,7 @@ Pending items only. Zero-cost rules are in docs/ZERO-COST-RULES.md.
 - Claude, each new DOL quarterly H-1B file: refresh the US sponsor list (needs Vidyut's yes first).
 - Claude, a later version (needs its own regression): translate the popup (Spanish, German, French, Portuguese, Hindi). Held back from earlier releases because it touches every screen and a wrong translation of a permit fact is a real risk.
 - Claude, when an official downloadable employer list appears: New Zealand (the INZ list is search-only today), Australia, Norway, Poland, Germany have none, so they stay Level C.
-- Claude, only if the layout stays stable: Workday, SmartRecruiters and iCIMS detail readers beyond the page's own job data.
+- Claude, only if the layout stays stable: iCIMS detail reader beyond the page's own job data.
 - Claude, before every release: permission and store-policy recheck.
 - Vidyut: read the premium plan (https://claude.ai/artifact/UsJrM57mExRmW1VybEjjGA) and answer the four decisions at its end: radar as the flagship idea, how to charge, accepting a tiny license service, and a lawyer's view before the Route Checklist. Claude builds nothing premium until you answer and real users have tried the free version.
 - Claude: the paid layer waits until usage shows people rely on the free version. Personal route advice stays out until a lawyer has looked; Vidyut decided no lawyer is needed while nothing is charged. Legal assessment: docs/LEGAL-ASSESSMENT.md.

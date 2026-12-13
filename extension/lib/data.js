@@ -66,7 +66,7 @@
   // Downloads newer files. Never throws. Returns {ok, updated, checked}.
   // Safety checks, in order: the manifest must carry a valid signature, must not be older than the last one accepted,
   // and every file must match the full SHA-256 listed in the signed manifest. Anything else is ignored and the data already on the device stays.
-  async function update(opts) {
+  async function updateInner(opts) {
     const base = (opts && opts.base) || BASE, now = (opts && opts.now) || Date.now(), key = opts && opts.key;
     try {
       const shipped = await (async () => { try { const r = await fetch(chrome.runtime.getURL("data/data-shas.json")); return r.ok ? (await r.json()).files || {} : {}; } catch (e) { return {}; } })();
@@ -84,11 +84,20 @@
         const g = await getBytes(base + k, MAX_BYTES, 60000); const buf = g.bytes; if (!buf) continue;
         if ((await sha256hex(buf)) !== want) continue;
         let json; try { json = JSON.parse(new TextDecoder().decode(buf)); } catch (e) { continue; } if (!valid(k, json)) continue;
+        if ((await getSeq()) > man.t) return { ok: false, checked: now, why: "a newer update arrived first" }; // another run finished while this one was downloading
         await putSaved(k, { sha: man.files[k].sha, json }); n++;
       }
+      if ((await getSeq()) > man.t) return { ok: false, checked: now, why: "a newer update arrived first" };
       await setSeq(man.t);
       return { ok: true, updated: n, checked: now };
     } catch (e) { return { ok: false, checked: now, why: String((e && e.message) || e).slice(0, 80) }; }
+  }
+  // One update at a time, across the popup, the background worker and every other extension page.
+  let chain = Promise.resolve();
+  function update(opts) {
+    const run = () => updateInner(opts);
+    try { if (typeof navigator !== "undefined" && navigator.locks && navigator.locks.request) return navigator.locks.request("lanternhire-data-update", run); } catch (e) {}
+    const p = chain.then(run); chain = p.catch(() => {}); return p;
   }
   const api = { BASE, PUBKEY, allowed, valid, plan, verifySig, sha256hex, getJson, update, clearSaved };
   if (typeof module !== "undefined" && module.exports) module.exports = api; else root.JC_data = api;

@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.6.4
+Fixes for the three findings of the GitHub AI scan on 1.6.3.
+- Fill now ignores a label whose text is almost the same colour as its background, sits inside a clipped box, or has another element on top of it. Labels on gradients or images are also not used (the field can still be filled from its placeholder, name or autocomplete hint).
+- A field marked as a phone number but labelled "Email" (or the reverse) is left empty.
+- Data updates run one at a time, and the stored version is re-checked before saving, so an older signed update can never overwrite a newer one.
+- Tests added; an older autofill test that cleared fields before checking them now checks them properly.
+
 ## 1.6.3
 - Personio career pages (company.jobs.personio.de / .com) can now be read: title, company, place and description. They publish no standard job data, so they showed "No job found" before. The posting date is not shown on these pages, so the age check says it cannot verify.
 - Recruitee career pages (company.recruitee.com) can now be read: title, company and description. Place and date are not published on the page, so they stay blank.

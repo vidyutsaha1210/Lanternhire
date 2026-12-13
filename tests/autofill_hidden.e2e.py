@@ -34,6 +34,15 @@ HTML = """<html><body style="margin:0"><form onsubmit="return false">
 <input id="below" type="email" aria-label="Email" style="position:fixed;top:9999px;left:0">
 <input id="absr" type="email" aria-label="Email" style="position:absolute;left:5000px;top:0">
 <input id="absb" type="email" aria-label="Email" style="position:absolute;left:0;top:9000px">
+<label for="sc" style="color:#fff">Email</label><input id="sc" type="text" placeholder="Hobbies">
+<div style="overflow:hidden;width:0;height:0"><label for="cb">Email</label></div><input id="cb" type="text" placeholder="Hobbies">
+<div style="position:relative"><label for="cv">Email</label><div style="position:absolute;left:0;top:0;right:0;bottom:0;background:#fff"></div></div><input id="cv" type="text" placeholder="Hobbies">
+<div style="background:#fff"><label for="sc2" style="color:#fefefe">Email</label></div><input id="sc2" type="text" placeholder="Hobbies">
+<div style="background:#222"><label for="sc3" style="color:#232323">Email</label></div><input id="sc3" type="text" placeholder="Hobbies">
+<div style="background:linear-gradient(#fff,#fff)"><label for="sc4">Email</label></div><input id="sc4" type="text" placeholder="Hobbies">
+<label for="gl" style="color:#555">Email</label><input id="gl" type="text">
+<div style="background:#222"><label for="dk" style="color:#eee">Email</label></div><input id="dk" type="text">
+<div style="overflow:hidden;width:300px;height:30px"><label for="inb">Email</label></div><input id="inb" type="text">
 </form><div style="height:1500px"></div><label for="low">Email</label><input id="low" type="email"></body></html>"""
 R = []
 def check(n, ok, d=""): R.append(bool(ok)); print(("PASS " if ok else "FAIL ") + n + (" - " + str(d) if d and not ok else ""))
@@ -44,11 +53,13 @@ with sync_playwright() as p:
     v = lambda i: pg.eval_on_selector("#" + i, "e => e.value")
     check("visible field is filled", v("ok") == "test@example.com", v("ok"))
     check("a borderless field inside a drawn wrapper box is filled", v("wrap") == "test@example.com", v("wrap"))
+    for i in ["gl", "dk", "inb"]:
+        check("label readable on its background is still used for '%s'" % i, v(i) == "test@example.com", v(i))
     check("a real field far down the page (normal flow) is still filled", v("low") == "test@example.com", v("low"))
+    for i in ["op", "vh", "off", "tiny", "par", "clip", "dn", "cp", "scr", "cov", "tov", "tsh", "sl", "ol", "hw", "hl2", "mm", "ovl", "pmask", "pov", "hl", "nest", "tr", "tr2", "msk", "flt", "right", "below", "absr", "absb", "sc", "cb", "cv", "sc2", "sc3", "sc4"]:
+        check("hidden field '%s' is not filled" % i, v(i) == "", v(i))
     pg.evaluate("() => { document.querySelectorAll('input').forEach(e => e.value='') }")
     r = pg.evaluate("() => JC_autofill.fill({ name: 'T', email: 'a@b.co' }, [], 'https://other.example')")
     check("fill refuses a page that is not the approved site", r["count"] == 0 and v("ok") == "", r)
-    for i in ["op", "vh", "off", "tiny", "par", "clip", "dn", "cp", "scr", "cov", "tov", "tsh", "sl", "ol", "hw", "hl2", "mm", "ovl", "pmask", "pov", "hl", "nest", "tr", "tr2", "msk", "flt", "right", "below", "absr", "absb"]:
-        check("hidden field '%s' is not filled" % i, v(i) == "", v(i))
     b.close()
 print(sum(R), "of", len(R)); sys.exit(0 if all(R) else 1)

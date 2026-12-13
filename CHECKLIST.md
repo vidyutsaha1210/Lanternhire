@@ -4,11 +4,11 @@ Pending items only. Zero-cost rules are in docs/ZERO-COST-RULES.md.
 ## Immediate / Unfinished tasks
 
 ### Vidyut
-- Review Lanternhire 1.7.3 (zip sent; branch `release-1.7.3`; nothing released) and say "release 1.7.3" or what to change. Then upload the 1.7.3 zip once; 1.7.2 does not need uploading if you have not done it yet (1.7.3 replaces it).
-- With that upload, in the Web Store dashboard Privacy tab, replace the permission justifications for `alarms` and the optional site permission with the two lines in `docs/store-listing.md` (they now match the code).
+- Upload the 1.7.3 zip (sent earlier) to the Web Store. In the Privacy tab, replace the justifications for `alarms` and the optional site permission with the two lines in `docs/store-listing.md`, then Save draft and Submit for review. Tell me when it is submitted.
 
 ### Claude
-- 1.7.2 is released (tag v1.7.2, live data checked). On "release 1.7.3": merge, deploy, check live data. Still to do after that: the one GitHub AI Scan for 1.7.0 to 1.7.3 together and the extension deep scan at all widths (fixes go in the next release).
+- 1.7.3 is released (tag v1.7.3, live data checked). Still to do: the one GitHub AI Scan for 1.7.0 to 1.7.3 together and the extension deep scan at all widths (fixes go in the next release; dismissing any alert needs Vidyut's yes).
+- Once Google's "Item successfully published" email arrives, check the store listing shows 1.7.3.
 - 1.7.0: re-take the store screenshots (resume screen, job check) and rewrite store text for the new wording.
 
 ## Future / Upcoming tasks

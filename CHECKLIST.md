@@ -4,11 +4,11 @@ Pending items only. Zero-cost rules are in docs/ZERO-COST-RULES.md.
 ## Immediate / Unfinished tasks
 
 ### Vidyut
-- Review Lanternhire 1.7.2 (zip sent; branch `release-1.7.2`; nothing released) and say "release 1.7.2" or what to change. Then upload the 1.7.2 zip once; no need to upload 1.7.0 or 1.7.1, because 1.7.2 contains everything in them.
+- Upload `lanternhire-chrome-1.7.2.zip` once to the Chrome Web Store (no need for 1.7.0 or 1.7.1) and tell me when it is submitted.
 - With the 1.7.2 upload, in the Web Store dashboard Privacy tab, replace the permission justifications for `alarms` and the optional site permission with the two lines in `docs/store-listing.md` (they now match the code).
 
 ### Claude
-- 1.7.2: on your "release", merge, deploy, check the live data, then one deep scan of the live site and extension (all widths) and one GitHub AI Scan, covering 1.7.0 to 1.7.2 together (fixes go in the next release).
+- 1.7.2 is released (tag v1.7.2, live data checked). Still to do: the one GitHub AI Scan for 1.7.0 to 1.7.2 together and the extension deep scan at all widths (fixes go in the next release).
 - 1.7.0: re-take the store screenshots (resume screen, job check) and rewrite store text for the new wording.
 
 ## Future / Upcoming tasks

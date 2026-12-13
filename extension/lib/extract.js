@@ -6,7 +6,10 @@ function __jcExtract() {
   const walk = (x) => { if (!x) return; if (Array.isArray(x)) return x.forEach(walk); if (typeof x === "object") { nodes.push(x); if (x["@graph"]) walk(x["@graph"]); } };
   document.querySelectorAll('script[type="application/ld+json"]').forEach((s) => { try { walk(JSON.parse(s.textContent)); } catch (e) {} });
   const isJob = (n) => { const t = n["@type"]; return t === "JobPosting" || (Array.isArray(t) && t.includes("JobPosting")); };
-  const jp = nodes.find(isJob);
+  // A list page (many JobPosting records, for example a job-board home page) is not one job: read none of them.
+  const jobNodes = nodes.filter(isJob);
+  const distinct = new Set(jobNodes.map((n) => String(n.title || n.name || "") + "|" + String(n.identifier && n.identifier.value || n.identifier || n.url || "")));
+  const jp = distinct.size >= 3 ? undefined : jobNodes[0];
   const text = (v) => (v == null ? "" : typeof v === "string" ? v : Array.isArray(v) ? text(v[0]) : (v.name || v.value || ""));
   if (jp) {
     out.source = "jsonld";
@@ -105,6 +108,20 @@ function __jcExtract() {
         out.source = "page"; out.title = title; out.company = pre || host.split(".")[0].replace(/-/g, " ");
         out.city = ""; out.region = ""; out.country = ""; out.datePosted = ""; out.validThrough = ""; out.remote = false;
         out.description = (qa("main") || clean((document.body && document.body.textContent) || "")).slice(0, 20000); out.hasSalary = false; out.directApply = false;
+      }
+    }
+    // Ashby job pages (jobs.ashbyhq.com/company/id) publish no schema.org data: read the visible headings and values.
+    else if (/^jobs\.ashbyhq\.com$/i.test(host) && /^\/[^/]+\/[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}(\/application)?\/?$/i.test(location.pathname)) {
+      const title = qa("h1");
+      if (title) {
+        const lab = (re) => { try { const h = [...document.querySelectorAll("h1,h2,h3,h4,h5,h6")].find((e) => re.test(clean(e.textContent))); const n = h && h.nextElementSibling; return n ? clean(n.textContent).slice(0, 300) : ""; } catch (e) { return ""; } };
+        const tm = / @ (.{1,120})$/.exec(clean(document.title)), slug = location.pathname.split("/")[1] || "";
+        out.source = "page"; out.title = title; out.company = tm ? tm[1] : slug.replace(/[-_]+/g, " ");
+        out.city = lab(/^Location$/i); out.region = ""; out.country = ""; out.datePosted = "";
+        const dl = /([A-Z][a-z]+)\s+(\d{1,2}),\s+(\d{4})/.exec(lab(/^Deadline to Apply$/i)); const dd = dl ? new Date(dl[1] + " " + dl[2] + ", " + dl[3] + " 12:00 UTC") : null;
+        out.validThrough = dd && isFinite(dd.getTime()) ? dd.toISOString().slice(0, 10) : "";
+        out.employmentType = lab(/^Employment Type$/i); out.remote = /remote/i.test(lab(/^Location Type$/i)) || /^remote\b/i.test(out.city);
+        out.description = (qa('[role="tabpanel"]') || qa("main")).slice(0, 20000); out.hasSalary = !!lab(/^Compensation$/i); out.directApply = false;
       }
     }
     else if (/(^|\.)linkedin\.com$/i.test(host) && (/\/jobs\/view\//.test(location.pathname) || /[?&]currentJobId=/.test(location.search))) {

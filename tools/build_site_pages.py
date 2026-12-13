@@ -109,7 +109,7 @@ def write(rel, text):
 def main():
     css = template_parts()
     countries = []
-    for f in sorted(glob.glob(os.path.join(ROOT, "extension", "packs", "countries", "*.json"))):
+    for f in sorted(glob.glob(os.path.join(ROOT, "extension", "packs", "countries", "[a-z][a-z].json"))):
         if f.endswith("index.json"):
             continue
         d = json.load(open(f, encoding="utf-8"))

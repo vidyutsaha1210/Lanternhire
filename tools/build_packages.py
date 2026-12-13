@@ -15,6 +15,7 @@ EXT = os.path.join(ROOT, "extension")
 DIST = os.path.join(ROOT, "dist")
 FIREFOX_ID = "lanternhire@getlanternhire.com"
 SKIP_SUFFIX = (".map",)
+SKIP_NAMES = ("_hashes.json",)  # written by the weekly pack check; not part of the extension
 
 
 def zip_dir(src, dest):
@@ -24,7 +25,7 @@ def zip_dir(src, dest):
         for base, dirs, files in os.walk(src):
             dirs[:] = [d for d in dirs if d != "__pycache__"]
             for f in sorted(files):
-                if f.endswith(SKIP_SUFFIX):
+                if f.endswith(SKIP_SUFFIX) or f in SKIP_NAMES:
                     continue
                 p = os.path.join(base, f)
                 z.write(p, os.path.relpath(p, src).replace(os.sep, "/"))

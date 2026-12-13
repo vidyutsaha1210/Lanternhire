@@ -9,6 +9,7 @@ open(tmp + "/viewjob.html", "w").write('<html><head><meta charset="utf-8"><title
 open(tmp + "/jobs/search-results/sr.html", "w").write('<html><head><title>software engineer | LinkedIn</title></head><body><main><section><a href="https://www.linkedin.com/jobs/view/4501342818/">Mainframe software engineer (senior)</a><a href="https://www.linkedin.com/company/bec/">BEC Financial Technologies</a><span>Warsaw, Mazowieckie, Poland</span> <span>1 day ago</span><h2>About the job</h2><div>' + LONG + '</div></section></main></body></html>')
 open(tmp + "/viewjob2.html", "w").write('<html><head><meta charset="utf-8"><title>Software Engineer - Warszawa, mazowieckie - Indeed.com</title></head><body><a href="/cmp/Other">pytania i odpowiedzi</a><div data-testid="desktop-job-header"><h5 data-testid="vj-job-title">Software Engineer</h5><div data-testid="company-info-metadata"><a href="/cmp/Mars">Mars</a>\u00b73.8Warszawa, mazowieckie</div></div><div data-testid="viewjob-job-content">' + LONG + '</div></body></html>')
 open(tmp + "/vjsearch.html", "w").write('<html><head><title>Ponad 25 ofert pracy | Indeed</title></head><body><h1>Oferty pracy: software engineer</h1><a href="/cmp/Google/faq">pytania i odpowiedzi na temat firmy Google</a><main>' + LONG + '</main></body></html>')
+open(tmp + "/ld.html", "w").write('<html><head><meta charset="utf-8"><script type="application/ld+json">{"@type":"JobPosting","title":"Senior Lead, R&amp;D &amp; Response","hiringOrganization":{"name":"Tom &amp; Co"},"datePosted":"2026-12-07T11:14:29+01:00","description":"' + LONG + '","jobLocation":{"address":{"addressLocality":"Foster City, CA"}}}</script></head><body>x</body></html>')
 R = []
 def check(n, ok, d=""): R.append((n, bool(ok), d)); print(("PASS " if ok else "FAIL ") + n + (" - " + str(d) if d and not ok else ""))
 code = open("extension/lib/extract.js").read()
@@ -31,6 +32,8 @@ with sync_playwright() as p:
     check("indeed current layout: title, company, location, description", r.get("title") == "Software Engineer" and r.get("company") == "Mars" and r.get("city") == "Warszawa, mazowieckie" and "Python" in r.get("description", ""), r)
     pg.goto(f"http://127.0.0.1:{port}/vjsearch.html?vjk=abc"); r = run(pg, "pl.indeed.com")
     check("indeed search page without a job pane reads nothing", r.get("source") == "none", r)
+    pg.goto(f"http://127.0.0.1:{port}/ld.html"); r = run(pg, "jobs.lever.co")
+    check("schema data: html entities decoded in title and company", r.get("title") == "Senior Lead, R&D & Response" and r.get("company") == "Tom & Co" and r.get("source") == "jsonld", r)
     pg.goto(f"http://127.0.0.1:{port}/jobs/view/li.html"); r = run(pg, "example.com")
     check("other hosts not read by the page fallback", r.get("source") == "none", r)
     b.close()

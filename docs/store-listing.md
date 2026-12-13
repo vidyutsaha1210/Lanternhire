@@ -59,3 +59,16 @@ Free guidance, not legal advice. Always confirm on the official source.
 - [ ] Tracker page
 - [x] Small promo tile 440x280
 - [x] Icon 128x128 present in package
+
+## Edge Add-ons and Firefox Add-ons (ready to submit when Vidyut decides)
+Same name, descriptions, screenshots and single purpose as above; only the browser name changes where it appears. No announcement until Vidyut says so.
+
+### Edge (Microsoft Partner Center)
+- Upload `dist/lanternhire-chrome-<version>.zip` unchanged (Edge runs Chrome extensions). Category: Productivity. Privacy policy: the same page as Chrome.
+- Notes for certification: permissions are unchanged from the Chrome listing; the broad site permission is optional and asked per site.
+
+### Firefox (addons.mozilla.org)
+- Upload `dist/lanternhire-firefox-<version>.zip`. It declares add-on ID `lanternhire@getlanternhire.com`, minimum Firefox 128 and "no data collected".
+- Summary (max 250 characters): Check if a job looks real, how old it is, whether the company sponsors visas, and what documents you need. Private: everything runs on your device.
+- Reviewer notes: the files `vendor/pdf.min.mjs`, `vendor/pdf.worker.min.mjs` (PDF.js) and `vendor/mammoth.browser.min.js` (Mammoth) are the unmodified official releases, used only to read a resume you choose on your device. The linter's "eval" warnings come from these libraries. The data file `data/sponsors_uk.json` is too large for the linter to parse; it is plain JSON.
+- Checked 13 Dec 2026 with Mozilla's `web-ext lint`: 0 real errors; the only warnings are the library notes above and the version note on the data-collection key (older Firefox versions ignore it). Not yet run in a real Firefox window.

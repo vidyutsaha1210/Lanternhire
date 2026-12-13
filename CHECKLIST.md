@@ -4,8 +4,8 @@ Pending items only. Zero-cost rules are in docs/ZERO-COST-RULES.md.
 ## Immediate / Unfinished tasks
 
 ### Vidyut
-- Wait for Google's review of 1.7.4 (dashboard shows "Pending review"). When the "published" email arrives, tell me.
-- Run the human Chrome smoke test in `docs/qa/LANTERNHIRE_BETA_SMOKE_TEST.md` on the 1.7.4 zip in a real Chrome while the review runs. If a step fails, tell me which one.
+- Decide how to ship the Ashby fix: 1.7.5 (zip in the chat, tests pass) can replace 1.7.4 in the Web Store. Either cancel the pending 1.7.4 review and submit 1.7.5, or let 1.7.4 publish first and submit 1.7.5 after it. Tell me which; I then merge, tag and deploy 1.7.5.
+- Finish the real-Chrome smoke test: step 3 is done for Greenhouse and Lever, Ashby showed the bug above. Next are steps 4 to 12 of `docs/qa/LANTERNHIRE_BETA_SMOKE_TEST.md`, one at a time with me.
 
 ## Future / Upcoming tasks
 

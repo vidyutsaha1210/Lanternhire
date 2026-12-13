@@ -7,10 +7,7 @@ Pending items only. Zero-cost rules are in docs/ZERO-COST-RULES.md.
 - Share 1.6.6 with a small group of trusted people once the store shows it as published, and pass their reports to Claude (no public announcement until you say so). When you forward the store's "published" email, Claude checks the listing against the code.
 
 ### Claude
-- Claude: keep AI Scan for pull requests, Scan for AI applications, agentic autofix and Copilot code review off. (All 42 AI Scan alerts were fixed and dismissed on 12 Dec 2026 with Vidyut's yes; no more repeated scans before the next release.)
-- Review and merge the monthly Dependabot pull requests for the pinned workflow versions once the tests pass.
-- Lists loaded by hand because the sources block the bot: Finland (68 employers, checked 13 Dec 2026, unchanged), US (FY2026 file, 22,452 employers, 11 Dec 2026), Denmark (991 companies, 11 Dec 2026). Finland is re-loaded through Vidyut's browser pane on each weekly pack check.
-- Pack gaps (US H-1B/L-1/O-1 times, Portugal, Saudi Arabia, South Korea E-7): only third-party figures exist, so they stay empty. Qatar pack: keep shipping (owner decision).
+- Nothing pending. (Waiting on the store review and your small group; the dated items below run on their own dates.)
 
 ## Future / Upcoming tasks
 

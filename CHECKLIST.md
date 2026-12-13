@@ -9,7 +9,7 @@ Pending items only. Zero-cost rules are in docs/ZERO-COST-RULES.md.
 ### Claude
 - Live testing you asked for (500 postings across all job sites): 295 done on 13 Dec 2026 (228 Greenhouse, 60 Lever, 2 Ashby, 3 LinkedIn, 2 Indeed). Still to test with Chrome open: more rendered Ashby, LinkedIn (a few, one at a time), Indeed, SmartRecruiters, Workable, Recruitee, Teamtailor and Workday pages, then the sponsor, permit and score features on the results. Known gaps: Greenhouse pages give no posting date; Lever pages give no country.
 - Chrome Web Store: 1.6.0 is Published and public (store email, 12 Dec 2026). Check the store listing version against `extension/manifest.json` at each `status`.
-- Claude: AI Scan on 1.6.3 (13 Dec 2026) found 3 alerts (#43, #44, #45); fixed and tested in 1.6.4 (included in 1.6.5). after Vidyut uploads 1.6.5, dismiss them with a written reason only with his yes. No new scan until after the next feature release.
+- Claude: AI Scan on 1.6.3 (13 Dec 2026): all 3 alerts (#43, #44, #45) were fixed in 1.6.4 and dismissed on 13 Dec 2026 with Vidyut's yes (GitHub shows 0 open, 45 closed). No new scan until after the next feature release.
 - Claude: keep AI Scan for pull requests, Scan for AI applications, agentic autofix and Copilot code review off. (All 42 AI Scan alerts were fixed and dismissed on 12 Dec 2026 with Vidyut's yes; no more repeated scans before the next release.)
 - Backup: the automatic backup copies GitHub main whenever the version changes (every 2 hours while the PC is on). Confirm `backup-log.txt` shows 1.5.5 after the next run.
 - Review and merge the monthly Dependabot pull requests for the pinned workflow versions once the tests pass.

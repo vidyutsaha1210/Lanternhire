@@ -4,13 +4,11 @@ Pending items only. Zero-cost rules are in docs/ZERO-COST-RULES.md.
 ## Immediate / Unfinished tasks
 
 ### Vidyut
-- Upload the two new store screenshots and the updated store text (`docs/store-listing.md`) in the Web Store dashboard. Chrome blocks me from scripting the Web Store pages, so only you can do this.
-- Run the human Chrome smoke test in `docs/qa/LANTERNHIRE_BETA_SMOKE_TEST.md` on the 1.7.4 zip (needs a real Chrome).
-- Say yes to merging 1.7.4 to main (auto mode blocked my merge until you confirm in plain words).
+- Upload the two new store screenshots and the updated store text (`docs/store-listing.md`) in the Web Store dashboard.
+- Run the human Chrome smoke test in `docs/qa/LANTERNHIRE_BETA_SMOKE_TEST.md` on the 1.7.4 zip in a real Chrome. When it passes, upload `lanternhire-chrome-1.7.4.zip` to the Web Store (the zip is in the chat).
 
 ### Claude
-- Treated as approved by you ("do all of them"): the Compare countries icon and the visible-placeholder rule in 1.7.4.
-- On your yes: merge `release-1.7.4`, tag, deploy the site data once, check live data, then the deep scan of the live site (including the new tap-area CSS). No new AI Scan: the scan rule says once per feature release, and 1.7.4 is a fix release.
+- Nothing pending for 1.7.4 (merged, tagged v1.7.4, data deployed and checked, deep scan done).
 
 ## Future / Upcoming tasks
 

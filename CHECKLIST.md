@@ -4,7 +4,7 @@ Pending items only. Zero-cost rules are in docs/ZERO-COST-RULES.md.
 ## Immediate / Unfinished tasks
 
 ### Vidyut
-- Upload the 1.6.6 zip I sent you to the Chrome Web Store (it adds SmartRecruiters job pages; it needs your store login). Then share it with a small group of trusted people and pass their reports to Claude (no public announcement until you say so).
+- Share 1.6.6 with a small group of trusted people once the store shows it as published, and pass their reports to Claude (no public announcement until you say so). When you forward the store's "published" email, Claude checks the listing against the code.
 
 ### Claude
 - Claude: keep AI Scan for pull requests, Scan for AI applications, agentic autofix and Copilot code review off. (All 42 AI Scan alerts were fixed and dismissed on 12 Dec 2026 with Vidyut's yes; no more repeated scans before the next release.)

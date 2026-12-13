@@ -4,7 +4,6 @@ Pending items only. Zero-cost rules are in docs/ZERO-COST-RULES.md.
 ## Immediate / Unfinished tasks
 
 ### Vidyut
-- Say yes or no: switch off GitHub's default CodeQL scan for Lanternhire (Settings, Advanced Security). The new `codeql.yml` (code changes and weekly only) replaces it. Until then the old scan keeps using Actions minutes.
 - Upload the two new store screenshots and the updated store text (`docs/store-listing.md`) in the Web Store dashboard.
 
 ### Claude

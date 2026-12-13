@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.7.5
+Found in the owner's real-Chrome smoke test of 1.7.4 on 13 Dec 2026. Permissions and network behaviour unchanged.
+- Fixed: a real Ashby job page (`jobs.ashbyhq.com/company/id`) showed "No job found on this page", because Ashby pages carry no schema.org data and had no page reader. The popup now reads the title, company, location, remote type, application deadline and pay mention from the visible page. It invents no posting date.
+- Tests: Ashby page-reader cases in `tests/readers.e2e.py` (including a look-alike host that must not be read).
+- Known, not changed: a demo or fictional posting whose page says it is not a real position is still rated like any listed job (page-text disclaimers are not read).
+
 ## 1.7.4
 Fixes from the GitHub AI Scan of 13 Dec 2026 and from the QA pass. Permissions and network behaviour unchanged.
 - Fixed (scan #47): a page on a shared host such as `tenant.vercel.app` or `acme.github.io` could count as that company's own site. The bundled Public Suffix List now includes shared hosts, and a tenant name on them never matches a company. The bundle is larger (about 180 KB).

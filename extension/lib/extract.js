@@ -107,6 +107,20 @@ function __jcExtract() {
         out.description = (qa("main") || clean((document.body && document.body.textContent) || "")).slice(0, 20000); out.hasSalary = false; out.directApply = false;
       }
     }
+    // Ashby job pages (jobs.ashbyhq.com/company/id) publish no schema.org data: read the visible headings and values.
+    else if (/^jobs\.ashbyhq\.com$/i.test(host) && /^\/[^/]+\/[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}(\/application)?\/?$/i.test(location.pathname)) {
+      const title = qa("h1");
+      if (title) {
+        const lab = (re) => { try { const h = [...document.querySelectorAll("h1,h2,h3,h4,h5,h6")].find((e) => re.test(clean(e.textContent))); const n = h && h.nextElementSibling; return n ? clean(n.textContent).slice(0, 300) : ""; } catch (e) { return ""; } };
+        const tm = / @ (.{1,120})$/.exec(clean(document.title)), slug = location.pathname.split("/")[1] || "";
+        out.source = "page"; out.title = title; out.company = tm ? tm[1] : slug.replace(/[-_]+/g, " ");
+        out.city = lab(/^Location$/i); out.region = ""; out.country = ""; out.datePosted = "";
+        const dl = /([A-Z][a-z]+)\s+(\d{1,2}),\s+(\d{4})/.exec(lab(/^Deadline to Apply$/i)); const dd = dl ? new Date(dl[1] + " " + dl[2] + ", " + dl[3] + " 12:00 UTC") : null;
+        out.validThrough = dd && isFinite(dd.getTime()) ? dd.toISOString().slice(0, 10) : "";
+        out.employmentType = lab(/^Employment Type$/i); out.remote = /remote/i.test(lab(/^Location Type$/i)) || /^remote\b/i.test(out.city);
+        out.description = (qa('[role="tabpanel"]') || qa("main")).slice(0, 20000); out.hasSalary = !!lab(/^Compensation$/i); out.directApply = false;
+      }
+    }
     else if (/(^|\.)linkedin\.com$/i.test(host) && (/\/jobs\/view\//.test(location.pathname) || /[?&]currentJobId=/.test(location.search))) {
       const parts = clean(document.title).replace(/^\(\d+\)\s*/, "").split(/\s+\|\s+/);
       // On the search-results layout the page has no job heading: the title is the job link beside the company link, and the page title only holds the search words.

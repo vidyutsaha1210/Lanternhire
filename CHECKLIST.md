@@ -4,12 +4,11 @@ Pending items only. Zero-cost rules are in docs/ZERO-COST-RULES.md.
 ## Immediate / Unfinished tasks
 
 ### Vidyut
-- Upload `lanternhire-chrome-1.7.5.zip` (sent in the chat) to the Web Store. Cancel the pending 1.7.4 review first, then submit 1.7.5 with the new screenshots and store text (`docs/store-listing.md`). Tell me when you have submitted it.
 - When Google's "published" email arrives, tell me.
 
 ### Claude
-- On your "submitted" message: merge `release-1.7.5` to `main`, tag, deploy the site data once, check live data, then the deep scan of the live site.
-- After the store version is live: have you open "My saved jobs" and read the "Last checked" line. It said the data check could not reach the website in your real Chrome; if it still does, find the reason.
+- Deep scan of the live site and extension (all devices and resolutions) for 1.7.5: only partly possible from my side (no access to job sites); needs the store version live for the extension part.
+- After the store version is live: have you open "My saved jobs" and read the "Last checked" line. If it still says it could not reach the website, find the reason.
 
 ## Future / Upcoming tasks
 

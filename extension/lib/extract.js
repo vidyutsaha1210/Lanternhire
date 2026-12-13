@@ -62,7 +62,29 @@ function __jcExtract() {
     const relDate = (t) => { const m = /(\d+)\s*(minute|hour|day|week|month|year)s?\s+ago/i.exec(t || ""); if (!m) return /\b(just now|today)\b/i.test(t || "") ? new Date().toISOString().slice(0, 10) : /\byesterday\b/i.test(t || "") ? new Date(Date.now() - 864e5).toISOString().slice(0, 10) : ""; const days = { minute: 0, hour: 0, day: 1, week: 7, month: 30, year: 365 }[m[2].toLowerCase()] * Number(m[1]); return new Date(Date.now() - days * 864e5).toISOString().slice(0, 10); };
     const host = location.hostname;
     const section = (re) => { try { const h = [...document.querySelectorAll("h1,h2,h3,h4,span,div")].find((e) => e.children.length === 0 && re.test(clean(e.textContent))); if (!h) return ""; let n = h.parentElement; for (let i = 0; n && i < 6; i++, n = n.parentElement) { const t = clean(n.textContent); if (t.length > 300) return t; } } catch (e) {} return ""; };
-    if (/(^|\.)linkedin\.com$/i.test(host) && (/\/jobs\/view\//.test(location.pathname) || /[?&]currentJobId=/.test(location.search))) {
+    // Personio career sites (company.jobs.personio.de / .com) publish no schema.org data: read the visible page.
+    if (/\.jobs\.personio\.(de|com)$/i.test(host) && /^\/job\/\d+/.test(location.pathname)) {
+      const title = qa("h1");
+      if (title) {
+        const sub = host.split(".")[0], tail = /\|\s*Jobs at\s+(.+)$/i.exec(clean(document.title));
+        const attrs = [...document.querySelectorAll('[class*="JobAttributes"] span')].filter((e) => e.children.length === 0).map((e) => clean(e.textContent)).filter(Boolean);
+        out.source = "page"; out.title = title; out.company = (tail ? tail[1] : "") || (sub && sub !== "jobs" ? sub.replace(/-/g, " ") : "");
+        out.city = attrs[0] || ""; out.region = ""; out.country = ""; out.datePosted = ""; out.validThrough = ""; out.remote = /remote/i.test(attrs.join(" "));
+        out.employmentType = attrs[1] || "";
+        out.description = (qa('[class*="jobDescription"]') || qa("main")).slice(0, 20000); out.hasSalary = false; out.directApply = false;
+      }
+    }
+    // Recruitee career sites (company.recruitee.com/o/...) publish no schema.org data: read the title, company and text.
+    else if (/\.recruitee\.com$/i.test(host) && /^\/o\//.test(location.pathname)) {
+      const title = qa("h1");
+      if (title) {
+        const tp = clean(document.title); const pre = tp.endsWith(" - " + title) ? tp.slice(0, tp.length - title.length - 3) : "";
+        out.source = "page"; out.title = title; out.company = pre || host.split(".")[0].replace(/-/g, " ");
+        out.city = ""; out.region = ""; out.country = ""; out.datePosted = ""; out.validThrough = ""; out.remote = false;
+        out.description = (qa("main") || clean((document.body && document.body.textContent) || "")).slice(0, 20000); out.hasSalary = false; out.directApply = false;
+      }
+    }
+    else if (/(^|\.)linkedin\.com$/i.test(host) && (/\/jobs\/view\//.test(location.pathname) || /[?&]currentJobId=/.test(location.search))) {
       const parts = clean(document.title).replace(/^\(\d+\)\s*/, "").split(/\s+\|\s+/);
       // On the search-results layout the page has no job heading: the title is the job link beside the company link, and the page title only holds the search words.
       const onView = /\/jobs\/view\//.test(location.pathname), cid = (/[?&]currentJobId=(\d+)/.exec(location.search) || [])[1];

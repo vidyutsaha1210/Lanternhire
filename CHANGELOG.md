@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.6.3
+- Personio career pages (company.jobs.personio.de / .com) can now be read: title, company, place and description. They publish no standard job data, so they showed "No job found" before. The posting date is not shown on these pages, so the age check says it cannot verify.
+- Recruitee career pages (company.recruitee.com) can now be read: title, company and description. Place and date are not published on the page, so they stay blank.
+- Tests added for both.
+
 ## 1.6.2
 Found by reading real job pages across Greenhouse, Lever, Teamtailor, LinkedIn and Indeed.
 - When a job page gives only a place ("Foster City, CA", "Toronto, ON", "Berlin, Germany") and no country, the extension now works out the country from the place text, so sponsor lists and document guides open on the right country. If the text points to no country or to more than one, it stays blank.

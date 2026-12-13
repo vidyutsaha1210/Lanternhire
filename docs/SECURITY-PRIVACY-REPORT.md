@@ -22,10 +22,10 @@ Written 13 Dec 2026 for the 2.0 work, from the code in `extension/` at version 1
 `activeTab`, `scripting`, `storage`, `alarms`; host: the three job-board APIs; optional host: `https://*/*` (asked only for the watch feature and removed when unused).
 
 ## 4. Protections to preserve (verified present, covered by tests)
-Signed data updates (signature checked, bundled version wins if older, replay and bad-signature tests in `tests/data.e2e.py`); size limits on documents including archive-expansion limits (`tests/filetext.e2e.py`); autofill ignores hidden or off-screen fields (`tests/autofill_hidden.e2e.py`); the extension never submits a form; no remote code.
+Signed data updates (signature checked, bundled version wins if older, replay and bad-signature tests in `tests/data.e2e.py`); archive-expansion (zip-bomb) limit in `lib/filetext.js` (covered by `tests/filetext.e2e.py`, not re-run for this line); autofill ignores hidden or off-screen fields (`tests/autofill_hidden.e2e.py`); the extension never submits a form; no remote code.
 
-## 5. Data removal
-Settings has a button that erases saved data. Uninstalling the extension removes the storage. The 1.7.0 branch changes none of this.
+## 5. Data removal (gap found)
+Verified: the popup has "Delete my resume" and "Replace". There is no single control that erases everything saved (tracker, answers, history, settings, watch list). Uninstalling the extension removes all of it. A one-button "Erase all my saved data" with a confirmation is a UI addition, so it is in the proposal for the owner's approval, not built.
 
 ## 6. Open items needing the owner (not done)
 - Whether to describe the metadata in section 2 in plain words in the public privacy policy. The standing rule keeps the policy generic, so no change without his yes.

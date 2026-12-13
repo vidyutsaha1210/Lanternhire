@@ -8,7 +8,7 @@ Pending items only. Zero-cost rules are in docs/ZERO-COST-RULES.md.
 
 ### Claude
 - 1.7.3 is released (tag v1.7.3, live data checked). Still to do: the one GitHub AI Scan for 1.7.0 to 1.7.3 together and the extension deep scan at all widths (fixes go in the next release; dismissing any alert needs Vidyut's yes).
-- Once Google's "Item successfully published" email arrives, check the store listing shows 1.7.3.
+- 1.7.3 was uploaded on 13 Dec 2026. Once Google's "Item successfully published" email arrives, check the store listing shows 1.7.3 and the two permission lines.
 - 1.7.0: re-take the store screenshots (resume screen, job check) and rewrite store text for the new wording.
 
 ## Future / Upcoming tasks

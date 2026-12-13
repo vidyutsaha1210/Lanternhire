@@ -5,7 +5,6 @@ Pending items only. Zero-cost rules are in docs/ZERO-COST-RULES.md.
 
 ### Vidyut
 - Share 1.6.6 (published 13 Dec 2026) with a small group of trusted people and pass their reports to Claude (no public announcement until you say so).
-- Open the Privacy tab of the Lanternhire item in the Chrome Web Store dashboard and check the data-use answer. The public listing shows "personally identifiable information" as collected, but our notes (`docs/store-listing.md`) say "collects user data: No". Claude cannot see or change that form (it needs your login and it is a compliance declaration). Tell Claude which is right, and Claude brings the notes and privacy policy in line.
 
 ### Claude
 - Nothing pending. (Waiting on the store review and your small group; the dated items below run on their own dates.)

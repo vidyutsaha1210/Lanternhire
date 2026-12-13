@@ -16,13 +16,13 @@ Lanternhire helps job seekers evaluate a job posting they are viewing (legitimac
 Lanternhire tells you what a job page does not.
 
 On a job posting, click Lanternhire to see:
-- Does it look real? Scam and ghost-job warning signs, in plain words.
+- Does it look real? Scam and ghost-job warning signs in plain words, and whether the job is listed on a hiring board. It is a hint, never proof, and the result says how sure it is.
 - How old is it? Posted date and age where the job board publishes it.
 - Has this company sponsored work visas before? Checked against public government sponsor lists.
 - Does the posting say it won't sponsor? Flags "no sponsorship" wording.
 - What documents will you need? Country checklists with links to official government pages.
 - Permit finder: pick a country and see work-permit routes, documents, processing times and official links.
-- How well does your resume fit? Rule-based match against the job.
+- Resume clarity checklist (layout and wording habits, not a prediction of interviews) and a High, Some or Low keyword-overlap hint against each job.
 - Track your applications in one place.
 - Fill my details: one click fills your name, email, phone, links and your saved answers into an application form. Passwords, uploads and the submit button are never touched.
 - Saved answers library, weekly goals and key-word match in the tracker, CSV import and export of saved jobs.
@@ -52,7 +52,7 @@ Free guidance, not legal advice. Always confirm on the official source.
 - Privacy policy URL: https://getlanternhire.com/privacy-policy (hosted free on Cloudflare Pages from the site/ folder)
 
 ## Screenshots checklist (1280x800 or 640x400, up to 5)
-- [ ] Popup on a job page showing the score and warnings
+- [x] Popup on a job page (1.7.3 wording) and Resume clarity checklist: drafted 13 Dec 2026 as `store-job-1280x800.png` and `store-resume-1280x800.png`, sent to Vidyut to upload
 - [ ] Sponsorship history result
 - [ ] Document checklist for a country
 - [ ] Permit finder page with results

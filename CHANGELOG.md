@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.7.4
+Fixes from the GitHub AI Scan of 13 Dec 2026 and from the QA pass. Permissions and network behaviour unchanged.
+- Fixed (scan #47): a page on a shared host such as `tenant.vercel.app` or `acme.github.io` could count as that company's own site. The bundled Public Suffix List now includes shared hosts, and a tenant name on them never matches a company. The bundle is larger (about 180 KB).
+- Fixed (scan #46): autofill now checks again, right before writing, that the field is still the same kind of field with the same question and is empty, and never writes to a password field, even if the page changed it a moment earlier.
+- Fixed (scan #48): a saved answer is matched on a field's placeholder only when the placeholder is really visible (not transparent, tiny, hidden or pushed off).
+- Fixed: the resume file chooser had no accessible name for screen readers.
+- Fixed: "Compare countries" button had no icon (it showed as a solid square).
+- Site: footer and header links have a larger tap area on phones (layout unchanged).
+- Tests: new `autofill_recheck.e2e.py`, `test_manifest_security.py` (permissions, CSP, no remote code, sender checks, licences), shared-host domain cases, and `final_validation.e2e.py` (the packaged zip, 17 checks).
+
 ## 1.7.3
 Security fix found in review of 1.7.2.
 - Fixed: the company-website check accepted look-alike addresses such as `acme.com.evil` and `acme.evil` as the company's own, which could turn a link on an untrusted page into high-confidence evidence. Domains are now read with the browser's URL parser and the Public Suffix List (bundled, ICANN section, `extension/vendor/psl.min.js`). A site counts as the company's only when its registered domain name equals the company name; unlisted endings, malformed names, IP addresses, other companies' subdomains and hosting platforms (acme.github.io) never count.

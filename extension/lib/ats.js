@@ -38,10 +38,10 @@
     try { const r = await fetchFn(URLS[kind](slug)); if (!r.ok) return null; return titlesOf(kind, await r.json()); } catch (e) { return null; }
   }
   // ---- Domain identity ----------------------------------------------------------------------------------------------
-  // The registered domain comes from the Public Suffix List (extension/vendor/psl.min.js, ICANN section only, see VERSIONS.txt), never from
+  // The registered domain comes from the Public Suffix List (extension/vendor/psl.min.js, ICANN and private sections, see VERSIONS.txt), never from
   // string tricks. A host counts only if it parses with the URL API, is a well-formed DNS name, and ends in a listed public suffix.
-  // "acme.com.evil", "acme.evil" and "acme.co.uk.evil" are refused because ".evil" is not a public suffix. Hosting platforms
-  // (acme.github.io) resolve to the platform's own domain, so a page on them never looks like the company's own site.
+  // "acme.com.evil", "acme.evil" and "acme.co.uk.evil" are refused because ".evil" is not a public suffix. Shared hosting
+  // platforms (acme.github.io, tenant.vercel.app) come from the private section of the list and never count as a company's own site.
   const PSL = (typeof module !== "undefined" && module.exports) ? require("../vendor/psl.min.js") : root.JC_psl;
   function registeredDomain(input) {
     if (typeof input !== "string" || !input || input.length > 2048 || !PSL) return null;
@@ -55,12 +55,13 @@
     if (!labels.every((l) => l && l.length <= 63 && /^[a-z0-9-]+$/.test(l) && !/^-|-$/.test(l))) return null;
     let r; try { r = PSL.parse(h); } catch (e) { return null; }
     if (!r || r.error || !r.listed || !r.domain || !r.sld) return null; // an unlisted ending is never trusted
-    return { domain: r.domain, name: r.sld, suffix: r.tld };
+    const shared = !!(PSL.privateSuffixes && PSL.privateSuffixes.indexOf(r.tld) >= 0); // a shared host (vercel.app, github.io): the name before it belongs to whoever signed up, not to the host
+    return { domain: r.domain, name: r.sld, suffix: r.tld, shared };
   }
   // True only when the registered domain's own name equals the company name (careers.acme.com and acme.co.uk for "Acme").
   // This is still a name coincidence, not legal proof of ownership. Aggregators (indeed.com) and hosting platforms never match.
   function hostLooksLikeCompany(hostOrUrl, company) {
-    const info = registeredDomain(hostOrUrl); if (!info) return false;
+    const info = registeredDomain(hostOrUrl); if (!info || info.shared) return false; // a tenant on a shared host never counts as the company's own site
     const want = slugGuesses(company); if (!want.some((x) => x.replace(/-/g, "").length >= 4)) return false; // too short to mean anything
     const asciiName = (x) => { try { return new URL("https://" + x + ".example").hostname.split(".")[0]; } catch (e) { return ""; } };
     return want.some((w) => w === info.name || asciiName(w) === info.name); // exact: "ac-me.com" is not "Acme"

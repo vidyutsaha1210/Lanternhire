@@ -117,6 +117,21 @@
       try { const x = r.left + r.width / 2, y = r.top + r.height / 2; if (x >= 0 && y >= 0 && x <= innerWidth && y <= innerHeight) { const top = document.elementFromPoint(x, y); if (top && top !== el && !el.contains(top) && !top.contains(el) && !(el.labels && [...el.labels].some((l) => l === top || l.contains(top)))) return false; } } catch (e) {}
       return true;
     };
+    // A placeholder counts as a visible question only if the page really draws it (not transparent, tiny, hidden or pushed off the field).
+    const placeholderVisible = (el) => {
+      try {
+        if (!String(el.getAttribute("placeholder") || "").trim()) return false;
+        const c = getComputedStyle(el, "::placeholder"), base = getComputedStyle(el);
+        if (c.display === "none" || c.visibility === "hidden" || base.visibility === "hidden") return false;
+        if (parseFloat(c.opacity) < 0.3 || alphaOf(c.color) < 0.3 || alphaOf(c.webkitTextFillColor || c.color) < 0.3) return false;
+        if (parseFloat(c.fontSize) < 8) return false;
+        if (Math.abs(parseFloat(c.textIndent) || 0) > 40 || Math.abs(parseFloat(c.letterSpacing) || 0) > 20) return false;
+        if (c.color === base.backgroundColor && alphaOf(base.backgroundColor) > 0.9) return false;
+        return true;
+      } catch (e) { return false; }
+    };
+    // What the field and its question looked like when it was chosen. Compared again right before writing, so a page that changes the field in between gets nothing.
+    const snapshot = (el) => [el.tagName, String(el.getAttribute("type") || "text").toLowerCase(), String(el.getAttribute("autocomplete") || "").toLowerCase(), [...(el.labels || [])].map(labelText).join(" ").replace(/\s+/g, " ").trim(), el.getAttribute("placeholder") || "", el.disabled ? "d" : "", el.readOnly ? "r" : "", String(el.value || "").trim() ? "v" : ""].join("|");
     const done = [], pend = [], plan = []; let fromAnswers = 0; // values are all set first and the page is told only afterwards, so it cannot rearrange the page between two fields
     const A = (Array.isArray(answers) ? answers : []).filter((a) => a && a.text && Array.isArray(a.match) && a.match.length);
     const esc = (x) => x.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
@@ -141,15 +156,15 @@
         if (!hit || (tag === "textarea" && hit.id !== "portfolio")) {
           // Not a contact field: a saved answer may fit the question text (never the field's name/id, which can be arbitrary).
           // Match only on the question the person can see: the visible label, else the placeholder (an aria-label is never shown, so it is not used). Never a mix, so a hidden label cannot steer a saved answer.
-          const q = [lab, el.getAttribute("placeholder")].map((s) => String(s || "").replace(/\s+/g, " ").trim()).find(Boolean) || ""; 
+          const q = [lab, placeholderVisible(el) ? el.getAttribute("placeholder") : ""].map((s) => String(s || "").replace(/\s+/g, " ").trim()).find(Boolean) || ""; 
           const okType = tag === "textarea" || /^(text|search|)$/.test(type);
           const a = q && okType ? answerFor(q.toLowerCase()) : null;
           if (a && !(el.maxLength > 0 && a.text.length > el.maxLength)) {
-            plan.push({ el, pr: tag === "textarea" ? HTMLTextAreaElement.prototype : HTMLInputElement.prototype, v: String(a.text), tag: "answer:" + (a.id || ""), ans: true });
+            plan.push({ el, pr: tag === "textarea" ? HTMLTextAreaElement.prototype : HTMLInputElement.prototype, v: String(a.text), tag: "answer:" + (a.id || ""), ans: true, snap: snapshot(el) });
           }
           return;
         }
-        plan.push({ el, pr: tag === "textarea" ? HTMLTextAreaElement.prototype : HTMLInputElement.prototype, v: String(hit.val), tag: hit.id });
+        plan.push({ el, pr: tag === "textarea" ? HTMLTextAreaElement.prototype : HTMLInputElement.prototype, v: String(hit.val), tag: hit.id, snap: snapshot(el) });
       } catch (e) {}
     });
     // Final gate, the same for every field and independent of how the page is styled: bring the field into view, then write to it only if (1) the browser reports it as really visible
@@ -178,6 +193,8 @@
     for (const it of plan) {
       try {
         if (!(await verify(it.el))) continue;
+        // Check again, right before writing: same kind of field, same question, still empty, and never a password or other skipped type.
+        if (snapshot(it.el) !== it.snap || (it.el.tagName === "INPUT" && skipType.test(String(it.el.getAttribute("type") || "text").toLowerCase())) || it.el.type === "password") continue; // no await between this check and the write below
         Object.getOwnPropertyDescriptor(it.pr, "value").set.call(it.el, it.v);
         pend.push(it.el); done.push(it.tag); if (it.ans) fromAnswers++;
       } catch (e) {}

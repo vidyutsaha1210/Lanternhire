@@ -4,10 +4,10 @@ Pending items only. Zero-cost rules are in docs/ZERO-COST-RULES.md.
 ## Immediate / Unfinished tasks
 
 ### Vidyut
-- Nothing pending. (If the two permission lines were not pasted before you pressed Submit, tell me and I will list the exact steps again.)
+- Say yes or no: switch off GitHub's default CodeQL scan for Lanternhire (Settings, Advanced Security). The new `codeql.yml` (code changes and weekly only) replaces it. Until then the old scan keeps using Actions minutes.
+- Upload the two new store screenshots and the updated store text (`docs/store-listing.md`) in the Web Store dashboard.
 
 ### Claude
-- Waiting on Vidyut's yes: switch off GitHub's default CodeQL scan (the new path-filtered `codeql.yml` replaces it).
 - Fix in the next planned release, in one batch with tests (no release just for these). AI Scan on 13 Dec 2026 found 3 open alerts, all judged real and low in practice; none dismissed:
   - #47 (`ats.js`): a page on a shared host such as `tenant.vercel.app` counts as that host's company ("Vercel"), because the public suffix list used leaves out shared hosting domains. Fix: use the full list, so a tenant name never counts as the company.
   - #46 (`autofill.js`): a page could swap a field to a password field between the visibility check and the write. Fix: check type and label again right before writing.

@@ -7,8 +7,12 @@ Pending items only. Zero-cost rules are in docs/ZERO-COST-RULES.md.
 - Nothing pending. (If the two permission lines were not pasted before you pressed Submit, tell me and I will list the exact steps again.)
 
 ### Claude
-- 1.7.3 is released (tag v1.7.3, live data checked). Still to do: the one GitHub AI Scan for 1.7.0 to 1.7.3 together and the extension deep scan at all widths (fixes go in the next release; dismissing any alert needs Vidyut's yes).
-- 1.7.0: re-take the store screenshots (resume screen, job check) and rewrite store text for the new wording.
+- Fix in the next planned release, in one batch with tests (no release just for these). AI Scan on 13 Dec 2026 found 3 open alerts, all judged real and low in practice; none dismissed:
+  - #47 (`ats.js`): a page on a shared host such as `tenant.vercel.app` counts as that host's company ("Vercel"), because the public suffix list used leaves out shared hosting domains. Fix: use the full list, so a tenant name never counts as the company.
+  - #46 (`autofill.js`): a page could swap a field to a password field between the visibility check and the write. Fix: check type and label again right before writing.
+  - #48 (`autofill.js`): a saved answer can be matched on a placeholder that the page hides with styling. Fix: only match a placeholder that is really visible. It changes how autofill behaves, so I will show Vidyut first (UI rule).
+- Fix in the same release: the "Compare countries" button in the popup has no icon and shows as a solid orange square. Show Vidyut the before and after first.
+- Deep scan of the live site (13 Dec 2026): no sideways scrolling or broken layout at phone width on the home, countries, support, data-sources, privacy and a country page; privacy policy dated 13 Dec with the two removed sentences gone. Only 3 small tap targets (under 24px) on the countries page: fix in the same release.
 
 ## Future / Upcoming tasks
 

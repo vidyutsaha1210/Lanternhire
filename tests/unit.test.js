@@ -75,6 +75,25 @@ const now = Date.parse("2026-12-04T12:00:00Z"); const ago = (d) => new Date(now 
   await t("domain: short or empty company names never match", () => { assert.strictEqual(dom("ab.com", "AB"), false); assert.strictEqual(dom("acme.com", ""), false); assert.strictEqual(dom("acme.com", null), false); });
   const EMP = (extra) => Object.assign({ url: "https://careers.acme.com/jobs/data-engineer", host: "careers.acme.com", company: "Acme", title: "Data Engineer", boardLinks: [{ kind: "greenhouse", slug: "acme" }] }, extra || {});
   const GHJ = (name, jobs) => ({ [GH + "acme/jobs"]: { jobs: jobs || [{ title: "Data Engineer" }] }, [GH + "acme"]: { name } });
+  await t("dates: publishedDate accepts a real Greenhouse date and refuses future, ancient, invalid, wrong-host and failed answers", async () => {
+    const mk = (body, ok = true) => async () => ({ ok, json: async () => body });
+    const job = { url: "https://boards.greenhouse.io/acme/jobs/1234567" };
+    const day = (n) => new Date(Date.now() + n * 864e5).toISOString();
+    assert.ok((await A.publishedDate(job, mk({ first_published: day(-10) }))).startsWith(day(-10).slice(0, 10)));
+    assert.strictEqual(await A.publishedDate(job, mk({ first_published: day(30) })), "");           // in the future
+    assert.strictEqual(await A.publishedDate(job, mk({ first_published: "1999-01-01T00:00:00Z" })), ""); // impossible
+    assert.strictEqual(await A.publishedDate(job, mk({ first_published: "not a date" })), "");
+    assert.strictEqual(await A.publishedDate(job, mk({})), "");
+    assert.strictEqual(await A.publishedDate(job, mk({ first_published: day(-10) }, false)), "");
+    assert.strictEqual(await A.publishedDate({ url: "https://jobs.lever.co/acme/abc" }, mk({ first_published: day(-10) })), "");
+    assert.strictEqual(await A.publishedDate({ url: "https://evil.example/jobs/1234567" }, mk({ first_published: day(-10) })), "");
+    assert.strictEqual(await A.publishedDate(job, async () => { throw new Error("offline"); }), ""); // network failure
+  });
+  await t("dates: conflicting or missing dates never close a job by age; an end date in the past does", () => {
+    const now = Date.now(), ago = (d) => new Date(now - d * 864e5).toISOString();
+    for (const d of [ago(400), ago(5), "", null, "garbage"]) { const r = S.evaluate({ datePosted: d }, { now, onSite: { status: "found", certain: true, verification: { confidence: "high" } } }); assert.notStrictEqual(r.verdict, "stale", String(d)); }
+    const x = S.evaluate({ datePosted: ago(5), validThrough: ago(2) }, { now, onSite: { status: "unknown" } }); assert.strictEqual(x.verdict, "stale");
+  });
   await t("flow: a fake Vercel page on vercel.app that links to a matching board never reaches high confidence (scan alert #47)", async () => { const r = await A.checkOnSite(EMP({ url: "https://tenant.vercel.app/job", host: "tenant.vercel.app", company: "Vercel" }), fx(GHJ("Vercel"))); assert.notStrictEqual(r.verification.confidence, "high"); });
   await t("flow 1: a malicious page that links to a matching Greenhouse job never reaches high confidence", async () => { for (const host of ["acme.com.evil", "evilacme.com", "acme-evil.com", "acme.evil", "acme.com.evil.com"]) { const r = await A.checkOnSite(EMP({ url: "https://" + host + "/job", host }), fx(GHJ("Other Corp"))); assert.notStrictEqual(r.verification.confidence, "high", host); assert.strictEqual(r.status, "unknown", host); } });
   await t("flow 2: employer domain links to a board that belongs to a different company: still high only by link, but the board name is not used to upgrade; unmatched names stay unknown without a link", async () => { const r = await A.checkOnSite(EMP({ boardLinks: [] }), fx(GHJ("Other Corp"))); assert.strictEqual(r.status, "unknown"); assert.strictEqual(r.verification.confidence, "none"); });

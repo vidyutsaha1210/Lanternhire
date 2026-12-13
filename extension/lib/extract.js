@@ -140,6 +140,21 @@ function __jcExtract() {
       }
     }
   }
+  // Hiring boards that this very page links to or embeds (apply button, embedded job list). Read from the page only; nothing is fetched.
+  try {
+    const seen = {}, links = [];
+    document.querySelectorAll("a[href],iframe[src],script[src]").forEach((el, i) => {
+      if (i > 600 || links.length >= 5) return;
+      let u; try { u = new URL(el.getAttribute("href") || el.getAttribute("src"), location.href); } catch (e) { return; }
+      const parts = u.pathname.split("/").filter(Boolean); let kind = "", slug = "";
+      if (/(^|\.)greenhouse\.io$/.test(u.hostname)) { kind = "greenhouse"; slug = parts[0] === "embed" ? (u.searchParams.get("for") || "") : (parts[0] || ""); }
+      else if (u.hostname === "jobs.lever.co") { kind = "lever"; slug = parts[0] || ""; }
+      else if (u.hostname === "jobs.ashbyhq.com") { kind = "ashby"; slug = parts[0] || ""; }
+      if (!kind || !/^[A-Za-z0-9_-]{1,80}$/.test(slug) || seen[kind + "/" + slug]) return;
+      seen[kind + "/" + slug] = 1; links.push({ kind, slug });
+    });
+    if (links.length) out.boardLinks = links;
+  } catch (e) {}
   return out;
 }
 if (typeof module !== "undefined" && module.exports) module.exports = { __jcExtract }; else __jcExtract();

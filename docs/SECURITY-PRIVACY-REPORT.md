@@ -38,3 +38,16 @@ Verified: the popup has "Delete my resume" and "Replace". There is no single con
 ## 7. 1.7.1 review notes
 - Sources of truth read again: `manifest.json`, `background.js`, `lib/data.js`, `lib/autofill.js`, `popup.js`, `tracker.js`. No new request, permission, analytics or remote AI call was added in 1.7.0 or 1.7.1.
 - Job-board check now also asks Greenhouse for the board's own name (`/v1/boards/<name>`) to confirm a guessed board belongs to the company. Same host, same permission, same metadata as before.
+
+## 8. 1.7.2 comparison: code against the privacy policy and the store declarations (13 Dec 2026)
+Every network request in the code was listed in section 2 and compared with `docs/privacy-policy.md` (live at /privacy-policy) and the declarations in `docs/store-listing.md`. The policy is generic by the owner's rule, so most lines are consistent. Four differences were found. Nothing public was changed; the owner decides.
+
+| # | Where | What it says | What the code does | Proposed fix |
+|---|---|---|---|---|
+| 1 | Privacy policy, "Network requests" | Reference-data downloads "You can turn this off in the extension." | There is no setting to turn the data update off (no such switch exists in `lib/data.js`, `background.js`, popup or tracker). | Delete that sentence (no code change), or build an off switch (a UI change, needs approval). Recommended: delete the sentence. |
+| 2 | Store listing, optional host permission | "requested only when the user checks a job on another site" | Two requests: one site, when "Keep filling on this site" is used; all https sites, when watching saved jobs is turned on. Neither happens when checking a job. | Reword to: "Requested only when the user turns on a feature that needs it: filling more pages on one site, or watching saved job pages. Can be declined or removed." |
+| 3 | Store listing, `alarms` | "no data leaves the device" | The alarm also runs the signed-data refresh (public file download, no user data) and the watched-page checks (requests to pages the user saved). | Reword to: "local reminders, the periodic public-data refresh and checks of pages the user chose to watch; no personal data is sent." |
+| 4 | Privacy policy, "Information on your device" | "If you use browser sync, your browser may sync it" | All saved data is in `chrome.storage.local`, which is not synced (`chrome.storage.sync` is not used). | Delete the sync sentence or say the extension does not use sync storage. |
+
+Consistent with the code: no accounts, no analytics, no data sold or shared, requests to job boards and the Lanternhire site carry nothing about the user, extra site access is optional and separate, removal by uninstalling and by the new "Erase all my saved data" (1.7.0).
+Wording the policy does not say but the code does (network metadata): the receiving services see the normal web metadata (IP address, time, address requested), the job boards see the company name as part of the address. Whether to add that is the owner's decision (generic-policy rule).

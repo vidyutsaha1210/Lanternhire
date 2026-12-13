@@ -61,7 +61,7 @@
     const del = h("button", { class: "btn", id: "resume-delete" }, "Delete my resume"); del.onclick = async () => { await chrome.storage.local.remove("resume"); main(); };
     const rep = h("button", { class: "btn", id: "resume-replace" }, "Replace"); rep.onclick = async () => { await chrome.storage.local.remove("resume"); view = "resume"; main(); };
     show(h("h1", {}, "Resume clarity checklist"), h("div", { class: "card" }, h("div", { class: "score", id: "resume-score" }, a.score + " / 100"), h("div", { class: "small muted" }, "heuristic checklist points, not a prediction"), h("div", { class: "muted" }, a.label + " · " + resume.name), h("p", { class: "small muted" }, a.note), h("p", { class: "small muted" }, "This checks layout and wording. It does not predict whether you get the job.")),
-      h("h2", {}, "What to improve"), h("div", { class: "card" }, h("ul", {}, a.checks.map((c) => h("li", { class: c.status === "good" ? "good" : c.status === "partial" ? "caution" : "bad" }, h("b", {}, c.label + ": "), c.status === "good" ? "Good." : c.tip)))),
+      h("h2", {}, "Ideas to consider"), h("p", { class: "small muted" }, "These are common habits, not rules. Skip any that do not fit your field, country or career stage, and never add skills or numbers that are not true."), h("div", { class: "card" }, h("ul", {}, a.checks.map((c) => h("li", { class: c.status === "good" ? "good" : c.status === "partial" ? "caution" : "bad" }, h("b", {}, c.label + ": "), c.status === "good" ? "Covered." : c.tip)))),
       h("p", {}, rep, " ", del), h("p", { class: "small muted" }, "Stored only in this browser. Delete it any time."), eraseLink());
   }
 

@@ -14,6 +14,7 @@ os.makedirs(tmp + "/job/2919711", exist_ok=True); open(tmp + "/job/2919711/index
 os.makedirs(tmp + "/o/assistant", exist_ok=True); open(tmp + "/o/assistant/index.html", "w").write('<html><head><meta charset="utf-8"><title>Your Company - Assistant (m/f/d)</title></head><body><main><h1>Assistant (m/f/d)</h1><p>' + LONG + '</p></main></body></html>')
 open(tmp + "/md.html", "w").write('<html><head><meta charset="utf-8"><title>Acme Senior Engineer | SmartRecruiters</title></head><body><div itemscope itemtype="http://schema.org/JobPosting"><h1 itemprop="title">Senior Engineer &amp; Lead</h1><meta itemprop="datePosted" content="2026-12-01T10:00:00.000Z"><meta itemprop="validThrough" content="2027-01-30T10:00:00.000Z"><div itemprop="jobLocation" itemscope itemtype="http://schema.org/Place"><div itemprop="address" itemscope itemtype="http://schema.org/PostalAddress"><meta itemprop="addressLocality" content="Warsaw"><meta itemprop="addressRegion" content="REMOTE"><meta itemprop="addressCountry" content="Poland"></div></div><div itemprop="hiringOrganization" itemscope itemtype="http://schema.org/Organization"><meta itemprop="name" content="Acme Inc"></div><ul><li itemprop="employmentType">Full-time</li></ul><div itemprop="description">' + LONG + '</div></div></body></html>')
 R = []
+open(tmp + "/links.html", "w").write('<html><head><meta charset="utf-8"><title>x</title></head><body><a href="https://jobs.lever.co/acme/123/apply">Apply</a><a href="https://boards.greenhouse.io/embed/job_app?for=acmeco&token=1">Apply 2</a><iframe src="https://jobs.ashbyhq.com/acmeash?x=1"></iframe><a href="https://evil.example/jobs.lever.co/zzz">no</a><a href="https://jobs.lever.co.evil.example/zzz">no</a></body></html>')
 def check(n, ok, d=""): R.append((n, bool(ok), d)); print(("PASS " if ok else "FAIL ") + n + (" - " + str(d) if d and not ok else ""))
 code = open("extension/lib/extract.js").read()
 def run(pg, host):
@@ -45,5 +46,7 @@ with sync_playwright() as p:
     check("microdata job (SmartRecruiters style) is read", r.get("source") == "jsonld" and r.get("title") == "Senior Engineer & Lead" and r.get("company") == "Acme Inc" and r.get("city") == "Warsaw" and r.get("country") == "Poland" and r.get("remote") is True and r.get("datePosted", "").startswith("2026-12-01") and r.get("validThrough", "").startswith("2027-01-30") and "Python" in r.get("description", ""), r)
     pg.goto(f"http://127.0.0.1:{port}/jobs/view/li.html"); r = run(pg, "example.com")
     check("other hosts not read by the page fallback", r.get("source") == "none", r)
+    pg.goto(f"http://127.0.0.1:{port}/links.html"); r = run(pg, "careers.example.org")
+    check("hiring boards linked or embedded on the page are listed, look-alike hosts are not", sorted(f"{x['kind']}/{x['slug']}" for x in r.get("boardLinks", [])) == ["ashby/acmeash", "greenhouse/acmeco", "lever/acme"], r.get("boardLinks"))
     b.close()
 bad = [n for n, ok, d in R if not ok]; print("FAILED:", bad or "none"); sys.exit(1 if bad else 0)

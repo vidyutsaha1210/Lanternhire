@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.7.2
+Accuracy and transparency. The aim is more honest results, not more positive ones.
+- "Looks active" now needs evidence about the company's hiring page. A recent posting date alone shows "Recently posted \u2014 verification incomplete". Other levels are kept apart: listed on a board that only matches the company name, verified listing, end date passed, missing from the company's own page.
+- The hiring-page check reports how it knows (the page is on the board, the company's own website links to the board, or only a Greenhouse board name that matches) and how confident that is. A name match is shown as "not proof of ownership", and its absence is not held against the job. Boards linked from the job page itself are read from the page (no extra requests, no crawling). A link on a job-listing site never counts.
+- A job is still never penalised for being old.
+- Resume checklist: tips are now "Ideas to consider" with a note that they are habits, not rules, and that nothing untrue should be added.
+- Privacy: the code was compared with the privacy policy and store declarations. Four wording differences are listed in `docs/SECURITY-PRIVACY-REPORT.md` section 8 for the owner to decide. No public text was changed.
+- Permissions, network behaviour and signed-data checks unchanged.
+
 ## 1.7.1
 From the outside code review. Accuracy over aggressive scoring.
 - A job is only reported as found on the company's own hiring page when the board is shown to belong to that company: the page itself is on that board, or a Greenhouse board's published name equals the company. A matching title on a board guessed from the company name (Greenhouse, Lever or Ashby) is now "could not confirm". Greenhouse "embed" links are read correctly.

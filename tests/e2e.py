@@ -21,6 +21,7 @@ R = [];
 def check(n, ok, d=""): R.append((n, bool(ok), d)); print(("PASS " if ok else "FAIL ") + n + (" - " + str(d) if d and not ok else ""))
 def mock_ats(route):
     u = route.request.url
+    if u.split("?")[0].endswith("boards-api.greenhouse.io/v1/boards/acmerobotics"): return route.fulfill(json={"name": "Acme Robotics"})
     if "boards-api.greenhouse.io/v1/boards/acmerobotics/" in u: return route.fulfill(json={"jobs": [{"title": "Data Engineer"}, {"title": "Sales Lead"}]})
     if "boards-api.greenhouse.io/v1/boards/zetalabs/" in u: return route.fulfill(json={"jobs": [{"title": "Sales Lead"}]})
     return route.fulfill(status=404, body="{}")
@@ -48,7 +49,7 @@ with sync_playwright() as p:
     check("advice shown for a fresh matching job", "apply" in pop.inner_text("#advice").lower(), pop.inner_text("#advice"))
     check("match card shows matched and missing words", "Already on your resume" in txt and "Asked for, not found" in txt)
     check("internal-hire section shown", "filled from inside" in txt.lower())
-    check("fresh job on company board = Looks active", "Looks active" in txt, v)
+    check("fresh job on a board that only matches by name = listed, not Looks active", "Listed on a hiring page matching the company name" in txt and "Looks active" not in txt, v)
     check("shows title and company", "Data Engineer" in txt and "Acme Robotics" in txt)
     check("says it is not proof", "not proof" in txt); check("privacy line shown", "stay on your device" in txt)
     check("pay line shown", pop.locator("#pay").count() == 1 and "Pay" in pop.inner_text("#pay"))
@@ -65,7 +66,7 @@ with sync_playwright() as p:
     check("settings merge keeps needsSponsorship", st.get("settings", {}).get("needsSponsorship") is True, st)
     pop.screenshot(path="/home/claude/jc/tests/shot_fresh.png", full_page=True)
     pop = open_popup("old.html"); v = pop.inner_text(".verdict"); check("120-day job on an unverified board is never Likely stale (age alone, no confirmed closure)", v != "Likely stale", v)
-    pop = open_popup("expired.html"); v = pop.inner_text(".verdict"); check("expired posting = Likely stale", v == "Likely stale", v)
+    pop = open_popup("expired.html"); v = pop.inner_text(".verdict"); check("expired posting = Likely closed, end date passed", v == "Likely closed: its end date has passed", v)
     pop = open_popup("plain.html"); t2 = pop.inner_text("#app"); check("non-job page says no job found", "No job found" in t2, t2[:80])
     pop = open_popup("evil.html"); check("markup in job title is not executed", pop.evaluate("() => window.__pwn === undefined") and "<img" in pop.inner_text("#app"))
     pop = open_popup("fresh.html"); pop.wait_for_timeout(300)

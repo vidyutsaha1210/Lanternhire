@@ -7,6 +7,7 @@ Pending items only. Zero-cost rules are in docs/ZERO-COST-RULES.md.
 - Nothing pending. (If the two permission lines were not pasted before you pressed Submit, tell me and I will list the exact steps again.)
 
 ### Claude
+- Waiting on Vidyut's yes: switch off GitHub's default CodeQL scan (the new path-filtered `codeql.yml` replaces it).
 - Fix in the next planned release, in one batch with tests (no release just for these). AI Scan on 13 Dec 2026 found 3 open alerts, all judged real and low in practice; none dismissed:
   - #47 (`ats.js`): a page on a shared host such as `tenant.vercel.app` counts as that host's company ("Vercel"), because the public suffix list used leaves out shared hosting domains. Fix: use the full list, so a tenant name never counts as the company.
   - #46 (`autofill.js`): a page could swap a field to a password field between the visibility check and the write. Fix: check type and label again right before writing.
@@ -17,7 +18,7 @@ Pending items only. Zero-cost rules are in docs/ZERO-COST-RULES.md.
 ## Future / Upcoming tasks
 
 - Claude, 14 Dec 2026 (then every Monday): review the weekly pack check, clear or fix flagged countries, and re-load the Finland list.
-- Claude, 2 Jan 2027 (then the 2nd of every month): full package and entitlement audit (`docs/PACKAGE-AUDIT.md`; also runs any time Vidyut types `audit`).
+- Claude, 2 Jan 2027 (then the 2nd of every month): GitHub free-allowance check (Actions minutes and AI credits, rule in `CLAUDE.md`) together with the full package and entitlement audit (`docs/PACKAGE-AUDIT.md`; also runs any time Vidyut types `audit`).
 - Claude, 3 Jan 2027 (Copilot Pro+ ends): check whether AI Scan still runs and switch it off if it needs paid credits (the credits are free until then; the findings so far are fixed).
 - Claude, 4 Mar 2027 (then every 3 months): full re-read of every country pack against its official pages.
 - Claude, 13 Jun 2027 (then every 6 months): rebuild the bundled Public Suffix List with `tools/build_psl.sh`, run the full tests, include it in the next release.

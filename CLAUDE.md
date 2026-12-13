@@ -28,6 +28,14 @@ When the owner types `audit`, run the full package and entitlement audit in `doc
 - Keep the list current at every step. Checklist-only, `docs/` and `CLAUDE.md` changes are committed straight to `main` as their own commit touching no other file, message ending `[skip ci]`.
 - Give steps and owner items in plain English, one step at a time. Keep discussion short to save tokens.
 
+## Free-allowance rule (thumb rule, set by the owner 13 Dec 2026)
+GitHub's free allowances (Actions minutes, AI credits) must never run out because of Lanternhire. The first time they came close (Dec 2026), the cause was the always-on CodeQL scan running on every push, including docs-only pushes, plus many small commits and repeated scans.
+- Every month, on the 2nd with the audit, and in every `status`: read GitHub Settings, Billing, Usage and AI usage (read-only). Record Lanternhire's Actions minutes and AI credits used. At 50% or more of either, say so in the `status` reply with the likely cause and fix it before it reaches 100%. Never raise a budget or add a payment method without the owner's explicit yes.
+- Every workflow must have path filters (code paths only, never docs, `CHECKLIST.md` or `CLAUDE.md`), `concurrency` with cancel-in-progress, and a `timeout-minutes`. Scans run on code changes and weekly, never on every push. Check this for every new or changed workflow before it is merged.
+- Batch checklist, docs and `CLAUDE.md` changes into one commit per session (still its own commit touching no other file). No repeated one-line pushes.
+- Run the AI Scan only as the GitHub AI Scan rule says (once per feature release). Do not start a second scan to check a fix.
+- Do not dispatch deploy-site or other workflows more than needed. One release means one deploy.
+
 ## Releases (hard rule)
 - Build every feature, enhancement, fix and scan finding in the background, consolidate into one release, test once (end-to-end, regression, security, data integrity), and release only when all acceptance criteria pass. No partial releases. No release with open critical or high defects or failed tests. Rollback ready. Record scope, tests and outcome. Emergency exceptions need a written justification and the owner's explicit authorisation.
 - Every release gets a version number, changelog entry and tag. Do not make the owner upload zips or tag by hand; keep a copy of each release as a backup instead.

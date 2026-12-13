@@ -4,8 +4,12 @@ Pending items only. Zero-cost rules are in docs/ZERO-COST-RULES.md.
 ## Immediate / Unfinished tasks
 
 ### Vidyut
-- Decide how to ship the Ashby fix: 1.7.5 (zip in the chat, tests pass) can replace 1.7.4 in the Web Store. Either cancel the pending 1.7.4 review and submit 1.7.5, or let 1.7.4 publish first and submit 1.7.5 after it. Tell me which; I then merge, tag and deploy 1.7.5.
-- Finish the real-Chrome smoke test: step 3 is done for Greenhouse and Lever, Ashby showed the bug above. Next are steps 4 to 12 of `docs/qa/LANTERNHIRE_BETA_SMOKE_TEST.md`, one at a time with me.
+- Upload `lanternhire-chrome-1.7.5.zip` (sent in the chat) to the Web Store. Cancel the pending 1.7.4 review first, then submit 1.7.5 with the new screenshots and store text (`docs/store-listing.md`). Tell me when you have submitted it.
+- When Google's "published" email arrives, tell me.
+
+### Claude
+- On your "submitted" message: merge `release-1.7.5` to `main`, tag, deploy the site data once, check live data, then the deep scan of the live site.
+- After the store version is live: have you open "My saved jobs" and read the "Last checked" line. It said the data check could not reach the website in your real Chrome; if it still does, find the reason.
 
 ## Future / Upcoming tasks
 

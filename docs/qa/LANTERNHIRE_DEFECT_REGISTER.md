@@ -12,3 +12,5 @@
 Known limits (not defects): a domain match is a name match, not legal proof of ownership; the Firefox build is lint-checked only; Reposted and conflicting dates have no dedicated test.
 | D-009 | P2 | extract | Real Ashby job page (jobs.ashbyhq.com) showed "No job found on this page": Ashby pages carry no schema.org data and had no page reader. Found in the owner's real-Chrome smoke test 13 Dec 2026; earlier tests used a mocked Ashby page. | Fixed in 1.7.5 candidate (branch release-1.7.5) with Ashby reader tests | readers.e2e.py |
 | D-010 | P3 | scoring | A demo posting whose page says it is not a real position (Lever demo) is still rated like any listed job; page disclaimers are not read. | Open, known | none |
+| D-011 | P3 | extract | A job-board list page that embeds many job records (remoteok.com) was read as its first listing. Found in the owner's real-Chrome smoke test 13 Dec 2026. | Fixed in 1.7.5 candidate (3 or more different records = list page) | readers.e2e.py |
+| D-012 | P3 | fit | "Missing words" suggested the company's own name and "visa". Found in the real-Chrome smoke test. | Fixed in 1.7.5 candidate | unit2.test.js |

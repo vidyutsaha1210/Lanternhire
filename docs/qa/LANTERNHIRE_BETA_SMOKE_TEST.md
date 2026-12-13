@@ -14,3 +14,14 @@ Do this on the 1.7.4 zip loaded as an unpacked extension, then on the store vers
 11. Use "Erase all my saved data", then reopen. Everything saved is gone.
 12. Remove the extension and confirm Chrome offers to clear its data.
 Report: Chrome version, operating system, step number, what you saw, a screenshot with no personal information.
+
+## Result of the owner's run, 13 Dec 2026 (real Google Chrome, Windows, 1.7.4 then 1.7.5 candidate, unpacked, fresh profile)
+- 1 install: pass (1.7.5 shown). 2 permissions: pass (three job-board addresses only). 3 Greenhouse: pass; Lever demo: pass; Ashby: FAIL on 1.7.4 (D-009), pass on 1.7.5.
+- 4 ordinary job board: found D-011 (list page read as a job), fixed after; non-job page: pass.
+- 5 resume PDF and DOCX: pass. Network check inside the popup: skipped by the owner, not verified in real Chrome (automated test only).
+- 6 permit pages US, UK, Finland: pass. Sponsor line inside the popup: not seen in real Chrome (automated test only).
+- 7 save, remove, save again, restart: pass. 8 autofill on Lever demo form: pass (only name, email, phone, link filled; nothing submitted).
+- 9 offline popup: pass. 10 keyboard: reported done (no detail). 11 erase all data: reported done (no detail). 12 remove extension: reported done (no detail).
+- Observed: the saved-jobs page said the last data check could not reach the website (reason not captured). Check again on the store version.
+- Not run in real Chrome: the final 1.7.5 build with the D-011 and D-012 fixes (automated tests only), the store version.
+

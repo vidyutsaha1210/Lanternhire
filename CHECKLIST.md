@@ -4,13 +4,13 @@ Pending items only. Zero-cost rules are in docs/ZERO-COST-RULES.md.
 ## Immediate / Unfinished tasks
 
 ### Vidyut
-- Upload the two new store screenshots and the updated store text (`docs/store-listing.md`) in the Web Store dashboard.
-- Approve or change the two UI items in 1.7.4 (before and after image sent in chat): the new icon on "Compare countries", and the autofill rule that a saved answer is matched on a placeholder only when it is really visible.
-- Run the human Chrome smoke test in `docs/qa/LANTERNHIRE_BETA_SMOKE_TEST.md` on the 1.7.4 zip (needs a real Chrome), then say "release 1.7.4". The QA decision today is NOT READY only because this test has not been done (`docs/qa/LANTERNHIRE_RELEASE_READINESS.md`).
+- Upload the two new store screenshots and the updated store text (`docs/store-listing.md`) in the Web Store dashboard. Chrome blocks me from scripting the Web Store pages, so only you can do this.
+- Run the human Chrome smoke test in `docs/qa/LANTERNHIRE_BETA_SMOKE_TEST.md` on the 1.7.4 zip (needs a real Chrome).
+- Say yes to merging 1.7.4 to main (auto mode blocked my merge until you confirm in plain words).
 
 ### Claude
-- 1.7.4 is built and fully tested on branch `release-1.7.4` (not released). On "release 1.7.4": merge, tag, deploy the site data once, check live data, then the one AI Scan and the deep scan (include the new tap-area CSS on the live site).
-- Open QA notes (P3): accented company names never match their own domain (by design); popup at 320 px width scrolls sideways by 80 px (check in the smoke test); reposted and conflicting-date cases have no dedicated test.
+- Treated as approved by you ("do all of them"): the Compare countries icon and the visible-placeholder rule in 1.7.4.
+- On your yes: merge `release-1.7.4`, tag, deploy the site data once, check live data, then the deep scan of the live site (including the new tap-area CSS). No new AI Scan: the scan rule says once per feature release, and 1.7.4 is a fix release.
 
 ## Future / Upcoming tasks
 

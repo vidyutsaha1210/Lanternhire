@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.6.6
+Found by testing SmartRecruiters and Workday job pages.
+- SmartRecruiters job pages (which publish the job as page attributes rather than a script block) are now read: title, company, place, remote, dates, type and description. Before, they showed "No job found".
+- Workday job pages were checked (about 16 real postings) and already read correctly.
+- Test added for the new reader.
+
 ## 1.6.5
 Found by reading about 500 more real postings (Greenhouse and Lever company boards).
 - Greenhouse pages that carry a placeholder page title no longer lose the company name; it is now taken from the page logo text, then from the board address. Sponsor lookup needs the company.

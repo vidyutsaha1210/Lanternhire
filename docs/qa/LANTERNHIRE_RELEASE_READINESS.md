@@ -17,7 +17,7 @@ The candidate passes every automated gate. It is not marked ready for controlled
 | Known limitations documented | Met (defect register) |
 
 ## Not executed
-Live LinkedIn, Indeed and live ATS pages; what the popup shows with no network; empty and corrupted resume files as dedicated cases; hundreds of saved jobs; real Chrome on a clean profile; browser restart; screen-reader read-through; 200 percent text scaling; Firefox in a real window; dedicated tests for reposted and conflicting dates.
+Live LinkedIn, Indeed and live ATS pages; what the popup shows with no network; empty and corrupted resume files as dedicated cases; hundreds of saved jobs; real Chrome on a clean profile; browser restart; screen-reader read-through; 200 percent text scaling; Firefox in a real window.
 
 ## Remaining risks
 Name-based company identity is evidence, not proof. Job-board layouts change. Sponsor lists age between refreshes; the screens show dates. The 1.7.3 build on the store still has D-001.

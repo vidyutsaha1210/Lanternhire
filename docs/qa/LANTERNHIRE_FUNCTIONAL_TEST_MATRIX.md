@@ -21,7 +21,8 @@ Status: PASS = automated test executed and passed on 13 Dec 2026. MOCK = passed 
 | Freshness | Ages -3 to 365 days times six board states | PASS | unit |
 | Freshness | Old job is never "closed" by age alone | PASS | unit, e2e |
 | Freshness | Missing or invalid dates, expired end date | PASS | unit, e2e |
-| Freshness | Reposted listings (repeat-post note) and conflicting dates between sources | NOT TESTED as a dedicated case | `history.js` has repeat-post counting; no conflict test |
+| Freshness | Reposted listings: repeat-post note, same id twice is not a repost | PASS | unit |
+| Freshness | Conflicting or missing dates: the page's own date wins, the API date only fills a gap; future, ancient, invalid and failed answers refused; age alone never closes a job | PASS | unit (2 added 13 Dec) |
 | Resume | PDF, DOCX and pasted text rated; over 5 MB refused | PASS | e2e, filetext |
 | Resume | Empty and corrupted files | NOT CONFIRMED as dedicated cases | |
 | Resume | Zip-bomb, lying-size, wrong-prefix, trailing-byte and .exe fixtures exist in `tests/fixtures` | PASS | JS file-reading tests |

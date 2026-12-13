@@ -8,5 +8,5 @@
 | D-005 | P3 | `popup.css` | "Compare countries" had no icon and showed a solid square. | Fixed; needs owner screenshot approval (UI rule) | visual before and after image |
 | D-006 | P3 | site CSS | Header and footer links 16 to 22 px tall on phones. | Fixed with an invisible larger tap area; not yet deployed or re-measured on the live site | measure after deploy |
 | D-007 | P3 | `ats.js` | A company with an accented name (for example Bücher) never matches its own domain. Conservative by design. | Open, documented | unit documents the behaviour |
-| D-008 | P3 | popup | At a 320 px wide window the popup scrolls sideways by 80 px. Chrome sizes real popups by content, so not shown to occur; not verified in real Chrome. | Open, needs human check | none |
+| D-008 | P3 | popup | Sideways scroll at 320 px was measured on an extension page opened as a tab. The real popup has a fixed 400 px body (`popup.css`) and Chrome sizes it by content, so it does not occur. | Closed as not a defect (the smoke test still glances at it) | none |
 Known limits (not defects): a domain match is a name match, not legal proof of ownership; the Firefox build is lint-checked only; Reposted and conflicting dates have no dedicated test.

@@ -15,5 +15,4 @@ Pending items only. Zero-cost rules are in docs/ZERO-COST-RULES.md.
 - Claude, 4 Mar 2027 (then every 3 months): full re-read of every country pack against its official pages.
 - Claude, 13 Jun 2027 (then every 6 months): rebuild the bundled Public Suffix List with `tools/build_psl.sh`, run the full tests, include it in the next release.
 
-- Claude, with those two submissions: the Edge and Firefox listing notes are ready in `docs/store-listing.md`; add the store links to the website and fix anything Firefox review flags. The Firefox build passed Mozilla's lint check but has not been run in a real Firefox window.
 - Claude, each new DOL quarterly H-1B file: refresh the US sponsor list (needs Vidyut's yes first).

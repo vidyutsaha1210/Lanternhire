@@ -33,7 +33,7 @@ class SitePages(unittest.TestCase):
     def test_every_country_has_a_page_with_sources(self):
         d = os.path.join(ROOT, "extension", "packs", "countries")
         for f in os.listdir(d):
-            if f == "index.json" or not f.endswith(".json"):
+            if f in ("index.json", "_hashes.json") or not f.endswith(".json"):
                 continue
             code = f[:-5]
             p = os.path.join(ROOT, "site", "countries", code, "index.html")

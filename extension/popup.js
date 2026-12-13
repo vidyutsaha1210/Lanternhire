@@ -72,6 +72,7 @@
     const job = got.job;
     if (job && job.source === "page" && !job.datePosted) { const d = await withTimeout(JC_ats.publishedDate(job, FETCH), 6000, ""); if (d) job.datePosted = d; }
     if (!job || (job.source !== "jsonld" && job.source !== "page") || !job.title) return show(h("h1", {}, "No job found on this page"), h("p", { class: "muted" }, "Open a single job posting and click the button again. Some sites don't publish the details this check needs."), h("p", { class: "small muted" }, "Your resume rating is under 'My resume'."), h("h2", {}, "Application form?"), ...fillControls());
+    if (!job.country) { const g = JC_countries.fromLocation([job.city, job.region].filter(Boolean).join(", ")); if (g) job.country = g; } // pages like Lever and Greenhouse give only a place text
     const needs = !!(settings && settings.needsSponsorship);
     const [onSite, hist] = await Promise.all([withTimeout(JC_ats.checkOnSite(job, FETCH), 9000, { status: "unknown", reason: "timed out" }), store.get("history")]);
     const rec = JC_history.record(hist.history || {}, job, Date.now()); await store.set({ history: rec.store });

@@ -10,8 +10,9 @@ function __jcExtract() {
   const text = (v) => (v == null ? "" : typeof v === "string" ? v : Array.isArray(v) ? text(v[0]) : (v.name || v.value || ""));
   if (jp) {
     out.source = "jsonld";
-    out.title = text(jp.title);
-    out.company = text(jp.hiringOrganization);
+    const dec = (v) => { v = String(v || ""); return typeof DOMParser !== "undefined" && /&(#\d+|#x[0-9a-f]+|[a-z]{2,8});/i.test(v) ? (new DOMParser().parseFromString(v.slice(0, 2000), "text/html").documentElement.textContent || v) : v; }; // some boards publish "&amp;" inside the text
+    out.title = dec(text(jp.title));
+    out.company = dec(text(jp.hiringOrganization));
     out.datePosted = text(jp.datePosted);
     out.validThrough = text(jp.validThrough);
     out.identifier = text(jp.identifier);
@@ -19,7 +20,7 @@ function __jcExtract() {
     out.remote = String(jp.jobLocationType || "").toUpperCase().includes("TELECOMMUTE");
     const loc = Array.isArray(jp.jobLocation) ? jp.jobLocation[0] : jp.jobLocation;
     const addr = (loc && loc.address) || {};
-    out.city = text(addr.addressLocality); out.region = text(addr.addressRegion); out.country = text(addr.addressCountry);
+    out.city = dec(text(addr.addressLocality)); out.region = dec(text(addr.addressRegion)); out.country = text(addr.addressCountry);
     if (!out.country && jp.applicantLocationRequirements) out.country = text(jp.applicantLocationRequirements);
     const raw = text(jp.description).slice(0, 200000); // capped before any pattern runs on it
     out.description = raw ? (new DOMParser().parseFromString(raw.replace(/<\/?(li|p|div|h[1-6]|br|tr|td|ul|ol|section|article)\b[^>]{0,300}>/gi, " "), "text/html").body.textContent || "").replace(/\s+/g, " ").trim().slice(0, 20000) : "";

@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.6.2
+Found by reading real job pages across Greenhouse, Lever, Teamtailor, LinkedIn and Indeed.
+- When a job page gives only a place ("Foster City, CA", "Toronto, ON", "Berlin, Germany") and no country, the extension now works out the country from the place text, so sponsor lists and document guides open on the right country. If the text points to no country or to more than one, it stays blank.
+- Titles and company names with "&amp;" shown as text (published that way by some boards) now read correctly.
+- Tests added for both.
+
 ## 1.6.1
 - Found by testing 295 live job postings in a real browser. LinkedIn's search-results layout now reads the job's own title instead of your search words. Indeed's current job page layout now reads company, location and description correctly (it used to pick an unrelated company link and the whole page), and an Indeed search page with no job open is no longer read as a job.
 

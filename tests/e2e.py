@@ -50,7 +50,7 @@ with sync_playwright() as p:
     check("internal-hire section shown", "filled from inside" in txt.lower())
     check("fresh job on company board = Looks active", "Looks active" in txt, v)
     check("shows title and company", "Data Engineer" in txt and "Acme Robotics" in txt)
-    check("says it is not proof", "not proof" in txt); check("privacy line shown", "Nothing about you" in txt)
+    check("says it is not proof", "not proof" in txt); check("privacy line shown", "stay on your device" in txt)
     check("pay line shown", pop.locator("#pay").count() == 1 and "Pay" in pop.inner_text("#pay"))
     check("scam warning card shown", pop.locator("#scam").count() == 1)
     pop.click("#save-job"); pop.wait_for_timeout(300)

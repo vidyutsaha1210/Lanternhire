@@ -13,6 +13,7 @@
 //   REPORT_REPO -> the single config constant ("vidyutsaha1210/lanternhire"); change it here only.
 (function (root) {
   const N = (typeof module !== "undefined" && module.exports) ? require("./normalize.js") : root.JC_normalize;
+  const REPORT_EMAIL = "vidyut.saha12@gmail.com"; // the contact already shown on the site
   const REPORT_REPO = "vidyutsaha1210/lanternhire";
   const COUNTRY = { US: "us", USA: "us", "UNITED STATES": "us", GB: "uk", UK: "uk", "UNITED KINGDOM": "uk", CA: "ca", CAN: "ca", CANADA: "ca",
     NL: "nl", NLD: "nl", NETHERLANDS: "nl", "THE NETHERLANDS": "nl", HOLLAND: "nl",
@@ -73,6 +74,10 @@
     const r = buildReport(info);
     return "https://github.com/" + REPORT_REPO + "/issues/new?labels=" + encodeURIComponent("wrong-match") + "&title=" + encodeURIComponent(r.title) + "&body=" + encodeURIComponent(r.body);
   }
-  const api = { lookup, countryKey, listsToLoad, nameVariants, buildReport, reportWrongMatchUrl, REPORT_REPO };
+  function reportWrongMatchMailto(info) {
+    const r = buildReport(info);
+    return "mailto:" + REPORT_EMAIL + "?subject=" + encodeURIComponent(r.title) + "&body=" + encodeURIComponent(r.body.replace(/\*\*/g, "").replace(/_No other data is sent by the extension\._/, "Only what is written above is in this email."));
+  }
+  const api = { reportWrongMatchMailto, REPORT_EMAIL, lookup, countryKey, listsToLoad, nameVariants, buildReport, reportWrongMatchUrl, REPORT_REPO };
   if (typeof module !== "undefined" && module.exports) module.exports = api; else root.JC_sponsor = api;
 })(typeof self !== "undefined" ? self : this);

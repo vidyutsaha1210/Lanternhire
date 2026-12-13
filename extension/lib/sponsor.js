@@ -13,6 +13,7 @@
 //   REPORT_REPO -> the single config constant ("vidyutsaha1210/lanternhire"); change it here only.
 (function (root) {
   const N = (typeof module !== "undefined" && module.exports) ? require("./normalize.js") : root.JC_normalize;
+  const REPORT_EMAIL = "vidyut.saha12@gmail.com"; // the contact already shown on the site
   const REPORT_REPO = "vidyutsaha1210/lanternhire";
   const COUNTRY = { US: "us", USA: "us", "UNITED STATES": "us", GB: "uk", UK: "uk", "UNITED KINGDOM": "uk", CA: "ca", CAN: "ca", CANADA: "ca",
     NL: "nl", NLD: "nl", NETHERLANDS: "nl", "THE NETHERLANDS": "nl", HOLLAND: "nl",
@@ -23,6 +24,12 @@
   const GEO = new Set(["india", "uk", "usa", "us", "canada", "netherlands", "nederland", "finland", "denmark", "ireland", "europe", "emea", "apac", "global", "international", "worldwide", "americas"]);
   const MIN_LEN = 3; // never fall back to a key shorter than this
   function countryKey(c) { return COUNTRY[String(c || "").trim().toUpperCase()] || null; }
+  // Which sponsor lists the popup needs to read for a job. A known country with a list: only that list. A known country without one: none. Country unknown: all, to be read together.
+  function listsToLoad(country) {
+    const k = countryKey(country);
+    if (k) return [k];
+    return String(country || "").trim() ? [] : ORDER.slice();
+  }
   function nameVariants(company) {
     const key = N.normalizeCompany(company); if (!key) return [];
     const out = [key]; let w = key.split(" ");
@@ -40,6 +47,7 @@
   function lookup(company, country, lists) {
     const variants = nameVariants(company); const key = variants[0] || ""; const out = [];
     const want = countryKey(country);
+    if (!want && String(country || "").trim()) return { key, variants, results: [], countryKnown: false }; // a job in a country with no list: a listing in another country says nothing about it
     ORDER.forEach((c) => {
       if (want && c !== want) return;
       const list = lists[c];
@@ -66,6 +74,10 @@
     const r = buildReport(info);
     return "https://github.com/" + REPORT_REPO + "/issues/new?labels=" + encodeURIComponent("wrong-match") + "&title=" + encodeURIComponent(r.title) + "&body=" + encodeURIComponent(r.body);
   }
-  const api = { lookup, countryKey, nameVariants, buildReport, reportWrongMatchUrl, REPORT_REPO };
+  function reportWrongMatchMailto(info) {
+    const r = buildReport(info);
+    return "mailto:" + REPORT_EMAIL + "?subject=" + encodeURIComponent(r.title) + "&body=" + encodeURIComponent(r.body.replace(/\*\*/g, "").replace(/_No other data is sent by the extension\._/, "Only what is written above is in this email."));
+  }
+  const api = { reportWrongMatchMailto, REPORT_EMAIL, lookup, countryKey, listsToLoad, nameVariants, buildReport, reportWrongMatchUrl, REPORT_REPO };
   if (typeof module !== "undefined" && module.exports) module.exports = api; else root.JC_sponsor = api;
 })(typeof self !== "undefined" ? self : this);

@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.7.0
+Quality and honesty release (2.0 brief).
+- A guessed company hiring page no longer says a job is missing from the company's own page. If the page may belong to another company the result is "could not confirm", and the other job boards are still checked. Only a confirmed own board can show a real absence, and the score ignores unconfirmed ones.
+- Faster sponsor check: only the list for the job's country is loaded (all lists together, at once, when the country is unknown). A company listed in one country is no longer shown for a job in a country that has no list.
+- Wording: "Resume clarity checklist" (not rating), "High / Some / Low keyword overlap" (not strong/weak match), with a plain note that it is not a hiring prediction. The footer now says what stays on the device and that the job-board check looks up the company name.
+- New: "Erase all my saved data" (with confirmation), a short first-run welcome, and "Report by email" next to "Report a wrong match".
+- Required checks on every change (JavaScript tests, Python tests, pack validation, fact freshness, package integrity); a release is only tagged when they pass. Weekly pack check no longer hides failures.
+- Permissions unchanged.
+
 ## 1.6.6
 Found by testing SmartRecruiters and Workday job pages.
 - SmartRecruiters job pages (which publish the job as page attributes rather than a script block) are now read: title, company, place, remote, dates, type and description. Before, they showed "No job found".

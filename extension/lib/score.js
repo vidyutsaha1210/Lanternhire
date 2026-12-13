@@ -19,8 +19,8 @@
     } else add("age", "info", "The page does not say when the job was posted.");
     const os = ctx.onSite || { status: "unknown" };
     if (os.status === "found") add("onsite", "good", "Found on the company's own hiring page" + (os.where ? " (" + os.where + ")" : "") + ".");
-    else if (os.status === "not_found") add("onsite", job._age != null && job._age > 30 ? "bad" : "caution", "The company's own hiring page was checked and does not list this job" + (os.where ? " (" + os.where + ")" : "") + ".");
-    else add("onsite", "info", "Could not check the company's own hiring page" + (os.reason ? " (" + os.reason + ")" : "") + ".");
+    else if (os.status === "not_found" && os.certain !== false) add("onsite", job._age != null && job._age > 30 ? "bad" : "caution", "The company's own hiring page was checked and does not list this job" + (os.where ? " (" + os.where + ")" : "") + ".");
+    else add("onsite", "info", "Could not confirm on the company's own hiring page" + (os.reason ? " (" + os.reason + ")" : "") + ".");
     if (ctx.repost && ctx.repost.count >= 2) add("repost", "caution", "You have seen this company post this title " + ctx.repost.count + " times, weeks apart. Re-posting is a common ghost-job sign.");
     const bad = signals.filter((s) => s.kind === "bad").length, caution = signals.filter((s) => s.kind === "caution").length;
     const good = signals.filter((s) => s.kind === "good").length;

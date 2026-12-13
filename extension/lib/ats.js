@@ -36,21 +36,37 @@
   async function fetchBoard(kind, slug, fetchFn) {
     try { const r = await fetchFn(URLS[kind](slug)); if (!r.ok) return null; return titlesOf(kind, await r.json()); } catch (e) { return null; }
   }
-  // returns {status:'found'|'not_found'|'unknown', where?, reason?, best?}
+  // Greenhouse publishes the board's own name, so a guessed Greenhouse board can be matched to the company. Lever and Ashby do not, so a guessed board there stays unverified.
+  async function greenhouseBoardIsCompany(slug, company, fetchFn) {
+    try {
+      const r = await fetchFn("https://boards-api.greenhouse.io/v1/boards/" + encodeURIComponent(slug));
+      if (!r.ok) return false;
+      const d = await r.json(); const a = N.normalizeCompany(d && d.name), b = N.normalizeCompany(company);
+      return !!a && a === b;
+    } catch (e) { return false; }
+  }
+  // returns {status:'found'|'not_found'|'unknown', where?, reason?, best?, certain?}
+  // not_found is only returned when the board is known to belong to the company (the page is on that board, or the board's own name matches).
+  // A board guessed from the company name that does not list the job is never proof of absence: it gives unknown and the other providers are still tried.
   async function checkOnSite(job, fetchFn) {
     const known = boardFromUrl(job.url);
     const tries = known ? [known] : slugGuesses(job.company).flatMap((s) => ["greenhouse", "lever", "ashby"].map((k) => ({ kind: k, slug: s })));
     if (!tries.length) return { status: "unknown", reason: "company name not found on the page" };
+    let unverified = null, empty = null;
     for (const t of tries) {
       const titles = await fetchBoard(t.kind, t.slug, fetchFn);
       if (titles == null) continue;
-      if (!titles.length) return { status: "unknown", reason: "that hiring page is empty", where: t.kind + "/" + t.slug };
+      const where = t.kind + "/" + t.slug;
+      if (!titles.length) { if (!empty) empty = where; continue; }
       let best = 0, bt = "";
       titles.forEach((x) => { const s = titleSimilarity(job.title, x); if (s > best) { best = s; bt = x; } });
-      if (best >= 0.8) return { status: "found", where: t.kind + "/" + t.slug, best: bt };
-      // The page itself being on that board means we know the right board; a guessed board might belong to another company.
-      return { status: "not_found", where: t.kind + "/" + t.slug, best: bt, bestScore: best, certain: !!known };
+      if (best >= 0.8) return { status: "found", where, best: bt };
+      if (known) return { status: "not_found", where, best: bt, bestScore: best, certain: true };
+      if (t.kind === "greenhouse" && await greenhouseBoardIsCompany(t.slug, job.company, fetchFn)) return { status: "not_found", where, best: bt, bestScore: best, certain: true };
+      if (!unverified) unverified = where;
     }
+    if (unverified) return { status: "unknown", reason: "a hiring page with a similar name was found but it may belong to another company", where: unverified, certain: false };
+    if (empty) return { status: "unknown", reason: "that hiring page is empty", where: empty };
     return { status: "unknown", reason: "no public hiring page found for this company name" };
   }
   // New Greenhouse job pages show no posting date. Greenhouse's own public job endpoint gives the date the job was first published.

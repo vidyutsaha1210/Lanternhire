@@ -15,9 +15,11 @@ jobs:
         with: { python-version: "3.12" }
       - run: python3 -I tools/refresh_packs.py
       - run: python3 -I tools/build_pack_index.py
-      - run: python3 -I tools/validate_packs.py
-        continue-on-error: true
-      - run: python3 -I tools/check_facts.py   # writes docs/FACTS.md; a failing line is a stale or flagged fact
+      - id: validate
+        run: python3 -I tools/validate_packs.py
+        continue-on-error: true   # lets the flags below be committed first; the failure is raised in the step after them
+      - id: facts
+        run: python3 -I tools/check_facts.py --allow-review   # writes docs/FACTS.md; a pack flagged for review is a warning (users see the notice); stale or unsourced facts fail
         continue-on-error: true
       - run: python3 -I tools/build_site_pages.py   # keeps the website country pages in step with the packs
       - name: Commit flags
@@ -25,6 +27,11 @@ jobs:
           git config user.name "data-bot"; git config user.email "data-bot@users.noreply.github.com"
           git add extension/packs/countries docs/FACTS.md site
           git diff --cached --quiet || (git commit -m "Weekly check of official pages" && git pull --rebase origin main && git push)
+      - name: Fail loudly if a validation failed (nothing is published)
+        if: ${{ steps.validate.outcome == 'failure' || steps.facts.outcome == 'failure' }}
+        run: |
+          echo "::error::Pack validation or fact freshness failed. See the steps above. The data was not published."
+          exit 1
       - name: Publish the new data to the website
         env:
           GH_TOKEN: ${{ github.token }}

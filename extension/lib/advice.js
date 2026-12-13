@@ -7,7 +7,7 @@
     let score = 0;
     if (j.verdict === "active") { score += 2; reasons.push("The job looks active."); } else if (j.verdict === "look") { score += 0; reasons.push("The job needs a closer look before you spend time on it."); }
     if (x.hasResume && x.fit && x.fit.level !== "unknown") {
-      if (x.fit.level === "strong") { score += 2; reasons.push("Your resume covers most of what the job asks for."); }
+      if (x.fit.level === "strong") { score += 2; reasons.push("Many of the job's key words appear in your resume."); }
       else if (x.fit.level === "possible") { score += 1; reasons.push("Your resume covers part of what the job asks for. Add the missing items you truly have."); }
       else { score = Math.min(score - 1, 0); reasons.push("Your resume covers little of what the job asks for."); }
       (x.fit.notes || []).filter((n) => /gap|does not show/.test(n)).forEach((n) => reasons.push(n));

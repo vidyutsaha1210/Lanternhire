@@ -4,11 +4,11 @@ Pending items only. Zero-cost rules are in docs/ZERO-COST-RULES.md.
 ## Immediate / Unfinished tasks
 
 ### Vidyut
-- Upload the 1.6.5 package (the file Claude just sent) to the Chrome Web Store: Items, Lanternhire, Package, Upload new package, Submit for review. It fixes the LinkedIn and Indeed readers found in live testing.
+- Nothing pending. When you are ready, share 1.6.5 with a small group of trusted people and pass their reports to Claude (no public announcement until you say so).
 
 ### Claude
-- Live testing you asked for (500 postings across all job sites): 295 done on 13 Dec 2026 (228 Greenhouse, 60 Lever, 2 Ashby, 3 LinkedIn, 2 Indeed). Still to test with Chrome open: more rendered Ashby, LinkedIn (a few, one at a time), Indeed, SmartRecruiters, Workable, Recruitee, Teamtailor and Workday pages, then the sponsor, permit and score features on the results. Known gaps: Greenhouse pages give no posting date; Lever pages give no country.
-- Chrome Web Store: 1.6.0 is Published and public (store email, 12 Dec 2026). Check the store listing version against `extension/manifest.json` at each `status`.
+- Live testing: about 830 real postings read by 13 Dec 2026 (Greenhouse 257+228, Lever 243+60, Teamtailor 17, a few Ashby, LinkedIn, Indeed, Personio, Recruitee). Still untested: SmartRecruiters, Workable, Workday, Ashby at volume, permit documents and scam flags on live postings. LinkedIn stays at a handful of pages (account safety). Known gaps: Greenhouse and Personio publish no posting date.
+- Chrome Web Store: 1.6.5 is Published and public (Vidyut's dashboard screenshot, 13 Dec 2026). Check the store listing version against `extension/manifest.json` at each `status`.
 - Claude: AI Scan on 1.6.3 (13 Dec 2026): all 3 alerts (#43, #44, #45) were fixed in 1.6.4 and dismissed on 13 Dec 2026 with Vidyut's yes (GitHub shows 0 open, 45 closed). No new scan until after the next feature release.
 - Claude: keep AI Scan for pull requests, Scan for AI applications, agentic autofix and Copilot code review off. (All 42 AI Scan alerts were fixed and dismissed on 12 Dec 2026 with Vidyut's yes; no more repeated scans before the next release.)
 - Backup: the automatic backup copies GitHub main whenever the version changes (every 2 hours while the PC is on). Confirm `backup-log.txt` shows 1.5.5 after the next run.

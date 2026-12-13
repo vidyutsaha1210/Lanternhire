@@ -15,6 +15,10 @@ os.makedirs(tmp + "/o/assistant", exist_ok=True); open(tmp + "/o/assistant/index
 open(tmp + "/md.html", "w").write('<html><head><meta charset="utf-8"><title>Acme Senior Engineer | SmartRecruiters</title></head><body><div itemscope itemtype="http://schema.org/JobPosting"><h1 itemprop="title">Senior Engineer &amp; Lead</h1><meta itemprop="datePosted" content="2026-12-01T10:00:00.000Z"><meta itemprop="validThrough" content="2027-01-30T10:00:00.000Z"><div itemprop="jobLocation" itemscope itemtype="http://schema.org/Place"><div itemprop="address" itemscope itemtype="http://schema.org/PostalAddress"><meta itemprop="addressLocality" content="Warsaw"><meta itemprop="addressRegion" content="REMOTE"><meta itemprop="addressCountry" content="Poland"></div></div><div itemprop="hiringOrganization" itemscope itemtype="http://schema.org/Organization"><meta itemprop="name" content="Acme Inc"></div><ul><li itemprop="employmentType">Full-time</li></ul><div itemprop="description">' + LONG + '</div></div></body></html>')
 AID = "f2ba7c39-e5cb-47aa-8b80-74c0426725b7"
 os.makedirs(tmp + "/ashby/" + AID, exist_ok=True); open(tmp + "/ashby/" + AID + "/index.html", "w").write('<html><head><meta charset="utf-8"><title>Support Engineering Manager - NAMER @ Ashby</title></head><body><main><h1>Support Engineering Manager - NAMER</h1><div><h2>Location</h2><div>Remote - US; Remote - Canada</div><h2>Employment Type</h2><div>Full time</div><h2>Location Type</h2><div>Remote</div><h2>Deadline to Apply</h2><div>December 15, 2026 at 9:00 AM GMT+1</div><h2>Compensation</h2><ul><li>US - Remote $147,000 - $166,688</li></ul></div><div role="tabpanel"><h2>About the role</h2><p>' + LONG + '</p></div></main></body></html>')
+LIST = "".join('<script type="application/ld+json">{"@type":"JobPosting","title":"Job %d","identifier":"%d","hiringOrganization":{"name":"Co %d"},"datePosted":"2026-12-10"}</script>' % (i, i, i) for i in range(5))
+open(tmp + "/list.html", "w").write('<html><head><meta charset="utf-8"><title>Remote jobs</title>' + LIST + '</head><body><main>' + LONG + '</main></body></html>')
+two = LIST.split("</script>")[:2]
+open(tmp + "/two.html", "w").write('<html><head><meta charset="utf-8"><title>Job</title>' + "</script>".join(two) + "</script></head><body></body></html>")
 R = []
 open(tmp + "/links.html", "w").write('<html><head><meta charset="utf-8"><title>x</title></head><body><a href="https://jobs.lever.co/acme/123/apply">Apply</a><a href="https://boards.greenhouse.io/embed/job_app?for=acmeco&token=1">Apply 2</a><iframe src="https://jobs.ashbyhq.com/acmeash?x=1"></iframe><a href="https://evil.example/jobs.lever.co/zzz">no</a><a href="https://jobs.lever.co.evil.example/zzz">no</a></body></html>')
 def check(n, ok, d=""): R.append((n, bool(ok), d)); print(("PASS " if ok else "FAIL ") + n + (" - " + str(d) if d and not ok else ""))
@@ -51,6 +55,10 @@ with sync_playwright() as p:
     check("ashby page has no invented posting date", r.get("datePosted") == "", r)
     pg.goto(f"http://127.0.0.1:{port}/ashby/{AID}/"); r = run(pg, "jobs.ashbyhq.com.evil.example")
     check("look-alike Ashby host is not read", r.get("source") == "none", r)
+    pg.goto(f"http://127.0.0.1:{port}/list.html"); r = run(pg, "remoteok.com")
+    check("a list page with many job records is not read as one job", r.get("source") == "none", r)
+    pg.goto(f"http://127.0.0.1:{port}/two.html"); r = run(pg, "jobs.lever.co")
+    check("a page with a job and one related job is still read", r.get("source") == "jsonld" and r.get("title") == "Job 0", r)
     pg.goto(f"http://127.0.0.1:{port}/jobs/view/li.html"); r = run(pg, "example.com")
     check("other hosts not read by the page fallback", r.get("source") == "none", r)
     pg.goto(f"http://127.0.0.1:{port}/links.html"); r = run(pg, "careers.example.org")

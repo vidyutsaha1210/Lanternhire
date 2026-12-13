@@ -6,7 +6,10 @@ function __jcExtract() {
   const walk = (x) => { if (!x) return; if (Array.isArray(x)) return x.forEach(walk); if (typeof x === "object") { nodes.push(x); if (x["@graph"]) walk(x["@graph"]); } };
   document.querySelectorAll('script[type="application/ld+json"]').forEach((s) => { try { walk(JSON.parse(s.textContent)); } catch (e) {} });
   const isJob = (n) => { const t = n["@type"]; return t === "JobPosting" || (Array.isArray(t) && t.includes("JobPosting")); };
-  const jp = nodes.find(isJob);
+  // A list page (many JobPosting records, for example a job-board home page) is not one job: read none of them.
+  const jobNodes = nodes.filter(isJob);
+  const distinct = new Set(jobNodes.map((n) => String(n.title || n.name || "") + "|" + String(n.identifier && n.identifier.value || n.identifier || n.url || "")));
+  const jp = distinct.size >= 3 ? undefined : jobNodes[0];
   const text = (v) => (v == null ? "" : typeof v === "string" ? v : Array.isArray(v) ? text(v[0]) : (v.name || v.value || ""));
   if (jp) {
     out.source = "jsonld";

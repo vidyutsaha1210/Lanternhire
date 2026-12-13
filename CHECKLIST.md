@@ -6,10 +6,11 @@ Pending items only. Zero-cost rules are in docs/ZERO-COST-RULES.md.
 ### Vidyut
 - Upload `lanternhire-chrome-1.7.0.zip` to the Chrome Web Store if not done yet (1.7.1 replaces it once you release it) and tell me when it is submitted.
 
-- Review Lanternhire 1.7.1 (zip sent; branch `release-1.7.1`, nothing released) and say "release 1.7.1" or what to change.
+- Review Lanternhire 1.7.2 (zip sent; branch `release-1.7.2`, which includes 1.7.1; nothing released) and say "release 1.7.2" or what to change. 1.7.1 is skipped: 1.7.2 replaces it.
+- Decide the four privacy wording differences in `docs/SECURITY-PRIVACY-REPORT.md` section 8 (recommended: delete the policy sentence about turning updates off, delete the sync sentence, reword the two store permission lines). Public wording, so your call.
 
 ### Claude
-- 1.7.1: on your "release", merge, deploy, check the live data, then the one deep scan and the one GitHub AI Scan for 1.7.0 and 1.7.1 together (fixes go in the next release).
+- 1.7.2: on your "release", merge, deploy, check the live data, then the one deep scan and the one GitHub AI Scan for 1.7.0 to 1.7.2 together (fixes go in the next release).
 - 1.7.0 after-release: one deep scan of the live site and the extension (all widths), then the one GitHub AI Scan for this release; fixes go in the next release.
 - 1.7.0: re-take the store screenshots (resume screen, job check) and rewrite store text for the new wording.
 

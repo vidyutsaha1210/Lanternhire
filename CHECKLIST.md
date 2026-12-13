@@ -4,10 +4,12 @@ Pending items only. Zero-cost rules are in docs/ZERO-COST-RULES.md.
 ## Immediate / Unfinished tasks
 
 ### Vidyut
-- Read `docs/UI-PROPOSAL-2.0.md` (8 screen and wording changes for 1.7.0) and say which to go ahead with. Item 6 also needs a contact email for mistake reports.
+- Upload `lanternhire-chrome-1.7.0.zip` to the Chrome Web Store (privacy tab stays as it is) and tell me when it is submitted.
+- Say yes or no to changing the site line "Nothing uploaded, nothing tracked" to match the app footer (the app now says the job-board check looks up the company name). Public wording, so your call.
 
 ### Claude
-- 1.7.0 pre-launch: after his answer, render proposed screenshots, build the approved changes on branch `release-1.7.0`, run the full test suite once, permission and store-policy recheck, one release, deep live scan, then the one GitHub AI Scan for this release.
+- 1.7.0 after-release: one deep scan of the live site and the extension (all widths), then the one GitHub AI Scan for this release; fixes go in the next release.
+- 1.7.0: re-take the store screenshots (resume screen, job check) and rewrite store text for the new wording, once you say the wording item is approved.
 
 ## Future / Upcoming tasks
 

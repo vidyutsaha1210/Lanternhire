@@ -8,10 +8,7 @@ Pending items only. Zero-cost rules are in docs/ZERO-COST-RULES.md.
 
 ### Claude
 - Live testing: about 830 real postings read by 13 Dec 2026 (Greenhouse 257+228, Lever 243+60, Teamtailor 17, a few Ashby, LinkedIn, Indeed, Personio, Recruitee). Still untested: SmartRecruiters, Workable, Workday, Ashby at volume, permit documents and scam flags on live postings. LinkedIn stays at a handful of pages (account safety). Known gaps: Greenhouse and Personio publish no posting date.
-- Chrome Web Store: 1.6.5 is Published and public (Vidyut's dashboard screenshot, 13 Dec 2026). Check the store listing version against `extension/manifest.json` at each `status`.
-- Claude: AI Scan on 1.6.3 (13 Dec 2026): all 3 alerts (#43, #44, #45) were fixed in 1.6.4 and dismissed on 13 Dec 2026 with Vidyut's yes (GitHub shows 0 open, 45 closed). No new scan until after the next feature release.
 - Claude: keep AI Scan for pull requests, Scan for AI applications, agentic autofix and Copilot code review off. (All 42 AI Scan alerts were fixed and dismissed on 12 Dec 2026 with Vidyut's yes; no more repeated scans before the next release.)
-- Backup: the automatic backup copies GitHub main whenever the version changes (every 2 hours while the PC is on). Confirm `backup-log.txt` shows 1.5.5 after the next run.
 - Review and merge the monthly Dependabot pull requests for the pinned workflow versions once the tests pass.
 - Lists loaded by hand because the sources block the bot: Finland (68 employers, 12 Dec 2026), US (FY2026 file, 22,452 employers, 11 Dec 2026), Denmark (991 companies, 11 Dec 2026). Finland is re-loaded through Vidyut's browser pane on each weekly pack check.
 - Pack gaps (US H-1B/L-1/O-1 times, Portugal, Saudi Arabia, South Korea E-7): only third-party figures exist, so they stay empty. Qatar pack: keep shipping (owner decision).

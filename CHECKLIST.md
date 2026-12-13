@@ -7,7 +7,7 @@ Pending items only. Zero-cost rules are in docs/ZERO-COST-RULES.md.
 - Nothing pending.
 
 ### Claude
-- Nothing pending. (Waiting on the store review and your small group; the dated items below run on their own dates.)
+- Nothing pending.
 
 ## Future / Upcoming tasks
 

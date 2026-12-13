@@ -4,8 +4,8 @@ Pending items only. Zero-cost rules are in docs/ZERO-COST-RULES.md.
 ## Immediate / Unfinished tasks
 
 ### Vidyut
-- Upload the two new store screenshots and the updated store text (`docs/store-listing.md`) in the Web Store dashboard.
-- Run the human Chrome smoke test in `docs/qa/LANTERNHIRE_BETA_SMOKE_TEST.md` on the 1.7.4 zip in a real Chrome. When it passes, upload `lanternhire-chrome-1.7.4.zip` to the Web Store (the zip is in the chat).
+- Wait for Google's review of 1.7.4 (dashboard shows "Pending review"). When the "published" email arrives, tell me.
+- Run the human Chrome smoke test in `docs/qa/LANTERNHIRE_BETA_SMOKE_TEST.md` on the 1.7.4 zip in a real Chrome while the review runs. If a step fails, tell me which one.
 
 ## Future / Upcoming tasks
 

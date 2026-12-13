@@ -4,8 +4,10 @@ Pending items only. Zero-cost rules are in docs/ZERO-COST-RULES.md.
 ## Immediate / Unfinished tasks
 
 ### Vidyut
+- Upload the 1.6.1 package (the file Claude just sent) to the Chrome Web Store: Items, Lanternhire, Package, Upload new package, Submit for review. It fixes the LinkedIn and Indeed readers found in live testing.
 
 ### Claude
+- Live testing you asked for (500 postings across all job sites): 295 done on 13 Dec 2026 (228 Greenhouse, 60 Lever, 2 Ashby, 3 LinkedIn, 2 Indeed). Still to test with Chrome open: more rendered Ashby, LinkedIn (a few, one at a time), Indeed, SmartRecruiters, Workable, Recruitee, Teamtailor and Workday pages, then the sponsor, permit and score features on the results. Known gaps: Greenhouse pages give no posting date; Lever pages give no country.
 - Chrome Web Store: 1.6.0 is Published and public (store email, 12 Dec 2026). Check the store listing version against `extension/manifest.json` at each `status`.
 - Claude: keep AI Scan for pull requests, Scan for AI applications, agentic autofix and Copilot code review off. (All 42 AI Scan alerts were fixed and dismissed on 12 Dec 2026 with Vidyut's yes; no more repeated scans before the next release.)
 - Backup: the automatic backup copies GitHub main whenever the version changes (every 2 hours while the PC is on). Confirm `backup-log.txt` shows 1.5.5 after the next run.

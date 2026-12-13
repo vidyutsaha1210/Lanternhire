@@ -1,11 +1,14 @@
 import sys, http.server, threading, tempfile, os, functools
 from playwright.sync_api import sync_playwright
-tmp = tempfile.mkdtemp(); os.makedirs(tmp + "/jobs/view")
+tmp = tempfile.mkdtemp(); os.makedirs(tmp + "/jobs/view"); os.makedirs(tmp + "/jobs/search-results")
 h = functools.partial(http.server.SimpleHTTPRequestHandler, directory=tmp); srv = http.server.ThreadingHTTPServer(("127.0.0.1", 0), h); port = srv.server_address[1]
 threading.Thread(target=srv.serve_forever, daemon=True).start()
 LONG = " ".join(["Build data pipelines in Python and SQL for the platform team."] * 8)
 open(tmp + "/jobs/view/li.html", "w").write('<html><head><title>(3) Senior Dev Engineer | ING Poland | LinkedIn</title></head><body><main><div><a href="https://www.linkedin.com/company/ing/">ING Poland</a><p><span>Warsaw, Mazowieckie, Poland</span> <span>·</span> <span>Reposted 1 week ago</span></p></div><div><span>Posted 2 weeks ago</span></div><div><h2>About the job</h2><div><p>' + LONG + '</p></div></div></main></body></html>')
 open(tmp + "/viewjob.html", "w").write('<html><head><meta charset="utf-8"><title>Software Engineer \u2014 nStudio - Remote - Indeed.com</title></head><body><main><h5 data-testid="vj-job-title">Software Engineer \u2014 nStudio - job post</h5><a href="/cmp/DaqScribe">DaqScribe Solutions</a><div>Remote</div><div>' + 'x ' * 3000 + '</div><div>Remote $110,000 \u2013 $145,000 a year</div><div><h2>Full job description</h2><div><p>' + LONG + '</p></div></div></main></body></html>')
+open(tmp + "/jobs/search-results/sr.html", "w").write('<html><head><title>software engineer | LinkedIn</title></head><body><main><section><a href="https://www.linkedin.com/jobs/view/4501342818/">Mainframe software engineer (senior)</a><a href="https://www.linkedin.com/company/bec/">BEC Financial Technologies</a><span>Warsaw, Mazowieckie, Poland</span> <span>1 day ago</span><h2>About the job</h2><div>' + LONG + '</div></section></main></body></html>')
+open(tmp + "/viewjob2.html", "w").write('<html><head><meta charset="utf-8"><title>Software Engineer - Warszawa, mazowieckie - Indeed.com</title></head><body><a href="/cmp/Other">pytania i odpowiedzi</a><div data-testid="desktop-job-header"><h5 data-testid="vj-job-title">Software Engineer</h5><div data-testid="company-info-metadata"><a href="/cmp/Mars">Mars</a>\u00b73.8Warszawa, mazowieckie</div></div><div data-testid="viewjob-job-content">' + LONG + '</div></body></html>')
+open(tmp + "/vjsearch.html", "w").write('<html><head><title>Ponad 25 ofert pracy | Indeed</title></head><body><h1>Oferty pracy: software engineer</h1><a href="/cmp/Google/faq">pytania i odpowiedzi na temat firmy Google</a><main>' + LONG + '</main></body></html>')
 R = []
 def check(n, ok, d=""): R.append((n, bool(ok), d)); print(("PASS " if ok else "FAIL ") + n + (" - " + str(d) if d and not ok else ""))
 code = open("extension/lib/extract.js").read()
@@ -22,6 +25,12 @@ with sync_playwright() as p:
     check("indeed page read", r.get("source") == "page" and r.get("title") == "Software Engineer \u2014 nStudio" and r.get("company") == "DaqScribe Solutions" and r.get("city") == "Remote", r)
     check("indeed has no invented date", r.get("datePosted") == "", r)
     check("indeed description and pay seen", "Python" in r.get("description", "") and r.get("hasSalary") is True, r)
+    pg.goto(f"http://127.0.0.1:{port}/jobs/search-results/sr.html?currentJobId=4501342818"); r = run(pg, "www.linkedin.com")
+    check("linkedin search layout: job title, not the search words", r.get("title") == "Mainframe software engineer (senior)" and r.get("company") == "BEC Financial Technologies", r)
+    pg.goto(f"http://127.0.0.1:{port}/viewjob2.html"); r = run(pg, "pl.indeed.com")
+    check("indeed current layout: title, company, location, description", r.get("title") == "Software Engineer" and r.get("company") == "Mars" and r.get("city") == "Warszawa, mazowieckie" and "Python" in r.get("description", ""), r)
+    pg.goto(f"http://127.0.0.1:{port}/vjsearch.html?vjk=abc"); r = run(pg, "pl.indeed.com")
+    check("indeed search page without a job pane reads nothing", r.get("source") == "none", r)
     pg.goto(f"http://127.0.0.1:{port}/jobs/view/li.html"); r = run(pg, "example.com")
     check("other hosts not read by the page fallback", r.get("source") == "none", r)
     b.close()

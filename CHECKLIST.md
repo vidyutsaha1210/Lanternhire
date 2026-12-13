@@ -5,11 +5,10 @@ Pending items only. Zero-cost rules are in docs/ZERO-COST-RULES.md.
 
 ### Vidyut
 - Upload `lanternhire-chrome-1.7.0.zip` to the Chrome Web Store (privacy tab stays as it is) and tell me when it is submitted.
-- Say yes or no to changing the site line "Nothing uploaded, nothing tracked" to match the app footer (the app now says the job-board check looks up the company name). Public wording, so your call.
 
 ### Claude
 - 1.7.0 after-release: one deep scan of the live site and the extension (all widths), then the one GitHub AI Scan for this release; fixes go in the next release.
-- 1.7.0: re-take the store screenshots (resume screen, job check) and rewrite store text for the new wording, once you say the wording item is approved.
+- 1.7.0: re-take the store screenshots (resume screen, job check) and rewrite store text for the new wording.
 
 ## Future / Upcoming tasks
 

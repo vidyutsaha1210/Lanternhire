@@ -12,7 +12,9 @@
     // find the part of the text after a requirements-style heading
     let reqStart = -1; const m = desc.search(REQ_HEAD); if (m >= 0) reqStart = words(desc.slice(0, m)).length;
     const weight = new Map(); const bump = (k, v, shown) => { weight.set(k, (weight.get(k) || 0) + v); if (shown && !DISP.has(k)) DISP.set(k, shown); };
-    const ok = (x) => x.length > 2 && !STOP.has(x) && !/^\d+$/.test(x);
+    // The company's own name and work-permit words are not skills a resume should "add".
+    const skip = new Set(words(String(job.company || "").slice(0, 200)).concat(["visa", "visas", "sponsorship", "sponsor", "relocation", "authorization", "authorisation", "citizenship"]).map(stem).concat(["visa", "visas", "sponsorship"]));
+    const ok = (x) => x.length > 2 && !STOP.has(x) && !skip.has(x) && !skip.has(stem(x)) && !/^\d+$/.test(x);
     for (let i = 0; i < w.length; i++) {
       const inReq = reqStart >= 0 && i >= reqStart ? 1.5 : 1;
       if (ok(w[i])) bump(stem(w[i]), inReq, w[i]);

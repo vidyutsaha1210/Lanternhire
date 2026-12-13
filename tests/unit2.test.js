@@ -41,4 +41,11 @@ t("advice: partial match = tailor", () => assert.strictEqual(act({ fit: { level:
 t("advice: several internal clues pull it down", () => assert.notStrictEqual(act({ internal: { level: "several" } }), "apply"));
 t("advice: needs sponsorship but not listed lowers it", () => assert.notStrictEqual(act({ needsSponsorship: true, sponsor: { results: [{ status: "not_listed" }] } }), "apply"));
 t("advice: weak match + unclear job = skip", () => assert.strictEqual(act({ job: { verdict: "unclear" }, fit: { level: "weak", notes: [] } }), "skip"));
+t("fit: the company's own name and permit words are never suggested as missing skills", () => {
+  const desc = "Acme builds payments software. As an engineer at Acme you will design services with Python and Kafka. Requirements: Python, Kafka, distributed systems, visa sponsorship is available for this Acme role. Python Kafka distributed systems experience required. Acme values learning.";
+  const r = F.fit("Engineer. Built services in Python.", { title: "Payments Engineer", company: "Acme", description: desc }, 5);
+  const miss = (r.missing || []).map((x) => x.toLowerCase());
+  assert(!miss.includes("acme") && !miss.some((x) => /\bvisa|sponsor/.test(x) || /\bacme\b/.test(x)), JSON.stringify(miss));
+  assert(miss.some((x) => /kafka/.test(x)), "real skills are still suggested: " + JSON.stringify(miss));
+});
 console.log(pass + " passed, " + fail + " failed"); process.exit(fail ? 1 : 0);

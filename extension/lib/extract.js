@@ -42,6 +42,24 @@ function __jcExtract() {
     out.directApply = jp.directApply === true || jp.directApply === "true";
   } else {
     const clean = (t) => String(t || "").replace(/\s+/g, " ").trim();
+    // Pages that publish the job as schema.org "microdata" (attributes in the page) instead of a script block, for example SmartRecruiters.
+    try {
+      const mr = document.querySelector('[itemscope][itemtype*="schema.org/JobPosting"]');
+      if (mr) {
+        const mp = (n) => { const e = mr.querySelector('[itemprop="' + n + '"]'); return e ? clean(e.getAttribute("content") || e.textContent) : ""; };
+        const mt = mp("title");
+        if (mt) {
+          out.source = "jsonld"; out.title = mt;
+          const org = mr.querySelector('[itemprop="hiringOrganization"] [itemprop="name"]'); out.company = org ? clean(org.getAttribute("content") || org.textContent) : "";
+          out.datePosted = mp("datePosted"); out.validThrough = mp("validThrough"); out.employmentType = mp("employmentType"); out.identifier = "";
+          out.city = mp("addressLocality"); out.region = mp("addressRegion"); out.country = mp("addressCountry");
+          out.remote = /^remote$/i.test(out.region) || /telecommute/i.test(mp("jobLocationType")); if (/^remote$/i.test(out.region)) out.region = "";
+          const de = mr.querySelector('[itemprop="description"]'); out.description = de ? clean(de.textContent).slice(0, 20000) : "";
+          out.hasSalary = !!mr.querySelector('[itemprop="baseSalary"]'); out.directApply = false;
+          return out;
+        }
+      }
+    } catch (e) {}
     const og = (p) => { const m = document.querySelector(`meta[property="${p}"]`); return m ? m.content : ""; };
     out.title = og("og:title") || document.title || "";
     out.company = og("og:site_name") || "";

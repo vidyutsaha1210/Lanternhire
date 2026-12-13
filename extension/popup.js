@@ -48,7 +48,7 @@
 
   // ---- resume screens ----
   function resumeForm(msg) {
-    const file = h("input", { type: "file", id: "resume-file", accept: ".pdf,.docx,.txt,.md" }), ta = h("textarea", { id: "resume-text", placeholder: "…or paste your resume text here" }), err = h("p", { class: "small", id: "resume-err" }, msg || "");
+    const file = h("input", { type: "file", id: "resume-file", accept: ".pdf,.docx,.txt,.md", "aria-label": "Choose your resume file (PDF, DOCX or TXT)" }), ta = h("textarea", { id: "resume-text", placeholder: "…or paste your resume text here" }), err = h("p", { class: "small", id: "resume-err" }, msg || "");
     const save = async (text, name) => { const a = JC_resume.analyze(text); await store.set({ resume: { text, name, addedAt: Date.now(), analysis: a } }); view = "resume"; main(); };
     file.onchange = async () => { err.textContent = "Reading…"; try { const r = await JC_filetext.fileToText(file.files[0]); if (!r.text || r.text.trim().length < 80) { err.textContent = "That file has very little text. Try another file or paste the text."; return; } await save(r.text, file.files[0].name); } catch (e) { err.textContent = e.friendly ? e.message : "Could not read that file. Try a DOCX or paste the text."; } };
     const go = h("button", { class: "btn primary", id: "resume-save" }, "Rate my resume"); go.onclick = () => { if (ta.value.trim().length < 80) { err.textContent = "Please paste more of your resume (at least a few lines)."; return; } save(ta.value, "Pasted text"); };

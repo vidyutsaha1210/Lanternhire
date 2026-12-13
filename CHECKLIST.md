@@ -4,10 +4,10 @@ Pending items only. Zero-cost rules are in docs/ZERO-COST-RULES.md.
 ## Immediate / Unfinished tasks
 
 ### Vidyut
-- Nothing pending.
+- Read `docs/UI-PROPOSAL-2.0.md` (8 screen and wording changes for 1.7.0) and say which to go ahead with. Item 6 also needs a contact email for mistake reports.
 
 ### Claude
-- Nothing pending.
+- 1.7.0 pre-launch: after his answer, render proposed screenshots, build the approved changes on branch `release-1.7.0`, run the full test suite once, permission and store-policy recheck, one release, deep live scan, then the one GitHub AI Scan for this release.
 
 ## Future / Upcoming tasks
 

@@ -4,7 +4,7 @@ Pending items only. Zero-cost rules are in docs/ZERO-COST-RULES.md.
 ## Immediate / Unfinished tasks
 
 ### Vidyut
-- Upload the 1.7.3 zip (sent earlier) to the Web Store. In the Privacy tab, replace the justifications for `alarms` and the optional site permission with the two lines in `docs/store-listing.md`, then Save draft and Submit for review. Tell me when it is submitted.
+- Nothing pending. (If the two permission lines were not pasted before you pressed Submit, tell me and I will list the exact steps again.)
 
 ### Claude
 - 1.7.3 is released (tag v1.7.3, live data checked). Still to do: the one GitHub AI Scan for 1.7.0 to 1.7.3 together and the extension deep scan at all widths (fixes go in the next release; dismissing any alert needs Vidyut's yes).

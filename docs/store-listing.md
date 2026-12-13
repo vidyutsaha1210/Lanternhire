@@ -48,7 +48,7 @@ Free guidance, not legal advice. Always confirm on the official source.
 - Remote code: none. All code ships in the package.
 
 ## Data use disclosures (Web Store form)
-- Collects user data: No. Sells/transfers data: No. Uses data for unrelated purposes: No. Used for creditworthiness or lending: No.
+- Data types ticked in the dashboard (checked from the Privacy tab, 13 Dec 2026): Personally identifiable information only (the name, email and phone the user saves for Fill; kept on the device). All other types unticked. The three certifications are ticked: no sale or transfer to third parties outside approved uses, no use unrelated to the single purpose, no use for creditworthiness or lending.
 - Privacy policy URL: https://getlanternhire.com/privacy-policy (hosted free on Cloudflare Pages from the site/ folder)
 
 ## Screenshots checklist (1280x800 or 640x400, up to 5)

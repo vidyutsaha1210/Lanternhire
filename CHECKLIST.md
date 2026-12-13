@@ -4,7 +4,7 @@ Pending items only. Zero-cost rules are in docs/ZERO-COST-RULES.md.
 ## Immediate / Unfinished tasks
 
 ### Vidyut
-- Share 1.6.6 (published 13 Dec 2026) with a small group of trusted people and pass their reports to Claude (no public announcement until you say so).
+- Nothing pending.
 
 ### Claude
 - Nothing pending. (Waiting on the store review and your small group; the dated items below run on their own dates.)

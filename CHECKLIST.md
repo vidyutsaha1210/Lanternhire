@@ -7,7 +7,6 @@ Pending items only. Zero-cost rules are in docs/ZERO-COST-RULES.md.
 - Nothing pending. When you are ready, share 1.6.5 with a small group of trusted people and pass their reports to Claude (no public announcement until you say so).
 
 ### Claude
-- Live testing: about 830 real postings read by 13 Dec 2026 (Greenhouse 257+228, Lever 243+60, Teamtailor 17, Workday 16, a few Ashby, LinkedIn, Indeed, Personio, Recruitee, SmartRecruiters). Still untested: Workable, Ashby at volume, permit documents and scam flags on live postings. LinkedIn stays at a handful of pages (account safety). Known gaps: Greenhouse and Personio publish no posting date.
 - Claude: keep AI Scan for pull requests, Scan for AI applications, agentic autofix and Copilot code review off. (All 42 AI Scan alerts were fixed and dismissed on 12 Dec 2026 with Vidyut's yes; no more repeated scans before the next release.)
 - Review and merge the monthly Dependabot pull requests for the pinned workflow versions once the tests pass.
 - Lists loaded by hand because the sources block the bot: Finland (68 employers, 12 Dec 2026), US (FY2026 file, 22,452 employers, 11 Dec 2026), Denmark (991 companies, 11 Dec 2026). Finland is re-loaded through Vidyut's browser pane on each weekly pack check.

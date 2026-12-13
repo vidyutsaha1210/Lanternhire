@@ -64,7 +64,7 @@ with sync_playwright() as p:
     check("tracker saved one job on device", len(st.get("tracker", {}).get("jobs", [])) == 1, st)
     check("settings merge keeps needsSponsorship", st.get("settings", {}).get("needsSponsorship") is True, st)
     pop.screenshot(path="/home/claude/jc/tests/shot_fresh.png", full_page=True)
-    pop = open_popup("old.html"); v = pop.inner_text(".verdict"); check("120-day job not on its board = Likely stale", v == "Likely stale", v)
+    pop = open_popup("old.html"); v = pop.inner_text(".verdict"); check("120-day job on an unverified board is never Likely stale (age alone, no confirmed closure)", v != "Likely stale", v)
     pop = open_popup("expired.html"); v = pop.inner_text(".verdict"); check("expired posting = Likely stale", v == "Likely stale", v)
     pop = open_popup("plain.html"); t2 = pop.inner_text("#app"); check("non-job page says no job found", "No job found" in t2, t2[:80])
     pop = open_popup("evil.html"); check("markup in job title is not executed", pop.evaluate("() => window.__pwn === undefined") and "<img" in pop.inner_text("#app"))

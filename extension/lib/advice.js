@@ -3,7 +3,7 @@
   // in: {job: score.evaluate result, fit, internal, needsSponsorship, sponsor: lookup result or null, hasResume}
   function decide(x) {
     const reasons = []; const j = x.job || {};
-    if (j.verdict === "stale") return { action: "skip", title: "Probably not worth applying", reasons: ["The posting looks stale or closed. Try the company's own hiring page for a current opening."] };
+    if (j.verdict === "stale") return { action: "skip", title: "Check before applying", reasons: ["There is evidence this posting may be closed (an end date that has passed, or it is missing from the company's own hiring page). Check the company's own hiring page before you spend time on it."] };
     let score = 0;
     if (j.verdict === "active") { score += 2; reasons.push("The job looks active."); } else if (j.verdict === "look") { score += 0; reasons.push("The job needs a closer look before you spend time on it."); }
     if (x.hasResume && x.fit && x.fit.level !== "unknown") {

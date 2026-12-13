@@ -19,7 +19,11 @@ Written 13 Dec 2026 for the 2.0 work, from the code in `extension/` at version 1
 - Metadata honesty: the board checks and data updates do reveal that this browser uses Lanternhire and which company the user looked at (through the board address). If the owner wants this stated publicly, that is a wording decision for him (see section 6).
 
 ## 3. Permissions (unchanged since 1.3.0, checked by the release steps)
-`activeTab`, `scripting`, `storage`, `alarms`; host: the three job-board APIs; optional host: `https://*/*` (asked only for the watch feature and removed when unused).
+`activeTab`, `scripting`, `storage`, `alarms`; host: the three job-board APIs; optional host: `https://*/*`.
+Verified in the code (1.7.1 review): the browser's permission prompt is raised in exactly two places.
+- `popup.js`: when the user ticks "Keep filling on this site's next pages" and presses Fill, permission for that one https site only is requested. `background.js` removes it again when no fill session still uses that site.
+- `tracker.js`: when the user turns on watching saved jobs, permission for all https sites is requested (needed to read the saved job pages). Declining leaves the feature off.
+Nothing else requests a permission. `lib/autofill.js` makes no network request and never submits a form (no `fetch`, no `submit`, no click on the page's own buttons; covered by tests).
 
 ## 4. Protections to preserve (verified present, covered by tests)
 Signed data updates (signature checked, bundled version wins if older, replay and bad-signature tests in `tests/data.e2e.py`); archive-expansion (zip-bomb) limit in `lib/filetext.js` (covered by `tests/filetext.e2e.py`, not re-run for this line); autofill ignores hidden or off-screen fields (`tests/autofill_hidden.e2e.py`); the extension never submits a form; no remote code.
@@ -30,3 +34,7 @@ Verified: the popup has "Delete my resume" and "Replace". There is no single con
 ## 6. Open items needing the owner (not done)
 - Whether to describe the metadata in section 2 in plain words in the public privacy policy. The standing rule keeps the policy generic, so no change without his yes.
 - Not tested: behaviour of the Prompt API on non-English pages; a real Firefox window.
+
+## 7. 1.7.1 review notes
+- Sources of truth read again: `manifest.json`, `background.js`, `lib/data.js`, `lib/autofill.js`, `popup.js`, `tracker.js`. No new request, permission, analytics or remote AI call was added in 1.7.0 or 1.7.1.
+- Job-board check now also asks Greenhouse for the board's own name (`/v1/boards/<name>`) to confirm a guessed board belongs to the company. Same host, same permission, same metadata as before.

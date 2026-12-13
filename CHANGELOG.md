@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.7.1
+From the outside code review. Accuracy over aggressive scoring.
+- A job is only reported as found on the company's own hiring page when the board is shown to belong to that company: the page itself is on that board, or a Greenhouse board's published name equals the company. A matching title on a board guessed from the company name (Greenhouse, Lever or Ashby) is now "could not confirm". Greenhouse "embed" links are read correctly.
+- A job's age is information only. Old postings are no longer labelled "Likely stale" or counted against the job. "Likely stale" now needs an end date that has passed, or a verified absence from the company's own board. The wording says it is evidence, not proof.
+- Resume checklist: result labels no longer say Strong or Weak ("Most / Many / Some / Few items covered"). The note says it is a heuristic checklist and many good resumes skip some items. Tips say "consider" instead of "add".
+- Keyboard focus outline now shows on every page, not only the popup.
+- Permissions, network behaviour and signed-data checks unchanged. Privacy review written in `docs/SECURITY-PRIVACY-REPORT.md`.
+
 ## 1.7.0
 Quality and honesty release (2.0 brief).
 - A guessed company hiring page no longer says a job is missing from the company's own page. If the page may belong to another company the result is "could not confirm", and the other job boards are still checked. Only a confirmed own board can show a real absence, and the score ignores unconfirmed ones.

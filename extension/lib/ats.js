@@ -12,6 +12,7 @@
   function boardFromUrl(url) {
     let u; try { u = new URL(url); } catch (e) { return null; }
     const parts = u.pathname.split("/").filter(Boolean);
+    if (/(^|\.)greenhouse\.io$/.test(u.hostname) && parts[0] === "embed") { const f = u.searchParams.get("for"); return f && /^[A-Za-z0-9_-]+$/.test(f) ? { kind: "greenhouse", slug: f } : null; }
     if (/(^|\.)greenhouse\.io$/.test(u.hostname) && parts[0]) return { kind: "greenhouse", slug: parts[0] };
     if (u.hostname === "jobs.lever.co" && parts[0]) return { kind: "lever", slug: parts[0] };
     if (u.hostname === "jobs.ashbyhq.com" && parts[0]) return { kind: "ashby", slug: parts[0] };
@@ -52,7 +53,9 @@
     const known = boardFromUrl(job.url);
     const tries = known ? [known] : slugGuesses(job.company).flatMap((s) => ["greenhouse", "lever", "ashby"].map((k) => ({ kind: k, slug: s })));
     if (!tries.length) return { status: "unknown", reason: "company name not found on the page" };
-    let unverified = null, empty = null;
+    // A job title that matches on a board guessed from a company name proves nothing about who owns the board.
+    // Only a board named by the page's own address, or a Greenhouse board whose published name equals the company, can give found or not_found.
+    let unverified = null, unverifiedMatch = null, empty = null;
     for (const t of tries) {
       const titles = await fetchBoard(t.kind, t.slug, fetchFn);
       if (titles == null) continue;
@@ -60,11 +63,14 @@
       if (!titles.length) { if (!empty) empty = where; continue; }
       let best = 0, bt = "";
       titles.forEach((x) => { const s = titleSimilarity(job.title, x); if (s > best) { best = s; bt = x; } });
-      if (best >= 0.8) return { status: "found", where, best: bt };
-      if (known) return { status: "not_found", where, best: bt, bestScore: best, certain: true };
-      if (t.kind === "greenhouse" && await greenhouseBoardIsCompany(t.slug, job.company, fetchFn)) return { status: "not_found", where, best: bt, bestScore: best, certain: true };
-      if (!unverified) unverified = where;
+      const matched = best >= 0.8;
+      if (known) return matched ? { status: "found", where, best: bt } : { status: "not_found", where, best: bt, bestScore: best, certain: true };
+      if (t.kind === "greenhouse" && await greenhouseBoardIsCompany(t.slug, job.company, fetchFn)) {
+        return matched ? { status: "found", where, best: bt } : { status: "not_found", where, best: bt, bestScore: best, certain: true };
+      }
+      if (matched) { if (!unverifiedMatch) unverifiedMatch = where; } else if (!unverified) unverified = where;
     }
+    if (unverifiedMatch) return { status: "unknown", reason: "a similar job title was listed on a hiring page with a similar name, but that page could not be tied to this company", where: unverifiedMatch, certain: false };
     if (unverified) return { status: "unknown", reason: "a hiring page with a similar name was found but it may belong to another company", where: unverified, certain: false };
     if (empty) return { status: "unknown", reason: "that hiring page is empty", where: empty };
     return { status: "unknown", reason: "no public hiring page found for this company name" };

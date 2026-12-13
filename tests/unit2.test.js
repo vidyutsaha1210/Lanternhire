@@ -21,9 +21,9 @@ Skills
 Triage, ventilator care, patient assessment, team leadership, electronic health records, IV therapy, wound care ${"extra ".repeat(120)}`;
 t("strong resume scores high", () => { const a = R.analyze(strong, 2026); assert(a.score >= 75, "got " + a.score); assert.strictEqual(a.checks.find((c) => c.id === "contact").status, "good"); });
 t("short sample resume scores lower with tips", () => { const a = R.analyze(jane, 2026); assert(a.score < 75); assert(a.checks.some((c) => c.status !== "good" && c.tip)); });
-t("empty resume is weak", () => assert.strictEqual(R.analyze("", 2026).label, "Weak"));
+t("empty resume covers few checklist items", () => assert.strictEqual(R.analyze("", 2026).label, "Few items covered"));
 t("years of experience from overlapping dates", () => assert.strictEqual(R.yearsOfExperience("2016 - 2020 and 2019 - Present", 2026).years, 10));
-t("rating says it is not a prediction", () => assert(R.analyze(strong).note.includes("cannot predict")));
+t("checklist note says it is heuristic and not a prediction", () => { const n = R.analyze(strong).note; assert(n.includes("heuristic") && n.includes("does not predict")); });
 const nurseJob = { title: "Registered Nurse Emergency", description: "About the role. Requirements: 5+ years experience as a registered nurse in an emergency department. Triage, patient assessment, ventilator care and IV therapy. Bachelor degree in nursing. Strong team leadership and electronic health records." };
 const devJob = { title: "Software Engineer", description: "Requirements: 5 years experience with Kubernetes, Terraform, Golang and distributed systems. Build microservices, observability pipelines and Kubernetes operators." };
 t("nurse matches nurse job strongly", () => { const f = F.fit(strong, nurseJob, 9); assert.strictEqual(f.level, "strong", JSON.stringify(f)); assert(f.matched.length >= 4); });

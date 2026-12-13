@@ -12,9 +12,7 @@
       const age = Math.floor((now - posted) / DAY);
       if (age < 0) add("age", "info", "The posted date is in the future, so it was not used.");
       else if (age <= 30) add("age", "good", "Posted " + age + " day" + (age === 1 ? "" : "s") + " ago.");
-      else if (age <= 60) add("age", "info", "Posted " + age + " days ago.");
-      else if (age <= 90) add("age", "caution", "Posted " + age + " days ago. Jobs this old are often already filled or on hold.");
-      else add("age", "bad", "Posted " + age + " days ago. Jobs this old are rarely still open.");
+      else add("age", "info", "Posted " + age + " days ago. A posting's age alone does not show that the job is closed, so it is not counted against it.");
       job._age = age;
     } else add("age", "info", "The page does not say when the job was posted.");
     const os = ctx.onSite || { status: "unknown" };

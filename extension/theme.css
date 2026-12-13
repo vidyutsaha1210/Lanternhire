@@ -5,3 +5,5 @@
 @media (prefers-color-scheme:dark){:root{--bg:#0b1020;--fg:#eef1ff;--mut:#a4acd0;--line:rgba(255,255,255,.12);--good:#34d399;--caut:#fbbf24;--bad:#f87171;--info:#a4acd0;--card:rgba(255,255,255,.05);--accent:#ffc857;--btn:#ffc857;--btntx:#1a1405;--chip:rgba(255,255,255,.07);--glow:radial-gradient(120% 60% at 80% -10%,rgba(139,92,246,.35),transparent 60%),radial-gradient(90% 50% at 0% 0%,rgba(34,211,238,.14),transparent 55%);--hero:linear-gradient(135deg,rgba(255,200,87,.20),rgba(139,92,246,.16));--heroline:rgba(255,200,87,.40);--ico:#ffc857}}
 body{background:var(--glow),var(--bg);font-family:var(--font)}
 h1,h2,.verdict,.action,.score{font-family:var(--head)}
+
+button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-visible{outline:2px solid var(--accent,#b45309);outline-offset:2px}

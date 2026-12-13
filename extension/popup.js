@@ -60,7 +60,7 @@
     const a = resume.analysis;
     const del = h("button", { class: "btn", id: "resume-delete" }, "Delete my resume"); del.onclick = async () => { await chrome.storage.local.remove("resume"); main(); };
     const rep = h("button", { class: "btn", id: "resume-replace" }, "Replace"); rep.onclick = async () => { await chrome.storage.local.remove("resume"); view = "resume"; main(); };
-    show(h("h1", {}, "Resume clarity checklist"), h("div", { class: "card" }, h("div", { class: "score", id: "resume-score" }, a.score + " / 100"), h("div", { class: "small muted" }, "checklist points"), h("div", { class: "muted" }, a.label + " · " + resume.name), h("p", { class: "small muted" }, a.note), h("p", { class: "small muted" }, "This checks layout and wording. It does not predict whether you get the job.")),
+    show(h("h1", {}, "Resume clarity checklist"), h("div", { class: "card" }, h("div", { class: "score", id: "resume-score" }, a.score + " / 100"), h("div", { class: "small muted" }, "heuristic checklist points, not a prediction"), h("div", { class: "muted" }, a.label + " · " + resume.name), h("p", { class: "small muted" }, a.note), h("p", { class: "small muted" }, "This checks layout and wording. It does not predict whether you get the job.")),
       h("h2", {}, "What to improve"), h("div", { class: "card" }, h("ul", {}, a.checks.map((c) => h("li", { class: c.status === "good" ? "good" : c.status === "partial" ? "caution" : "bad" }, h("b", {}, c.label + ": "), c.status === "good" ? "Good." : c.tip)))),
       h("p", {}, rep, " ", del), h("p", { class: "small muted" }, "Stored only in this browser. Delete it any time."), eraseLink());
   }
@@ -96,7 +96,7 @@
   function nextStep(res, fit, hasResume) {
     let t, d, b, go;
     if (!hasResume) { t = "Add your resume"; d = "Takes a minute. It stays on this device."; b = "Add resume"; go = () => { view = "resume"; main(); }; }
-    else if (res.verdict === "stale") { t = "Check the company's own site first"; d = "This posting shows signs of being old or unfilled."; b = "Save anyway"; go = () => { const sb = document.getElementById("save-job"); if (sb) sb.click(); }; }
+    else if (res.verdict === "stale") { t = "Check the company's own site first"; d = "There is evidence this posting may be closed. How old it is does not count against it."; b = "Save anyway"; go = () => { const sb = document.getElementById("save-job"); if (sb) sb.click(); }; }
     else if (fit && fit.missing && fit.missing.length) { const w = fit.missing.slice(0, 8); t = "Copy " + w.length + " missing word" + (w.length === 1 ? "" : "s"); d = w.join(", ") + ". Add them only if true for you."; b = "Copy"; go = async () => { try { await navigator.clipboard.writeText(w.join(", ")); } catch (e) {} const nb = document.querySelector("#next-step button"); if (nb) nb.textContent = "Copied"; }; }
     else { t = "Save this job"; d = "Keep it in My saved jobs and get a follow-up reminder."; b = "Save"; go = () => { const sb = document.getElementById("save-job"); if (sb) sb.click(); }; }
     const btn = h("button", { class: "btn primary" }, b); btn.onclick = go;

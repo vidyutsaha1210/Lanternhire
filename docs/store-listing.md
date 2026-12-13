@@ -42,9 +42,9 @@ Free guidance, not legal advice. Always confirm on the official source.
 - activeTab: read the job posting the user is on, only after they click the extension.
 - scripting: run the page reader on that tab after the click.
 - storage: keep settings, tracked jobs, saved answers and history on the device.
-- alarms: local housekeeping and reminders; no data leaves the device.
+- alarms: local reminders, the periodic refresh of public reference data, and checks of pages the user chose to watch; no personal data is sent.
 - Host permissions (boards-api.greenhouse.io, api.lever.co, api.ashbyhq.com): fetch public job listing details (e.g. posted date) for the job being checked.
-- Optional host permission (https://*/*): requested only when the user checks a job on another site; can be declined or revoked.
+- Optional host permission (https://*/*): requested only when the user turns on a feature that needs it: filling more pages on one site, or watching saved job pages. Can be declined or removed.
 - Remote code: none. All code ships in the package.
 
 ## Data use disclosures (Web Store form)

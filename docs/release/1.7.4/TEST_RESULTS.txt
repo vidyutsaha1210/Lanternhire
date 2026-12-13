@@ -1,0 +1,84 @@
+Commit: 54bd3ed1b75706cf5f73c3513389ceeef2d6aa84  Tag v1.7.4 -> 7e77e0b53aebeccff337e34e6210806d15f7677e
+== JS unit/other (tests/*.test.js) ==
+tests/advice_weak.test.js: advice weak-fit test passed 
+tests/aiassist.test.js: all passed 
+tests/alerts.test.js: 13/13 passed 
+tests/answers.test.js: all passed 
+tests/atsdetect.test.js: atsdetect: 29 passed, 0 failed 
+tests/checklist.test.js: 
+tests/countryfromloc.test.js: 
+tests/data.test.js: 
+tests/datasign.test.js: 
+tests/evidence.test.js: 
+tests/features3.test.js: 9 passed 
+tests/fillsession.test.js: 
+tests/nosponsor.test.js: 13 passed, 0 failed 
+tests/nudges.test.js: 10/10 passed 
+tests/pagereading.test.js: 
+tests/permit.test.js: permit: all passed (85 routes checked) 
+tests/publichttps.test.js: 
+tests/publisheddate.test.js: 
+tests/quickcopy.test.js: 12 passed, 0 failed 
+tests/readcapped.test.js: 
+tests/regexperf.test.js: 
+tests/salary.test.js: salary: 22 passed, 0 failed 
+tests/scam.test.js: scam: 28 passed, 0 failed 
+tests/sector.test.js: sector: 7 passed, 0 failed 
+tests/sponsor.test.js: all passed 
+tests/sponsor_related.test.js: 
+tests/tailor.test.js: 17 passed, 0 failed 
+tests/tracker.test.js: 51/51 passed 
+tests/unit.test.js: 199 passed, 0 failed 
+tests/unit2.test.js: 19 passed, 0 failed 
+tests/zipsafe.test.js: 
+== Python unittest ==
+Ran 37 tests in 0.684s
+
+OK
+== validate_packs ==
+ok   extension/packs/countries/uk.json
+ok   extension/packs/countries/us.json
+== check_facts ==
+packs: 32, lists: 7, failing: 0, warnings: 0
+== e2e (packaged-extension Playwright Chromium, NOT Google Chrome) ==
+-- tests/answers.e2e.py
+PASS works with no answers (old behaviour)
+11 of 11
+-- tests/autofill_hidden.e2e.py
+PASS fill refuses a page that is not the approved site
+43 of 43
+-- tests/autofill_recheck.e2e.py
+PASS a field whose question changed during the check gets nothing
+11 of 11
+-- tests/data.e2e.py
+PASS no page errors
+13/13 passed
+-- tests/filetext.e2e.py
+PASS over 5MB rejected
+PASS no page errors
+-- tests/final_validation.e2e.py
+PASS no popup script errors in any flow
+17/17 passed FAILED: none
+-- tests/greenhouse.e2e.py
+PASS same page on another host stays 'none'-style (no fallback)
+FAILED: none
+-- tests/popup_extra.e2e.py
+PASS no page errors
+FAILED: none
+-- tests/readers.e2e.py
+PASS hiring boards linked or embedded on the page are listed, look-alike hosts are not
+FAILED: none
+-- tests/tracker.e2e.py
+PASS no page errors
+33/33 passed
+-- tests/watch.e2e.py
+PASS no page errors
+15/15 passed
+== exit codes ==
+All 31 tests/*.test.js files exit 0.
+data.e2e variants: REPLAY 2/2, OLD 1/1, BAD_SIG 2/2, BIG 2/2 passed.
+== Live checks (13 Dec 2026) ==
+Workflows on the merge commit: release, deploy-site, tests, CodeQL all success.
+Live signed data t=1797177113 > bundled t=1797176656. Live home page has the tap-area CSS and no sideways scroll at 1024 px.
+== Not tested ==
+Real Google Chrome on a clean profile (pending owner smoke test); live LinkedIn/Indeed/Greenhouse/Lever/Ashby pages (unreachable from the build sandbox, mocked); tablet/phone width re-measure of the new tap areas on the live site.

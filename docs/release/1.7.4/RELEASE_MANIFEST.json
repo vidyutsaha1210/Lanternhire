@@ -1,0 +1,24 @@
+{
+  "product": "Lanternhire",
+  "version": "1.7.4",
+  "released": "2026-12-13",
+  "commit_merge": "7e77e0b53aebeccff337e34e6210806d15f7677e",
+  "tag": "v1.7.4",
+  "previous": "1.7.3 (tag v1.7.3)",
+  "artifacts": {
+    "dist/lanternhire-chrome-1.7.4.zip": {
+      "bytes": 2457266,
+      "sha256": "e80c9eebb8cd5a1fe4241a01136f3c881d5e5e7105e1786501a43a315ce851f1"
+    },
+    "dist/lanternhire-firefox-1.7.4.zip": {
+      "bytes": 2457353,
+      "sha256": "be285c0de37cc0a076b99d5ab235bd5155a8ce5d0935b450893efe289f263c5c"
+    }
+  },
+  "live_data_t": {
+    "bundled": 1797176656,
+    "live_at_release": 1797177113
+  },
+  "permissions": "unchanged since 1.3.0: activeTab, scripting, storage, alarms; hosts boards-api.greenhouse.io, api.lever.co, api.ashbyhq.com; optional https://*/*",
+  "store_status": "not yet uploaded (needs owner)"
+}

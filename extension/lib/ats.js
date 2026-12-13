@@ -37,42 +37,68 @@
   async function fetchBoard(kind, slug, fetchFn) {
     try { const r = await fetchFn(URLS[kind](slug)); if (!r.ok) return null; return titlesOf(kind, await r.json()); } catch (e) { return null; }
   }
-  // Greenhouse publishes the board's own name, so a guessed Greenhouse board can be matched to the company. Lever and Ashby do not, so a guessed board there stays unverified.
-  // Greenhouse publishes the board's own name. Returns the name when it equals the company's name once normalised, else "".
-  // This is evidence, not proof: a different company can have the same name. Lever and Ashby publish no board name.
-  async function greenhouseBoardName(slug, company, fetchFn) {
+  // ---- Domain identity ----------------------------------------------------------------------------------------------
+  // The registered domain comes from the Public Suffix List (extension/vendor/psl.min.js, ICANN section only, see VERSIONS.txt), never from
+  // string tricks. A host counts only if it parses with the URL API, is a well-formed DNS name, and ends in a listed public suffix.
+  // "acme.com.evil", "acme.evil" and "acme.co.uk.evil" are refused because ".evil" is not a public suffix. Hosting platforms
+  // (acme.github.io) resolve to the platform's own domain, so a page on them never looks like the company's own site.
+  const PSL = (typeof module !== "undefined" && module.exports) ? require("../vendor/psl.min.js") : root.JC_psl;
+  function registeredDomain(input) {
+    if (typeof input !== "string" || !input || input.length > 2048 || !PSL) return null;
+    let u; try { u = new URL(/^[a-z][a-z0-9+.-]*:\/\//i.test(input) ? input : "https://" + input); } catch (e) { return null; }
+    if (u.protocol !== "https:" && u.protocol !== "http:") return null;
+    if (u.username || u.password) return null;
+    if (/\.\./.test(u.hostname)) return null;
+    const h = u.hostname.toLowerCase().replace(/\.$/, ""); // one trailing dot is the same name; the URL API lower-cases and converts international names to xn-- form
+    if (!h || h.length > 253 || /^\[/.test(h) || /^[0-9.]+$/.test(h)) return null; // no IP addresses
+    const labels = h.split("."); if (labels.length < 2) return null;
+    if (!labels.every((l) => l && l.length <= 63 && /^[a-z0-9-]+$/.test(l) && !/^-|-$/.test(l))) return null;
+    let r; try { r = PSL.parse(h); } catch (e) { return null; }
+    if (!r || r.error || !r.listed || !r.domain || !r.sld) return null; // an unlisted ending is never trusted
+    return { domain: r.domain, name: r.sld, suffix: r.tld };
+  }
+  // True only when the registered domain's own name equals the company name (careers.acme.com and acme.co.uk for "Acme").
+  // This is still a name coincidence, not legal proof of ownership. Aggregators (indeed.com) and hosting platforms never match.
+  function hostLooksLikeCompany(hostOrUrl, company) {
+    const info = registeredDomain(hostOrUrl); if (!info) return false;
+    const want = slugGuesses(company); if (!want.some((x) => x.replace(/-/g, "").length >= 4)) return false; // too short to mean anything
+    const asciiName = (x) => { try { return new URL("https://" + x + ".example").hostname.split(".")[0]; } catch (e) { return ""; } };
+    return want.some((w) => w === info.name || asciiName(w) === info.name); // exact: "ac-me.com" is not "Acme"
+  }
+  // ---- Hiring board ownership ---------------------------------------------------------------------------------------
+  // Greenhouse publishes the board's own name. info.name is that name, info.matches says it equals the company once normalised.
+  // A matching name is evidence, not proof: a different company can have the same name. Lever and Ashby publish no board name.
+  async function greenhouseBoardInfo(slug, company, fetchFn) {
     try {
       const r = await fetchFn("https://boards-api.greenhouse.io/v1/boards/" + encodeURIComponent(slug));
-      if (!r.ok) return "";
+      if (!r.ok) return { name: "", matches: false };
       const d = await r.json(); const a = N.normalizeCompany(d && d.name), b = N.normalizeCompany(company);
-      return (a && a === b) ? String(d.name).slice(0, 80) : "";
-    } catch (e) { return ""; }
+      return { name: a ? String(d.name).slice(0, 80) : "", matches: !!a && a === b };
+    } catch (e) { return { name: "", matches: false }; }
   }
-  // True when a domain name of the page itself looks like the company's (careers.acme.com for "Acme"). Aggregator pages (indeed.com, linkedin.com) never match a company.
-  function hostLooksLikeCompany(host, company) {
-    const g = slugGuesses(company); if (!g.length) return false;
-    const want = new Set(g.map((x) => x.replace(/-/g, ""))); if ([...want].every((x) => x.length < 4)) return false;
-    const parts = String(host || "").toLowerCase().split("."); if (parts.length < 2) return false;
-    let i = parts.length - 2; if (i >= 1 && /^(co|com|org|net|gov|ac|edu)$/.test(parts[i])) i--; // the registered name: careers.acme.com and acme.co.uk both give "acme"
-    return want.has(parts[i].replace(/-/g, ""));
-  }
-  const METHODS = {
-    "page-on-board": { confidence: "high", text: "this page is hosted on that hiring board" },
-    "linked-from-employer-site": { confidence: "high", text: "the company's own website links to that hiring board" },
-    "board-name-match": { confidence: "medium", text: "the board's published name matches the company name. A name match is not proof of ownership" }
+  // Each result says how the board was tied to the company (method), how far that can be trusted (confidence) and what kind of tie it is (ownership).
+  //   linked-from-employer-site  high    the page is on a registered domain named like the company and links to that board
+  //   board-name-match           medium  a Greenhouse board's published name equals the company name
+  //   page-on-board              medium  the page is on a Greenhouse board whose name equals the company name
+  //                              low     any other page on a hiring board: the job is listed there, but who owns the board is not confirmed
+  const verification = (method, confidence, ownership, text, extra) => Object.assign({ method, confidence, ownership, text }, extra || {});
+  const V = {
+    linked: () => verification("linked-from-employer-site", "high", "domain-linked", "the company's own website (its registered domain name matches the company name) links to that hiring board"),
+    nameMatch: (n) => verification("board-name-match", "medium", "name-match", "the board's published name matches the company name. A name match is not proof of ownership", { boardName: n }),
+    pageNamed: (n) => verification("page-on-board", "medium", "name-match", "this page is on a hiring board whose published name matches the company name. A name match is not proof of ownership", { boardName: n }),
+    pagePlain: (note, n) => verification("page-on-board", "low", "unconfirmed", "this page is hosted on that hiring board, so the job is listed there, but who owns the board is not confirmed" + (note || ""), n ? { boardName: n } : {}),
+    none: () => verification("none", "none", "none", "no way to tie a hiring page to this company was found")
   };
-  const verification = (method, extra) => Object.assign({ method, confidence: METHODS[method].confidence, text: METHODS[method].text }, extra || {});
-  // returns {status:'found'|'not_found'|'unknown', where?, reason?, best?, certain?, verification:{method, confidence, text}}
-  // found and a certain not_found need HIGH confidence (the page is on the board, or the company's own site links to it).
-  // A Greenhouse board whose name equals the company gives found with MEDIUM confidence, and its absence is not counted against the job.
-  // A title match on any other guessed board is unknown. Nothing is crawled: only boards named by the page address, links already on the page, and name guesses are read.
+  // returns {status:'found'|'not_found'|'unknown', where?, reason?, best?, certain?, verification}
+  // found/not_found say whether the job is listed on that board. certain:true means the board is where the page itself lives or the company's own site points to,
+  // so absence there is real evidence the job was taken down. The verification block says how much to trust that the board is the employer's.
+  // Uncertain evidence is never upgraded: only a registered-domain match plus a link gives high confidence. Nothing is crawled.
   async function checkOnSite(job, fetchFn) {
     const known = boardFromUrl(job.url);
     const linked = (Array.isArray(job.boardLinks) ? job.boardLinks : []).filter((l) => l && /^[A-Za-z0-9_-]{1,80}$/.test(l.slug || "") && ["greenhouse", "lever", "ashby"].includes(l.kind));
-    const employerSite = hostLooksLikeCompany(job.host || (function () { try { return new URL(job.url).hostname; } catch (e) { return ""; } })(), job.company);
-    const none = { method: "none", confidence: "none", text: "no way to tie a hiring page to this company was found" };
+    const employerSite = !known && hostLooksLikeCompany(job.url || job.host, job.company);
     const tries = known ? [known] : slugGuesses(job.company).flatMap((s) => ["greenhouse", "lever", "ashby"].map((k) => ({ kind: k, slug: s })));
-    if (!tries.length) return { status: "unknown", reason: "company name not found on the page", verification: none };
+    if (!tries.length) return { status: "unknown", reason: "company name not found on the page", verification: V.none() };
     let unverified = null, unverifiedMatch = null, empty = null;
     for (const t of tries) {
       const titles = await fetchBoard(t.kind, t.slug, fetchFn);
@@ -84,15 +110,19 @@
       const matched = best >= 0.8;
       const found = (v) => ({ status: "found", where, best: bt, verification: v });
       const absent = (v, certain) => ({ status: "not_found", where, best: bt, bestScore: best, certain, verification: v, reason: certain ? undefined : "the board named like the company does not list it, but a name match alone does not prove the board is theirs" });
-      if (known) return matched ? found(verification("page-on-board")) : absent(verification("page-on-board"), true);
-      if (employerSite && linked.some((l) => l.kind === t.kind && l.slug === t.slug)) return matched ? found(verification("linked-from-employer-site")) : absent(verification("linked-from-employer-site"), true);
-      if (t.kind === "greenhouse") { const nm = await greenhouseBoardName(t.slug, job.company, fetchFn); if (nm) return matched ? found(verification("board-name-match", { boardName: nm })) : absent(verification("board-name-match", { boardName: nm }), false); }
+      if (known) { // the page lives on this board: the job being listed or missing there is a fact about the page, ownership is judged separately
+        let v = V.pagePlain();
+        if (t.kind === "greenhouse") { const g = await greenhouseBoardInfo(t.slug, job.company, fetchFn); if (g.matches) v = V.pageNamed(g.name); else if (g.name) v = V.pagePlain(". The board's published name (" + g.name + ") differs from the company name on the page", g.name); }
+        return matched ? found(v) : absent(v, true);
+      }
+      if (employerSite && linked.some((l) => l.kind === t.kind && l.slug === t.slug)) return matched ? found(V.linked()) : absent(V.linked(), true);
+      if (t.kind === "greenhouse") { const g = await greenhouseBoardInfo(t.slug, job.company, fetchFn); if (g.matches) return matched ? found(V.nameMatch(g.name)) : absent(V.nameMatch(g.name), false); }
       if (matched) { if (!unverifiedMatch) unverifiedMatch = where; } else if (!unverified) unverified = where;
     }
-    if (unverifiedMatch) return { status: "unknown", reason: "a similar job title was listed on a hiring page with a similar name, but that page could not be tied to this company", where: unverifiedMatch, certain: false, verification: none };
-    if (unverified) return { status: "unknown", reason: "a hiring page with a similar name was found but it may belong to another company", where: unverified, certain: false, verification: none };
-    if (empty) return { status: "unknown", reason: "that hiring page is empty", where: empty, verification: none };
-    return { status: "unknown", reason: "no public hiring page found for this company name", verification: none };
+    if (unverifiedMatch) return { status: "unknown", reason: "a similar job title was listed on a hiring page with a similar name, but that page could not be tied to this company", where: unverifiedMatch, certain: false, verification: V.none() };
+    if (unverified) return { status: "unknown", reason: "a hiring page with a similar name was found but it may belong to another company", where: unverified, certain: false, verification: V.none() };
+    if (empty) return { status: "unknown", reason: "that hiring page is empty", where: empty, verification: V.none() };
+    return { status: "unknown", reason: "no public hiring page found for this company name", verification: V.none() };
   }
   // New Greenhouse job pages show no posting date. Greenhouse's own public job endpoint gives the date the job was first published.
   async function publishedDate(job, fetchFn) {
@@ -106,6 +136,6 @@
       return (isNaN(t) || t > Date.now() + 864e5 || t < Date.parse("2005-01-01")) ? "" : new Date(t).toISOString();
     } catch (e) { return ""; }
   }
-  const api = { titleSimilarity, boardFromUrl, slugGuesses, hostLooksLikeCompany, checkOnSite, publishedDate };
+  const api = { titleSimilarity, boardFromUrl, slugGuesses, registeredDomain, hostLooksLikeCompany, checkOnSite, publishedDate };
   if (typeof module !== "undefined" && module.exports) module.exports = api; else root.JC_ats = api;
 })(typeof self !== "undefined" ? self : this);

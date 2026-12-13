@@ -52,6 +52,7 @@ with sync_playwright() as p:
     check("UK job: company found in the UK list (suffix Ltd ignored)", "appears in an official sponsor list" in t, t[:500])
     pop = open_popup("uk2.html"); pop.check("#needs-sponsor"); pop.wait_for_selector(".verdict"); pop.wait_for_timeout(1200); t = pop.inner_text("#app")
     check("UK job: unknown company is flagged as not found", "not found under this name in the loaded official sponsor lists" in t, t[:500])
+    check("public suffix list is loaded in the real popup and rejects look-alike hosts", pop.evaluate("typeof JC_psl === 'object' && JC_ats.hostLooksLikeCompany('careers.acme.com','Acme') === true && JC_ats.hostLooksLikeCompany('acme.com.evil','Acme') === false && JC_ats.hostLooksLikeCompany('acme.co.uk','Acme') === true && JC_ats.hostLooksLikeCompany('acme.co.uk.evil','Acme') === false"))
     # 1.7.0 wording and controls
     check("welcome card shown on first run", pop.locator("#welcome").count() == 1)
     pop.click("#welcome-ok"); pop.wait_for_timeout(300); check("welcome card can be dismissed", pop.locator("#welcome").count() == 0)

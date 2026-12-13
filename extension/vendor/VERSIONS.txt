@@ -1,3 +1,5 @@
 pdfjs-dist 6.5.438 (legacy build) - Apache-2.0 - files: pdf.min.mjs, pdf.worker.min.mjs - PDFJS-LICENSE.txt
 mammoth 1.13.0 - BSD-2-Clause - file: mammoth.browser.min.js - MAMMOTH-LICENSE.txt
 Source: npm registry. Copied unmodified.
+psl 1.15.0 (parser code, MIT) with the Public Suffix List ICANN rules fetched 13 Dec 2026 (MPL-2.0) - file: psl.min.js - PSL-LIBRARY-LICENSE.txt
+  Built, not copied: the package ships a 2024 rule snapshot, so tools/build_psl.sh rebuilds the bundle from the current list. Private-section entries (github.io and similar) are left out on purpose.

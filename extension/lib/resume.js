@@ -22,8 +22,8 @@
     const yrs = yearsOfExperience(t, nowYear); const head = t.slice(0, 300000), email = /[\w.+-]{1,64}@[\w-]{1,63}\.[\w.]{1,63}/.test(head), phone = /(\+?\d[\d\s().-]{8,40}\d)/.test(head); // bounded, so a long run of letters or digits cannot make it slow
     const checks = []; let score = 0; const add = (id, label, pts, got, tip) => { score += got; checks.push({ id, label, points: pts, got, status: got >= pts ? "good" : got > 0 ? "partial" : "missing", tip }); };
     add("contact", "Contact details", 10, (email ? 6 : 0) + (phone ? 4 : 0), email && phone ? "" : "Add " + [!email && "an email address", !phone && "a phone number"].filter(Boolean).join(" and ") + ".");
-    add("experience", "Work experience section", 10, sec.experience ? 10 : 0, sec.experience ? "" : "Add a clearly titled 'Experience' section.");
-    add("education", "Education or training section", 6, sec.education ? 6 : 0, sec.education ? "" : "Add an 'Education' section, even if short.");
+    add("experience", "Work experience section", 10, sec.experience ? 10 : 0, sec.experience ? "" : "Consider a clearly titled 'Experience' section.");
+    add("education", "Education or training section", 6, sec.education ? 6 : 0, sec.education ? "" : "Consider an 'Education' section if it is relevant.");
     add("skills", "Skills section", 8, sec.skills ? 8 : 0, sec.skills ? "" : "Add a 'Skills' section with the tools and abilities the job asks for.");
     add("summary", "Short summary at the top", 4, sec.summary ? 4 : 0, sec.summary ? "" : "A 2-3 line summary helps a reader see your fit quickly.");
     add("dates", "Dated roles", 12, yrs.ranges >= 2 ? 12 : yrs.ranges === 1 ? 6 : 0, yrs.ranges >= 2 ? "" : "Show start and end dates for each role (for example 2021 - 2024).");
@@ -31,9 +31,9 @@
     const bs = bullets.length >= 6 ? 10 : bullets.length >= 3 ? 5 : 0; add("bullets", "Clear bullet points", 10, bs, bs >= 10 ? "" : "Use short bullet points for what you did in each role.");
     const qs = body.length ? quant / body.length : 0; add("results", "Numbers and results", 15, qs >= 0.3 ? 15 : qs >= 0.15 ? 8 : 0, qs >= 0.3 ? "" : "Add numbers where you can: how many, how much, how fast, how often.");
     const vs = body.length ? verbs / body.length : 0; add("verbs", "Starts lines with action words", 10, vs >= 0.4 ? 10 : vs >= 0.2 ? 5 : 0, vs >= 0.4 ? "" : "Begin bullets with action words such as built, led, reduced, taught or served.");
-    const label = score >= 80 ? "Strong" : score >= 60 ? "Good" : score >= 40 ? "Needs work" : "Weak";
+    const label = score >= 80 ? "Most items covered" : score >= 60 ? "Many items covered" : score >= 40 ? "Some items covered" : "Few items covered";
     return { score, label, checks, stats: { words, bullets: bullets.length, years: yrs.years, sections: Object.keys(sec) },
-      note: "This rates how clearly your resume is written. It cannot predict what an employer will decide." };
+      note: "A heuristic checklist of common layout and wording habits, scored by simple rules. Many good resumes skip some of these (a summary or numbers suit some fields and countries better than others). It does not predict interviews or hiring." };
   }
   const api = { analyze, yearsOfExperience };
   if (typeof module !== "undefined" && module.exports) module.exports = api; else root.JC_resume = api;

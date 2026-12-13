@@ -3,9 +3,9 @@
   // in: {job: score.evaluate result, fit, internal, needsSponsorship, sponsor: lookup result or null, hasResume}
   function decide(x) {
     const reasons = []; const j = x.job || {};
-    if (j.verdict === "stale") return { action: "skip", title: "Probably not worth applying", reasons: ["The posting looks stale or closed. Try the company's own hiring page for a current opening."] };
+    if (j.verdict === "stale") return { action: "skip", title: "Check before applying", reasons: ["There is evidence this posting may be closed (an end date that has passed, or it is missing from the company's own hiring page). Check the company's own hiring page before you spend time on it."] };
     let score = 0;
-    if (j.verdict === "active") { score += 2; reasons.push("The job looks active."); } else if (j.verdict === "look") { score += 0; reasons.push("The job needs a closer look before you spend time on it."); }
+    if (j.verdict === "active") { score += 2; reasons.push("The job is listed on the company's own hiring page."); } else if (j.verdict === "listed") { score += 1; reasons.push("The job is listed on a hiring page that matches the company name, but ownership is not confirmed."); } else if (j.verdict === "recent") { score += 0; reasons.push("The job was posted recently, but it could not be checked on the company's own hiring page."); } else if (j.verdict === "look") { score += 0; reasons.push("The job needs a closer look before you spend time on it."); }
     if (x.hasResume && x.fit && x.fit.level !== "unknown") {
       if (x.fit.level === "strong") { score += 2; reasons.push("Many of the job's key words appear in your resume."); }
       else if (x.fit.level === "possible") { score += 1; reasons.push("Your resume covers part of what the job asks for. Add the missing items you truly have."); }

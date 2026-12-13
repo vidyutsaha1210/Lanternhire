@@ -48,6 +48,26 @@
       const x = r.left + r.width / 2, y = r.top + r.height / 2;
       return inert.some((n) => { if (n === el || n.contains(el) || el.contains(n)) return false; const b = n.getBoundingClientRect(); return x >= b.left && x <= b.right && y >= b.top && y <= b.bottom; });
     };
+    // The label text must also be readable against what is behind it, inside every box that clips it, and not covered by another element.
+    const rgba = (c) => { const m = /rgba?\(\s*([\d.]+)[,\s]+([\d.]+)[,\s]+([\d.]+)(?:[,\s/]+([\d.]+%?))?/i.exec(String(c || "")); if (!m) return null; let a = m[4] == null ? 1 : parseFloat(m[4]); if (/%$/.test(m[4] || "")) a /= 100; return { r: +m[1], g: +m[2], b: +m[3], a }; };
+    const lum = (k) => { const f = (v) => { v /= 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); }; return 0.2126 * f(k.r) + 0.7152 * f(k.g) + 0.0722 * f(k.b); };
+    const readable = (e, b, l, cs) => {
+      // 1. colour against the nearest solid background (an image or gradient on the way means we cannot tell, so the text is not used)
+      const fg = rgba(cs.color); let bg = null;
+      for (let n = e, i = 0; n && n.nodeType === 1 && i < 40; n = n.parentElement, i++) { const k = getComputedStyle(n); if (k.backgroundImage && k.backgroundImage !== "none") return false; const col = rgba(k.backgroundColor); if (col && col.a > 0.95) { bg = col; break; } if (col && col.a > 0.05) return false; }
+      if (!bg) bg = { r: 255, g: 255, b: 255, a: 1 };
+      if (!fg) return false; const l1 = lum(fg), l2 = lum(bg); if ((Math.max(l1, l2) + 0.05) / (Math.min(l1, l2) + 0.05) < 1.5) return false;
+      // 2. every ancestor that clips must still show a real part of the text
+      for (let n = e; n && n.nodeType === 1 && n !== document.documentElement; n = n.parentElement) {
+        const k = getComputedStyle(n); if (n === e || /^(visible)$/.test(k.overflowX) && /^(visible)$/.test(k.overflowY)) continue;
+        const a = n.getBoundingClientRect(); const ow = Math.min(b.right, a.right) - Math.max(b.left, a.left), oh = Math.min(b.bottom, a.bottom) - Math.max(b.top, a.top);
+        if (oh < Math.min(b.height * 0.5, 8) || ow < Math.min(b.width * 0.5, 8)) return false;
+      }
+      // 3. nothing else may sit on top of the text
+      const x = b.left + b.width / 2, y = b.top + b.height / 2;
+      if (x >= 0 && y >= 0 && x < (document.documentElement.clientWidth || innerWidth) && y < innerHeight) { const top = document.elementFromPoint(x, y); if (top && !(top === e || e.contains(top) || top.contains(e) || l.contains(top))) { const pe = getComputedStyle(top).pointerEvents; if (pe !== "none") return false; } }
+      return true;
+    };
     // Text of a label that a person can actually read: every text piece is checked on its own, so invisible words hidden inside a visible label never count.
     const labelText = (l) => {
       try {
@@ -61,6 +81,7 @@
           if (c.maskImage && c.maskImage !== "none") continue;
           const r = document.createRange(); r.selectNodeContents(nd); const b = r.getBoundingClientRect();
           if (b.width < 2 || b.height < 2 || b.right <= 0 || b.left >= vw0 || b.bottom + (window.scrollY || 0) <= 0) continue;
+          if (!readable(e, b, l, c)) continue;
           out += " " + nd.data; len += nd.data.length;
         }
         return out;
@@ -115,6 +136,7 @@
         if (hit && (hit.id === "email" || hit.id === "phone")) { // the question the person reads must not contradict what the field is set up to take
           const seen = String(lab || el.getAttribute("placeholder") || "").replace(/\s+/g, " ").trim(), other = hit.id === "email" ? "phone" : "email", ro = rules.find((x) => x.id === other);
           if (seen && ro && ro.re.test(seen) && !hit.re.test(seen)) return;
+          const acKind = /^tel/.test(ac) ? "phone" : ac === "email" ? "email" : ""; if (acKind && acKind !== hit.id) return; // the field says it takes a phone number but the question reads as email, or the reverse: leave it
         }
         if (!hit || (tag === "textarea" && hit.id !== "portfolio")) {
           // Not a contact field: a saved answer may fit the question text (never the field's name/id, which can be arbitrary).

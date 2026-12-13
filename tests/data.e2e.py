@@ -82,6 +82,11 @@ with sync_playwright() as p:
     # switch off: no more downloads
     pg.click("#auto-data"); pg.wait_for_timeout(500)
     check("turning it off is remembered and explained", "Off." in pg.inner_text("#data-note") and sw.evaluate("async () => (await chrome.storage.local.get('settings')).settings.autoData") is False)
+    # updates run one at a time, and an older one can never overwrite a newer one that finished first
+    res = sw.evaluate("async () => { const r = await Promise.all([JC_data.update(), JC_data.update(), JC_data.update()]); const s = (await chrome.storage.local.get('dataSeq')).dataSeq; return { r: r.map((x) => [x.ok, x.why || ''] ), s }; }")
+    check("three updates at once all finish cleanly", all(x[0] or x[1] == "" or "older" in x[1] or "newer" in x[1] for x in res["r"]) and res["s"] == 1900000000, res)
+    sw.evaluate("async () => { await chrome.storage.local.set({ dataSeq: 1950000000 }); }")
+    why = sw.evaluate("async () => (await JC_data.update()).why"); check("an update older than the stored one is refused", why == "older than the last update", why)
     check("no page errors", not errs, errs)
     ctx.close()
 print(f"{sum(R)}/{len(R)} passed"); raise SystemExit(0 if all(R) else 1)

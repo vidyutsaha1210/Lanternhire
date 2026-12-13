@@ -1,0 +1,37 @@
+# CodeQL scan. Replaces GitHub's "default setup" (which ran on every push, even docs-only ones, and used up free Actions minutes).
+# Runs when code changes, on pull requests, and once a week. Docs, checklist and CLAUDE.md pushes do not trigger it.
+name: CodeQL
+on:
+  push:
+    branches: [main]
+    paths: ["extension/**", "site/**", "tools/**", "tests/**", ".github/workflows/**"]
+  pull_request:
+    branches: [main]
+    paths: ["extension/**", "site/**", "tools/**", "tests/**", ".github/workflows/**"]
+  schedule:
+    - cron: "17 4 * * 1"
+  workflow_dispatch:
+permissions:
+  contents: read
+  security-events: write
+  actions: read
+concurrency:
+  group: codeql-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  analyze:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        language: [actions, javascript-typescript, python]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: github/codeql-action/init@v3
+        with:
+          languages: ${{ matrix.language }}
+          build-mode: none
+      - uses: github/codeql-action/analyze@v3
+        with:
+          category: "/language:${{ matrix.language }}"

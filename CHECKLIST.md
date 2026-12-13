@@ -18,12 +18,6 @@ Pending items only. Zero-cost rules are in docs/ZERO-COST-RULES.md.
 
 - Claude, once the first small group has used 1.6.6: tell Vidyut whether to add other browsers, with a clear yes or no. My view today: Edge is worth it (same zip, about 11% of desktop users, a few minutes of work); Firefox only if Chrome installs show demand (about 6%, needs a real Firefox test); Safari waits for real users. Vidyut then decides and does the store submissions.
 - Claude, with those two submissions: the Edge and Firefox listing notes are ready in `docs/store-listing.md`; add the store links to the website and fix anything Firefox review flags. The Firefox build passed Mozilla's lint check but has not been run in a real Firefox window.
-- Claude, later: Safari is a separate Mac app (needs a Mac, Xcode and a paid Apple developer account), so it waits for real users.
 - Claude, each new DOL quarterly H-1B file: refresh the US sponsor list (needs Vidyut's yes first).
 - Claude, a later version (needs its own regression): translate the popup (Spanish, German, French, Portuguese, Hindi). Held back from earlier releases because it touches every screen and a wrong translation of a permit fact is a real risk.
-- Claude, when an official downloadable employer list appears: New Zealand (the INZ list is search-only today), Australia, Norway, Poland, Germany have none, so they stay Level C.
-- Claude, only if the layout stays stable: iCIMS detail reader beyond the page's own job data.
-- Claude, before every release: permission and store-policy recheck.
 - Vidyut: read the premium plan (https://claude.ai/artifact/UsJrM57mExRmW1VybEjjGA) and answer the four decisions at its end: radar as the flagship idea, how to charge, accepting a tiny license service, and a lawyer's view before the Route Checklist. Claude builds nothing premium until you answer and real users have tried the free version.
-- Claude: the paid layer waits until usage shows people rely on the free version. Personal route advice stays out until a lawyer has looked; Vidyut decided no lawyer is needed while nothing is charged. Legal assessment: docs/LEGAL-ASSESSMENT.md.
-- Vidyut: tell people (WhatsApp, LinkedIn) only after the premium version is ready. Claude drafts the messages when Vidyut says "draft". Until then, no announcements.

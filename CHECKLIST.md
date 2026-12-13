@@ -4,7 +4,7 @@ Pending items only. Zero-cost rules are in docs/ZERO-COST-RULES.md.
 ## Immediate / Unfinished tasks
 
 ### Vidyut
-- Upload the 1.6.1 package (the file Claude just sent) to the Chrome Web Store: Items, Lanternhire, Package, Upload new package, Submit for review. It fixes the LinkedIn and Indeed readers found in live testing.
+- Upload the 1.6.2 package (the file Claude just sent) to the Chrome Web Store: Items, Lanternhire, Package, Upload new package, Submit for review. It fixes the LinkedIn and Indeed readers found in live testing.
 
 ### Claude
 - Live testing you asked for (500 postings across all job sites): 295 done on 13 Dec 2026 (228 Greenhouse, 60 Lever, 2 Ashby, 3 LinkedIn, 2 Indeed). Still to test with Chrome open: more rendered Ashby, LinkedIn (a few, one at a time), Indeed, SmartRecruiters, Workable, Recruitee, Teamtailor and Workday pages, then the sponsor, permit and score features on the results. Known gaps: Greenhouse pages give no posting date; Lever pages give no country.

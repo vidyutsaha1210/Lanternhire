@@ -1,170 +1,171 @@
 {
-  "country": "AU",
-  "name": "Australia",
-  "updated": "2026-12-08",
-  "sponsorship": {
-    "available": false,
-    "what": "Employers must be approved sponsors to hire overseas workers on sponsored visas. No current public list of approved sponsors was found on an official page; ask the employer.",
-    "source_name": "Home Affairs: explore options for employers",
-    "source_url": "https://immi.homeaffairs.gov.au/visas/employing-and-sponsoring-someone/explore-options-for-employers"
+ "country": "AU",
+ "name": "Australia",
+ "updated": "2026-12-08",
+ "sponsorship": {
+  "available": false,
+  "what": "Employers must be approved sponsors to hire overseas workers on sponsored visas. No current public list of approved sponsors was found on an official page; ask the employer.",
+  "source_name": "Home Affairs: explore options for employers",
+  "source_url": "https://immi.homeaffairs.gov.au/visas/employing-and-sponsoring-someone/explore-options-for-employers"
+ },
+ "routes": [
+  {
+   "id": "au-482",
+   "title": "Skills in Demand visa (subclass 482)",
+   "summary": "A temporary visa where an employer sponsors you for a role it cannot fill locally.",
+   "applies_when": "An approved sponsor offers you a job in an occupation on the Core Skills Occupation List, or in the Specialist Skills stream.",
+   "steps": [
+    {
+     "text": "The employer applies to become an approved sponsor.",
+     "source_url": "https://immi.homeaffairs.gov.au/visas/employing-and-sponsoring-someone/explore-options-for-employers"
+    },
+    {
+     "text": "The employer nominates the role, then nominates you for it.",
+     "source_url": "https://immi.homeaffairs.gov.au/visas/employing-and-sponsoring-someone/explore-options-for-employers"
+    },
+    {
+     "text": "You submit a visa application.",
+     "source_url": "https://immi.homeaffairs.gov.au/visas/employing-and-sponsoring-someone/explore-options-for-employers"
+    }
+   ],
+   "documents": [
+    {
+     "text": "Evidence of the skills for the nominated occupation and 12 months of work experience in that occupation or a related field.",
+     "source_url": "https://immi.homeaffairs.gov.au/employer-subsite/Pages/compare-sponsored-skilled-visa-options.aspx"
+    },
+    {
+     "text": "An English language test result, unless you are exempt.",
+     "source_url": "https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/skills-in-demand-visa-subclass-482/sufficient-english"
+    }
+   ],
+   "official_url": "https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/skills-in-demand-visa-subclass-482",
+   "processing": {
+    "text": "Home Affairs' processing times guide gives these figures by stream: Core Skills, 50% of applications processed in 3 months and 90% in 9 months; Specialist Skills, 59 days and 3 months; Labour Agreement, 6 months and 8 months. The employer nomination step is shown separately: 24 days and 7 months. Sponsorship approval is 19 days and 49 days. It is a guide based on recently decided applications, not a guarantee.",
+    "source_url": "https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-processing-times/global-visa-processing-times",
+    "as_of": "2026-12-08",
+    "kind": "current_average"
+   },
+   "work_permit": true
   },
-  "routes": [
+  {
+   "id": "au-186",
+   "title": "Employer Nomination Scheme (subclass 186)",
+   "summary": "A permanent visa where an employer nominates you.",
+   "applies_when": "An approved sponsor nominates you for permanent work.",
+   "steps": [
     {
-      "id": "au-482",
-      "title": "Skills in Demand visa (subclass 482)",
-      "summary": "A temporary visa where an employer sponsors you for a role it cannot fill locally.",
-      "applies_when": "An approved sponsor offers you a job in an occupation on the Core Skills Occupation List, or in the Specialist Skills stream.",
-      "steps": [
-        {
-          "text": "The employer applies to become an approved sponsor.",
-          "source_url": "https://immi.homeaffairs.gov.au/visas/employing-and-sponsoring-someone/explore-options-for-employers"
-        },
-        {
-          "text": "The employer nominates the role, then nominates you for it.",
-          "source_url": "https://immi.homeaffairs.gov.au/visas/employing-and-sponsoring-someone/explore-options-for-employers"
-        },
-        {
-          "text": "You submit a visa application.",
-          "source_url": "https://immi.homeaffairs.gov.au/visas/employing-and-sponsoring-someone/explore-options-for-employers"
-        }
-      ],
-      "documents": [
-        {
-          "text": "Evidence of the skills for the nominated occupation and 12 months of work experience in that occupation or a related field.",
-          "source_url": "https://immi.homeaffairs.gov.au/employer-subsite/Pages/compare-sponsored-skilled-visa-options.aspx"
-        },
-        {
-          "text": "An English language test result, unless you are exempt.",
-          "source_url": "https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/skills-in-demand-visa-subclass-482/sufficient-english"
-        }
-      ],
-      "official_url": "https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/skills-in-demand-visa-subclass-482",
-      "processing": {
-        "text": "Home Affairs' processing times guide gives these figures by stream: Core Skills, 50% of applications processed in 3 months and 90% in 9 months; Specialist Skills, 59 days and 3 months; Labour Agreement, 6 months and 8 months. The employer nomination step is shown separately: 24 days and 7 months. Sponsorship approval is 19 days and 49 days. It is a guide based on recently decided applications, not a guarantee.",
-        "source_url": "https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-processing-times/global-visa-processing-times",
-        "as_of": "2026-12-08",
-        "kind": "current_average"
-      },
-      "work_permit": true
+     "text": "The employer applies to become an approved sponsor.",
+     "source_url": "https://immi.homeaffairs.gov.au/visas/employing-and-sponsoring-someone/explore-options-for-employers"
     },
     {
-      "id": "au-186",
-      "title": "Employer Nomination Scheme (subclass 186)",
-      "summary": "A permanent visa where an employer nominates you.",
-      "applies_when": "An approved sponsor nominates you for permanent work.",
-      "steps": [
-        {
-          "text": "The employer applies to become an approved sponsor.",
-          "source_url": "https://immi.homeaffairs.gov.au/visas/employing-and-sponsoring-someone/explore-options-for-employers"
-        },
-        {
-          "text": "The employer nominates the role, then nominates you for it.",
-          "source_url": "https://immi.homeaffairs.gov.au/visas/employing-and-sponsoring-someone/explore-options-for-employers"
-        },
-        {
-          "text": "You submit a visa application.",
-          "source_url": "https://immi.homeaffairs.gov.au/visas/employing-and-sponsoring-someone/explore-options-for-employers"
-        }
-      ],
-      "documents": [
-        {
-          "text": "Skills assessment for the Direct Entry stream, unless exempt.",
-          "source_url": "https://immi.homeaffairs.gov.au/employer-subsite/Pages/compare-sponsored-skilled-visa-options.aspx"
-        },
-        {
-          "text": "Registration or licence, if your occupation requires one.",
-          "source_url": "https://immi.homeaffairs.gov.au/employer-subsite/Pages/compare-sponsored-skilled-visa-options.aspx"
-        }
-      ],
-      "official_url": "https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/employer-nomination-scheme-186",
-      "processing": {
-        "text": "Home Affairs' processing times guide gives, by pathway, the time in which 50% and 90% of applications are processed: Direct Entry 19 and 24 months; Transition 17 and 23 months; Agreement 11 and 13 months. It is a guide based on recently decided applications, not a guarantee.",
-        "source_url": "https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-processing-times/global-visa-processing-times",
-        "as_of": "2026-12-08",
-        "kind": "current_average"
-      },
-      "work_permit": true
+     "text": "The employer nominates the role, then nominates you for it.",
+     "source_url": "https://immi.homeaffairs.gov.au/visas/employing-and-sponsoring-someone/explore-options-for-employers"
     },
     {
-      "id": "au-189",
-      "title": "Skilled Independent visa (subclass 189)",
-      "summary": "A permanent points-tested visa for invited skilled workers. No employer sponsor is needed.",
-      "applies_when": "Your occupation is on the eligible list and you score at least 65 points.",
-      "steps": [
-        {
-          "text": "Submit an expression of interest in SkillSelect.",
-          "source_url": "https://immi.homeaffairs.gov.au/visas/working-in-australia/skillselect/expression-of-interest"
-        },
-        {
-          "text": "Meet or exceed the points threshold of 65. Points come from age, work experience, education and English. This does not guarantee an invitation.",
-          "source_url": "https://immi.homeaffairs.gov.au/visas/working-in-australia/skillselect/expression-of-interest"
-        },
-        {
-          "text": "If invited, you have 60 days to complete and submit your visa application online.",
-          "source_url": "https://immi.homeaffairs.gov.au/visas/working-in-australia/skillselect/expression-of-interest"
-        }
-      ],
-      "documents": [
-        {
-          "text": "English test results and skills assessment, added as you receive them.",
-          "source_url": "https://immi.homeaffairs.gov.au/visas/working-in-australia/skillselect/expression-of-interest"
-        },
-        {
-          "text": "Documents uploaded when you submit the visa application through ImmiAccount.",
-          "source_url": "https://immi.homeaffairs.gov.au/visas/working-in-australia/skillselect/expression-of-interest"
-        }
-      ],
-      "official_url": "https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/skilled-independent-189",
-      "processing": {
-        "text": "Home Affairs' processing times guide gives, for the Points-Tested stream, 50% of applications processed in 3 months and 90% in 10 months. It is a guide based on recently decided applications, not a guarantee.",
-        "source_url": "https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-processing-times/global-visa-processing-times",
-        "as_of": "2026-12-08",
-        "kind": "current_average"
-      },
-      "work_permit": true
-    },
-    {
-      "id": "au-485",
-      "title": "Temporary Graduate visa (subclass 485)",
-      "summary": "A temporary visa to live and work after finishing studies in Australia. No sponsor is needed.",
-      "applies_when": "You recently finished an eligible course in Australia.",
-      "steps": [
-        {
-          "text": "Graduates can work without sponsorship and with no work restrictions.",
-          "source_url": "https://immi.homeaffairs.gov.au/visas/employing-and-sponsoring-someone/explore-options-for-employers"
-        },
-        {
-          "text": "For the Post-Vocational Education stream, the skills assessing authority decides if you meet the requirements for your occupation.",
-          "source_url": "https://immi.homeaffairs.gov.au/visas/working-in-australia/skill-occupation-list"
-        }
-      ],
-      "documents": [
-        {
-          "text": "Skills assessment, for the Post-Vocational Education Work stream.",
-          "source_url": "https://immi.homeaffairs.gov.au/visas/working-in-australia/skill-occupation-list"
-        }
-      ],
-      "official_url": "https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/temporary-graduate-485",
-      "processing": {
-        "text": "Home Affairs' processing times guide gives 50% processed in 20 days and 90% in 3 months for the Post-Higher Education Work stream, and 64 days and 4 months for the Post-Vocational Education Work stream. It is a guide based on recently decided applications, not a guarantee.",
-        "source_url": "https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-processing-times/global-visa-processing-times",
-        "as_of": "2026-12-08",
-        "kind": "current_average"
-      },
-      "work_permit": true
+     "text": "You submit a visa application.",
+     "source_url": "https://immi.homeaffairs.gov.au/visas/employing-and-sponsoring-someone/explore-options-for-employers"
     }
-  ],
-  "general_documents": [
+   ],
+   "documents": [
     {
-      "text": "Stay length for the 485 visa ranges from 18 months to 3 years, depending on your qualification.",
-      "source_url": "https://immi.homeaffairs.gov.au/visas/employing-and-sponsoring-someone/explore-options-for-employers"
+     "text": "Skills assessment for the Direct Entry stream, unless exempt.",
+     "source_url": "https://immi.homeaffairs.gov.au/employer-subsite/Pages/compare-sponsored-skilled-visa-options.aspx"
+    },
+    {
+     "text": "Registration or licence, if your occupation requires one.",
+     "source_url": "https://immi.homeaffairs.gov.au/employer-subsite/Pages/compare-sponsored-skilled-visa-options.aspx"
     }
-  ],
-  "caveats": [
-    "Always confirm on the official page; rules change.",
-    "Most Home Affairs visa pages load their main text with scripts and could not be read, so document lists are short. Check each visa page.",
-    "Fees and processing times could not be read for any Australian route.",
-    "Home Affairs sets processing priority by ministerial direction; no time figures are given on the priorities page.",
-    "Intra-company transfer is not a separate route in this pack."
-  ]
+   ],
+   "official_url": "https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/employer-nomination-scheme-186",
+   "processing": {
+    "text": "Home Affairs' processing times guide gives, by pathway, the time in which 50% and 90% of applications are processed: Direct Entry 19 and 24 months; Transition 17 and 23 months; Agreement 11 and 13 months. It is a guide based on recently decided applications, not a guarantee.",
+    "source_url": "https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-processing-times/global-visa-processing-times",
+    "as_of": "2026-12-08",
+    "kind": "current_average"
+   },
+   "work_permit": true
+  },
+  {
+   "id": "au-189",
+   "title": "Skilled Independent visa (subclass 189)",
+   "summary": "A permanent points-tested visa for invited skilled workers. No employer sponsor is needed.",
+   "applies_when": "Your occupation is on the eligible list and you score at least 65 points.",
+   "steps": [
+    {
+     "text": "Submit an expression of interest in SkillSelect.",
+     "source_url": "https://immi.homeaffairs.gov.au/visas/working-in-australia/skillselect/expression-of-interest"
+    },
+    {
+     "text": "Meet or exceed the points threshold of 65. Points come from age, work experience, education and English. This does not guarantee an invitation.",
+     "source_url": "https://immi.homeaffairs.gov.au/visas/working-in-australia/skillselect/expression-of-interest"
+    },
+    {
+     "text": "If invited, you have 60 days to complete and submit your visa application online.",
+     "source_url": "https://immi.homeaffairs.gov.au/visas/working-in-australia/skillselect/expression-of-interest"
+    }
+   ],
+   "documents": [
+    {
+     "text": "English test results and skills assessment, added as you receive them.",
+     "source_url": "https://immi.homeaffairs.gov.au/visas/working-in-australia/skillselect/expression-of-interest"
+    },
+    {
+     "text": "Documents uploaded when you submit the visa application through ImmiAccount.",
+     "source_url": "https://immi.homeaffairs.gov.au/visas/working-in-australia/skillselect/expression-of-interest"
+    }
+   ],
+   "official_url": "https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/skilled-independent-189",
+   "processing": {
+    "text": "Home Affairs' processing times guide gives, for the Points-Tested stream, 50% of applications processed in 3 months and 90% in 10 months. It is a guide based on recently decided applications, not a guarantee.",
+    "source_url": "https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-processing-times/global-visa-processing-times",
+    "as_of": "2026-12-08",
+    "kind": "current_average"
+   },
+   "work_permit": true
+  },
+  {
+   "id": "au-485",
+   "title": "Temporary Graduate visa (subclass 485)",
+   "summary": "A temporary visa to live and work after finishing studies in Australia. No sponsor is needed.",
+   "applies_when": "You recently finished an eligible course in Australia.",
+   "steps": [
+    {
+     "text": "Graduates can work without sponsorship and with no work restrictions.",
+     "source_url": "https://immi.homeaffairs.gov.au/visas/employing-and-sponsoring-someone/explore-options-for-employers"
+    },
+    {
+     "text": "For the Post-Vocational Education stream, the skills assessing authority decides if you meet the requirements for your occupation.",
+     "source_url": "https://immi.homeaffairs.gov.au/visas/working-in-australia/skill-occupation-list"
+    }
+   ],
+   "documents": [
+    {
+     "text": "Skills assessment, for the Post-Vocational Education Work stream.",
+     "source_url": "https://immi.homeaffairs.gov.au/visas/working-in-australia/skill-occupation-list"
+    }
+   ],
+   "official_url": "https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/temporary-graduate-485",
+   "processing": {
+    "text": "Home Affairs' processing times guide gives 50% processed in 20 days and 90% in 3 months for the Post-Higher Education Work stream, and 64 days and 4 months for the Post-Vocational Education Work stream. It is a guide based on recently decided applications, not a guarantee.",
+    "source_url": "https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-processing-times/global-visa-processing-times",
+    "as_of": "2026-12-08",
+    "kind": "current_average"
+   },
+   "work_permit": true
+  }
+ ],
+ "general_documents": [
+  {
+   "text": "Stay length for the 485 visa ranges from 18 months to 3 years, depending on your qualification.",
+   "source_url": "https://immi.homeaffairs.gov.au/visas/employing-and-sponsoring-someone/explore-options-for-employers"
+  }
+ ],
+ "caveats": [
+  "Always confirm on the official page; rules change.",
+  "Most Home Affairs visa pages load their main text with scripts and could not be read, so document lists are short. Check each visa page.",
+  "Fees and processing times could not be read for any Australian route.",
+  "Home Affairs sets processing priority by ministerial direction; no time figures are given on the priorities page.",
+  "Intra-company transfer is not a separate route in this pack."
+ ],
+ "checked": "2026-12-13"
 }

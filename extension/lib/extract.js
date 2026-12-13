@@ -63,7 +63,11 @@ function __jcExtract() {
     const section = (re) => { try { const h = [...document.querySelectorAll("h1,h2,h3,h4,span,div")].find((e) => e.children.length === 0 && re.test(clean(e.textContent))); if (!h) return ""; let n = h.parentElement; for (let i = 0; n && i < 6; i++, n = n.parentElement) { const t = clean(n.textContent); if (t.length > 300) return t; } } catch (e) {} return ""; };
     if (/(^|\.)linkedin\.com$/i.test(host) && (/\/jobs\/view\//.test(location.pathname) || /[?&]currentJobId=/.test(location.search))) {
       const parts = clean(document.title).replace(/^\(\d+\)\s*/, "").split(/\s+\|\s+/);
-      const title = qa("h1") || parts[0];
+      // On the search-results layout the page has no job heading: the title is the job link beside the company link, and the page title only holds the search words.
+      const onView = /\/jobs\/view\//.test(location.pathname), cid = (/[?&]currentJobId=(\d+)/.exec(location.search) || [])[1];
+      let title = qa("h1");
+      if (!title && cid) { try { const co0 = document.querySelector('a[href*="/company/"]'); const scope = (co0 && (co0.closest("section, article") || co0.parentElement.parentElement.parentElement)) || document; const a = [...scope.querySelectorAll('a[href*="/jobs/view/' + cid + '"]')].map((x) => clean(x.textContent)).find(Boolean); title = a || ""; } catch (e) {} }
+      if (!title && onView) title = parts[0];
       if (title) {
         out.source = "page"; out.title = title;
         out.company = qa('a[href*="/company/"]') || (parts.length >= 3 ? parts[1] : "");
@@ -75,13 +79,17 @@ function __jcExtract() {
         out.description = (qa(".show-more-less-html__markup") || qa(".jobs-description__content") || qa("#job-details") || section(/^About the job$/i) || qa("main")).slice(0, 20000); out.hasSalary = false; out.directApply = false;
       }
     } else if (/(^|\.)indeed\.com$/i.test(host) && (/\/(viewjob|rc\/clk|pagead)/.test(location.pathname) || /[?&]vjk=/.test(location.search))) {
-      const tp = clean(document.title).replace(/\s*[-|]\s*Indeed\.com.*$/i, "").split(/\s+-\s+/);
-      const title = qa('[data-testid="jobsearch-JobInfoHeader-title"]') || qa('h5[data-testid="vj-job-title"]') || qa("h1") || tp[0];
+      const tp = clean(document.title).replace(/\s*[-|]\s*Indeed(\.com)?.*$/i, "").split(/\s+-\s+/);
+      const specific = qa('[data-testid="jobsearch-JobInfoHeader-title"]') || qa('[data-testid="vj-job-title"]') || qa('h5[data-testid="vj-job-title"]') || (document.querySelector("#jobDescriptionText") ? qa("h1") : "");
+      const title = specific || (/\/viewjob/.test(location.pathname) ? (qa("h1") || tp[0]) : "");
       if (title) {
         out.source = "page"; out.title = title.replace(/\s*-\s*job post$/i, "");
-        out.company = qa('[data-testid="inlineHeader-companyName"]') || qa('[data-company-name="true"]') || qa('a[href*="/cmp/"]') || (tp.length >= 3 ? tp[1] : "");
-        out.city = qa('[data-testid="inlineHeader-companyLocation"]') || qa('[data-testid="job-location"]') || (tp.length >= 3 ? tp.slice(2).join(" - ") : tp.length === 2 ? tp[1] : ""); out.region = ""; out.country = ""; out.datePosted = ""; out.validThrough = ""; out.remote = /remote/i.test(out.city);
-        out.description = (qa("#jobDescriptionText") || section(/^Full job description$/i) || qa("main")).slice(0, 20000);
+        const meta = qa('[data-testid="company-info-metadata"]');
+        const metaCo = qa('[data-testid="company-info-metadata"] a');
+        out.company = qa('[data-testid="inlineHeader-companyName"]') || qa('[data-company-name="true"]') || metaCo || qa('[data-testid="desktop-job-header"] a[href*="/cmp/"]') || (/\/viewjob/.test(location.pathname) ? qa('a[href*="/cmp/"]') : "") || (tp.length >= 3 ? tp[1] : "");
+        let locMeta = ""; if (meta) { locMeta = meta; if (out.company && locMeta.indexOf(out.company) === 0) locMeta = locMeta.slice(out.company.length); locMeta = locMeta.replace(/^[\s·•|]*\d[.,]\d(?!\d)/, "").replace(/^[\s·•|]+/, "").trim(); if (locMeta.length > 100) locMeta = ""; }
+        out.city = qa('[data-testid="inlineHeader-companyLocation"]') || qa('[data-testid="job-location"]') || locMeta || (tp.length >= 3 ? tp.slice(2).join(" - ") : tp.length === 2 ? tp[1] : ""); out.region = ""; out.country = ""; out.datePosted = ""; out.validThrough = ""; out.remote = /remote|zdaln/i.test(out.city);
+        out.description = (qa("#jobDescriptionText") || qa('[data-testid="viewjob-job-content"]') || section(/^Full job description$/i) || qa("main")).slice(0, 20000);
         { const body = clean((document.body && document.body.textContent) || ""); const i = body.search(/Full job description/i); out.hasSalary = /\$\s?\d[\d,]*(\.\d+)?\s*([-\u2013\u2014]|to)\s*\$?\s?\d[\d,]*.{0,12}\ba\s+(year|month|week|hour)/i.test(i > 0 ? body.slice(0, i) : body.slice(0, 8000)); } out.directApply = false;
       }
     }

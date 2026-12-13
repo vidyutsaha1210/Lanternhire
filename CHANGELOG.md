@@ -1,5 +1,8 @@
 # Changelog
 
+## 1.6.1
+- Found by testing 295 live job postings in a real browser. LinkedIn's search-results layout now reads the job's own title instead of your search words. Indeed's current job page layout now reads company, location and description correctly (it used to pick an unrelated company link and the whole page), and an Indeed search page with no job open is no longer read as a job.
+
 ## 1.6.0
 - Autofill has one final check that does not depend on how a page is styled: each field is brought into view, and is filled only if the browser reports it as really visible and a click on any of five points of it would land on the field itself. Hidden, covered, clipped, masked or off-screen fields are never written to. The page is put back where it was scrolled.
 

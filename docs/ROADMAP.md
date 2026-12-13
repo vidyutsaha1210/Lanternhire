@@ -69,3 +69,9 @@ To add:
 5. A monthly summary issue listing everything flagged, so nothing sits unnoticed.
 6. Pages blocked by a bot check are never bypassed; they stay marked "unverifiable" until an official file or page can be read.
 Free automation uses GitHub Actions. Free minutes are capped on a private repo, so when the repo goes public after the store launch, move the checks there.
+
+## Standing notes (moved off the checklist 13 Dec 2026, they are facts, not tasks)
+- AI Scan for pull requests, Scan for AI applications, agentic autofix and Copilot code review stay off. GitHub shows 45 AI Scan alerts, all fixed or dismissed with the owner's yes (0 open). The next scan runs once, after the next feature release.
+- Monthly Dependabot pull requests for the pinned workflow versions: `status` checks for open ones and merges them once the tests pass.
+- Lists loaded by hand because the sources block the bot: Finland (68 employers, checked 13 Dec 2026, unchanged; re-read in the browser pane on each weekly pack check), US (FY2026 file, 22,452 employers, 11 Dec 2026; refreshed with each DOL quarterly file), Denmark (991 companies, 11 Dec 2026).
+- Pack gaps: US H-1B/L-1/O-1 processing times, Portugal, Saudi Arabia and South Korea E-7 have only third-party figures, so they stay empty until an official figure exists. The Qatar pack keeps shipping (owner decision).

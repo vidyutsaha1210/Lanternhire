@@ -1,0 +1,32 @@
+# Security and privacy report (internal)
+
+Written 13 Dec 2026 for the 2.0 work, from the code in `extension/` at version 1.6.6 plus the 1.7.0 branch. Internal only. The public privacy policy stays generic (owner rule), so nothing here is copied to the site or the store without his yes.
+"Verified" means read in the code. Items marked "not tested" are not claimed.
+
+## 1. What stays on the device
+- Everything the user saves (tracker, answers, resume text, letter drafts, history, settings) is kept in `chrome.storage.local` on the device. Short-lived state uses `chrome.storage.session`. Nothing uses `chrome.storage.sync`, so nothing is copied to the user's Google account by the extension.
+- Resumes and documents are read in the browser (pdf.js and mammoth are bundled, no remote code). The text is never sent anywhere by the extension.
+- The optional on-device AI help uses Chrome's built-in Prompt API. It runs only when a button is pressed, the model is Chrome's, and its output is labelled as a draft. The extension makes no request to an AI service. Whether Chrome itself downloads a model is Chrome's behaviour, not the extension's. Before changing anything about this API or its permissions, read the current Chrome documentation again (not done in this pass, nothing was changed).
+
+## 2. Network requests the extension makes (so "nothing leaves the device" is never claimed)
+| Request | When | What the other side can see |
+|---|---|---|
+| `https://getlanternhire.com/d/...` (signed data updates) | Background refresh, on an alarm | Normal web metadata: IP address, time, the file name. No resume, no job, no saved data. Sent without cookies and without a referrer. |
+| `boards-api.greenhouse.io`, `api.lever.co`, `api.ashbyhq.com` (job board checks) | When the user opens the popup on a job page | The company name guessed as a board name, as part of the address, plus the same web metadata. The job title and the user's data are not sent. Uses the three fixed host permissions. |
+| The user's watched pages (Tracker "watch") | Only for jobs the user chose to watch | A plain request to the job page address the user saved. Sent without cookies, redirects are not followed, private and local addresses are refused. Needs the optional host permission, which the user grants at that moment and which is removed again when no watched job needs it. |
+| Search links (Google, LinkedIn, Indeed etc.) and scam-report links | Only when the user clicks them | These are ordinary links opened by the user, not requests made by the extension. |
+- No analytics, no telemetry, no crash reports, no remote code. Manifest V3, content security policy `script-src 'self'; object-src 'self'`.
+- Metadata honesty: the board checks and data updates do reveal that this browser uses Lanternhire and which company the user looked at (through the board address). If the owner wants this stated publicly, that is a wording decision for him (see section 6).
+
+## 3. Permissions (unchanged since 1.3.0, checked by the release steps)
+`activeTab`, `scripting`, `storage`, `alarms`; host: the three job-board APIs; optional host: `https://*/*` (asked only for the watch feature and removed when unused).
+
+## 4. Protections to preserve (verified present, covered by tests)
+Signed data updates (signature checked, bundled version wins if older, replay and bad-signature tests in `tests/data.e2e.py`); size limits on documents including archive-expansion limits (`tests/filetext.e2e.py`); autofill ignores hidden or off-screen fields (`tests/autofill_hidden.e2e.py`); the extension never submits a form; no remote code.
+
+## 5. Data removal
+Settings has a button that erases saved data. Uninstalling the extension removes the storage. The 1.7.0 branch changes none of this.
+
+## 6. Open items needing the owner (not done)
+- Whether to describe the metadata in section 2 in plain words in the public privacy policy. The standing rule keeps the policy generic, so no change without his yes.
+- Not tested: behaviour of the Prompt API on non-English pages; a real Firefox window.

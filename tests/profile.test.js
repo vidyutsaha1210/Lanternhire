@@ -92,4 +92,15 @@ t("H long hostile text is read quickly", Date.now() - t0 < 1500, Date.now() - t0
 
 const I = P.parse("Education\nHigh School Diploma\nSt. Mary's School, 2010");
 t("I a school with a single year", I.schools.length === 1 && I.schools[0].end === "2010", I.schools);
+
+const J = P.parse("Experience\nSenior Analyst, Northwind Ltd\n03/2022 - Present\nAnalyst | Contoso GmbH | 06.2019 - 02.2022\nIntern, Fabrikam\n2018-07 – 2018-12\nDeveloper, Acme\n7/2015 - 8/2016");
+t("J numeric dates (03/2022, 06.2019, 2018-07, 7/2015) are read", J.jobs.length === 4 && J.jobs[0].start === "Mar 2022" && J.jobs[0].current === true && J.jobs[1].start === "Jun 2019" && J.jobs[1].end === "Feb 2022" && J.jobs[2].start === "Jul 2018" && J.jobs[3].end === "Aug 2016", J.jobs);
+const K = P.parse("Experience\nAnalyst at Zed AG, Zurich\n01.03.2019 – 31.12.2021");
+t("K day.month.year dates keep month and year", K.jobs.length === 1 && K.jobs[0].start === "Mar 2019" && K.jobs[0].end === "Dec 2021", K.jobs);
+const L = P.parse("Education\nBSc Physics, Uni Wien 2012-2015\nMSc Informatics\nPolitechnika Warszawska 2015 – 2017");
+t("L schools written in other languages and short forms", L.schools.length === 2 && L.schools[0].school === "Uni Wien" && L.schools[1].school === "Politechnika Warszawska", L.schools);
+const M2 = P.parse("Experience\nDev, Foo\n2019-2021");
+t("M plain year ranges still work", M2.jobs.length === 1 && M2.jobs[0].start === "2019" && M2.jobs[0].end === "2021", M2.jobs);
+const N2 = P.parse("Jane Doe\n+49 151 2345 6789 | jane@example.com\nExperience\nDev, Foo\n2019-2021");
+t("N phone numbers are not turned into dates", N2.phone === "+49 151 2345 6789", N2.phone);
 console.log(ok + " of " + n); process.exit(ok === n ? 0 : 1);

@@ -40,3 +40,10 @@ button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible,te
 #answers-box input,#answers-box textarea,#qc-box details input{width:100%;box-sizing:border-box;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--fg);padding:8px;font:inherit;margin:0 0 6px}
 #answers-box textarea{min-height:70px}
 .ai{margin-top:8px}
+
+/* 1.8 resume profile and fill card */
+.lab{font:600 13px var(--font);color:var(--mut);margin:0 0 6px}.pill{font-size:11px;border:1px solid var(--line);border-radius:999px;padding:1px 8px;color:var(--mut);font-weight:400}.warn{color:var(--caut)}
+.pf-l{display:block;font-size:12px;color:var(--mut);margin-top:8px}.pf-l input{display:block;width:100%;margin-top:2px;padding:6px 8px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--fg);font:inherit}
+.pf-item{border-top:1px solid var(--line);padding:8px 0}.pf-item:first-of-type{border-top:0}.pf-two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.pf-btns{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0}.pf-btns .btn{min-height:40px;display:flex;align-items:center;justify-content:center}
+.btn.plain::before{display:none!important}.btn.small{font-size:12px;padding:4px 10px}

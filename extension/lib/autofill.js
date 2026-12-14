@@ -6,13 +6,13 @@
 //   (label, aria-label or placeholder) contains one of an answer's keywords as whole words gets that answer, only if it is empty and
 //   the answer fits maxlength. Radios, checkboxes, dropdowns, files and passwords are never touched.
 (function (root) {
-  async function fill(profile, answers, onlyOrigin) {
+  async function fill(profile, answers, onlyOrigin, rich) {
     if (onlyOrigin && location.origin !== onlyOrigin) return { count: 0, filled: [], fromAnswers: 0 }; // the page is no longer the site that was approved
     // Ask the browser itself which fields on screen can really be seen (it knows about overlays, filters, masks and clipping that no style check can list); a field it reports as not visible is skipped.
     const iv = new Map();
     {
       const w = document.documentElement.clientWidth || innerWidth;
-      const cands = [...document.querySelectorAll("input, textarea")].filter((e) => { const r = e.getBoundingClientRect(); return r.width >= 2 && r.height >= 2 && r.bottom > 0 && r.top < innerHeight && r.right > 0 && r.left < w; });
+      const cands = [...document.querySelectorAll("input, textarea, select")].filter((e) => { const r = e.getBoundingClientRect(); return r.width >= 2 && r.height >= 2 && r.bottom > 0 && r.top < innerHeight && r.right > 0 && r.left < w; });
       if (cands.length && typeof IntersectionObserver === "function") await new Promise((res) => {
         const left = new Set(cands); let io;
         const end = () => { try { io.disconnect(); } catch (e) {} res(); };
@@ -131,7 +131,7 @@
       } catch (e) { return false; }
     };
     // What the field and its question looked like when it was chosen. Compared again right before writing, so a page that changes the field in between gets nothing.
-    const snapshot = (el) => [el.tagName, String(el.getAttribute("type") || "text").toLowerCase(), String(el.getAttribute("autocomplete") || "").toLowerCase(), [...(el.labels || [])].map(labelText).join(" ").replace(/\s+/g, " ").trim(), el.getAttribute("placeholder") || "", el.disabled ? "d" : "", el.readOnly ? "r" : "", String(el.value || "").trim() ? "v" : ""].join("|");
+    const snapshot = (el) => [el.tagName, String(el.getAttribute("type") || "text").toLowerCase(), String(el.getAttribute("autocomplete") || "").toLowerCase(), [...(el.labels || [])].map(labelText).join(" ").replace(/\s+/g, " ").trim(), el.getAttribute("placeholder") || "", el.disabled ? "d" : "", el.readOnly ? "r" : "", (el.tagName === "SELECT" ? (el.selectedIndex > 0 && el.value !== "") : String(el.value || "").trim()) ? "v" : ""].join("|");
     const done = [], pend = [], plan = []; let fromAnswers = 0; // values are all set first and the page is told only afterwards, so it cannot rearrange the page between two fields
     const A = (Array.isArray(answers) ? answers : []).filter((a) => a && a.text && Array.isArray(a.match) && a.match.length);
     const esc = (x) => x.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
@@ -167,6 +167,87 @@
         plan.push({ el, pr: tag === "textarea" ? HTMLTextAreaElement.prototype : HTMLInputElement.prototype, v: String(hit.val), tag: hit.id, snap: snapshot(el) });
       } catch (e) {}
     });
+    // ---- Fill from my resume (1.8): only when a reviewed resume profile is passed in. Same rules as above: visible fields only, empty fields only, never passwords, radios, checkboxes or the Submit button. ----
+    const R = rich && typeof rich === "object" ? rich : null; const out = { fields: 0, jobs: 0, schools: 0, rowsAdded: 0, file: false }; let left = [], unmatched = [];
+    if (R) {
+      const planned = new Set(plan.map((x) => x.el));
+      const qOf = (el) => { let t = [...(el.labels || [])].map(labelText).join(" "); if (!t.trim()) { const ids = String(el.getAttribute("aria-labelledby") || "").split(/\s+/).filter(Boolean).slice(0, 3); t = ids.map((i) => { const n = document.getElementById(i); return n ? labelText(n) : ""; }).join(" "); } if (!t.trim() && placeholderVisible(el)) t = el.getAttribute("placeholder"); return String(t || "").replace(/[*✱∗]/g, " ").replace(/\s+/g, " ").trim().slice(0, 160); };
+      const MON = ["jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec"];
+      const parseD = (d) => { const m = /(?:(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\.?,?\s+)?((?:19|20)\d{2})/i.exec(String(d || "")); return m ? { m: m[1] ? MON.indexOf(m[1].toLowerCase()) + 1 : 0, y: m[2] } : null; };
+      const fmtD = (d, el, q) => { const x = parseD(d); if (!x) return ""; const ph = String(el.getAttribute("placeholder") || ""); const two = (n) => (n < 10 ? "0" : "") + n;
+        if (/mm\s*[\/.\-]\s*yyyy/i.test(ph)) return x.m ? two(x.m) + "/" + x.y : ""; if (/yyyy\s*[\/.\-]\s*mm/i.test(ph)) return x.m ? x.y + "-" + two(x.m) : ""; if (/^\s*yyyy\s*$/i.test(ph) || /\byear\b/i.test(q)) return x.y; return ""; };
+      const countryAlias = (c) => { c = String(c || "").toLowerCase(); const a = { "united states": ["united states", "united states of america", "usa", "us", "u.s.", "u.s.a."], "united kingdom": ["united kingdom", "uk", "u.k.", "great britain", "england"], "united arab emirates": ["united arab emirates", "uae"], czechia: ["czechia", "czech republic"], "south korea": ["south korea", "korea, republic of", "republic of korea", "korea"] }; return a[c] || [c]; };
+      const degreeKind = (t) => { t = String(t || "").toLowerCase(); if (/\b(ph\.?d|doctor)/.test(t)) return "phd"; if (/\b(mba|master|m\.?sc|m\.?a\.?|m\.?tech|m\.?e\.?|m\.?com|mca|llm|ms)\b/.test(t)) return "master"; if (/\b(bachelor|b\.?sc|b\.?a\.?|b\.?tech|b\.?e\.?|b\.?com|bca|llb|bs)\b/.test(t)) return "bachelor"; if (/associate/.test(t)) return "associate"; if (/high school|secondary|a-levels/.test(t)) return "highschool"; if (/diploma|certificate/.test(t)) return "diploma"; return ""; };
+      const optKind = (t) => { t = String(t || "").toLowerCase(); if (/doctor|ph\.?d/.test(t)) return "phd"; if (/master|mba/.test(t)) return "master"; if (/bachelor/.test(t)) return "bachelor"; if (/associate/.test(t)) return "associate"; if (/high school|secondary|ged|a-level/.test(t)) return "highschool"; if (/diploma|certificate/.test(t)) return "diploma"; return ""; };
+      const jobs = Array.isArray(R.jobs) ? R.jobs.slice(0, 8) : [], schools = Array.isArray(R.schools) ? R.schools.slice(0, 6) : [];
+      const cur = jobs.find((j) => j.current) || jobs[0] || null;
+      const KINDS = [ // order matters: the first that matches wins; each looks only at the question the person can see
+        { k: "company", sec: "job", re: /^(current |most recent |present |previous |last )?(company|employer|organi[sz]ation)( name)?$/i },
+        { k: "title", sec: "job", re: /^(current |most recent |present |previous |last )?(job |position |role )?(title|position|role)$/i },
+        { k: "jstart", sec: "job", re: /(start|from|begin)/i, date: true }, { k: "jend", sec: "job", re: /(end|to|until)\b/i, date: true },
+        { k: "school", sec: "edu", re: /^(school|university|college|institution|school name|university name)( or university)?$/i },
+        { k: "degree", sec: "edu", re: /^(degree|degree type|level of education|highest (level of )?education|qualification)$/i },
+        { k: "city", re: /^(current |home )?(city|town)( of residence)?$/i }, { k: "country", re: /^(current )?(country|country of residence)$/i },
+        { k: "location", re: /^(current |your )?location( \(city.*\))?$/i }
+      ];
+      const sect = (el) => { const b = el.closest("fieldset, section, [role=group], div[class*=ntry], div[class*=ection]"); return b ? (b.querySelector("legend, h1, h2, h3, h4") || {}).textContent || "" : ""; };
+      const kindOf = (q, sectionHint) => { if (!q) return null; for (const d of KINDS) { if (!d.re.test(q)) continue; if (d.date) { if (!/(job|work|employ|position|experience)/i.test(sectionHint || "")) continue; } return d; } return null; };
+      const classify = () => { const list = []; document.querySelectorAll("input, textarea, select").forEach((el) => { try {
+        const tag = el.tagName.toLowerCase(), type = (el.getAttribute("type") || "text").toLowerCase(); if (tag === "input" && skipType.test(type)) return; if (el.disabled || el.readOnly) return;
+        if (tag === "select" ? (el.selectedIndex > 0 && el.value !== "") : String(el.value || "").trim()) return; if (planned.has(el)) return; if (!visibleToUser(el)) return;
+        const q = qOf(el); if (!q) return; let d = kindOf(q, sect(el)); if (!d) return; if ((d.k === "company" || d.k === "title") && /^(current|most recent|present)/i.test(q)) d = Object.assign({}, d, { k: "cur_" + d.k }); list.push({ el, q, d }); } catch (e) {} }); return list; };
+      const addBtn = (sec) => { const re = sec === "job" ? /^\s*(\+\s*)?add( another| more)?\s*(employment|experience|work( experience| history)?|position|job|employer)?\s*$/i : /^\s*(\+\s*)?add( another| more)?\s*(education|school|degree|university)?\s*$/i;
+        const secRe = sec === "job" ? /employ|experience|work|position|job/i : /educat|school|degree|universit/i;
+        return [...document.querySelectorAll("button, [role=button]")].find((b) => { try { if (b.disabled || String(b.getAttribute("type") || "button").toLowerCase() === "submit" || b.closest("form button[type=submit]") === b) return false; const t = labelText(b).replace(/\s+/g, " ").trim(); if (!t || t.length > 40 || !re.test(t)) return false; if (!(sec === "job" ? /employ|experience|work|position|job/i : /educat|school|degree|universit/i).test(t)) { const box = b.closest("section, fieldset, div[class], div[id]"); const hd = box ? (box.querySelector("h1,h2,h3,h4,legend") || {}).textContent || "" : ""; if (!secRe.test(hd + " " + (b.getAttribute("aria-label") || ""))) return false; } return visibleToUser(b); } catch (e) { return false; } }); };
+      const countOf = (list, k) => list.filter((x) => x.d.k === k).length;
+      // add the missing rows (a click on "Add another" is the only button this ever presses), then look at the page again
+      let cls = classify();
+      for (const [sec, key, want] of [["job", "company", jobs.length], ["edu", "school", schools.length]]) {
+        for (let i = 0; i < 7 && countOf(cls, key) < want && countOf(cls, key) > 0; i++) { const b = addBtn(sec); if (!b) break; const before = cls.length; try { b.scrollIntoView({ block: "center", behavior: "instant" }); b.click(); } catch (e) { break; } out.rowsAdded++; await new Promise((res) => setTimeout(res, 350)); cls = classify(); if (cls.length <= before) break; }
+      }
+      const seen = {}; const nextOf = (k) => (seen[k] = (seen[k] || 0) + 1) - 1;
+      cls.forEach((c) => { const idx = nextOf(c.d.k); let v = "", opt = null; const el = c.el, tag = el.tagName.toLowerCase();
+        const job = c.d.k === "cur_company" || c.d.k === "cur_title" ? cur : (c.d.k === "company" || c.d.k === "title" || c.d.k === "jstart" || c.d.k === "jend" ? jobs[idx] : null);
+        if ((c.d.k === "company" || c.d.k === "cur_company") && job) v = job.company; else if ((c.d.k === "title" || c.d.k === "cur_title") && job) v = job.title;
+        else if ((c.d.k === "jstart" || c.d.k === "jend") && job && /(job|work|employ|position|experience)/i.test(sect(el))) v = fmtD(c.d.k === "jstart" ? job.start : job.end, el, c.q);
+        else if (c.d.k === "school" && schools[idx]) v = schools[idx].school; else if (c.d.k === "degree" && schools[idx]) v = schools[idx].degree;
+        else if (c.d.k === "city") v = R.city || ""; else if (c.d.k === "location") v = [R.city, R.country].filter(Boolean).join(", "); else if (c.d.k === "country") v = R.country || "";
+        if (!v) return; const entry = { el, v: String(v).slice(0, 200), tag: "resume:" + c.d.k, snap: snapshot(el), rich: true, k: c.d.k };
+        if (tag === "select") { // pick an option only when exactly one option says the same thing
+          const opts = [...el.options].filter((o) => o.value !== "" && !el.disabled);
+          let hit = []; if (c.d.k === "country") { const al = countryAlias(R.country); hit = opts.filter((o) => al.includes(o.text.trim().toLowerCase())); } else if (c.d.k === "degree") { const k = degreeKind(v); hit = k ? opts.filter((o) => optKind(o.text) === k) : []; }
+          if (hit.length !== 1) return; entry.opt = hit[0].value; entry.pr = HTMLSelectElement.prototype; entry.v = hit[0].value; }
+        else if (c.d.k === "degree" || c.d.k === "country") { if (tag === "textarea") return; entry.pr = HTMLInputElement.prototype; }
+        else entry.pr = tag === "textarea" ? HTMLTextAreaElement.prototype : HTMLInputElement.prototype;
+        if (el.maxLength > 0 && entry.v.length > el.maxLength) return; plan.push(entry); planned.add(el);
+        if (c.d.k === "company" || c.d.k === "title") out.jobs = Math.max(out.jobs, idx + 1); if (c.d.k === "school") out.schools = Math.max(out.schools, idx + 1); });
+      // the resume file, only into a box about the resume that the person can see
+      const f = R.file; if (f && f.b64 && f.name) { try {
+        const inputs = [...document.querySelectorAll("input[type=file]")].filter((el) => !el.disabled && !(el.files && el.files.length));
+        for (const el of inputs) { const box = el.closest("label, [class*=upload], [class*=drop], [class*=attach], fieldset, div"); const around = (labelText(box || el) + " " + qOf(el) + " " + String(el.getAttribute("aria-label") || "") + " " + String(el.name || "") + " " + String(el.id || "")).toLowerCase();
+          if (!/resume|\bcv\b|curriculum/.test(around) || /cover.?letter|photo|portfolio/.test(around)) continue;
+          const acc = String(el.getAttribute("accept") || "").toLowerCase(); const ext = (f.name.split(".").pop() || "").toLowerCase(); if (acc && !(acc.split(",").some((a) => { a = a.trim(); return a === "." + ext || a === (f.type || "").toLowerCase() || a === "application/*" || a === "*/*"; }))) continue;
+          let shown = visibleToUser(el);
+          if (!shown && box) { // a styled upload box hides the real file input: the visible box itself must be drawn, on screen and not covered
+            try { box.scrollIntoView({ block: "center", inline: "nearest", behavior: "instant" }); } catch (e) {} await new Promise((res) => setTimeout(res, 40));
+            const bs = getComputedStyle(box), r = box.getBoundingClientRect(); const vw = document.documentElement.clientWidth || innerWidth;
+            if (r.width >= 40 && r.height >= 16 && bs.visibility !== "hidden" && bs.display !== "none" && parseFloat(bs.opacity) > 0.3 && alphaOf(bs.color) > 0.1 && r.right > 0 && r.left < vw && r.bottom > 0 && r.top < innerHeight) {
+              const t = document.elementFromPoint(Math.min(Math.max(r.left + r.width / 2, 0), vw - 1), Math.min(Math.max(r.top + r.height / 2, 0), innerHeight - 1)); shown = !!t && box.contains(t) && !coveredByInert(box, r); } }
+          if (!shown) continue;
+          plan.push({ el, file: f, tag: "resume:file", snap: "file", rich: true }); break; } } catch (e) {} }
+      // what is left for the person: legal, visa, equal-opportunity and pay questions are never filled; anything else required that could not be matched
+      const LEFT = /authori[sz]ed to work|work authori[sz]ation|right to work|legally|sponsor|\bvisa\b|veteran|disabilit|gender|\brace\b|ethnic|hispanic|latino|diversity|equal opportunity|\beeo\b|pronoun|sexual orientation|salary|compensation|pay expectation/i;
+      const seenQ = new Set(); const planned2 = new Set(plan.map((x) => x.el));
+      document.querySelectorAll("input, textarea, select").forEach((el) => { try {
+        const tag = el.tagName.toLowerCase(), type = (el.getAttribute("type") || "text").toLowerCase(); if (/^(hidden|password|submit|button|image|reset|file)$/.test(type) || el.disabled) return; if (!visibleToUser(el)) return;
+        let q = qOf(el); if (type === "radio" || type === "checkbox") { const fs = el.closest("fieldset, [role=radiogroup], [role=group]"); q = fs ? ((fs.querySelector("legend") ? labelText(fs.querySelector("legend")) : "") || String(fs.getAttribute("aria-label") || "")).replace(/[*\s]+/g, " ").trim() : q; }
+        q = String(q || "").slice(0, 110); if (!q || seenQ.has(q.toLowerCase())) return;
+        let empty; if (type === "radio") { const g = el.name ? [...document.getElementsByName(el.name)] : [el]; empty = !g.some((r) => r.checked); } else if (type === "checkbox") empty = !el.checked; else if (tag === "select") empty = !(el.selectedIndex > 0 && el.value !== ""); else empty = !String(el.value || "").trim();
+        if (!empty || planned2.has(el)) return; seenQ.add(q.toLowerCase());
+        if (LEFT.test(q)) left.push(q); else if ((el.required || el.getAttribute("aria-required") === "true" || /\*\s*$/.test([...(el.labels || [])].map((l) => l.textContent).join(" "))) && unmatched.length < 8 && type !== "checkbox") unmatched.push(q);
+      } catch (e) {} });
+      left = left.slice(0, 8);
+    }
     // Final gate, the same for every field and independent of how the page is styled: bring the field into view, then write to it only if (1) the browser reports it as really visible
     // (not covered, clipped, masked or see-through) and (2) a click on any of five points of the field would land on the field itself. A field that fails either test is never written to.
     const sx0 = window.scrollX, sy0 = window.scrollY;
@@ -192,16 +273,21 @@
     };
     for (const it of plan) {
       try {
-        if (!(await verify(it.el))) continue;
+        if (!it.file && !(await verify(it.el))) continue;
         // Check again, right before writing: same kind of field, same question, still empty, and never a password or other skipped type.
-        if (snapshot(it.el) !== it.snap || (it.el.tagName === "INPUT" && skipType.test(String(it.el.getAttribute("type") || "text").toLowerCase())) || it.el.type === "password") continue; // no await between this check and the write below
+        if ((!it.file && snapshot(it.el) !== it.snap) || (it.el.tagName === "INPUT" && !it.file && skipType.test(String(it.el.getAttribute("type") || "text").toLowerCase())) || it.el.type === "password") continue; // no await between this check and the write below
+        if (it.file) { // a resume file: only into a file box about the resume, and only when it is still empty
+          if (it.el.type !== "file" || (it.el.files && it.el.files.length)) continue;
+          const bin = atob(String(it.file.b64)); const u8 = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) u8[i] = bin.charCodeAt(i);
+          const dt = new DataTransfer(); dt.items.add(new File([u8], String(it.file.name).slice(0, 120), { type: String(it.file.type || "application/octet-stream") })); it.el.files = dt.files;
+          pend.push(it.el); done.push(it.tag); out.file = true; continue; }
         Object.getOwnPropertyDescriptor(it.pr, "value").set.call(it.el, it.v);
-        pend.push(it.el); done.push(it.tag); if (it.ans) fromAnswers++;
+        pend.push(it.el); done.push(it.tag); if (it.ans) fromAnswers++; if (it.rich) out.fields++;
       } catch (e) {}
     }
     try { window.scrollTo({ left: sx0, top: sy0, behavior: "instant" }); } catch (e) {}
     pend.forEach((el) => { try { el.dispatchEvent(new Event("input", { bubbles: true })); el.dispatchEvent(new Event("change", { bubbles: true })); } catch (e) {} });
-    return { count: done.length, filled: done, fromAnswers };
+    return R ? { count: done.length, filled: done, fromAnswers, resume: out, left, unmatched } : { count: done.length, filled: done, fromAnswers };
   }
   const api = { fill };
   if (typeof module !== "undefined" && module.exports) module.exports = api; else root.JC_autofill = api;

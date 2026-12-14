@@ -7,7 +7,6 @@ Pending items only. Zero-cost rules are in docs/ZERO-COST-RULES.md.
 - Upload each new release zip to the Chrome Web Store (Claude cannot reach the store dashboard). Nothing else is waiting on you.
 
 ### Claude
-- Confirm the 2.0.0 and 2.1.0 backup zips appeared in the Lanternhire backup folder.
 - One deep scan of the live site (all devices and resolutions) now that the sponsor check and guides are live, fix every defect in one batch. First check done 14 Dec: the live sponsor check works under the real security headers with no console errors.
 - Once the store shows 2.1.0: one deep scan of the extension, and run the GitHub AI Scan once on 2.1.0 (rule in `CLAUDE.md`; 2.0.0 was only an interim upload), fix all verified findings in one batch for the next planned release.
 

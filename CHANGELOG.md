@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.8.0
+New: "Fill from my resume". Permissions and network behaviour unchanged (nothing is sent anywhere; everything stays on the device).
+- New: when you save a resume, the extension reads it on your device (rules only, no AI, no network) into a profile: contact details, city and country, work history, education, skills and languages. You review and correct it once ("Review my profile", "Looks right"), and you can delete the profile on its own at any time.
+- New: on a job application page, "Fill from my resume" fills the visible empty fields: name, contact, city, country (dropdowns too), current company and title, work history rows (it presses "Add another" when the page has fewer rows than your resume), education rows and degree dropdowns. Dates are filled only when the field shows a format it can follow.
+- New: attaches your resume file to the resume upload field, only when you press the button (never to cover-letter, photo or portfolio fields; respects the accepted file types).
+- Never filled, always listed for you: work-authorisation and visa questions, diversity and EEO questions, salary, passwords. Never presses Submit. Hidden fields are skipped. Every earlier autofill safety check still applies.
+- The result shows what was filled, what was left for you and what could not be matched.
+- Deleting your resume also deletes the profile and the saved file.
+- Tests: new `profile.test.js` (24 checks), `resumefill.e2e.py` (22 checks) and `resumefill_popup.e2e.py` (16 checks, real extension).
+
 ## 1.7.5
 Found in the owner's real-Chrome smoke test of 1.7.4 on 13 Dec 2026. Permissions and network behaviour unchanged.
 - Fixed: a real Ashby job page (`jobs.ashbyhq.com/company/id`) showed "No job found on this page", because Ashby pages carry no schema.org data and had no page reader. The popup now reads the title, company, location, remote type, application deadline and pay mention from the visible page. It invents no posting date.

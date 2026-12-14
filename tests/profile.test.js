@@ -1,0 +1,95 @@
+// 1.8: the resume reader (extension/lib/profile.js). Dummy people only.
+const P = require("../extension/lib/profile.js");
+let ok = 0, n = 0; const t = (name, cond, d) => { n++; if (cond) ok++; console.log((cond ? "PASS " : "FAIL ") + name + (!cond && d !== undefined ? " - " + JSON.stringify(d) : "")); };
+
+const A = P.parse(`ASHA RAO
+Berlin, Germany | +49 151 2345 6789 | asha.rao@example.com | linkedin.com/in/asharao | asharao.dev
+
+SUMMARY
+Data analyst.
+
+EXPERIENCE
+Senior Analyst, Northwind Ltd
+Mar 2022 - Present
+• Built dashboards for finance
+Analyst | Contoso GmbH | Jun 2019 – Feb 2022
+• Wrote SQL
+Intern at Fabrikam
+2018 - 2019
+
+EDUCATION
+MSc Data Science, TU Berlin University 2017 – 2019
+BSc Statistics
+Delhi University, 2014 - 2017
+
+SKILLS
+SQL, Python, Tableau
+
+LANGUAGES
+English (fluent), German (B2)`);
+t("A name from capitals", A.name === "Asha Rao", A.name);
+t("A contact", A.email === "asha.rao@example.com" && A.phone === "+49 151 2345 6789" && A.linkedin === "https://linkedin.com/in/asharao" && A.portfolio === "https://asharao.dev/", A);
+t("A city and country", A.city === "Berlin" && A.country === "Germany", [A.city, A.country]);
+t("A three jobs", A.jobs.length === 3 && A.jobs[0].title === "Senior Analyst" && A.jobs[0].company === "Northwind Ltd" && A.jobs[0].current && A.jobs[0].end === "Present", A.jobs);
+t("A job on one line with bars", A.jobs[1].title === "Analyst" && A.jobs[1].company === "Contoso GmbH" && A.jobs[1].start === "Jun 2019" && A.jobs[1].end === "Feb 2022", A.jobs[1]);
+t("A 'Intern at Fabrikam'", A.jobs[2].title === "Intern" && A.jobs[2].company === "Fabrikam" && A.jobs[2].start === "2018", A.jobs[2]);
+t("A two schools, none doubled", A.schools.length === 2 && A.schools[0].school === "TU Berlin University" && A.schools[1].school === "Delhi University" && A.schools[1].degree === "BSc Statistics" && A.schools[1].start === "2014", A.schools);
+t("A skills and languages", A.skills.join() === "SQL,Python,Tableau" && A.languages.join() === "English,German", [A.skills, A.languages]);
+t("A not reviewed yet", A.reviewed === false);
+
+const B = P.parse(`John Smith
+London, United Kingdom
+john.smith@example.org | 07700 900123 | github.com/jsmith
+
+Work Experience
+Northwind Ltd
+Software Engineer
+January 2021 - Present
+Worked on backend services.
+Contoso
+Support Engineer
+2018 - 2020
+
+Education
+University of Leeds
+BSc Computer Science, 2014 - 2017`);
+t("B company above title", B.jobs.length === 2 && B.jobs[0].title === "Software Engineer" && B.jobs[0].company === "Northwind Ltd" && B.jobs[1].company === "Contoso", B.jobs);
+t("B github and UK number", B.github === "https://github.com/jsmith" && B.phone === "07700 900123", [B.github, B.phone]);
+t("B school above degree", B.schools.length === 1 && B.schools[0].school === "University of Leeds" && B.schools[0].degree === "BSc Computer Science", B.schools);
+
+const C = P.parse(`Maria Gonzalez
+maria@example.com
+Employment History
+Project Manager - Fabrikam Inc. (2019 - 2023)
+Coordinator, Adventure Works, 2016 – 2019
+Academic Background
+Bachelor of Arts, Universidad de Salamanca, 2012-2016`);
+t("C date in brackets", C.jobs.length === 2 && C.jobs[0].title === "Project Manager" && C.jobs[0].company === "Fabrikam Inc." && C.jobs[0].start === "2019" && C.jobs[0].end === "2023", C.jobs);
+t("C second job", C.jobs[1].title === "Coordinator" && C.jobs[1].company === "Adventure Works", C.jobs[1]);
+t("C degree with school", C.schools.length === 1 && /Bachelor/.test(C.schools[0].degree) && /Salamanca/.test(C.schools[0].school), C.schools);
+
+const D = P.parse(`Li Wei
+li.wei@example.com
+Experience
+Acme Corp
+2020 - 2022`);
+t("D a job with no title is flagged for the person to fix", D.jobs.length === 1 && D.jobs[0].flag === true && D.jobs[0].company === "Acme Corp" && D.jobs[0].title === "", D.jobs);
+
+const E = P.parse("just some text with no structure at all, no dates and nothing useful");
+t("E nothing found, nothing invented", E.name === "" && E.email === "" && E.jobs.length === 0 && E.schools.length === 0 && E.skills.length >= 0, E);
+t("E empty input", P.parse("").jobs.length === 0 && P.parse(null).name === "" && P.parse(undefined).email === "");
+
+const F = P.parse("Name Surname\nCall me 2019 - 2020 or 1234 or 20192020\nx@y.zz\nExperience\nManager at Corp 2019-2020");
+t("F year range is not read as a phone number", F.phone === "", F.phone);
+t("F bad addresses are dropped", P.clean({ email: "not an email", linkedin: "javascript:alert(1)", github: "ftp://x.y", portfolio: "evil" }).email === "" && P.clean({ linkedin: "javascript:alert(1)" }).linkedin === "" && P.clean({ github: "ftp://x.y/z" }).github === "");
+
+const G = P.clean({ name: "x".repeat(500), jobs: new Array(30).fill({ title: "Eng", company: "Co" }), schools: new Array(30).fill({ degree: "BSc", school: "Univ" }), skills: new Array(200).fill("sql"), reviewed: 1 });
+t("G everything is capped", G.name.length === 120 && G.jobs.length === 8 && G.schools.length === 6 && G.skills.length === 40 && G.reviewed === true, [G.name.length, G.jobs.length, G.schools.length, G.skills.length]);
+t("G control characters removed", P.clean({ name: "A\u0000B\u0007C" }).name === "ABC");
+
+const t0 = Date.now(); P.parse("Experience\n" + "a".repeat(50000) + "\n" + "2019 - ".repeat(5000) + "\n" + ("-".repeat(80) + "\n").repeat(500)); P.parse("Name\n" + "1 ".repeat(20000)); P.parse("Education\n" + "University ".repeat(5000) + "\n" + "Experience\n" + ", ".repeat(20000));
+t("H long hostile text is read quickly", Date.now() - t0 < 1500, Date.now() - t0);
+
+const I = P.parse("Education\nHigh School Diploma\nSt. Mary's School, 2010");
+t("I a school with a single year", I.schools.length === 1 && I.schools[0].end === "2010", I.schools);
+console.log(ok + " of " + n); process.exit(ok === n ? 0 : 1);

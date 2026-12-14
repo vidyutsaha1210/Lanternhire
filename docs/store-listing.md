@@ -24,7 +24,8 @@ On a job posting, click Lanternhire to see:
 - Permit finder: pick a country and see work-permit routes, documents, processing times and official links.
 - Resume clarity checklist (layout and wording habits, not a prediction of interviews) and a High, Some or Low keyword-overlap hint against each job.
 - Track your applications in one place.
-- Fill my details: one click fills your name, email, phone, links and your saved answers into an application form. Passwords, uploads and the submit button are never touched.
+- Fill from my resume: save your resume once, check the profile Lanternhire reads from it, then one click fills the visible fields of an application form (contact details, city and country, work history, education) and attaches your resume file when you press the button. Work-authorisation, visa, diversity and salary questions, passwords and the submit button are never touched; they are listed for you. Everything stays on your device.
+- Fill my details: one click fills your name, email, phone, links and your saved answers into an application form.
 - Saved answers library, weekly goals and key-word match in the tracker, CSV import and export of saved jobs.
 - Changes since you saved: when its data is updated, Lanternhire repeats the sponsor-list and country checks on your saved jobs and lists what is different.
 - A dated record for each saved job that you can download as a text note.

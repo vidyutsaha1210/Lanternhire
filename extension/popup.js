@@ -43,14 +43,15 @@
     return h("p", {}, a);
   }
   function show() { app.replaceChildren(...arguments); }
-  function drawNav(hasResume) { nav.replaceChildren(h("button", { class: view === "job" ? "on" : "", id: "nav-job" }, "This job"), h("button", { class: view === "resume" ? "on" : "", id: "nav-resume" }, hasResume ? "My resume" : "Add resume"));
+  function drawNav(hasResume) { nav.replaceChildren(h("button", { class: view === "job" ? "on" : "", id: "nav-job" }, "This job"), h("button", { class: view === "resume" || view === "profile" ? "on" : "", id: "nav-resume" }, hasResume ? "My resume" : "Add resume"));
     document.getElementById("nav-job").onclick = () => { view = "job"; main(); }; document.getElementById("nav-resume").onclick = () => { view = "resume"; main(); }; }
 
   // ---- resume screens ----
   function resumeForm(msg) {
     const file = h("input", { type: "file", id: "resume-file", accept: ".pdf,.docx,.txt,.md", "aria-label": "Choose your resume file (PDF, DOCX or TXT)" }), ta = h("textarea", { id: "resume-text", placeholder: "…or paste your resume text here" }), err = h("p", { class: "small", id: "resume-err" }, msg || "");
-    const save = async (text, name) => { const a = JC_resume.analyze(text); await store.set({ resume: { text, name, addedAt: Date.now(), analysis: a } }); view = "resume"; main(); };
-    file.onchange = async () => { err.textContent = "Reading…"; try { const r = await JC_filetext.fileToText(file.files[0]); if (!r.text || r.text.trim().length < 80) { err.textContent = "That file has very little text. Try another file or paste the text."; return; } await save(r.text, file.files[0].name); } catch (e) { err.textContent = e.friendly ? e.message : "Could not read that file. Try a DOCX or paste the text."; } };
+    const save = async (text, name, fileObj) => { const a = JC_resume.analyze(text); const put = { resume: { text, name, addedAt: Date.now(), analysis: a } }; try { put[JC_profile.KEY] = JC_profile.parse(text); } catch (e) {} await store.set(put); if (fileObj) await store.set({ resumeFile: fileObj }); else await chrome.storage.local.remove("resumeFile"); view = "resume"; main(); };
+    const fileData = async (f) => { try { if (!f || f.size > 3 * 1024 * 1024) return null; const u = new Uint8Array(await f.arrayBuffer()); let bin = ""; for (let i = 0; i < u.length; i += 8192) bin += String.fromCharCode.apply(null, u.subarray(i, i + 8192)); const ext = (f.name.split(".").pop() || "").toLowerCase(); const type = f.type || ({ pdf: "application/pdf", docx: "application/vnd.openxmlformats-officedocument.wordprocessingml.document", txt: "text/plain", md: "text/markdown" })[ext] || ""; return { name: f.name.replace(/[^\w.\- ]+/g, "_").slice(0, 100), type, b64: btoa(bin) }; } catch (e) { return null; } };
+    file.onchange = async () => { err.textContent = "Reading…"; try { const r = await JC_filetext.fileToText(file.files[0]); if (!r.text || r.text.trim().length < 80) { err.textContent = "That file has very little text. Try another file or paste the text."; return; } await save(r.text, file.files[0].name, await fileData(file.files[0])); } catch (e) { err.textContent = e.friendly ? e.message : "Could not read that file. Try a DOCX or paste the text."; } };
     const go = h("button", { class: "btn primary", id: "resume-save" }, "Rate my resume"); go.onclick = () => { if (ta.value.trim().length < 80) { err.textContent = "Please paste more of your resume (at least a few lines)."; return; } save(ta.value, "Pasted text"); };
     return [h("h1", {}, "Start with your resume"), h("p", { class: "muted" }, "Add it once. We rate it, then compare it with every job you check. It is read on this device and never uploaded."), h("div", { class: "card" }, file, h("p", { class: "small muted" }, "PDF, DOCX or TXT, up to 5 MB."), ta, h("p", {}, go), err)];
   }
@@ -58,11 +59,72 @@
     const { resume } = await store.get("resume"); drawNav(!!resume);
     if (!resume) return show(...resumeForm());
     const a = resume.analysis;
-    const del = h("button", { class: "btn", id: "resume-delete" }, "Delete my resume"); del.onclick = async () => { await chrome.storage.local.remove("resume"); main(); };
-    const rep = h("button", { class: "btn", id: "resume-replace" }, "Replace"); rep.onclick = async () => { await chrome.storage.local.remove("resume"); view = "resume"; main(); };
+    const del = h("button", { class: "btn", id: "resume-delete" }, "Delete my resume"); del.onclick = async () => { await chrome.storage.local.remove(["resume", JC_profile.KEY, "resumeFile"]); main(); };
+    const rep = h("button", { class: "btn", id: "resume-replace" }, "Replace"); rep.onclick = async () => { await chrome.storage.local.remove(["resume", JC_profile.KEY, "resumeFile"]); view = "resume"; main(); };
+    const revBtn = h("button", { class: "btn", id: "resume-review-profile" }, "Review my profile"); revBtn.onclick = () => { view = "profile"; main(); };
     show(h("h1", {}, "Resume clarity checklist"), h("div", { class: "card" }, h("div", { class: "score", id: "resume-score" }, a.score + " / 100"), h("div", { class: "small muted" }, "heuristic checklist points, not a prediction"), h("div", { class: "muted" }, a.label + " · " + resume.name), h("p", { class: "small muted" }, a.note), h("p", { class: "small muted" }, "This checks layout and wording. It does not predict whether you get the job.")),
       h("h2", {}, "Ideas to consider"), h("p", { class: "small muted" }, "These are common habits, not rules. Skip any that do not fit your field, country or career stage, and never add skills or numbers that are not true."), h("div", { class: "card" }, h("ul", {}, a.checks.map((c) => h("li", { class: c.status === "good" ? "good" : c.status === "partial" ? "caution" : "bad" }, h("b", {}, c.label + ": "), c.status === "good" ? "Covered." : c.tip)))),
-      h("p", {}, rep, " ", del), h("p", { class: "small muted" }, "Stored only in this browser. Delete it any time."), eraseLink());
+      h("p", {}, revBtn, " ", rep, " ", del), h("p", { class: "small muted" }, "Stored only in this browser. Delete it any time."), eraseLink());
+  }
+
+
+  // ---- fill from my resume (1.8) ----
+  const PF = () => store.get(JC_profile.KEY).then((o) => (o[JC_profile.KEY] ? JC_profile.clean(o[JC_profile.KEY]) : null));
+  async function profileView() {
+    const { resume } = await store.get("resume"); drawNav(!!resume); if (!resume) { view = "resume"; return resumeView(); }
+    let P = (await PF()) || JC_profile.parse(resume.text);
+    const inp = (id, v, label, ph) => h("label", { class: "pf-l" }, label, h("input", { type: "text", id, value: v || "", placeholder: ph || "", maxlength: "200", autocomplete: "off" }));
+    const val = (id) => { const e = document.getElementById(id); return e ? e.value : ""; };
+    const collect = () => ({ name: val("pf-name"), email: val("pf-email"), phone: val("pf-phone"), linkedin: val("pf-linkedin"), github: val("pf-github"), portfolio: val("pf-portfolio"), city: val("pf-city"), country: val("pf-country"),
+      jobs: P.jobs.map((j, i) => ({ title: val("pf-jt" + i), company: val("pf-jc" + i), start: val("pf-js" + i), end: val("pf-je" + i), current: /^(present|current|now)$/i.test(val("pf-je" + i).trim()) })),
+      schools: P.schools.map((x, i) => ({ degree: val("pf-sd" + i), school: val("pf-ss" + i), start: val("pf-ts" + i), end: val("pf-te" + i) })),
+      skills: val("pf-skills").split(","), languages: val("pf-langs").split(","), reviewed: false });
+    function draw() {
+      const jobCards = P.jobs.map((j, i) => { const rm = h("button", { class: "btn plain small", type: "button", "aria-label": "Remove job " + (i + 1) }, "Remove"); rm.onclick = () => { P = JC_profile.clean(Object.assign(collect(), {})); P.jobs.splice(i, 1); draw(); };
+        return h("div", { class: "pf-item" }, j.flag ? h("p", { class: "small warn" }, "Check this one: I was not sure of the title or company.") : "", inp("pf-jt" + i, j.title, "Job title"), inp("pf-jc" + i, j.company, "Company"), h("div", { class: "pf-two" }, inp("pf-js" + i, j.start, "From", "e.g. Mar 2022"), inp("pf-je" + i, j.end, "To", "e.g. Present")), rm); });
+      const schCards = P.schools.map((x, i) => { const rm = h("button", { class: "btn plain small", type: "button", "aria-label": "Remove school " + (i + 1) }, "Remove"); rm.onclick = () => { P = JC_profile.clean(collect()); P.schools.splice(i, 1); draw(); };
+        return h("div", { class: "pf-item" }, x.flag ? h("p", { class: "small warn" }, "Check this one: I was not sure of the degree or school.") : "", inp("pf-sd" + i, x.degree, "Degree"), inp("pf-ss" + i, x.school, "School"), h("div", { class: "pf-two" }, inp("pf-ts" + i, x.start, "From"), inp("pf-te" + i, x.end, "To")), rm); });
+      const addJob = h("button", { class: "btn plain small", type: "button", id: "pf-add-job" }, "Add a job"); addJob.onclick = () => { const c = collect(); P = JC_profile.clean(c); P.jobs.push({ title: "", company: "", start: "", end: "", current: false, flag: false }); draw(); };
+      const addSch = h("button", { class: "btn plain small", type: "button", id: "pf-add-school" }, "Add a school"); addSch.onclick = () => { const c = collect(); P = JC_profile.clean(c); P.schools.push({ degree: "", school: "", start: "", end: "", flag: false }); draw(); };
+      const ok = h("button", { class: "btn primary plain", id: "pf-ok", type: "button" }, "Looks right"), del = h("button", { class: "btn plain", id: "pf-delete", type: "button" }, "Delete this profile"), msg = h("p", { class: "small", id: "pf-msg" });
+      ok.onclick = async () => { const c = JC_profile.clean(Object.assign(collect(), { reviewed: true })); if (!c.name && !c.email) { msg.textContent = "Please add at least your name or email."; return; } await store.set({ [JC_profile.KEY]: c }); view = "job"; main(); };
+      del.onclick = async () => { await chrome.storage.local.remove(JC_profile.KEY); view = "resume"; main(); };
+      show(h("h1", {}, "Your profile from your resume"), h("p", { class: "small muted" }, "Read on this device. Nothing is sent anywhere. Fix anything that looks wrong; this is what gets filled into forms."),
+        h("div", { class: "card pf" }, h("div", { class: "lab" }, "About you"), inp("pf-name", P.name, "Name"), inp("pf-email", P.email, "Email"), inp("pf-phone", P.phone, "Phone"), inp("pf-city", P.city, "City"), inp("pf-country", P.country, "Country"), inp("pf-linkedin", P.linkedin, "LinkedIn"), inp("pf-github", P.github, "GitHub"), inp("pf-portfolio", P.portfolio, "Website")),
+        h("div", { class: "card pf" }, h("div", { class: "lab" }, "Work history ", h("span", { class: "pill" }, P.jobs.length + " found")), jobCards, h("p", {}, addJob)),
+        h("div", { class: "card pf" }, h("div", { class: "lab" }, "Education ", h("span", { class: "pill" }, P.schools.length + " found")), schCards, h("p", {}, addSch)),
+        h("div", { class: "card pf" }, h("div", { class: "lab" }, "Skills and languages"), inp("pf-skills", P.skills.join(", "), "Skills (separated by commas)"), inp("pf-langs", P.languages.join(", "), "Languages (separated by commas)")),
+        h("div", { class: "card" }, h("div", { class: "lab" }, "Always left for you"), h("p", { class: "small muted" }, "Work authorisation and visa questions, diversity and equal-opportunity questions, salary expectations, passwords, and the Submit button. Fill these yourself, or write an answer once under Saved answers.")),
+        h("div", { class: "pf-btns" }, ok, del), msg, eraseLink());
+    }
+    draw();
+  }
+  function resumeFillCard() { const card = h("div", { id: "resume-fill-card" }); resumeFillBuild(card).catch(() => {}); return card; }
+  async function resumeFillBuild(card) {
+    const { resume } = await store.get("resume"); if (!resume) return;
+    const P = await PF(); card.className = "card"; const out = h("div", { id: "resume-fill-out" });
+    const btn = h("button", { class: "btn primary", id: "resume-fill", style: "width:100%" }, "Fill from my resume");
+    const rev = h("a", { href: "#", id: "review-profile" }, P && P.reviewed ? "Review profile" : "Review profile first"); rev.onclick = (e) => { e.preventDefault(); view = "profile"; main(); };
+    const status = h("p", { class: "small muted", style: "margin:8px 0 0" }, P ? (P.reviewed ? "Profile ready · " + P.jobs.length + " job" + (P.jobs.length === 1 ? "" : "s") + ", " + P.schools.length + " school" + (P.schools.length === 1 ? "" : "s") + " · " : "I read your resume. Check it once before the first fill · ") : "", P ? rev : "");
+    btn.onclick = async () => { out.replaceChildren(); const prof = await PF(); if (!prof || !prof.reviewed) { view = "profile"; main(); return; }
+      btn.disabled = true; try {
+        const tabId = await activeTabId(); let startOrigin = ""; try { startOrigin = new URL((await chrome.tabs.get(tabId)).url).origin; } catch (e) {}
+        const qc = JC_quickcopy.cleanProfile((await JC_quickcopy.createStore(JC_quickcopy.chromeStorage()).load()) || {}); const answers = await JC_answers.createStore(JC_quickcopy.chromeStorage()).load();
+        const base = JC_quickcopy.cleanProfile({ name: prof.name || qc.name, email: prof.email || qc.email, phone: prof.phone || qc.phone, linkedin: prof.linkedin || qc.linkedin, github: prof.github || qc.github, portfolio: prof.portfolio || qc.portfolio });
+        const file = (await store.get("resumeFile")).resumeFile || null; const rich = { city: prof.city, country: prof.country, jobs: prof.jobs, schools: prof.schools, file };
+        const res = await chrome.scripting.executeScript({ target: { tabId }, func: JC_autofill.fill, args: [base, answers, startOrigin || "about:blank", rich] }); const r = (res && res[0] && res[0].result) || {};
+        const li = (t, cls) => h("li", { class: cls }, t), rs = r.resume || {}; const fl = [];
+        const has = (id) => (r.filled || []).some((x) => x === id || x === "resume:" + id);
+        if (has("first") || has("last") || has("email") || has("phone") || has("name")) fl.push(li("Name, email and phone", "good")); if (has("linkedin") || has("github") || has("portfolio")) fl.push(li("Your links", "good"));
+        if (has("city") || has("location") || has("country")) fl.push(li("City and country", "good")); if (rs.jobs) fl.push(li("Work history: " + rs.jobs + " entr" + (rs.jobs === 1 ? "y" : "ies") + (rs.rowsAdded ? " (added " + rs.rowsAdded + " extra row" + (rs.rowsAdded === 1 ? "" : "s") + ")" : ""), "good"));
+        if (rs.schools) fl.push(li("Education: " + rs.schools + " entr" + (rs.schools === 1 ? "y" : "ies"), "good")); if (rs.file) fl.push(li("Resume file attached", "good"));
+        if (r.fromAnswers) fl.push(li(r.fromAnswers + " from your saved answers", "good"));
+        const total = r.count || 0;
+        out.replaceChildren(h("div", { class: "card", id: "resume-fill-result" }, h("div", { class: "lab" }, total ? "Form filled. Please check it." : "Nothing to fill on this page"), h("p", { class: "small muted" }, total ? "You press Submit, not us. Filled " + total + " field" + (total === 1 ? "" : "s") + "." : "I found no empty fields I could match here. Some sites keep the form in a frame; use Quick copy there."), fl.length ? h("ul", {}, fl) : "",
+          (r.left && r.left.length) ? h("div", {}, h("div", { class: "lab" }, "Left for you · " + r.left.length), h("ul", {}, r.left.map((q) => li(q, "caution")))) : "",
+          (r.unmatched && r.unmatched.length) ? h("div", {}, h("div", { class: "lab" }, "Could not match · " + r.unmatched.length), h("ul", {}, r.unmatched.map((q) => li(q, "caution")))) : ""));
+      } catch (e) { out.replaceChildren(h("p", { class: "small" }, "This page doesn't allow the extension to fill it. Use Quick copy instead.")); } btn.disabled = false; };
+    card.append(h("b", {}, "Fill from my resume"), h("p", { class: "small muted", style: "margin:4px 0 8px" }, "Fills this application form from the profile read from your resume. You review it, then press Submit yourself."), btn, status, out);
   }
 
   // ---- job screen ----
@@ -187,7 +249,7 @@
     const cmpBtn = h("button", { class: "btn", id: "open-compare" }, "Compare countries"); cmpBtn.onclick = () => chrome.tabs.create({ url: chrome.runtime.getURL("compare.html" + (guess ? "?c=" + encodeURIComponent(guess) : "")) });
     const listBtn = h("button", { class: "btn", id: "open-tracker" }, "My saved jobs"); listBtn.onclick = () => chrome.tabs.create({ url: chrome.runtime.getURL("tracker.html") });
     if (fit.level !== "unknown" && fit.missing && fit.missing.length) { const cp = h("button", { class: "btn", id: "copy-missing" }, "Copy missing words"); cp.onclick = async () => { try { await navigator.clipboard.writeText(fit.missing.join(", ")); cp.textContent = "Copied"; } catch (e) { cp.textContent = "Copy not allowed here"; } }; fitCard.append(cp); }
-    show(h("h1", {}, job.title), h("p", { class: "muted small" }, [job.company, where].filter(Boolean).join(" · ")), nextStep(res, fit, !!x.resumeText), advCard, h("div", { class: "row" }, saveBtn, listBtn, permitBtn, cmpBtn, qcBtn), qcBox, h("div", { class: "row" }, contactsBtn, letterBtn, fillBtn), fillOut, toolBox,
+    show(h("h1", {}, job.title), h("p", { class: "muted small" }, [job.company, where].filter(Boolean).join(" · ")), nextStep(res, fit, !!x.resumeText), advCard, h("div", { class: "row" }, saveBtn, listBtn, permitBtn, cmpBtn, qcBtn), qcBox, h("div", { class: "row" }, contactsBtn, letterBtn, fillBtn), fillOut, resumeFillCard(), toolBox,
       h("h2", {}, "Is the job real?"), jobCard, infoCard, h("h2", {}, "Scam warning signs"), scamCard, h("h2", {}, "How you match"), fitCard, h("h2", {}, "Tips to tailor your resume"), tailorCard, h("h2", {}, "Could it be filled from inside?"), intCard,
       h("h2", {}, "Visa sponsorship"), spBox, h("h2", {}, "Documents usually needed"), sel, docs, h("p", { class: "small muted" }, "Overlap of words only. It is not a hiring prediction. Your resume and saved details stay on your device; the job-board check looks up the company name on public hiring pages."), eraseLink());
   }
@@ -202,6 +264,6 @@
       app.prepend(card);
     } catch (e) {}
   }
-  async function main() { try { await (view === "resume" ? resumeView() : jobView()); await welcomeCard(); } catch (e) { show(h("p", {}, "Something went wrong reading this page. Please try again.")); } }
+  async function main() { try { await (view === "profile" ? profileView() : view === "resume" ? resumeView() : jobView()); await welcomeCard(); } catch (e) { show(h("p", {}, "Something went wrong reading this page. Please try again.")); } }
   main();
 })();

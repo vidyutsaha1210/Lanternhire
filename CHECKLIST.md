@@ -4,8 +4,7 @@ Pending items only. Zero-cost rules are in docs/ZERO-COST-RULES.md.
 ## Immediate / Unfinished tasks
 
 ### Vidyut
-- Chrome Web Store dashboard (2.0.0 is now published and public): upload `lanternhire-chrome-2.1.0.zip` (GitHub release v2.1.0) and submit for review (needs your login). The name and short description come from the package; paste the long description from `docs/store-listing.md`.
-- After the 2.1.0 review: send Claude a screenshot of the Analytics page (views, installs, weekly users) so the growth review has numbers.
+- After the 2.1.0 review finishes (submitted 14 Dec, status Pending review): send Claude a screenshot of the Analytics page (views, installs, weekly users) so the growth review has numbers.
 - Google Search Console (free, needs your Google login): add getlanternhire.com and submit `https://getlanternhire.com/sitemap.xml`, so Google finds the new guides and sponsor check quickly. Claude gives the exact clicks when you are ready.
 
 ### Claude

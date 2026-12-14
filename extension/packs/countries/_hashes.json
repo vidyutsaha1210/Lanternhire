@@ -1,862 +1,862 @@
 {
  "https://ambtashkent.esteri.it/wp-content/uploads/2026/03/Lavoro-subordinato_BluCard_ICT_IT.pdf": {
-  "checked": "2026-12-13",
+  "checked": "2026-12-14",
   "fails": 0,
   "hash": "ef3852aec04969e8c5bb712587e9fc4340b6121c2d49e651b16e25a7b96017bd",
   "len": 344796
  },
  "https://caracas.consuladoportugal.mne.gov.pt/images/residence_visa_for_a_subordinate_work_activity.pdf": {
   "error": "HTTP Error 403: Forbidden",
-  "fails": 1
+  "fails": 2
  },
  "https://consistanbul.esteri.it/wp-content/uploads/2026/05/03b_LAVORO-SUBORDINATO-Carta-blu_.pdf": {
-  "checked": "2026-12-13",
+  "checked": "2026-12-14",
   "fails": 0,
   "hash": "5a7c3d7bdeece36dfd7e8db5e75dd5c4ff24d95ced5ba845e37617ed99ec90c4",
   "len": 202259
  },
  "https://conslondra.esteri.it/en/servizi-consolari-e-visti/servizi-per-il-cittadino-straniero/visti/subordinate-employment/": {
-  "checked": "2026-12-13",
+  "checked": "2026-12-14",
   "fails": 0,
   "hash": "b78f3d709522369381d913f8af1642a119f330c1bb113decad792685bcdc8cc5",
   "len": 5611
  },
  "https://egov.uscis.gov/processing-times/more-info": {
   "error": "HTTP Error 403: Forbidden",
-  "fails": 1
+  "fails": 2
  },
  "https://enterprise.gov.ie/en/what-we-do/workplace-and-skills/employment-permits/current-application-processing-dates": {
-  "checked": "2026-12-13",
+  "checked": "2026-12-14",
   "fails": 0,
   "hash": "e7b0286f3b3b9cd05f561ea47151f6aba1538add7c691e1312a2c5707af36521",
   "len": 374
  },
  "https://enterprise.gov.ie/en/what-we-do/workplace-and-skills/employment-permits/permit-types/critical-skills-employment-permit/": {
-  "checked": "2026-12-13",
+  "checked": "2026-12-14",
   "fails": 0,
   "hash": "70f6a1ec6c43806f1b1afcea3374d6da1d3edd89a83a73f181b1e7a5d990f207",
   "len": 383
  },
  "https://enterprise.gov.ie/en/what-we-do/workplace-and-skills/employment-permits/permit-types/general-employment-permit/": {
-  "checked": "2026-12-13",
+  "checked": "2026-12-14",
   "fails": 0,
   "hash": "9ea96740dea2d1c2da1f3d5beadd864aa37fa9768d875decfdef8dcceeb35b79",
   "len": 375
  },
  "https://enterprise.gov.ie/en/what-we-do/workplace-and-skills/employment-permits/permit-types/intra-company-transfer-employment-permit/": {
-  "checked": "2026-12-13",
+  "checked": "2026-12-14",
   "fails": 0,
   "hash": "b09aeff76c72850f1c4e1cc30ea318f36fe6089cfc8cd97505a3ca105aeb978c",
   "len": 390
  },
  "https://esd.imi.gov.my/portal/expatriates/myxpats/key-services/employment-pass/": {
-  "checked": "2026-12-13",
+  "checked": "2026-12-14",
   "fails": 0,
   "hash": "5243f70d5686a9306b22f26a6b4bb17034fd46e5186d22110f1409b35bcd59a2",
   "len": 2742
  },
  "https://esd.imi.gov.my/portal/pdf/ESD_Online_Guidebook_V6_2025_(14042025).pdf": {
-  "checked": "2026-12-13",
+  "checked": "2026-12-14",
   "fails": 0,
   "hash": "0e5a865ff5cc2a31b0a608862baeb86a0d4c11d53b54aa4383f22a5f0fbf4bf2",
   "len": 2330643
  },
  "https://flag.dol.gov/processingtimes": {
-  "checked": "2026-12-13",
+  "checked": "2026-12-14",
   "fails": 0,
   "hash": "ad1f289fda3c4d63b154c4b6b791801ef7b606fd8703eea5132d878d6d1ea1b4",
   "len": 8070
  },
  "https://france-visas.gouv.fr/en/activite-salariee": {
   "error": "HTTP Error 403: Forbidden",
-  "fails": 1
+  "fails": 2
  },
  "https://guichet.public.lu/en/citoyens/immigration/visite/travail/pays-tiers/transfert-intragroupe-ict.html": {
-  "checked": "2026-12-13",
+  "checked": "2026-12-14",
   "fails": 0,
   "hash": "9d5202d1b8f1338e771cf4f73d981cf4d855de5eab8eb144bd734819b5d80478",
   "len": 15947
  },
  "https://guichet.public.lu/en/citoyens/immigration/vivre/non-luxembourg/immigration/pays-tiers/salarie/salarie-pays-tiers.html": {
-  "checked": "2026-12-13",
+  "checked": "2026-12-14",
   "fails": 0,
   "hash": "0566d93dd38161cef7686106c96a07102bf4049b0c3a724db42864563ad14609",
   "len": 9284
  },
  "https://guichet.public.lu/fr/citoyens/immigration/vivre/non-luxembourg/immigration/pays-tiers/hautement-qualifie/salarie-hautement-qualifie.html": {
-  "checked": "2026-12-13",
+  "checked": "2026-12-14",
   "fails": 0,
   "hash": "47b36c23aca7ebd84b639267532d5da2380092a3b9a18b9724b121636b647167",
   "len": 10751
  },
  "https://home-affairs.ec.europa.eu/policies/migration-and-asylum/eu-immigration-portal/highly-qualified-worker-austria_en": {
-  "checked": "2026-12-13",
+  "checked": "2026-12-14",
   "fails": 0,
   "hash": "c88df7a5a62a0bf2a9a467c0cdeceef851c56d9cc5c796db2a4c07393ac056bf",
   "len": 4785
  },
  "https://home-affairs.ec.europa.eu/policies/migration-and-asylum/eu-immigration-portal/highly-qualified-worker-belgium_en": {
-  "checked": "2026-12-13",
+  "checked": "2026-12-14",
   "fails": 0,
   "hash": "90bcd06c9a8ead80c5f81c032a7a801a1762441d36b90b08561491c8b8a2965f",
   "len": 6768
  },
  "https://hukoomi.gov.qa/en/categories/workforce-management/apply-for-issuing-work-approvals": {
   "error": "HTTP Error 403: Forbidden",
-  "fails": 1
+  "fails": 2
  },
  "https://hukoomi.gov.qa/en/services/request-to-issue-or-reactivate-residence-permit-by-visa-number": {
   "error": "HTTP Error 403: Forbidden",
-  "fails": 1
+  "fails": 2
  },
  "https://icp.gov.ae/en/services-details/?serviceid=68e34f2a5ae59b00117383dc": {
-  "checked": "2026-12-13",
+  "checked": "2026-12-14",
   "fails": 0,
   "hash": "4d0c84af0b7e0135688ade4e99d6051bd9244d1d8371b97962e6c452f209a50e",
   "len": 4630
  },
  "https://identita.gov.mt/expatriates-unit-main-page/noneu-nationals/employment-related-permits/highly-qualified-individuals/blue-card/": {
-  "checked": "2026-12-13",
+  "checked": "2026-12-14",
   "fails": 0,
   "hash": "fd59ddc8cf28cca8683fcd1cf934e520ba29d42dad37422bf4bc084e1bcd0b59",
   "len": 10251
  },
  "https://identita.gov.mt/expatriates-unit-main-page/noneu-nationals/employment-related-permits/highly-qualified-individuals/key-employee-initiative/": {
-  "checked": "2026-12-13",
+  "checked": "2026-12-14",
   "fails": 0,
   "hash": "9ed6a64e14ec912428336d60ff7da8a040d84aa47f2845c991cfb2c86be8db3c",
   "len": 2331
  },
  "https://identita.gov.mt/expatriates-unit-main-page/noneu-nationals/employment-related-permits/highly-qualified-individuals/key-employee-initiative/who-is-eligible/": {
-  "checked": "2026-12-13",
+  "checked": "2026-12-14",
   "fails": 0,
   "hash": "6774cb9bcd064a824e0b72ad6d64da1c2a0db98838125147b105c84e4d2b5698",
   "len": 3531
  },
  "https://identita.gov.mt/expatriates-unit-main-page/noneu-nationals/employment-related-permits/single-permit/": {
-  "checked": "2026-12-13",
+  "checked": "2026-12-14",
   "fails": 0,
   "hash": "45262277245ba314d645df2cfa8110a6f49d369d6a97eabe869274880f1188cf",
   "len": 3028
  },
  "https://identita.gov.mt/expatriates-unit-main-page/noneu-nationals/employment-related-permits/single-permit/application-processing-period/": {
-  "checked": "2026-12-13",
+  "checked": "2026-12-14",
   "fails": 0,
   "hash": "387618dc1eecaa36819d7320f134aa19ff24bff3e90c28b4f7ab2eafe7fa12aa",
   "len": 2827
  },
  "https://identita.gov.mt/expatriates-unit-main-page/noneu-nationals/employment-related-permits/single-permit/documents-required/": {
-  "checked": "2026-12-13",
+  "checked": "2026-12-14",
   "fails": 0,
   "hash": "ca8579a871b118335300bd5b7d0e14349a30a34eba497ef7ef8a4f97b5733a89",
   "len": 7139
  },
  "https://identita.gov.mt/expatriates-unit-main-page/noneu-nationals/employment-related-permits/single-permit/single-permit-application/": {
-  "checked": "2026-12-13",
+  "checked": "2026-12-14",
   "fails": 0,
   "hash": "e96a9afc17d44fce1501d15e5cfadb3b5d6acff68c913ba43aea14db0df79b97",
   "len": 7563
  },
  "https://identita.gov.mt/expatriates-unit-main-page/noneu-nationals/employment-related-permits/single-permit/who-is-eligible/": {
-  "checked": "2026-12-13",
+  "checked": "2026-12-14",
   "fails": 0,
   "hash": "11ac7eed14df4d3762c020221371de546e3c9cd50768e0afe3c3a8236b229b48",
   "len": 3963
  },
  "https://immi.homeaffairs.gov.au/employer-subsite/Pages/compare-sponsored-skilled-visa-options.aspx": {
-  "checked": "2026-12-13",
+  "checked": "2026-12-14",
   "fails": 0,
   "hash": "a21ee005da71c7621a524f0bd08ec150f9463433f1857567147484ab9963cd97",
   "len": 42
  },
  "https://immi.homeaffairs.gov.au/visas/employing-and-sponsoring-someone/explore-options-for-employers": {
-  "checked": "2026-12-13",
+  "checked": "2026-12-14",
   "fails": 0,
   "hash": "b09f8428e047d26ba0ba86584b095bc3429d0ea12ee663cfd06a4f5160eed7da",
   "len": 29
  },
  "https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/employer-nomination-scheme-186": {
-  "checked": "2026-12-13",
+  "checked": "2026-12-14",
   "fails": 0,
   "hash": "0cd091d1d03c305eed74bec51f4c6886d4cd15ff6c744f260f6458a001d51e2b",
   "len": 46
  },
  "https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/skilled-independent-189": {
-  "checked": "2026-12-13",
+  "checked": "2026-12-14",
   "fails": 0,
   "hash": "f9e19fb1e7252642ea37d704609f8536ced9e9fb1b0b95df6803b5ce2f0efc8b",
   "len": 39
  },
  "https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/skills-in-demand-visa-subclass-482": {
-  "checked": "2026-12-13",
+  "checked": "2026-12-14",
   "fails": 0,
   "hash": "f2b0f71148f0830019c8c2ac039758f7a720dc7ac78429baa5bc89648d544aad",
   "len": 36
  },
  "https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/skills-in-demand-visa-subclass-482/sufficient-english": {
-  "checked": "2026-12-13",
+  "checked": "2026-12-14",
   "fails": 0,
   "hash": "5ff955b9516933f9dc85dd2199b1320e47155d2c0fa13fb38d30014f9f2eaac4",
   "len": 34
  },
  "https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/temporary-graduate-485": {
-  "checked": "2026-12-13",
+  "checked": "2026-12-14",
   "fails": 0,
   "hash": "053dd735764c9006e6d02374603db6e7b657e82734c1903040593864ec7fd479",
   "len": 38
  },
  "https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-processing-times/global-visa-processing-times": {
-  "checked": "2026-12-13",
+  "checked": "2026-12-14",
   "fails": 0,
   "hash": "25012a3723058f4a98028e4d640d0b318a4c5cfe2ee650b9afee21bc665acbf9",
   "len": 28
  },
  "https://immi.homeaffairs.gov.au/visas/working-in-australia/skill-occupation-list": {
-  "checked": "2026-12-13",
+  "checked": "2026-12-14",
   "fails": 0,
   "hash": "9fa5393f5db1ee18347e576c7cf16f96f0dbef0ff51f23bc0558b5eada99caf7",
   "len": 23
  },
  "https://immi.homeaffairs.gov.au/visas/working-in-australia/skillselect/expression-of-interest": {
-  "checked": "2026-12-13",
+  "checked": "2026-12-14",
   "fails": 0,
   "hash": "8d6df886441d510f82711a5cc5d21ba84317eed944cff985878bbc245e96ed02",
   "len": 22
  },
  "https://ind.nl/en/after-your-application/decision-periods": {
-  "checked": "2026-12-13",
+  "checked": "2026-12-14",
   "fails": 0,
   "hash": "a0327cceed2a87381d8c0d32acad47699370b53574c1f44e735be2ea2eed232e",
   "len": 15164
  },
  "https://ind.nl/en/public-register-recognised-sponsors": {
-  "checked": "2026-12-13",
+  "checked": "2026-12-14",
   "fails": 0,
   "hash": "9a378bcbe316ad87319a6ac314f2dfce7f330d64ca055fa21b18ae77f6cc63fa",
   "len": 900
  },
  "https://ind.nl/en/residence-permits/work/european-blue-card-residence-permit": {
-  "checked": "2026-12-13",
+  "checked": "2026-12-14",
   "fails": 0,
   "hash": "4d6b16faf6e8ebd4a0fe70be05cbb2bfadba44631732f5761fccecb766e32c3b",
   "len": 307
  },
  "https://ind.nl/en/residence-permits/work/highly-skilled-migrant": {
-  "checked": "2026-12-13",
+  "checked": "2026-12-14",
   "fails": 0,
   "hash": "68bad62a741ddfcae1c12f66eefebe87612f7dc76f5998c0b46abd6a33d9b8c6",
   "len": 317
  },
  "https://ind.nl/en/residence-permits/work/residence-permit-for-orientation-year": {
-  "checked": "2026-12-13",
+  "checked": "2026-12-14",
   "fails": 0,
   "hash": "b3102ba286b39c210030369f3675d1cd5a69eb1d2dfe69e837a6edd3569b1695",
   "len": 336
  },
  "https://ipc.gov.cz/en/administrative-proceedings/time-limits/": {
   "error": "<urlopen error timed out>",
-  "fails": 1
+  "fails": 2
  },
  "https://ipc.gov.cz/en/visa-and-residence-permit-types/third-country-nationals/long-term-residence-permits/blue-card/": {
   "error": "<urlopen error timed out>",
-  "fails": 1
+  "fails": 2
  },
  "https://ipc.gov.cz/en/visa-and-residence-permit-types/third-country-nationals/long-term-residence-permits/employee-card/": {
   "error": "<urlopen error timed out>",
-  "fails": 1
+  "fails": 2
  },
  "https://mex.mofa.go.kr/ca-en/brd/m_5238/view.do?seq=727689": {
-  "checked": "2026-12-13",
+  "checked": "2026-12-14",
   "fails": 0,
   "hash": "b253089416971c590a8c1825e740fd75d4c0e8dc126f227735beef525e223238",
   "len": 2604
  },
  "https://migri.fi/en/eu-blue-card": {
   "error": "HTTP Error 403: Forbidden",
-  "fails": 1
+  "fails": 2
  },
  "https://migri.fi/en/fast-track": {
   "error": "HTTP Error 403: Forbidden",
-  "fails": 1
+  "fails": 2
  },
  "https://migri.fi/en/processing-times": {
   "error": "HTTP Error 403: Forbidden",
-  "fails": 1
+  "fails": 2
  },
  "https://migri.fi/en/residence-permit-for-an-employed-person": {
   "error": "HTTP Error 403: Forbidden",
-  "fails": 1
+  "fails": 2
  },
  "https://migri.fi/en/specialist": {
   "error": "HTTP Error 403: Forbidden",
-  "fails": 1
+  "fails": 2
  },
  "https://mos.cudzoziemcy.gov.pl/en/categories-information/possibilities-legalization/non-eu-continued-stay/permit-temporary/work/permit-uniform/": {
-  "checked": "2026-12-13",
+  "checked": "2026-12-14",
   "fails": 0,
   "hash": "b43ab7d4f630a74abab7d2e5e6037b65fea634221c7ae0b6c8cc3d0b8d13f61d",
   "len": 55712
  },
  "https://mos.cudzoziemcy.gov.pl/en/informacje/zezw-praca_EN/objasnienie_EN": {
   "error": "HTTP Error 404: Not Found",
-  "fails": 1
+  "fails": 2
  },
  "https://my.gov.sa/en/services/187911": {
   "error": "HTTP Error 403: Forbidden",
-  "fails": 1
+  "fails": 2
  },
  "https://mzv.gov.cz/jnp/en/information_for_aliens/long_stay_visa/employment_card.html": {
-  "checked": "2026-12-13",
+  "checked": "2026-12-14",
   "fails": 0,
   "hash": "c40ab492fd8df29c0168e31d023d7129d49324b1061532b38d7b36e72eba2a3c",
   "len": 11805
  },
  "https://newark.consuladoportugal.mne.gov.pt/images/documentos/vistos/checklists/vistos_de_residencia_jan_2025_en.pdf": {
   "error": "HTTP Error 403: Forbidden",
-  "fails": 1
+  "fails": 2
  },
  "https://nyidanmark.dk/en-GB/Applying/Work/Pay%20limit%20scheme": {
   "error": "<urlopen error timed out>",
-  "fails": 1
+  "fails": 2
  },
  "https://open.canada.ca/data/en/dataset/90fed587-1364-4f33-a9ee-208181dc0b97": {
-  "checked": "2026-12-13",
+  "checked": "2026-12-14",
   "fails": 0,
   "hash": "c72f18f4a24aece366e85beebca3d4e16372ecd342fe42232f2eaed6252ca7c8",
   "len": 35152
  },
  "https://overseas.mofa.go.kr/gb-en/brd/m_20265/view.do?seq=669269": {
-  "checked": "2026-12-13",
+  "checked": "2026-12-14",
   "fails": 0,
   "hash": "35b2f27d760534cbd9616625677c96f9894c799909eeeeb10aae1265dab37ddf",
   "len": 86
  },
  "https://overseas.mofa.go.kr/sg-en/brd/m_2444/view.do?seq=761423": {
-  "checked": "2026-12-13",
+  "checked": "2026-12-14",
   "fails": 0,
   "hash": "78ad746dafa01befe710ca612a7edfec731e31b32df016e102bc4d17b300374d",
   "len": 5297
  },
  "https://portal.www.gov.qa/wps/wcm/connect/Hukoomi+Web+Content/Hukoomi/Topics/Visas+and+Official+Documents/residenceandworkpermits": {
   "error": "<urlopen error [SSL: SSLV3_ALERT_HANDSHAKE_FAILURE] ssl/tls alert handshake fail",
-  "fails": 1
+  "fails": 2
  },
  "https://taipei.diplomatie.belgium.be/en/travel-belgium/visa-belgium/long-stays-over-90-days/employee-single-permit": {
-  "checked": "2026-12-13",
+  "checked": "2026-12-14",
   "fails": 0,
   "hash": "72738d69a865e8ce9443c64f287ec47eec61e07d5da4c574e59dd01a47671e5e",
   "len": 2688
  },
  "https://travel.state.gov/content/travel/en/us-visas/employment/temporary-worker-visas.html": {
   "error": "HTTP Error 403: Forbidden",
-  "fails": 1
+  "fails": 2
  },
  "https://travel.state.gov/content/travel/en/us-visas/visa-information-resources/wait-times.html": {
   "error": "HTTP Error 403: Forbidden",
-  "fails": 1
+  "fails": 2
  },
  "https://u.ae/en/information-and-services/jobs/Sector-of-employment/employment-in-the-private-sector/expatriates-employment-in-private-sector": {
-  "checked": "2026-12-13",
+  "checked": "2026-12-14",
   "fails": 0,
   "hash": "562068845ceed3d8f59cba4419510c185e63812cde59f57ebb97dfc768ddce5e",
   "len": 3957
  },
  "https://vistos.mne.gov.pt/en/national-visas/general-information/deadlines": {
   "error": "HTTP Error 403: Forbidden",
-  "fails": 1
+  "fails": 2
  },
  "https://vistos.mne.gov.pt/en/national-visas/general-information/fees": {
   "error": "HTTP Error 403: Forbidden",
-  "fails": 1
+  "fails": 2
  },
  "https://vistos.mne.gov.pt/en/national-visas/general-information/type-of-visa": {
   "error": "HTTP Error 403: Forbidden",
-  "fails": 1
+  "fails": 2
  },
  "https://vistos.mne.gov.pt/en/national-visas/necessary-documentation/residency": {
   "error": "HTTP Error 403: Forbidden",
-  "fails": 1
+  "fails": 2
  },
  "https://www.canada.ca/en/employment-social-development/services/foreign-workers/global-talent.html": {
   "error": "The read operation timed out",
-  "fails": 1
+  "fails": 2
  },
  "https://www.canada.ca/en/immigration-refugees-citizenship/services/application/application-forms-guides/guide-5487-applying-work-permit-outside-canada.html": {
   "error": "The read operation timed out",
-  "fails": 1
+  "fails": 2
  },
  "https://www.canada.ca/en/immigration-refugees-citizenship/services/application/check-processing-times.html": {
   "error": "The read operation timed out",
-  "fails": 1
+  "fails": 2
  },
  "https://www.canada.ca/en/immigration-refugees-citizenship/services/immigrate-canada/express-entry.html": {
   "error": "The read operation timed out",
-  "fails": 1
+  "fails": 2
  },
  "https://www.canada.ca/en/immigration-refugees-citizenship/services/immigrate-canada/express-entry/documents.html": {
   "error": "The read operation timed out",
-  "fails": 1
+  "fails": 2
  },
  "https://www.canada.ca/en/immigration-refugees-citizenship/services/study-canada/work/after-graduation.html": {
   "error": "The read operation timed out",
-  "fails": 1
+  "fails": 2
  },
  "https://www.canada.ca/en/immigration-refugees-citizenship/services/study-canada/work/after-graduation/apply.html": {
   "error": "The read operation timed out",
-  "fails": 1
+  "fails": 2
  },
  "https://www.canada.ca/en/immigration-refugees-citizenship/services/study-canada/work/after-graduation/get-documents.html": {
   "error": "The read operation timed out",
-  "fails": 1
+  "fails": 2
  },
  "https://www.canada.ca/en/immigration-refugees-citizenship/services/work-canada/hire-temporary-foreign/global-skills-strategy/2-week-processing.html": {
   "error": "The read operation timed out",
-  "fails": 1
+  "fails": 2
  },
  "https://www.dol.gov/agencies/eta/foreign-labor/programs/h-1b": {
   "error": "HTTP Error 403: Forbidden",
-  "fails": 1
+  "fails": 2
  },
  "https://www.dol.gov/agencies/eta/foreign-labor/programs/permanent": {
   "error": "HTTP Error 403: Forbidden",
-  "fails": 1
+  "fails": 2
  },
  "https://www.dol.gov/agencies/whd/immigration/h1b": {
   "error": "HTTP Error 403: Forbidden",
-  "fails": 1
+  "fails": 2
  },
  "https://www.gov.uk/government/publications/register-of-licensed-sponsors-workers": {
-  "checked": "2026-12-13",
+  "checked": "2026-12-14",
   "fails": 0,
   "hash": "6b9ab7e94bcf3bcca0af6ac205a7a8edd491cf137e6b1c0236985a49a3745a9b",
   "len": 129705
  },
  "https://www.gov.uk/high-potential-individual-visa": {
-  "checked": "2026-12-13",
+  "checked": "2026-12-14",
   "fails": 0,
   "hash": "41b586be592b16270fc8fcfd39301b2c38de22c1621856c17445aa4a0c000a77",
   "len": 3822
  },
  "https://www.gov.uk/high-potential-individual-visa/apply-from-outside-the-uk": {
-  "checked": "2026-12-13",
+  "checked": "2026-12-14",
   "fails": 0,
   "hash": "831283f86cd50a9d3c18739fb5c35590a68b8698ceda40d2aeaec465fdeb8e79",
   "len": 3258
  },
  "https://www.gov.uk/high-potential-individual-visa/documents-you-must-provide": {
-  "checked": "2026-12-13",
+  "checked": "2026-12-14",
   "fails": 0,
   "hash": "aa2a02cba2e7a8896fd62e248e96d3407a00a140a7ffb45d1a119c09da4c5533",
   "len": 2163
  },
  "https://www.gov.uk/senior-specialist-worker-visa": {
-  "checked": "2026-12-13",
+  "checked": "2026-12-14",
   "fails": 0,
   "hash": "2f12f6622000ff85f01fc3ebe0671a0a0c51aaff6f091d21873748478ff1d43a",
   "len": 6209
  },
  "https://www.gov.uk/senior-specialist-worker-visa/apply-from-outside-the-uk": {
-  "checked": "2026-12-13",
+  "checked": "2026-12-14",
   "fails": 0,
   "hash": "fcf60692d367519113c7109adccaaf261849f35f9523b680dad8a67cdbf92e36",
   "len": 3297
  },
  "https://www.gov.uk/senior-specialist-worker-visa/eligibility": {
-  "checked": "2026-12-13",
+  "checked": "2026-12-14",
   "fails": 0,
   "hash": "cbc914721f40af6524f5ed58b3911fbbba11c649373853f1d17d6e282c07e2bd",
   "len": 3898
  },
  "https://www.gov.uk/skilled-worker-visa": {
-  "checked": "2026-12-13",
+  "checked": "2026-12-14",
   "fails": 0,
   "hash": "1a928d27755022735f74c9a6772dd321ec5c996e3cd8ab6411cdb8ef936060ae",
   "len": 5354
  },
  "https://www.gov.uk/skilled-worker-visa/apply-from-outside-the-uk": {
-  "checked": "2026-12-13",
+  "checked": "2026-12-14",
   "fails": 0,
   "hash": "859bdd8ca15991bfff93af8af33d3a4766d3a147ea349afb01cf416cfc993814",
   "len": 3095
  },
  "https://www.gov.uk/skilled-worker-visa/documents-you-must-provide": {
-  "checked": "2026-12-13",
+  "checked": "2026-12-14",
   "fails": 0,
   "hash": "a24fbf146bada8f13d62e3e010951a823bf511a26ff8aec3282c25e3c524d436",
   "len": 3817
  },
  "https://www.gov.uk/skilled-worker-visa/your-job": {
-  "checked": "2026-12-13",
+  "checked": "2026-12-14",
   "fails": 0,
   "hash": "d5c2f11ed9f5381466420dd7811abe608c28182e8bcb28336ace9f1202c12dad",
   "len": 6181
  },
  "https://www.hrsd.gov.sa/en/ministry-services/services/%D8%A5%D8%B5%D8%AF%D8%A7%D8%B1-%D9%88-%D8%AA%D8%AC%D8%AF%D9%8A%D8%AF-%D8%B1%D8%AE%D8%B5-%D8%A7%D9%84%D8%B9%D9%85%D9%84": {
-  "checked": "2026-12-13",
+  "checked": "2026-12-14",
   "fails": 0,
   "hash": "1de71c1607130bffb64582bfad8f6a077f13c9deaebab5bc9ddd4af55a839387",
   "len": 6842
  },
  "https://www.hrsd.gov.sa/en/ministry-services/services/%D8%B7%D9%84%D8%A8-%D8%A5%D8%B5%D8%AF%D8%A7%D8%B1-%D8%A7%D9%84%D8%AA%D8%A3%D8%B4%D9%8A%D8%B1%D8%A7%D8%AA": {
-  "checked": "2026-12-13",
+  "checked": "2026-12-14",
   "fails": 0,
   "hash": "34a7c78814f6b82e43d816417b803786885deb2ba2b131fd941b86934fe69663",
   "len": 5578
  },
  "https://www.immd.gov.hk/eng/services/visas/GEP.html": {
-  "checked": "2026-12-13",
+  "checked": "2026-12-14",
   "fails": 0,
   "hash": "881c6f56249b06b0d5e4530c2afeafe522aa6c0096e0e1ae6b870d2450ecaa47",
   "len": 33846
  },
  "https://www.immd.gov.hk/eng/services/visas/TTPS.html": {
-  "checked": "2026-12-13",
+  "checked": "2026-12-14",
   "fails": 0,
   "hash": "e8df297a0dd921bcd7ec10b8f1aebcd968cd33c27c44b5468ced35528ee17e80",
   "len": 52594
  },
  "https://www.immd.gov.hk/eng/specifiedschemes.html": {
-  "checked": "2026-12-13",
+  "checked": "2026-12-14",
   "fails": 0,
   "hash": "09e23386aa3a5068766a4a6004b34a59b9469df32f5bfc1ca18f41cada0dcc98",
   "len": 8328
  },
  "https://www.immigration.govt.nz/new-zealand-visas/apply-for-a-visa/visa-factsheet/accredited-employer-work-visa": {
-  "checked": "2026-12-13",
+  "checked": "2026-12-14",
   "fails": 0,
   "hash": "3fb211beb5a9cb884fca2e0fcd9faf9b193d7e613776e4d12968cbb7e401b293",
   "len": 31991
  },
  "https://www.immigration.govt.nz/visas/post-study-work-visa": {
-  "checked": "2026-12-13",
+  "checked": "2026-12-14",
   "fails": 0,
   "hash": "db5b927164c713ba0e0ce125e32ef0cc1b61daa9258077e74946da8ed2438f0d",
   "len": 19946
  },
  "https://www.immigration.govt.nz/visas/skilled-migrant-category-resident-visa/": {
-  "checked": "2026-12-13",
+  "checked": "2026-12-14",
   "fails": 0,
   "hash": "f14cff51b82b9f207ad17cf2a53bc17c34704cbb051a940d43af7fc742865a9b",
   "len": 42614
  },
  "https://www.immigration.govt.nz/visas/work-to-residence-visa/": {
-  "checked": "2026-12-13",
+  "checked": "2026-12-14",
   "fails": 0,
   "hash": "065d1b7c746c7faa114a1582613f99e766e67a7193bd91a6d1b039c373af88a9",
   "len": 24304
  },
  "https://www.immigration.govt.nz/work/requirements-for-work-visas/approved-employers/accredited-employer-list/": {
-  "checked": "2026-12-13",
+  "checked": "2026-12-14",
   "fails": 0,
   "hash": "370975a48d86ca5c4630636e18d9e0ba8f4219e3aebc6fb9d5ca42cba38e7359",
   "len": 3152
  },
  "https://www.inclusion.gob.es/en/web/migraciones/w/66.-autorizacion-inicial-de-residencia-y-trabajo-de-profesionales-altamente-cualificados": {
   "error": "HTTP Error 403: Forbidden",
-  "fails": 1
+  "fails": 2
  },
  "https://www.inclusion.gob.es/en/web/migraciones/w/autorizacion-inicial-de-residencia-temporal-y-trabajo-por-cuenta-ajena-hi-16-": {
   "error": "HTTP Error 403: Forbidden",
-  "fails": 1
+  "fails": 2
  },
  "https://www.irishimmigration.ie/coming-to-work-in-ireland/": {
-  "checked": "2026-12-13",
+  "checked": "2026-12-14",
   "fails": 0,
   "hash": "5199e153de87493bcbbc05945ee5b94bfa913495e61c4e49612a22205b68043f",
   "len": 1673
  },
  "https://www.lavoro.gov.it/temi-e-priorita-immigrazione/normativa/circolare-congiunta-prot.-n.-2829-del-28-marzo-2024": {
-  "checked": "2026-12-13",
+  "checked": "2026-12-14",
   "fails": 0,
   "hash": "6de1ce341d900ae6e86d1bf5d6f58882a0d6a72765e9117e1a05a008da10af98",
   "len": 495775
  },
  "https://www.make-it-in-germany.com/en/skilled-labour-immigration-using-the-fast-track-procedure-for-skilled-workers-how-does-it-work": {
-  "checked": "2026-12-13",
+  "checked": "2026-12-14",
   "fails": 0,
   "hash": "010e2af04b0049fcb2f89c22ec696dfca83b04646e23cab277836453f2960c64",
   "len": 106
  },
  "https://www.make-it-in-germany.com/en/visa-recognition/opportunity-card/job-search-opportunity-card": {
-  "checked": "2026-12-13",
+  "checked": "2026-12-14",
   "fails": 0,
   "hash": "5be406972f1ce83a66e63138f3ff91a4e0c2e39055a5416748cd07987af6f77a",
   "len": 106
  },
  "https://www.make-it-in-germany.com/en/visa-recognition/types/work-qualified-professionals": {
-  "checked": "2026-12-13",
+  "checked": "2026-12-14",
   "fails": 0,
   "hash": "27c8a0328c02ea5fa79641f338a1e2fc22c2f9bcf8ec46147ce2e336fcf3ef4e",
   "len": 106
  },
  "https://www.make-it-in-germany.com/en/visa-residence/types/eu-blue-card": {
-  "checked": "2026-12-13",
+  "checked": "2026-12-14",
   "fails": 0,
   "hash": "4b80f7dd61e3b3b32e40e7c6b01c8d962b1dc820117387437a885079c7403381",
   "len": 106
  },
  "https://www.migration.gv.at/index3a3f.html": {
-  "checked": "2026-12-13",
+  "checked": "2026-12-14",
   "fails": 0,
   "hash": "cc674b15f48c9311d849c55434e833a194e11c72c66c00381a684e01f9a47194",
   "len": 13181
  },
  "https://www.migration.gv.at/indexccbc.html?id=1047": {
-  "checked": "2026-12-13",
+  "checked": "2026-12-14",
   "fails": 0,
   "hash": "52f772ca52b4e1ba4bba606d150ccda4f01905515aaa9090b5a66c6352c95935",
   "len": 13044
  },
  "https://www.migrationsverket.se/en/employers/you-want-to-employ/employing-someone-from-outside-the-eu-eea/employment/employment.html": {
-  "checked": "2026-12-13",
+  "checked": "2026-12-14",
   "fails": 0,
   "hash": "0c4f6420c0c2471f552afee1561ad24647a3a9f8144afc8749b617b2a5ba115f",
   "len": 29370
  },
  "https://www.migrationsverket.se/en/you-want-to-apply/work/employee-or-self-employed/employees.html": {
-  "checked": "2026-12-13",
+  "checked": "2026-12-14",
   "fails": 0,
   "hash": "6fde513547d3d30c408d0b23ade47b086b64a89b4e70ec785fd2a8d70a14a956",
   "len": 36468
  },
  "https://www.migrationsverket.se/en/you-want-to-apply/work/employee-or-self-employed/eu-blue-cards.html": {
-  "checked": "2026-12-13",
+  "checked": "2026-12-14",
   "fails": 0,
   "hash": "a051a5083a7b1a5c4ee3b5358a5f5c8943abfdfffdee5913139f8d80441f865c",
   "len": 31139
  },
  "https://www.migrationsverket.se/en/you-want-to-apply/work/look-for-work/look-for-work-or-start-a-business.html": {
-  "checked": "2026-12-13",
+  "checked": "2026-12-14",
   "fails": 0,
   "hash": "d2720e32216ec885e895e476842c99153e1c3fd9c20a114fd0d46f2381f24144",
   "len": 18372
  },
  "https://www.mofa.go.jp/j_info/visit/visa/long/visa1.html": {
   "error": "HTTP Error 403: Forbidden",
-  "fails": 1
+  "fails": 2
  },
  "https://www.mohre.gov.ae/en/services/recruiting-a-worker-from-overseas-2022": {
-  "checked": "2026-12-13",
+  "checked": "2026-12-14",
   "fails": 0,
   "hash": "320b94f20c55bf68f3acb049d7295bb2a87c7c8b1fc338804ae9010a62a58b21",
   "len": 66
  },
  "https://www.moj.go.jp/isa/content/001422763.pdf": {
-  "checked": "2026-12-13",
+  "checked": "2026-12-14",
   "fails": 0,
   "hash": "91ebba0fb056edc621b164e07cb051c208f23b8616782b9fe35dc7316a5c8857",
   "len": 225689
  },
  "https://www.mom.gov.sg/passes-and-permits/employment-pass/": {
-  "checked": "2026-12-13",
+  "checked": "2026-12-14",
   "fails": 0,
   "hash": "53c8c62fa4598e806771a681cb8c90faec59742fb1d75a98b6b3c2295f6e928d",
   "len": 15
  },
  "https://www.mom.gov.sg/passes-and-permits/employment-pass/apply-for-a-pass": {
-  "checked": "2026-12-13",
+  "checked": "2026-12-14",
   "fails": 0,
   "hash": "b414fda754541d798200e1c8e0ead36d1f4b3b1a819b9bc9415d8452bd0946c8",
   "len": 28
  },
  "https://www.mom.gov.sg/passes-and-permits/employment-pass/consider-all-candidates-fairly": {
-  "checked": "2026-12-13",
+  "checked": "2026-12-14",
   "fails": 0,
   "hash": "1daadb6f8556a44fc02873758c6a999c28eed67be5b3ab8b0b273c64b8c24c6b",
   "len": 70
  },
  "https://www.mom.gov.sg/passes-and-permits/employment-pass/documents-required": {
-  "checked": "2026-12-13",
+  "checked": "2026-12-14",
   "fails": 0,
   "hash": "fe3570f755cbf988fdd6cb373d2e6a3cd49280d4352b9a5f5dcfe651d1603523",
   "len": 38
  },
  "https://www.mom.gov.sg/passes-and-permits/employment-pass/eligibility": {
-  "checked": "2026-12-13",
+  "checked": "2026-12-14",
   "fails": 0,
   "hash": "67802642ee56d778691cee6e9ddc9457c386ec88fe56e25d2ecefee02342d33a",
   "len": 31
  },
  "https://www.mom.gov.sg/passes-and-permits/overseas-networks-expertise-pass/": {
-  "checked": "2026-12-13",
+  "checked": "2026-12-14",
   "fails": 0,
   "hash": "35a11bac71b367ec52018c40d1c4e16ae3a899783955b10896f2cab903252830",
   "len": 34
  },
  "https://www.mom.gov.sg/passes-and-permits/overseas-networks-expertise-pass/apply-for-a-pass": {
-  "checked": "2026-12-13",
+  "checked": "2026-12-14",
   "fails": 0,
   "hash": "e13a7326fd6912cf60cf573a93a5093a4c239a54ec656310294cc8d718c59609",
   "len": 47
  },
  "https://www.mom.gov.sg/passes-and-permits/overseas-networks-expertise-pass/documents-required": {
-  "checked": "2026-12-13",
+  "checked": "2026-12-14",
   "fails": 0,
   "hash": "9b46d84354dead17f3f95718a737fa03f4daf2cb1e5bce9554831663e4b8bcd1",
   "len": 57
  },
  "https://www.mom.gov.sg/passes-and-permits/overseas-networks-expertise-pass/eligibility": {
-  "checked": "2026-12-13",
+  "checked": "2026-12-14",
   "fails": 0,
   "hash": "1bd5ef3c413b2ff6abf24de8f326b2ac6b90be34771096510181a9c2afbeb257",
   "len": 50
  },
  "https://www.mom.gov.sg/passes-and-permits/s-pass/": {
-  "checked": "2026-12-13",
+  "checked": "2026-12-14",
   "fails": 0,
   "hash": "adddf104ad9bcef25cb066339ca0f4807d4d8fa171601823251c917b9b7a7ba7",
   "len": 6
  },
  "https://www.mom.gov.sg/passes-and-permits/s-pass/apply-for-a-pass": {
-  "checked": "2026-12-13",
+  "checked": "2026-12-14",
   "fails": 0,
   "hash": "aba88e07d840f72172c53d6aab1a6db69abb965e4f745153b52af5cefb63d2f8",
   "len": 19
  },
  "https://www.mom.gov.sg/passes-and-permits/s-pass/documents-required": {
-  "checked": "2026-12-13",
+  "checked": "2026-12-14",
   "fails": 0,
   "hash": "9f9267cbff61b0e9bf12bbfc6cc1c0403a284c90836ee6c792a55a206b8f1701",
   "len": 29
  },
  "https://www.mos.cudzoziemcy.gov.pl/en/categories-information/doing-the-job/work-permit/": {
-  "checked": "2026-12-13",
+  "checked": "2026-12-14",
   "fails": 0,
   "hash": "cc0abbe327464af1e03b2ae629e7e6db6bb57d583adc86b86374be9fdf73f20f",
   "len": 11556
  },
  "https://www.mos.cudzoziemcy.gov.pl/en/categories-information/possibilities-legalization/non-eu-continued-stay/permit-temporary/work/blue-card/": {
-  "checked": "2026-12-13",
+  "checked": "2026-12-14",
   "fails": 0,
   "hash": "fba6d488a883101e7eab06399b61ac1157a748ddcb1e9fc63f2cfb62f06c5275",
   "len": 52114
  },
  "https://www.nyidanmark.dk/en-GB/Words-and-concepts/SIRI/Case-processing-times-in-SIRI": {
   "error": "<urlopen error timed out>",
-  "fails": 1
+  "fails": 2
  },
  "https://www.nyidanmark.dk/en-GB/Words-and-concepts/SIRI/Certified-companies/": {
   "error": "<urlopen error timed out>",
-  "fails": 1
+  "fails": 2
  },
  "https://www.nyidanmark.dk/en-GB/You-want-to-apply/Work/Fast-track": {
   "error": "<urlopen error timed out>",
-  "fails": 1
+  "fails": 2
  },
  "https://www.oesterreich.gv.at/de/themen/menschen_aus_anderen_staaten/aufenthalt/3/2/2/Seite.120231": {
-  "checked": "2026-12-13",
+  "checked": "2026-12-14",
   "fails": 0,
   "hash": "06473d575b9949ac0481a55da46af959453d9c80d7bedf9ceec0e311fee9b7d1",
   "len": 11766
  },
  "https://www.politsei.ee/en/instructions/applying-for-a-residence-permit/applying-for-a-residence-permit": {
-  "checked": "2026-12-13",
+  "checked": "2026-12-14",
   "fails": 0,
   "hash": "4807804a1056bf9b36407aa6d2e3b613c2a540dbdb65f0fb9c0ee71bddb329aa",
   "len": 6259
  },
  "https://www.politsei.ee/en/instructions/residence-permit-for-employment": {
-  "checked": "2026-12-13",
+  "checked": "2026-12-14",
   "fails": 0,
   "hash": "f85412cdb88a8735da3aeb86c832e23649439eaadf52914ef7764e8f40d358b9",
   "len": 5010
  },
  "https://www.politsei.ee/en/instructions/residence-permit-for-employment/for-employers": {
-  "checked": "2026-12-13",
+  "checked": "2026-12-14",
   "fails": 0,
   "hash": "a65260cfd387dcbcd9aa1ef0d4b6adb58d0642ae70c6275ab104a418a4163ab2",
   "len": 4865
  },
  "https://www.politsei.ee/en/instructions/state-fee-amounts/residence-permit-and-rights-of-residence": {
-  "checked": "2026-12-13",
+  "checked": "2026-12-14",
   "fails": 0,
   "hash": "f3be3a9939ad2bdb9fcbb37b0d3051b28619d6ba5e62ddec31ea6f0f8d02a647",
   "len": 2013
  },
  "https://www.politsei.ee/files/2026-01/toeoetajale-infoleht-eng.pdf?4445fa8070=": {
-  "checked": "2026-12-13",
+  "checked": "2026-12-14",
   "fails": 0,
   "hash": "c26aa9397da6dda598d25e6ec6581e3d9e7d5c0fac5b1f519b6846fd3af5bceb",
   "len": 59509
  },
  "https://www.sem.admin.ch/en/faq-working": {
-  "checked": "2026-12-13",
+  "checked": "2026-12-14",
   "fails": 0,
   "hash": "7747c7f2694ec68f8f207241ed6b7f2909fd48d83d76f4a78b057103463cec82",
   "len": 15013
  },
  "https://www.sem.admin.ch/en/non-eu-efta-nationals": {
-  "checked": "2026-12-13",
+  "checked": "2026-12-14",
   "fails": 0,
   "hash": "b5d4b10b38959ca3e8de9ee7f88bcbcf92bcae01b3479b5d5c4172c2a8719b0a",
   "len": 3745
  },
  "https://www.sem.admin.ch/sem/en/home/themen/arbeit/nicht-eu_efta-angehoerige/grundlagen_zur_arbeitsmarktzulassung.html": {
   "error": "HTTP Error 404: Not Found",
-  "fails": 1
+  "fails": 2
  },
  "https://www.service-public.gouv.fr/particuliers/vosdroits/F16922?lang=en": {
-  "checked": "2026-12-13",
+  "checked": "2026-12-14",
   "fails": 0,
   "hash": "632d9d9028a4359970eb674c1c38cf3162025529dacef7f1046d0c5260e863bc",
   "len": 78233
  },
  "https://www.udi.no/en/want-to-apply/work-immigration/skilled-workers/": {
-  "checked": "2026-12-13",
+  "checked": "2026-12-14",
   "fails": 0,
   "hash": "0a8e9e3c7f70222506ca519e001c2f66c7e013b0658e0961c13dffd0d4b246c8",
   "len": 27611
  },
  "https://www.udi.no/en/word-definitions/checklists-which-explain-which-documents-you-must-hand-in-with-your-application/": {
-  "checked": "2026-12-13",
+  "checked": "2026-12-14",
   "fails": 0,
   "hash": "d93b2d840e9c38f047e2dbbc2a75bb28356ee996aeccfa820a396c8204e978c9",
   "len": 25667
  },
  "https://www.udi.no/en/word-definitions/employers-employing-someone-who-is-not-an-eueea-national-/": {
-  "checked": "2026-12-13",
+  "checked": "2026-12-14",
   "fails": 0,
   "hash": "d840887ea96bfdfe90109039969d067c30e4fbf3b9155fd8d637b88f7386b966",
   "len": 6393
  },
  "https://www.udi.no/en/word-definitions/guide-to-case-processing-times-for-application-for-work-immigration/": {
-  "checked": "2026-12-13",
+  "checked": "2026-12-14",
   "fails": 0,
   "hash": "0cd59ee0577dfe0c9faf1d86883a64610852da90fd179ea4dbe9292344bccacc",
   "len": 1144
  },
  "https://www.uscis.gov/forms/all-forms/how-do-i-request-premium-processing": {
-  "checked": "2026-12-13",
+  "checked": "2026-12-14",
   "fails": 0,
   "hash": "6dc82f0d4a3dc4bcf6ad0e3bc450500363c6a16c503c5d854575c562bb55e072",
   "len": 23494
  },
  "https://www.uscis.gov/i-140": {
-  "checked": "2026-12-13",
+  "checked": "2026-12-14",
   "fails": 0,
   "hash": "2293f50b2efeee620450b001416eee1a2938166f554a125f6e0f77c5bc9811e9",
   "len": 8051
  },
  "https://www.uscis.gov/policy-manual/volume-2-part-f-chapter-5": {
-  "checked": "2026-12-13",
+  "checked": "2026-12-14",
   "fails": 0,
   "hash": "a4dec2475570e6dda36b4cd8fc4f9cedd911a54c5a4ad4a5f95afe15eec86c50",
   "len": 56740
  },
  "https://www.uscis.gov/policy-manual/volume-2-part-l-chapter-1": {
-  "checked": "2026-12-13",
+  "checked": "2026-12-14",
   "fails": 0,
   "hash": "51366d94fc1a8e365e9840adf5313e546d33e7406e19e66b170a3ac93b07e758",
   "len": 14770
  },
  "https://www.uscis.gov/working-in-the-united-states/students-and-exchange-visitors/optional-practical-training-opt-for-f-1-students": {
-  "checked": "2026-12-13",
+  "checked": "2026-12-14",
   "fails": 0,
   "hash": "806d35b50d70f567630322cfca346b9da9c8787d630846e81e24980f1b182f4a",
   "len": 8145
  },
  "https://www.workinginbelgium.fgov.be/en/single-permit.html": {
   "error": "HTTP Error 404: Not Found",
-  "fails": 1
+  "fails": 2
  }
 }

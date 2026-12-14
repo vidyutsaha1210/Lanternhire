@@ -4,8 +4,7 @@ Pending items only. Zero-cost rules are in docs/ZERO-COST-RULES.md.
 ## Immediate / Unfinished tasks
 
 ### Vidyut
-- After the 2.1.0 review finishes (submitted 14 Dec, status Pending review): send Claude a screenshot of the Analytics page (views, installs, weekly users) so the growth review has numbers.
-- Google Search Console (free, needs your Google login): add getlanternhire.com and submit `https://getlanternhire.com/sitemap.xml`, so Google finds the new guides and sponsor check quickly. Claude gives the exact clicks when you are ready.
+- Upload each new release zip to the Chrome Web Store (Claude cannot reach the store dashboard). Nothing else is waiting on you.
 
 ### Claude
 - Confirm the 2.0.0 and 2.1.0 backup zips appeared in the Lanternhire backup folder.
@@ -14,7 +13,7 @@ Pending items only. Zero-cost rules are in docs/ZERO-COST-RULES.md.
 
 ## Future / Upcoming tasks
 
-- Claude, 21 Dec 2026 (then every Monday, with the weekly pack check): growth review. Read the Chrome Web Store dashboard numbers (listing views, installs, weekly users, uninstalls, ratings) and, once set up, the Search Console clicks, from what Vidyut shares, note the change since last week in one line, and do one free step to reach more people (listing text or screenshots, or a searchable site page built from the official data). No announcements or LinkedIn posts unless Vidyut asks.
+- Claude, 21 Dec 2026 (then every Monday, with the weekly pack check): growth review. Read the Search Console numbers myself through Vidyut's signed-in Chrome (property https://getlanternhire.com/ verified 14 Dec; sitemap submitted, 43 pages found) and the public store listing page; the store dashboard cannot be read by Claude. Note the change since last week in one line, and do one free step to reach more people (listing text or screenshots, or a searchable site page built from the official data). No announcements or LinkedIn posts unless Vidyut asks.
 
 - Claude, 21 Dec 2026 (then every Monday): review the weekly pack check, clear or fix flagged countries, and re-load the Finland list.
 - Claude, 2 Jan 2027 (then the 2nd of every month): GitHub free-allowance check (Actions minutes and AI credits, rule in `CLAUDE.md`) together with the full package and entitlement audit (`docs/PACKAGE-AUDIT.md`; also runs any time Vidyut types `audit`).

@@ -65,7 +65,7 @@ def workflows():
         ok = r["conclusion"] in ("success", None) and r["status"] != "failure"
         say("OK" if ok else "ATTENTION", f"workflow {n}: {r['conclusion'] or r['status']} ({r['event']}, {r['created_at']})")
     # weekly pack check: Monday 04:41 UTC; flag if this week's scheduled run is missing 6+ hours after due
-    packs = [r for r in runs if r["name"] == "refresh-packs" and r["event"] == "schedule"]
+    packs = [r for r in runs if r["name"] == "refresh-packs"]
     due = now.replace(hour=4, minute=41, second=0, microsecond=0) - dt.timedelta(days=(now.weekday()) % 7)
     if due > now:
         due -= dt.timedelta(days=7)

@@ -4,11 +4,10 @@ Pending items only. Zero-cost rules are in docs/ZERO-COST-RULES.md.
 ## Immediate / Unfinished tasks
 
 ### Vidyut
-- Nothing pending.
+- Open the extension's "My saved jobs" page and read the "Last checked" line; tell me if it says it could not reach the website. (Only your own Chrome can show it; the site's data file is live and fresh.)
 
 ### Claude
-- Deep scan of the live site and extension (all devices and resolutions) for 1.7.5: the store now has 1.7.5; the extension part is only possible from my side as far as the product's own pages go (no access to job sites).
-- After the store version is live: have you open "My saved jobs" and read the "Last checked" line. If it still says it could not reach the website, find the reason.
+- Nothing pending.
 
 ## Future / Upcoming tasks
 

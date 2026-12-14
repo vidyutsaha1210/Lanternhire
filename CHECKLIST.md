@@ -4,8 +4,7 @@ Pending items only. Zero-cost rules are in docs/ZERO-COST-RULES.md.
 ## Immediate / Unfinished tasks
 
 ### Vidyut
-- Chrome Web Store dashboard, once the 2.0.0 review is done: send Claude a screenshot of the Analytics page (views, installs, weekly users) so the growth review has numbers.
-- Upload `lanternhire-chrome-2.0.0.zip` (GitHub release v2.0.0; 1.8.0 and 1.9.0 were never uploaded, skip them) to the Chrome Web Store and submit for review (needs your login). New store text for "Fill from my resume" is in `docs/store-listing.md`; the store screenshots are in `docs/screenshots/proposal-1.8/`.
+- Chrome Web Store dashboard, once the 2.0.0 review is done (submitted 14 Dec, status Pending review): send Claude a screenshot of the Analytics page (views, installs, weekly users) so the growth review has numbers.
 
 ### Claude
 - Confirm the 2.0.0 backup zip appeared in the Lanternhire backup folder.

@@ -1,10 +1,10 @@
 # Lanternhire: Chrome Web Store listing
 
-## Name
-Lanternhire
+## Name (comes from `extension/manifest.json`, 45 characters)
+Lanternhire: Ghost Job & Visa Sponsor Checker
 
-## Short description (max 132 characters)
-Check if a job looks real, how old it is, whether the company sponsors visas, and what documents you need. Private, on-device.
+## Short description (max 132 characters; also the manifest description)
+Ghost job checker and visa sponsor lookup. See if a job is real, how old it is and which documents you need. Private, on-device.
 
 ## Category
 Productivity (alternative: Workflow & Planning)
@@ -13,7 +13,7 @@ Productivity (alternative: Workflow & Planning)
 Lanternhire helps job seekers evaluate a job posting they are viewing (legitimacy, age, visa sponsorship history, required documents) and track the jobs they apply to.
 
 ## Long description
-Lanternhire tells you what a job page does not.
+Is this job real? Lanternhire is a free ghost job checker for job seekers. It shows how old a posting is, scam and ghost-job warning signs, whether the company has sponsored visas, and which documents you need. It runs on your device.
 
 On a job posting, click Lanternhire to see:
 - Does it look real? Scam and ghost-job warning signs in plain words, and whether the job is listed on a hiring board. It is a hint, never proof, and the result says how sure it is.
@@ -25,6 +25,7 @@ On a job posting, click Lanternhire to see:
 - Resume clarity checklist (layout and wording habits, not a prediction of interviews) and a High, Some or Low keyword-overlap hint against each job.
 - Track your applications in one place.
 - Fill from my resume: save your resume once, check the profile Lanternhire reads from it, then one click fills the visible fields of an application form (contact details, city and country, work history, education) and attaches your resume file when you press the button. Work-authorisation, visa, diversity and salary questions, passwords and the submit button are never touched; they are listed for you. Everything stays on your device. The job is added to your tracker for you. Works on forms embedded from common hiring systems (you allow that one site when asked) and on searchable dropdowns.
+- Also free on the web at getlanternhire.com: a company sponsor check against official lists, short guides, and work-permit pages for 32 countries, each fact with its official link.
 - Privacy by design: Lanternhire runs only when you click it. It has no always-on access to the sites you visit, no tracking, and nothing about you is sent anywhere.
 - Fill my details: one click fills your name, email, phone, links and your saved answers into an application form.
 - Saved answers library, weekly goals and key-word match in the tracker, CSV import and export of saved jobs.

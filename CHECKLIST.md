@@ -4,10 +4,10 @@ Pending items only. Zero-cost rules are in docs/ZERO-COST-RULES.md.
 ## Immediate / Unfinished tasks
 
 ### Vidyut
-- Nothing pending.
+- Approve or change the 1.8 "Fill from my resume" screenshots (`docs/UI-PROPOSAL-1.8.md`, images in `docs/screenshots/proposal-1.8/`). Nothing is built until you say yes.
 
 ### Claude
-- Nothing pending.
+- After Vidyut approves: build 1.8 "Fill from my resume" as one release (plan in `docs/UI-PROPOSAL-1.8.md`), test once, release, backup, deep scan.
 
 ## Future / Upcoming tasks
 

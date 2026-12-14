@@ -15,6 +15,14 @@ WORKDAY = """<form onsubmit="window.__s=1;return false"><h2>My Information</h2>
 <h2>Work Experience</h2><div id=work><div class=entry><h3>Work Experience 1</h3><label for=jt1>Job Title*</label><input id=jt1><label for=co1>Company*</label><input id=co1><label for=fm1>From</label><input id=fm1 placeholder="MM/YYYY"></div></div>
 <button type=button id=addw onclick="const n=document.querySelectorAll('#work .entry').length+1;const d=document.createElement('div');d.className='entry';d.innerHTML='<h3>Work Experience '+n+'</h3><label for=jt'+n+'>Job Title*</label><input id=jt'+n+'><label for=co'+n+'>Company*</label><input id=co'+n+'><label for=fm'+n+'>From</label><input id=fm'+n+' placeholder=&quot;MM/YYYY&quot;>';document.getElementById('work').appendChild(d)">Add</button>
 <h2>Self Identify</h2><label for=gn>Gender</label><input id=gn><button type=submit>Save and Continue</button></form>"""
+WORKDAY2 = """<form onsubmit="window.__s=1;return false"><h2>My Experience</h2><h3>Work Experience 1</h3>
+<label for=jt1>Job Title*</label><input id=jt1><label for=co1>Company*</label><input id=co1>
+<div role=group><div>From</div><label for=fm>Month</label><input id=fm placeholder="MM"><label for=fy>Year</label><input id=fy placeholder="YYYY"></div>
+<div role=group><div>To</div><label for=tm>Month</label><input id=tm placeholder="MM"><label for=ty>Year</label><input id=ty placeholder="YYYY"></div>
+<h2>Education</h2><div role=group><div>From</div><label for=ef>Year</label><input id=ef placeholder="YYYY"></div>
+<label id=cl for=cb>Country*</label><button type=button id=cb aria-haspopup=listbox aria-labelledby=cl>Select One</button><ul id=lst role=listbox hidden></ul>
+<script>const b=document.getElementById('cb'),l=document.getElementById('lst');b.onclick=()=>{l.innerHTML='';l.hidden=false;['Germany','Georgia','India'].forEach(x=>{const li=document.createElement('li');li.setAttribute('role','option');li.textContent=x;li.style.cssText='padding:3px;height:18px;width:150px';li.onclick=()=>{b.textContent=x;l.hidden=true;window.pick=x};l.appendChild(li)})};
+let blurs=0;document.addEventListener('focusout',()=>blurs++);window.blurCount=()=>blurs;</script></form>"""
 R = []
 def check(n, ok, d=""): R.append(bool(ok)); print(("PASS " if ok else "FAIL ") + n + (" - " + str(d)[:300] if d and not ok else ""))
 with sync_playwright() as p:
@@ -33,5 +41,10 @@ with sync_playwright() as p:
     check("Workday-style: dates only with a visible format hint", v("fm1") == "03/2022", v("fm1"))
     check("Workday-style: gender (Self Identify) left alone and listed", v("gn") == "" and any("Gender" in q for q in r.get("left", [])), r.get("left"))
     check("Workday-style: nothing submitted", pg.evaluate("window.__s||0") == 0)
+    r = go(WORKDAY2)
+    check("Workday-style: month and year boxes under From / To are filled", v("fm") == "03" and v("fy") == "2022" and v("ef") == "2017" and v("tm") == "" and v("ty") == "", [v("fm"), v("fy"), v("tm"), v("ty"), v("ef")])
+    check("Workday-style: the current job's To boxes stay empty", v("ty") == "" and v("tm") == "")
+    check("Workday-style: dropdown button picks Germany", pg.evaluate("window.pick") == "Germany" and pg.inner_text("#cb") == "Germany", [pg.evaluate("window.pick"), r])
+    check("fields are left (blur) after writing, the way typing does", pg.evaluate("window.blurCount()") >= 3)
     b.close()
 print(sum(R), "of", len(R)); sys.exit(0 if all(R) else 1)

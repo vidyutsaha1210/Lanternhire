@@ -11,16 +11,16 @@
   const MON = "jan|feb|mar|apr|may|jun|jul|aug|sep|sept|oct|nov|dec|january|february|march|april|june|july|august|september|october|november|december";
   const COUNTRIES = ["Australia","Austria","Belgium","Canada","Czechia","Czech Republic","Denmark","Estonia","Finland","France","Germany","Hong Kong","Ireland","Italy","Japan","Luxembourg","Malaysia","Malta","Netherlands","New Zealand","Norway","Poland","Portugal","Qatar","Saudi Arabia","Singapore","South Korea","Spain","Sweden","Switzerland","United Arab Emirates","United Kingdom","United States","UK","USA","UAE","India","Pakistan","Bangladesh","Sri Lanka","Nepal","China","Taiwan","Philippines","Indonesia","Vietnam","Thailand","Brazil","Argentina","Chile","Colombia","Mexico","Peru","Nigeria","Kenya","Ghana","South Africa","Egypt","Morocco","Turkey","Israel","Jordan","Greece","Romania","Hungary","Bulgaria","Croatia","Serbia","Slovakia","Slovenia","Lithuania","Latvia","Ukraine","Russia","Iceland","Cyprus"];
   const CANON = { uk: "United Kingdom", usa: "United States", uae: "United Arab Emirates", "czech republic": "Czechia" };
-  const HEAD = { summary: /^(summary|profile|objective|about( me)?|professional summary|career summary)$/i, experience: /^(experience|work experience|employment( history)?|work history|professional experience|career history|relevant experience)$/i,
-    education: /^(education|qualifications|academic background|education and training|academic qualifications)$/i, skills: /^(skills|key skills|core skills|technical skills|competencies|skills and tools|skills & tools|core competencies)$/i,
-    projects: /^(projects|selected projects|personal projects)$/i, certs: /^(certifications?|licen[cs]es|certificates|training|courses)$/i, languages: /^(languages?)$/i, other: /^(interests|hobbies|references|awards|publications|volunteering|volunteer experience|achievements)$/i };
+  const HEAD = { summary: /^(summary|profile|objective|about( me)?|professional summary|career summary)$/i, experience: /^(experience|work experience|employment( history)?|work history|professional experience|career history|relevant experience|berufserfahrung|beruflicher werdegang|werdegang|arbeitserfahrung|expérience professionnelle|expériences professionnelles|expérience|experiencia laboral|experiencia profesional|experiencia|doświadczenie zawodowe|doświadczenie|esperienza lavorativa|esperienza professionale|experiência profissional|werkervaring)$/i,
+    education: /^(education|qualifications|academic background|education and training|academic qualifications|ausbildung|bildung|studium|bildungsweg|formation|formación|educación|educacion|wykształcenie|istruzione|formazione|educação|opleiding)$/i, skills: /^(skills|key skills|core skills|technical skills|competencies|skills and tools|skills & tools|core competencies|kenntnisse|fähigkeiten|fachkenntnisse|compétences|habilidades|competencias|umiejętności|competenze|competências|vaardigheden)$/i,
+    projects: /^(projects|selected projects|personal projects)$/i, certs: /^(certifications?|licen[cs]es|certificates|training|courses)$/i, languages: /^(languages?|sprachen|langues|idiomas|języki|lingue|línguas|talen)$/i, other: /^(interests|hobbies|references|awards|publications|volunteering|volunteer experience|achievements)$/i };
   const TITLE = /\b(engineer|developer|analyst|manager|director|intern|internship|consultant|lead|specialist|designer|scientist|officer|assistant|associate|architect|administrator|coordinator|head|executive|representative|technician|teacher|lecturer|nurse|accountant|advisor|adviser|researcher|programmer|tester|trainee|supervisor|clerk|founder|co-founder|owner|president|vp|cto|ceo|cfo|agent|planner|recruiter|writer|editor|operator|driver|chef|mechanic|electrician|pharmacist|physician|doctor|professor|apprentice|freelancer|contractor)\b/i;
   const DEGREE = /\b(bachelor|master|msc|m\.sc|bsc|b\.sc|b\.a\.?|m\.a\.?|mba|phd|ph\.d|doctorate|b\.?tech|m\.?tech|b\.?e\.?|m\.?e\.?|b\.?com|m\.?com|bca|mca|llb|llm|diploma|associate degree|a-levels|high school|secondary school|certificate|bs|ms)\b/i;
   const SCHOOL = /\b(university|universität|universite|université|universidad|college|institute|institut|school|academy|polytechnic|hochschule|iit|nit|faculty|uni|università|universidade|universiteit|politecnico|tu|eth|epfl|egitim|akademie|högskola|uczelnia|politechnika|uniwersytet)\b/i;
   const clip = (s, n) => String(s == null ? "" : s).replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f]/g, "").replace(/\s+/g, " ").trim().slice(0, n);
   const url = (s) => { s = clip(s, 300); if (!s) return ""; if (!/^https?:\/\//i.test(s)) s = /^[\w-]+(\.[\w-]+)+(\/|$)/.test(s) ? "https://" + s : ""; try { const u = new URL(s); return /^https?:$/.test(u.protocol) ? u.href : ""; } catch (e) { return ""; } };
   const DATE = "(?:(?:" + MON + ")\\.?,?\\s+)?(?:19|20)\\d{2}";
-  const RANGE = new RegExp("(" + DATE + ")\\s*(?:-|–|—|to|until)\\s*(" + DATE + "|present|current|now|today|ongoing)", "i");
+  const RANGE = new RegExp("(" + DATE + ")\\s*(?:-|–|—|to|until|bis)\\s*(" + DATE + "|present|current|now|today|ongoing|heute|aktuell|présent|aujourd.hui|actualidad|actualmente|presente|obecnie|attuale|oggi)", "i");
   const YEAR1 = /\b((?:19|20)\d{2})\b/;
   function countryOf(s) { s = String(s || "").trim().replace(/\.$/, ""); const k = COUNTRIES.find((c) => c.toLowerCase() === s.toLowerCase()); return k ? (CANON[k.toLowerCase()] || k) : ""; }
   function sectionsOf(lines) {
@@ -46,18 +46,21 @@
   const usable = (l) => l && !isBullet(l) && !RANGE.test(l) && l.length < 80 && !/[.:]$/.test(l);
   const lineParts = (l) => splitTC(l).map(tidy).filter(Boolean);
   function parseJobs(lines) {
-    const jobs = [];
+    const jobs = [], used = new Set(); let after = null; /* true when this resume writes the title on the line below the company */ const ok = (k) => k >= 0 && !used.has(k) && usable(lines[k]);
     for (let i = 0; i < lines.length; i++) {
       const m = RANGE.exec(lines[i]); if (!m) continue;
       const rest = stripRange(lines[i]); let parts = [];
       if (rest.length >= 3 && !isBullet(lines[i])) parts = lineParts(rest);
       const done = () => parts.some((p) => TITLE.test(p)) && parts.length >= 2;
       if (!done()) { // the title and company sit on the lines just above the dates
-        let before = []; if (usable(lines[i - 1])) { before = lineParts(lines[i - 1]); if (before.length === 1 && usable(lines[i - 2]) && !(jobs.length && i - 2 <= (jobs[jobs.length - 1].at || -1))) before = lineParts(lines[i - 2]).concat(before); }
-        parts = before.concat(parts);
+        let before = []; if (ok(i - 1)) { before = lineParts(lines[i - 1]); const far = ok(i - 2) && !(jobs.length && i - 2 <= (jobs[jobs.length - 1].at || -1));
+          if (before.length === 1 && far) before = lineParts(lines[i - 2]).concat(before);
+          else if (before.length >= 2 && far && !before.some((p) => TITLE.test(p)) && TITLE.test(lines[i - 2])) before = lineParts(lines[i - 2]).slice(0, 1).concat(before.slice(0, 1)); } // title, then "Company, City", then the dates
+        if (before.length && after === null) after = false; parts = before.concat(parts);
       }
-      if (!parts.length && usable(lines[i + 1])) parts = lineParts(lines[i + 1]);
-      const pr = pairTitleCompany(parts); const cur = /present|current|now|today|ongoing/i.test(m[2]);
+      if (!parts.length && ok(i + 1)) parts = lineParts(lines[i + 1]);
+      else if (parts.length && !parts.some((p) => TITLE.test(p)) && ok(i + 1) && TITLE.test(lines[i + 1]) && lines[i + 1].length < 60 && (after === true || (after === null && !ok(i - 1)))) { after = true; parts = parts.concat(lineParts(lines[i + 1]).slice(0, 1)); used.add(i + 1); } // "Company  dates" with the title on the next line
+      const pr = pairTitleCompany(parts); const cur = /present|current|now|today|ongoing|heute|aktuell|présent|aujourd|actualidad|actualmente|presente|obecnie|attuale|oggi/i.test(m[2]);
       jobs.push({ title: clip(pr.title, 120), company: clip(pr.company, 120), start: clip(m[1], 30), end: cur ? "Present" : clip(m[2], 30), current: cur, flag: !!pr.flag || !pr.title || !pr.company, at: i });
     }
     return jobs.slice(0, 8).map((j) => { delete j.at; return j; });
@@ -72,6 +75,7 @@
       const nxt = lines[i + 1] || ""; const nx = tidy(nxt.replace(RANGE, " ").replace(YEAR1, " "));
       if (!school && hasD && SCHOOL.test(nxt) && !DEGREE.test(nxt)) { school = nx; skip = i + 1; }
       if (!degree && hasS && DEGREE.test(nxt) && !SCHOOL.test(nxt)) { degree = nx; skip = i + 1; }
+      if (degree && !school) { const o = text.split(/\s*[|•·]\s*|\s+[-–—]\s+|,\s+|\s+at\s+/).map(tidy).filter(Boolean).find((p) => !DEGREE.test(p) && p.length >= 3 && !/\d/.test(p) && !countryOf(p)); if (o) school = o; } // a school with no usual keyword (INSEAD, MIT, Stanford)
       if (!degree && !school) continue;
       let start = "", end = ""; if (r) { start = r[1]; end = r[2]; } else { const rr = RANGE.exec(nxt); if (rr) { start = rr[1]; end = rr[2]; if (skip < i + 1 && !SCHOOL.test(nxt) && !DEGREE.test(nxt)) skip = i + 1; else if (skip === i + 1) {} } else if (yr) end = yr[1]; else { const y2 = YEAR1.exec(nxt); if (y2 && !isBullet(nxt)) end = y2[1]; } }
       if (!start && !r && skip === i + 1) { const rr = RANGE.exec(nxt); if (rr) { start = rr[1]; end = rr[2]; } }

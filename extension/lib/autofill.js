@@ -192,10 +192,15 @@
       ];
       const sect = (el) => { const b = el.closest("fieldset, section, [role=group], div[class*=ntry], div[class*=ection]"); return b ? (b.querySelector("legend, h1, h2, h3, h4") || {}).textContent || "" : ""; };
       const kindOf = (q, sectionHint) => { if (!q) return null; for (const d of KINDS) { if (!d.re.test(q)) continue; if (d.date) { if (!/(job|work|employ|position|experience)/i.test(sectionHint || "")) continue; } return d; } return null; };
-      const classify = () => { const list = []; document.querySelectorAll("input, textarea, select").forEach((el) => { try {
+      const grpOf = (el) => { const g = el.closest("fieldset, [role=group]"); if (g) { const lg = g.querySelector("legend"); if (lg) return lg.textContent.slice(0, 60); const al = g.getAttribute("aria-label"); if (al) return al.slice(0, 60); const lb = g.getAttribute("aria-labelledby"), ln = lb && document.getElementById(lb.split(/\s+/)[0]); if (ln) return ln.textContent.slice(0, 60);
+          const f = [...g.children].find((c) => /^(div|span|p|strong|b)$/i.test(c.tagName) && c.textContent.trim() && c.textContent.trim().length < 30 && !c.querySelector("input, select, textarea, button")); if (f) return f.textContent.trim(); }
+        let n = el; for (let i = 0; i < 4 && n; i++, n = n.parentElement) { const p = n.previousElementSibling; if (p && /^(label|legend|span|div|p)$/i.test(p.tagName) && p.textContent && p.textContent.trim().length < 30 && !p.querySelector("input, select, textarea")) return p.textContent.trim(); } return ""; };
+      const splitKind = (el, q) => { const m = /^(month|mm|year|yyyy)$/i.exec(q || ""); if (!m) return null; const part = /^m/i.test(m[1]) ? "m" : "y"; const sc = headBefore(el) || sect(el), job = /(job|work|employ|position|experience)/i.test(sc), edu = /(educat|school|degree|universit)/i.test(sc); if (job === edu) return null;
+        const g = grpOf(el), which = /(from|start|begin)/i.test(g) ? "start" : /\b(to|end|until)\b/i.test(g) ? "end" : ""; if (!which) return null; if (edu && part === "m") return null; return { k: (job ? "j" : "e") + which + "_" + part, sec: job ? "job" : "edu" }; };
+      const classify = () => { const list = []; document.querySelectorAll("input, textarea, select, button[aria-haspopup=listbox]").forEach((el) => { try {
         const tag = el.tagName.toLowerCase(), type = (el.getAttribute("type") || "text").toLowerCase(); if (tag === "input" && skipType.test(type)) return; if (el.disabled || el.readOnly) return;
-        if (tag === "select" ? (el.selectedIndex > 0 && el.value !== "") : String(el.value || "").trim()) return; if (planned.has(el)) return; if (!visibleToUser(el)) return;
-        const q = qOf(el); if (!q) return; let d = kindOf(q, sect(el)); if (!d) return; if ((d.k === "company" || d.k === "title") && /^(current|most recent|present)/i.test(q)) d = Object.assign({}, d, { k: "cur_" + d.k }); list.push({ el, q, d }); } catch (e) {} }); return list; };
+        if (tag === "select" ? (el.selectedIndex > 0 && el.value !== "") : tag === "button" ? !/^\s*(select( one)?|choose( one)?|please select)?\s*[*✱]?\s*$/i.test(el.textContent || "") : String(el.value || "").trim()) return; if (planned.has(el)) return; if (!visibleToUser(el)) return;
+        const q = qOf(el); if (!q) return; let d = splitKind(el, q) || kindOf(q, sect(el)); if (!d) return; if ((d.k === "company" || d.k === "title") && /^(current|most recent|present)/i.test(q)) d = Object.assign({}, d, { k: "cur_" + d.k }); list.push({ el, q, d }); } catch (e) {} }); return list; };
       const headBefore = (b) => { let last = ""; try { document.querySelectorAll("h1, h2, h3, h4, legend, [role=heading]").forEach((h) => { if (h.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING) last = String(h.textContent || "").slice(0, 80); }); } catch (e) {} return last; }; // the nearest heading above a button: which part of the form it belongs to
       const addBtn = (sec) => { const re = sec === "job" ? /^\s*(\+\s*)?add( another| more)?\s*(employment|experience|work( experience| history)?|position|job|employer)?\s*$/i : /^\s*(\+\s*)?add( another| more)?\s*(education|school|degree|university)?\s*$/i;
         const secRe = sec === "job" ? /employ|experience|work|position|job/i : /educat|school|degree|universit/i;
@@ -211,6 +216,7 @@
         const job = c.d.k === "cur_company" || c.d.k === "cur_title" ? cur : (c.d.k === "company" || c.d.k === "title" || c.d.k === "jstart" || c.d.k === "jend" ? jobs[idx] : null);
         if ((c.d.k === "company" || c.d.k === "cur_company") && job) v = job.company; else if ((c.d.k === "title" || c.d.k === "cur_title") && job) v = job.title;
         else if ((c.d.k === "jstart" || c.d.k === "jend") && job && /(job|work|employ|position|experience)/i.test(sect(el))) v = fmtD(c.d.k === "jstart" ? job.start : job.end, el, c.q);
+        else if (/^[je](start|end)_[my]$/.test(c.d.k)) { const sp = /^([je])(start|end)_([my])$/.exec(c.d.k), rec = sp[1] === "j" ? jobs[idx] : schools[idx]; if (rec && !(sp[2] === "end" && rec.current)) { const x = parseD(sp[2] === "start" ? rec.start : rec.end); if (x) v = sp[3] === "y" ? x.y : (x.m ? (x.m < 10 ? "0" : "") + x.m : ""); } }
         else if (c.d.k === "school" && schools[idx]) v = schools[idx].school; else if (c.d.k === "degree" && schools[idx]) v = schools[idx].degree;
         else if (c.d.k === "city") v = R.city || ""; else if (c.d.k === "location") v = [R.city, R.country].filter(Boolean).join(", "); else if (c.d.k === "country") v = R.country || "";
         if (!v) return; const entry = { el, v: String(v).slice(0, 200), tag: "resume:" + c.d.k, snap: snapshot(el), rich: true, k: c.d.k };
@@ -218,6 +224,9 @@
           const opts = [...el.options].filter((o) => o.value !== "" && !el.disabled);
           let hit = []; if (c.d.k === "country") { const al = countryAlias(R.country); hit = opts.filter((o) => al.includes(o.text.trim().toLowerCase())); } else if (c.d.k === "degree") { const k = degreeKind(v); hit = k ? opts.filter((o) => optKind(o.text) === k) : []; }
           if (hit.length !== 1) return; entry.opt = hit[0].value; entry.pr = HTMLSelectElement.prototype; entry.v = hit[0].value; }
+        else if (tag === "button") { // a dropdown button (the list opens when it is clicked): only country and degree, and only when exactly one option says the same thing
+          if (c.d.k !== "degree" && c.d.k !== "country") return; const dk = degreeKind(v), al = countryAlias(R.country); if (c.d.k === "degree" && !dk) return;
+          entry.combo = { q: "", btn: true, pick: (texts) => texts.map((t, i) => (c.d.k === "country" ? al.includes(t.trim().toLowerCase()) : optKind(t) === dk) ? i : -1).filter((i) => i >= 0) }; entry.pr = HTMLInputElement.prototype; }
         else if ((c.d.k === "degree" || c.d.k === "country") && tag === "input" && (el.getAttribute("role") === "combobox" || el.getAttribute("aria-haspopup") === "listbox" || (el.getAttribute("aria-autocomplete") === "list" && el.getAttribute("aria-controls")))) { // a searchable dropdown: type a short search, then click the one option that matches
           const dk = degreeKind(v), q = c.d.k === "country" ? R.country : ({ phd: "Doctor", master: "Master", bachelor: "Bachelor", associate: "Associate", highschool: "High school", diploma: "Diploma" })[dk]; if (!q) return;
           const al = countryAlias(R.country); entry.combo = { q, pick: (texts) => texts.map((t, i) => (c.d.k === "country" ? al.includes(t.trim().toLowerCase()) : (dk && optKind(t) === dk)) ? i : -1).filter((i) => i >= 0) }; entry.pr = HTMLInputElement.prototype; }
@@ -278,11 +287,12 @@
     const sleep = (ms) => new Promise((res) => setTimeout(res, ms));
     const listOpts = (el) => { const lid = el.getAttribute("aria-controls") || el.getAttribute("aria-owns"); let root = lid ? document.getElementById(lid) : null;
       if (!root) { let p = el.parentElement; for (let i = 0; i < 4 && p && !root; i++, p = p.parentElement) if (p.querySelector("[role=option]")) root = p; }
+      if (!root && el.tagName === "BUTTON") root = document.body;
       return root ? [...root.querySelectorAll("[role=option]")].filter((o) => { const r = o.getBoundingClientRect(); return r.width > 1 && r.height > 1; }) : []; };
     const comboFill = async (it) => { // types a short search into a searchable dropdown and clicks the option only when exactly one option matches; otherwise puts everything back
       const el = it.el, sp = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, "value").set;
-      const undo = () => { try { sp.call(el, ""); el.dispatchEvent(new Event("input", { bubbles: true })); el.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape", bubbles: true })); } catch (e) {} };
-      try { el.focus(); el.dispatchEvent(new MouseEvent("mousedown", { bubbles: true, cancelable: true })); sp.call(el, it.combo.q); el.dispatchEvent(new Event("input", { bubbles: true }));
+      const undo = () => { try { if (it.combo.btn) { el.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape", bubbles: true })); return; } sp.call(el, ""); el.dispatchEvent(new Event("input", { bubbles: true })); el.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape", bubbles: true })); } catch (e) {} };
+      try { el.focus(); el.dispatchEvent(new MouseEvent("mousedown", { bubbles: true, cancelable: true })); if (it.combo.btn) el.click(); else { sp.call(el, it.combo.q); el.dispatchEvent(new Event("input", { bubbles: true })); }
         let opts = []; for (let i = 0; i < 10 && !opts.length; i++) { await sleep(150); opts = listOpts(el); }
         const hit = it.combo.pick(opts.map((o) => String(o.textContent || ""))); if (hit.length !== 1) { undo(); return false; }
         const o = opts[hit[0]]; ["mousedown", "mouseup", "click"].forEach((t) => o.dispatchEvent(new MouseEvent(t, { bubbles: true, cancelable: true }))); await sleep(80); return true;
@@ -303,7 +313,7 @@
       } catch (e) {}
     }
     try { window.scrollTo({ left: sx0, top: sy0, behavior: "instant" }); } catch (e) {}
-    pend.forEach((el) => { try { el.dispatchEvent(new Event("input", { bubbles: true })); el.dispatchEvent(new Event("change", { bubbles: true })); } catch (e) {} });
+    pend.forEach((el) => { try { try { el.focus({ preventScroll: true }); } catch (e) {} el.dispatchEvent(new Event("input", { bubbles: true })); el.dispatchEvent(new Event("change", { bubbles: true })); try { el.blur(); } catch (e) {} el.dispatchEvent(new FocusEvent("focusout", { bubbles: true })); } catch (e) {} }); // pages such as Workday keep a value only after the field has been left, as when a person types and moves on
     return R ? { count: done.length, filled: done, fromAnswers, resume: out, left, unmatched } : { count: done.length, filled: done, fromAnswers };
   }
   const api = { fill };

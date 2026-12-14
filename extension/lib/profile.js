@@ -16,7 +16,7 @@
     projects: /^(projects|selected projects|personal projects)$/i, certs: /^(certifications?|licen[cs]es|certificates|training|courses)$/i, languages: /^(languages?)$/i, other: /^(interests|hobbies|references|awards|publications|volunteering|volunteer experience|achievements)$/i };
   const TITLE = /\b(engineer|developer|analyst|manager|director|intern|internship|consultant|lead|specialist|designer|scientist|officer|assistant|associate|architect|administrator|coordinator|head|executive|representative|technician|teacher|lecturer|nurse|accountant|advisor|adviser|researcher|programmer|tester|trainee|supervisor|clerk|founder|co-founder|owner|president|vp|cto|ceo|cfo|agent|planner|recruiter|writer|editor|operator|driver|chef|mechanic|electrician|pharmacist|physician|doctor|professor|apprentice|freelancer|contractor)\b/i;
   const DEGREE = /\b(bachelor|master|msc|m\.sc|bsc|b\.sc|b\.a\.?|m\.a\.?|mba|phd|ph\.d|doctorate|b\.?tech|m\.?tech|b\.?e\.?|m\.?e\.?|b\.?com|m\.?com|bca|mca|llb|llm|diploma|associate degree|a-levels|high school|secondary school|certificate|bs|ms)\b/i;
-  const SCHOOL = /\b(university|universität|universite|université|universidad|college|institute|institut|school|academy|polytechnic|hochschule|iit|nit|faculty)\b/i;
+  const SCHOOL = /\b(university|universität|universite|université|universidad|college|institute|institut|school|academy|polytechnic|hochschule|iit|nit|faculty|uni|università|universidade|universiteit|politecnico|tu|eth|epfl|egitim|akademie|högskola|uczelnia|politechnika|uniwersytet)\b/i;
   const clip = (s, n) => String(s == null ? "" : s).replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f]/g, "").replace(/\s+/g, " ").trim().slice(0, n);
   const url = (s) => { s = clip(s, 300); if (!s) return ""; if (!/^https?:\/\//i.test(s)) s = /^[\w-]+(\.[\w-]+)+(\/|$)/.test(s) ? "https://" + s : ""; try { const u = new URL(s); return /^https?:$/.test(u.protocol) ? u.href : ""; } catch (e) { return ""; } };
   const DATE = "(?:(?:" + MON + ")\\.?,?\\s+)?(?:19|20)\\d{2}";
@@ -91,7 +91,12 @@
     const github = url((text.match(/(?:https?:\/\/)?(?:www\.)?github\.com\/[A-Za-z0-9\-_]+/i) || [""])[0]);
     const others = (text.match(/(?:https?:\/\/)?(?:www\.)?[a-z0-9][a-z0-9-]*(?:\.[a-z0-9-]+)*\.(?:com|io|dev|me|net|org|co|app|tech|in|de|uk)(?:\/[^\s,;)]*)?/gi) || []).filter((u) => !/linkedin|github|@|gmail|outlook|hotmail|yahoo/i.test(u) && !new RegExp(email.split("@")[1] ? email.split("@")[1].replace(/[.*+?^${}()|[\]\\]/g, "\\$&") : "$^", "i").test(u));
     const portfolio = url(others[0] || "");
-    const secs = sectionsOf(lines); const top = (secs.top || []).slice(0, 12);
+    const MN = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+    const normDates = (l) => l // numeric dates as many resumes write them (03/2022, 06.2019, 2018-07, 01.03.2019) become "Mar 2022" so one reader handles them all
+      .replace(/(?<![\d.\/-])(0?[1-9]|[12]\d|3[01])[.\/](0?[1-9]|1[0-2])[.\/]((?:19|20)\d{2})(?!\d)/g, (m, d, mo, y) => MN[mo - 1] + " " + y)
+      .replace(/(?<![\d.\/-])(0?[1-9]|1[0-2])\s*[.\/-]\s*((?:19|20)\d{2})(?!\d)/g, (m, mo, y) => MN[mo - 1] + " " + y)
+      .replace(/(?<![\d.\/-])((?:19|20)\d{2})\s*[.\/-]\s*(0?[1-9]|1[0-2])(?![\d.\/-])/g, (m, y, mo) => MN[mo - 1] + " " + y);
+    const secs = sectionsOf(lines.map(normDates)); const top = (secs.top || []).slice(0, 12);
     // name: the first short line of letters at the top, before contact details
     let name = ""; for (const l of top) { if (/@|\d|https?:|linkedin|github|www\./i.test(l)) continue; const w = l.split(" "); if (w.length >= 2 && w.length <= 4 && l.length <= 50 && /^[\p{L}][\p{L} .'’-]+$/u.test(l) && !TITLE.test(l) && !/resume|curriculum|vitae|cv$/i.test(l)) { name = l.replace(/\s+/g, " "); break; } }
     if (name === name.toUpperCase() && /[A-Z]/.test(name)) name = name.toLowerCase().replace(/(^|[\s'’-])(\p{L})/gu, (m, a, b) => a + b.toUpperCase());

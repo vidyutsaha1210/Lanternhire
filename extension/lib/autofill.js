@@ -7,7 +7,7 @@
 //   the answer fits maxlength. Radios, checkboxes, dropdowns, files and passwords are never touched.
 (function (root) {
   async function fill(profile, answers, onlyOrigin, rich) {
-    if (onlyOrigin && location.origin !== onlyOrigin) return { count: 0, filled: [], fromAnswers: 0 }; // the page is no longer the site that was approved
+    { const allow = [].concat(onlyOrigin || []).filter(Boolean); if (allow.length && allow.indexOf(location.origin) < 0) return { count: 0, filled: [], fromAnswers: 0 }; } // this page (or frame) is not a site that was approved
     // Ask the browser itself which fields on screen can really be seen (it knows about overlays, filters, masks and clipping that no style check can list); a field it reports as not visible is skipped.
     const iv = new Map();
     {
@@ -196,9 +196,10 @@
         const tag = el.tagName.toLowerCase(), type = (el.getAttribute("type") || "text").toLowerCase(); if (tag === "input" && skipType.test(type)) return; if (el.disabled || el.readOnly) return;
         if (tag === "select" ? (el.selectedIndex > 0 && el.value !== "") : String(el.value || "").trim()) return; if (planned.has(el)) return; if (!visibleToUser(el)) return;
         const q = qOf(el); if (!q) return; let d = kindOf(q, sect(el)); if (!d) return; if ((d.k === "company" || d.k === "title") && /^(current|most recent|present)/i.test(q)) d = Object.assign({}, d, { k: "cur_" + d.k }); list.push({ el, q, d }); } catch (e) {} }); return list; };
+      const headBefore = (b) => { let last = ""; try { document.querySelectorAll("h1, h2, h3, h4, legend, [role=heading]").forEach((h) => { if (h.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING) last = String(h.textContent || "").slice(0, 80); }); } catch (e) {} return last; }; // the nearest heading above a button: which part of the form it belongs to
       const addBtn = (sec) => { const re = sec === "job" ? /^\s*(\+\s*)?add( another| more)?\s*(employment|experience|work( experience| history)?|position|job|employer)?\s*$/i : /^\s*(\+\s*)?add( another| more)?\s*(education|school|degree|university)?\s*$/i;
         const secRe = sec === "job" ? /employ|experience|work|position|job/i : /educat|school|degree|universit/i;
-        return [...document.querySelectorAll("button, [role=button]")].find((b) => { try { if (b.disabled || String(b.getAttribute("type") || "button").toLowerCase() === "submit" || b.closest("form button[type=submit]") === b) return false; const t = labelText(b).replace(/\s+/g, " ").trim(); if (!t || t.length > 40 || !re.test(t)) return false; if (!(sec === "job" ? /employ|experience|work|position|job/i : /educat|school|degree|universit/i).test(t)) { const box = b.closest("section, fieldset, div[class], div[id]"); const hd = box ? (box.querySelector("h1,h2,h3,h4,legend") || {}).textContent || "" : ""; if (!secRe.test(hd + " " + (b.getAttribute("aria-label") || ""))) return false; } return visibleToUser(b); } catch (e) { return false; } }); };
+        return [...document.querySelectorAll("button, [role=button]")].find((b) => { try { if (b.disabled || String(b.getAttribute("type") || "button").toLowerCase() === "submit" || b.closest("form button[type=submit]") === b) return false; const t = labelText(b).replace(/\s+/g, " ").trim(); if (!t || t.length > 40 || !re.test(t)) return false; if (!(sec === "job" ? /employ|experience|work|position|job/i : /educat|school|degree|universit/i).test(t)) { const box = b.closest("section, fieldset, div[class], div[id]"); const hd = box ? (box.querySelector("h1,h2,h3,h4,legend") || {}).textContent || "" : ""; if (!secRe.test(hd + " " + (b.getAttribute("aria-label") || "")) && !secRe.test(headBefore(b))) return false; } return visibleToUser(b); } catch (e) { return false; } }); };
       const countOf = (list, k) => list.filter((x) => x.d.k === k).length;
       // add the missing rows (a click on "Add another" is the only button this ever presses), then look at the page again
       let cls = classify();
@@ -217,6 +218,9 @@
           const opts = [...el.options].filter((o) => o.value !== "" && !el.disabled);
           let hit = []; if (c.d.k === "country") { const al = countryAlias(R.country); hit = opts.filter((o) => al.includes(o.text.trim().toLowerCase())); } else if (c.d.k === "degree") { const k = degreeKind(v); hit = k ? opts.filter((o) => optKind(o.text) === k) : []; }
           if (hit.length !== 1) return; entry.opt = hit[0].value; entry.pr = HTMLSelectElement.prototype; entry.v = hit[0].value; }
+        else if ((c.d.k === "degree" || c.d.k === "country") && tag === "input" && (el.getAttribute("role") === "combobox" || el.getAttribute("aria-haspopup") === "listbox" || (el.getAttribute("aria-autocomplete") === "list" && el.getAttribute("aria-controls")))) { // a searchable dropdown: type a short search, then click the one option that matches
+          const dk = degreeKind(v), q = c.d.k === "country" ? R.country : ({ phd: "Doctor", master: "Master", bachelor: "Bachelor", associate: "Associate", highschool: "High school", diploma: "Diploma" })[dk]; if (!q) return;
+          const al = countryAlias(R.country); entry.combo = { q, pick: (texts) => texts.map((t, i) => (c.d.k === "country" ? al.includes(t.trim().toLowerCase()) : (dk && optKind(t) === dk)) ? i : -1).filter((i) => i >= 0) }; entry.pr = HTMLInputElement.prototype; }
         else if (c.d.k === "degree" || c.d.k === "country") { if (tag === "textarea") return; entry.pr = HTMLInputElement.prototype; }
         else entry.pr = tag === "textarea" ? HTMLTextAreaElement.prototype : HTMLInputElement.prototype;
         if (el.maxLength > 0 && entry.v.length > el.maxLength) return; plan.push(entry); planned.add(el);
@@ -239,7 +243,7 @@
       const LEFT = /authori[sz]ed to work|work authori[sz]ation|right to work|legally|sponsor|\bvisa\b|veteran|disabilit|gender|\brace\b|ethnic|hispanic|latino|diversity|equal opportunity|\beeo\b|pronoun|sexual orientation|salary|compensation|pay expectation/i;
       const seenQ = new Set(); const planned2 = new Set(plan.map((x) => x.el));
       document.querySelectorAll("input, textarea, select").forEach((el) => { try {
-        const tag = el.tagName.toLowerCase(), type = (el.getAttribute("type") || "text").toLowerCase(); if (/^(hidden|password|submit|button|image|reset|file)$/.test(type) || el.disabled) return; if (!visibleToUser(el)) return;
+        const tag = el.tagName.toLowerCase(), type = (el.getAttribute("type") || "text").toLowerCase(); if (/^(hidden|password|submit|button|image|reset|file)$/.test(type) || el.disabled) return; if (type === "radio" || type === "checkbox" ? !(() => { const r = el.getBoundingClientRect(), c = getComputedStyle(el); return r.width >= 6 && r.height >= 6 && c.display !== "none" && c.visibility !== "hidden"; })() : !visibleToUser(el)) return;
         let q = qOf(el); if (type === "radio" || type === "checkbox") { const fs = el.closest("fieldset, [role=radiogroup], [role=group]"); q = fs ? ((fs.querySelector("legend") ? labelText(fs.querySelector("legend")) : "") || String(fs.getAttribute("aria-label") || "")).replace(/[*\s]+/g, " ").trim() : q; }
         q = String(q || "").slice(0, 110); if (!q || seenQ.has(q.toLowerCase())) return;
         let empty; if (type === "radio") { const g = el.name ? [...document.getElementsByName(el.name)] : [el]; empty = !g.some((r) => r.checked); } else if (type === "checkbox") empty = !el.checked; else if (tag === "select") empty = !(el.selectedIndex > 0 && el.value !== ""); else empty = !String(el.value || "").trim();
@@ -271,6 +275,18 @@
       });
       return seen !== false; // null only where the browser cannot say; the click-point test above still applied
     };
+    const sleep = (ms) => new Promise((res) => setTimeout(res, ms));
+    const listOpts = (el) => { const lid = el.getAttribute("aria-controls") || el.getAttribute("aria-owns"); let root = lid ? document.getElementById(lid) : null;
+      if (!root) { let p = el.parentElement; for (let i = 0; i < 4 && p && !root; i++, p = p.parentElement) if (p.querySelector("[role=option]")) root = p; }
+      return root ? [...root.querySelectorAll("[role=option]")].filter((o) => { const r = o.getBoundingClientRect(); return r.width > 1 && r.height > 1; }) : []; };
+    const comboFill = async (it) => { // types a short search into a searchable dropdown and clicks the option only when exactly one option matches; otherwise puts everything back
+      const el = it.el, sp = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, "value").set;
+      const undo = () => { try { sp.call(el, ""); el.dispatchEvent(new Event("input", { bubbles: true })); el.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape", bubbles: true })); } catch (e) {} };
+      try { el.focus(); el.dispatchEvent(new MouseEvent("mousedown", { bubbles: true, cancelable: true })); sp.call(el, it.combo.q); el.dispatchEvent(new Event("input", { bubbles: true }));
+        let opts = []; for (let i = 0; i < 10 && !opts.length; i++) { await sleep(150); opts = listOpts(el); }
+        const hit = it.combo.pick(opts.map((o) => String(o.textContent || ""))); if (hit.length !== 1) { undo(); return false; }
+        const o = opts[hit[0]]; ["mousedown", "mouseup", "click"].forEach((t) => o.dispatchEvent(new MouseEvent(t, { bubbles: true, cancelable: true }))); await sleep(80); return true;
+      } catch (e) { undo(); return false; } };
     for (const it of plan) {
       try {
         if (!it.file && !(await verify(it.el))) continue;
@@ -281,6 +297,7 @@
           const bin = atob(String(it.file.b64)); const u8 = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) u8[i] = bin.charCodeAt(i);
           const dt = new DataTransfer(); dt.items.add(new File([u8], String(it.file.name).slice(0, 120), { type: String(it.file.type || "application/octet-stream") })); it.el.files = dt.files;
           pend.push(it.el); done.push(it.tag); out.file = true; continue; }
+        if (it.combo) { if (await comboFill(it)) { done.push(it.tag); out.fields++; } continue; }
         Object.getOwnPropertyDescriptor(it.pr, "value").set.call(it.el, it.v);
         pend.push(it.el); done.push(it.tag); if (it.ans) fromAnswers++; if (it.rich) out.fields++;
       } catch (e) {}

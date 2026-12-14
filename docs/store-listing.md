@@ -24,7 +24,7 @@ On a job posting, click Lanternhire to see:
 - Permit finder: pick a country and see work-permit routes, documents, processing times and official links.
 - Resume clarity checklist (layout and wording habits, not a prediction of interviews) and a High, Some or Low keyword-overlap hint against each job.
 - Track your applications in one place.
-- Fill from my resume: save your resume once, check the profile Lanternhire reads from it, then one click fills the visible fields of an application form (contact details, city and country, work history, education) and attaches your resume file when you press the button. Work-authorisation, visa, diversity and salary questions, passwords and the submit button are never touched; they are listed for you. Everything stays on your device.
+- Fill from my resume: save your resume once, check the profile Lanternhire reads from it, then one click fills the visible fields of an application form (contact details, city and country, work history, education) and attaches your resume file when you press the button. Work-authorisation, visa, diversity and salary questions, passwords and the submit button are never touched; they are listed for you. Everything stays on your device. Works on forms embedded from common hiring systems (you allow that one site when asked) and on searchable dropdowns.
 - Fill my details: one click fills your name, email, phone, links and your saved answers into an application form.
 - Saved answers library, weekly goals and key-word match in the tracker, CSV import and export of saved jobs.
 - Changes since you saved: when its data is updated, Lanternhire repeats the sponsor-list and country checks on your saved jobs and lists what is different.
@@ -45,7 +45,7 @@ Free guidance, not legal advice. Always confirm on the official source.
 - storage: keep settings, tracked jobs, saved answers and history on the device.
 - alarms: local reminders, the periodic refresh of public reference data, and checks of pages the user chose to watch; no personal data is sent.
 - Host permissions (boards-api.greenhouse.io, api.lever.co, api.ashbyhq.com): fetch public job listing details (e.g. posted date) for the job being checked.
-- Optional host permission (https://*/*): requested only when the user turns on a feature that needs it: filling more pages on one site, or watching saved job pages. Can be declined or removed.
+- Optional host permission (https://*/*): requested only when the user turns on a feature that needs it: filling more pages on one site, filling an application form that a company page embeds from a hiring system (Greenhouse, Lever and similar; asked for that one site), or watching saved job pages. Can be declined or removed.
 - Remote code: none. All code ships in the package.
 
 ## Data use disclosures (Web Store form)

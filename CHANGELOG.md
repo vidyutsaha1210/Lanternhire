@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.9.0
+Hardening of "Fill from my resume" before the first store upload of the 1.8 line (1.8.0 was never uploaded; this is the version to upload). No new permissions; the existing optional site permission is used.
+- New: application forms embedded in a frame from a hiring system (Greenhouse, Lever, Ashby, Workable, SmartRecruiters, iCIMS, BambooHR, Jobvite, Breezy, Recruitee, Personio, Teamtailor, Workday) are filled. Chrome asks once to allow that one site, straight from your click; if you say no, nothing in the frame is touched and the result says so. Frames from any other site (ads, chat, tracking) are never touched.
+- New: searchable dropdowns (country, degree) are filled by typing a short search and clicking the one option that matches; if more than one option matches or none does, the box is put back as it was.
+- Fixed: resumes that write dates as 03/2022, 06.2019, 2018-07, 7/2015 or 01.03.2019 lost jobs or dates; they are now read. Schools written in other languages and short forms (Uni Wien, Politechnika Warszawska, TU Munich) are recognised.
+- Fixed: an "Add" button (not only "Add another") under a "Work Experience" or "Education" heading now adds the extra row, as on Workday-style forms.
+- Fixed: yes/no questions that are plain radio buttons (for example "legally authorized to work") are now listed under "Left for you"; before, only styled ones were.
+- Known, unchanged on purpose: two fields side by side with no gap can be skipped, because the browser cannot tell them apart from a covered field; skipping is the safe side.
+- Tests: new `frames.e2e.py` (8), `atsforms.e2e.py` (10), `atsframe.test.js`, and 5 more reader checks in `profile.test.js` (29).
+
 ## 1.8.0
 New: "Fill from my resume". Permissions and network behaviour unchanged (nothing is sent anywhere; everything stays on the device).
 - New: when you save a resume, the extension reads it on your device (rules only, no AI, no network) into a profile: contact details, city and country, work history, education, skills and languages. You review and correct it once ("Review my profile", "Looks right"), and you can delete the profile on its own at any time.

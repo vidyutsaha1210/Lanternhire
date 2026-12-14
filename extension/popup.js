@@ -18,6 +18,22 @@
   const store = { get: (k) => chrome.storage.local.get(k), set: (o) => chrome.storage.local.set(o) };
   let view = "job"; let jobCache = null;
   async function activeTabId() { const q = new URLSearchParams(location.search).get("tabId"); if (q) return Number(q); const [t] = await chrome.tabs.query({ active: true, currentWindow: true }); return t && t.id; }
+  // Application forms are often inside a frame from the hiring system (Greenhouse, Lever and others embedded on a company page). The frame is filled only for
+  // hiring-system sites, only with the site's permission asked straight from the click, and only in frames whose address was approved.
+  const ATS_FRAME = /^https:\/\/([a-z0-9-]+\.)*(greenhouse\.io|lever\.co|ashbyhq\.com|workable\.com|smartrecruiters\.com|icims\.com|bamboohr\.com|jobvite\.com|breezy\.hr|recruitee\.com|personio\.(de|com)|teamtailor\.com|myworkdayjobs\.com)$/i;
+  async function runFill(tabId, args) {
+    const top = args[2]; let frames = [], asked = [], allowed = [top];
+    try { const r = await chrome.scripting.executeScript({ target: { tabId }, func: () => [...document.querySelectorAll("iframe")].map((f) => { try { const u = new URL(f.src, location.href), b = f.getBoundingClientRect(); return b.width >= 200 && b.height >= 150 && u.protocol === "https:" ? u.origin : null; } catch (e) { return null; } }).filter(Boolean) });
+      frames = [...new Set((r && r[0] && r[0].result) || [])].filter((o) => o !== top && ATS_FRAME.test(o)).slice(0, 3); } catch (e) {}
+    const need = []; for (const o of frames) { try { if (await chrome.permissions.contains({ origins: [o + "/*"] })) allowed.push(o); else need.push(o); } catch (e) {} }
+    if (need.length) { try { if (await chrome.permissions.request({ origins: need.map((o) => o + "/*") })) allowed.push(...need); else asked = need; } catch (e) { asked = need; } }
+    const a = args.slice(); a[2] = allowed; let res;
+    try { res = await chrome.scripting.executeScript({ target: { tabId, allFrames: allowed.length > 1 }, func: JC_autofill.fill, args: a }); }
+    catch (e) { const b = args.slice(); b[2] = [top]; res = await chrome.scripting.executeScript({ target: { tabId }, func: JC_autofill.fill, args: b }); }
+    const all = (res || []).map((x) => x && x.result).filter(Boolean); const best = all.reduce((m, r) => (r.count || 0) > ((m && m.count) || 0) ? r : m, all[0] || {});
+    if (all.length > 1) { const lf = new Set(), um = new Set(); all.forEach((r) => { (r.left || []).forEach((q) => lf.add(q)); (r.unmatched || []).forEach((q) => um.add(q)); }); best.left = [...lf].slice(0, 8); best.unmatched = [...um].slice(0, 8); }
+    best.frameDeclined = asked.length ? asked : null; return best;
+  }
   function fillControls() {
     const out = h("div", { id: "fill-out", class: "small" }); const btn = h("button", { class: "btn", id: "fill-details" }, "Fill my details");
     const keep = h("input", { type: "checkbox", id: "keep-filling" }); const keepLbl = h("label", { class: "small", id: "keep-label" }, keep, " Keep filling on this site's next pages"); keepLbl.title = "Asks permission for this site only. Stops after 30 minutes or when you close the tab. Nothing is submitted.";
@@ -29,10 +45,9 @@
       }
       const prof = JC_quickcopy.cleanProfile((await JC_quickcopy.createStore(JC_quickcopy.chromeStorage()).load()) || {}); const answers = await JC_answers.createStore(JC_quickcopy.chromeStorage()).load();
       if (!prof.name && !prof.email && !prof.phone) { out.textContent = "Add your details first: open Quick copy on a job page and use Edit my details."; return; }
-      const res = await chrome.scripting.executeScript({ target: { tabId }, func: JC_autofill.fill, args: [prof, answers, startOrigin || "about:blank"] }); // the page itself refuses if the tab moved to another site while the details were loading
-      const r = (res && res[0] && res[0].result) || {}; const n = r.count || 0, m = r.fromAnswers || 0;
+      const r = await runFill(tabId, [prof, answers, startOrigin || "about:blank"]); // the page itself refuses if the tab moved to another site while the details were loading const n = r.count || 0, m = r.fromAnswers || 0;
       const lead = out.textContent.indexOf("Permission") === 0 ? out.textContent : "";
-      out.textContent = lead + (n ? "Filled " + n + " field" + (n === 1 ? "" : "s") + (m ? " (" + m + " from your saved answers)" : "") + ". Check every field before you submit. Nothing was submitted." : "No empty contact fields found on this page. Some sites hide forms in frames; use Quick copy there.");
+      out.textContent = lead + (n ? "Filled " + n + " field" + (n === 1 ? "" : "s") + (m ? " (" + m + " from your saved answers)" : "") + ". Check every field before you submit. Nothing was submitted." : (r.frameDeclined ? "The form is inside a frame from " + r.frameDeclined.map((o) => o.replace("https://", "")).join(", ") + ". Permission for it was not given, so nothing was filled. Press Fill again and allow it, or use Quick copy." : "No empty contact fields found on this page. Some sites hide forms in frames; use Quick copy there."));
       if (origin) { const ok = await chrome.runtime.sendMessage({ type: "fillSession", tabId, origin }); out.textContent += ok && ok.ok ? " I will fill empty fields on the next pages of this site too." : " Could not keep filling on next pages."; }
     } catch (e) { out.textContent = "This page doesn't allow the extension to fill it. Use Quick copy instead."; } };
     return [btn, h("div", {}, keepLbl, out)];
@@ -112,7 +127,7 @@
         const qc = JC_quickcopy.cleanProfile((await JC_quickcopy.createStore(JC_quickcopy.chromeStorage()).load()) || {}); const answers = await JC_answers.createStore(JC_quickcopy.chromeStorage()).load();
         const base = JC_quickcopy.cleanProfile({ name: prof.name || qc.name, email: prof.email || qc.email, phone: prof.phone || qc.phone, linkedin: prof.linkedin || qc.linkedin, github: prof.github || qc.github, portfolio: prof.portfolio || qc.portfolio });
         const file = (await store.get("resumeFile")).resumeFile || null; const rich = { city: prof.city, country: prof.country, jobs: prof.jobs, schools: prof.schools, file };
-        const res = await chrome.scripting.executeScript({ target: { tabId }, func: JC_autofill.fill, args: [base, answers, startOrigin || "about:blank", rich] }); const r = (res && res[0] && res[0].result) || {};
+        const r = await runFill(tabId, [base, answers, startOrigin || "about:blank", rich]);
         const li = (t, cls) => h("li", { class: cls }, t), rs = r.resume || {}; const fl = [];
         const has = (id) => (r.filled || []).some((x) => x === id || x === "resume:" + id);
         if (has("first") || has("last") || has("email") || has("phone") || has("name")) fl.push(li("Name, email and phone", "good")); if (has("linkedin") || has("github") || has("portfolio")) fl.push(li("Your links", "good"));
@@ -120,7 +135,7 @@
         if (rs.schools) fl.push(li("Education: " + rs.schools + " entr" + (rs.schools === 1 ? "y" : "ies"), "good")); if (rs.file) fl.push(li("Resume file attached", "good"));
         if (r.fromAnswers) fl.push(li(r.fromAnswers + " from your saved answers", "good"));
         const total = r.count || 0;
-        out.replaceChildren(h("div", { class: "card", id: "resume-fill-result" }, h("div", { class: "lab" }, total ? "Form filled. Please check it." : "Nothing to fill on this page"), h("p", { class: "small muted" }, total ? "You press Submit, not us. Filled " + total + " field" + (total === 1 ? "" : "s") + "." : "I found no empty fields I could match here. Some sites keep the form in a frame; use Quick copy there."), fl.length ? h("ul", {}, fl) : "",
+        out.replaceChildren(h("div", { class: "card", id: "resume-fill-result" }, h("div", { class: "lab" }, total ? "Form filled. Please check it." : "Nothing to fill on this page"), h("p", { class: "small muted" }, total ? "You press Submit, not us. Filled " + total + " field" + (total === 1 ? "" : "s") + "." : (r.frameDeclined ? "The form is inside a frame from " + r.frameDeclined.map((o) => o.replace("https://", "")).join(", ") + ". Permission for it was not given, so nothing was filled. Press Fill again and allow it, or use Quick copy." : "I found no empty fields I could match here. Some sites keep the form in a frame; use Quick copy there.")), fl.length ? h("ul", {}, fl) : "",
           (r.left && r.left.length) ? h("div", {}, h("div", { class: "lab" }, "Left for you · " + r.left.length), h("ul", {}, r.left.map((q) => li(q, "caution")))) : "",
           (r.unmatched && r.unmatched.length) ? h("div", {}, h("div", { class: "lab" }, "Could not match · " + r.unmatched.length), h("ul", {}, r.unmatched.map((q) => li(q, "caution")))) : ""));
       } catch (e) { out.replaceChildren(h("p", { class: "small" }, "This page doesn't allow the extension to fill it. Use Quick copy instead.")); } btn.disabled = false; };

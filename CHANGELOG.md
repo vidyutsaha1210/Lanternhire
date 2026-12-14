@@ -1,5 +1,16 @@
 # Changelog
 
+## 2.0.0
+The release to upload (1.8.0 and 1.9.0 were never uploaded). Built from what job seekers say is broken in other tools: Workday-style forms that ignore filled values, resume readers that scramble job history, and extensions that ask for access to every site. Permissions unchanged: Lanternhire still runs only when you click it.
+- New: after "Fill from my resume" fills a form, the job is added to your tracker as Saved (once; never twice) so you do not log it by hand. Mark it Applied after you submit.
+- New: fields are committed the way typing does (focus, value, change, leave). Pages such as Workday keep a value only after the field is left; before, they could report "cannot be empty" after a fill.
+- New: dropdown buttons (Workday-style country and degree lists) are filled by opening the list and clicking the one matching option.
+- New: dates split into Month and Year boxes under "From" and "To" are filled for work history, and the year for education. The current job's "To" stays empty.
+- New: the resume reader understands more layouts: title, then "Company, City, Country", then dates; company and dates first with the title below; "Company - Title (dates)"; and German, French, Spanish, Polish, Italian, Portuguese and Dutch section headings and "heute / présent / actualidad / obecnie / oggi" for a current job. A school without a usual keyword (INSEAD, MIT) is kept when a degree names it.
+- Includes everything from 1.8.0 and 1.9.0 (resume profile and review screen, frames, searchable dropdowns, numeric dates, Add rows, plain radio questions listed).
+- Not added on purpose: page badges on LinkedIn or Indeed lists (needs access to those sites at all times and cannot be tested from here) and community ghost-job reports (needs a server and collects user data). Both conflict with the product's "runs only on your click, nothing about you sent" promise.
+- Tests: `atsforms.e2e.py` (14), `resumefill_popup.e2e.py` (18), `profile.test.js` (34).
+
 ## 1.9.0
 Hardening of "Fill from my resume" before the first store upload of the 1.8 line (1.8.0 was never uploaded; this is the version to upload). No new permissions; the existing optional site permission is used.
 - New: application forms embedded in a frame from a hiring system (Greenhouse, Lever, Ashby, Workable, SmartRecruiters, iCIMS, BambooHR, Jobvite, Breezy, Recruitee, Personio, Teamtailor, Workday) are filled. Chrome asks once to allow that one site, straight from your click; if you say no, nothing in the frame is touched and the result says so. Frames from any other site (ads, chat, tracking) are never touched.

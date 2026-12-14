@@ -91,6 +91,9 @@ with sync_playwright() as p:
     check("the resume file was attached", job.eval_on_selector("#cv", "e => e.files.length === 1 && e.files[0].name") == "Asha-Rao-Resume.txt")
     check("nothing legal was filled and nothing was submitted", job.evaluate("window.__submitted") == 0 and v("sal") == "" and v("spons") == "" and job.eval_on_selector_all("input[name=auth]", "a => a.every(x => !x.checked)"))
     check("result lists what was filled and what is left", "Form filled" in t and "Work history: 3 entries" in t and "Resume file attached" in t and "Left for you" in t and "legally authorized" in t and "Could not match" in t, t[:700])
+    tr = sw.evaluate("async () => (await chrome.storage.local.get('tracker')).tracker")
+    check("the job is added to the tracker once the form is filled", tr and len(tr["jobs"]) == 1 and tr["jobs"][0]["title"] == "Data Analyst" and tr["jobs"][0]["status"] == "saved", tr)
+    check("the result says so", "Added to your tracker" in t, t[:400])
     # a second fill does not duplicate rows
     n = job.eval_on_selector_all("#work .row", "a => a.length"); pop.click("#resume-fill"); pop.wait_for_timeout(2500)
     check("a second fill adds no rows", job.eval_on_selector_all("#work .row", "a => a.length") == n)

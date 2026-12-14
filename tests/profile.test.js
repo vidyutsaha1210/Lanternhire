@@ -103,4 +103,15 @@ const M2 = P.parse("Experience\nDev, Foo\n2019-2021");
 t("M plain year ranges still work", M2.jobs.length === 1 && M2.jobs[0].start === "2019" && M2.jobs[0].end === "2021", M2.jobs);
 const N2 = P.parse("Jane Doe\n+49 151 2345 6789 | jane@example.com\nExperience\nDev, Foo\n2019-2021");
 t("N phone numbers are not turned into dates", N2.phone === "+49 151 2345 6789", N2.phone);
+
+const Q1 = P.parse("Priya Nair\npriya@example.com\nWORK EXPERIENCE\nSoftware Engineer\nGlobex Corporation, Pune, India\nJan 2021 – Present\n• Built APIs\nJunior Developer\nInitech\nJul 2018 – Dec 2020\nEDUCATION\nB.Tech Computer Science\nPune University\n2014 – 2018");
+t("O title, then Company City Country, then dates", Q1.jobs.length === 2 && Q1.jobs[0].title === "Software Engineer" && Q1.jobs[0].company === "Globex Corporation" && Q1.jobs[1].company === "Initech", Q1.jobs);
+const Q2 = P.parse("Tom Berg\nPROFESSIONAL EXPERIENCE\nAcme Corp — Product Manager (2020 – 2024)\nBeta LLC — Associate PM (2017 – 2020)\nEDUCATION\nMBA, INSEAD, 2016");
+t("P Company - Title (dates), and a school without a usual keyword", Q2.jobs.length === 2 && Q2.jobs[0].title === "Product Manager" && Q2.schools[0].school === "INSEAD" && Q2.schools[0].degree === "MBA", [Q2.jobs, Q2.schools]);
+const Q3 = P.parse("Li Wei\nExperience\nSiemens AG   2019 - 2023\nSenior Engineer\nBosch GmbH   2015 - 2019\nEngineer");
+t("Q company and dates first, title below", Q3.jobs.length === 2 && Q3.jobs[0].title === "Senior Engineer" && Q3.jobs[1].title === "Engineer", Q3.jobs);
+const Q4 = P.parse("A B\nExperience\nSenior Engineer\nSiemens AG   2019 - 2023\nEngineer\nBosch GmbH   2015 - 2019");
+t("R title above company still works", Q4.jobs[0].title === "Senior Engineer" && Q4.jobs[1].company === "Bosch GmbH", Q4.jobs);
+const Q5 = P.parse("Max Mustermann\nBerufserfahrung\nProjektleiter, SAP SE, Walldorf\n03/2018 – heute\nEntwickler, Zalando SE\n2014 – 2018\nAusbildung\nMSc Informatik, TU Berlin, 2012 – 2014");
+t("S German headings and 'heute'", Q5.jobs.length === 2 && Q5.jobs[0].current === true && Q5.jobs[0].company === "SAP SE" && Q5.schools[0].school === "TU Berlin", [Q5.jobs, Q5.schools]);
 console.log(ok + " of " + n); process.exit(ok === n ? 0 : 1);

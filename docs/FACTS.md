@@ -13,7 +13,7 @@ Limits: warn after 90 days, fail after 180 days (lists warn after 45). Level: A 
 | Canada | A | 4 | 2026-12-04 | 2026-12-14 | ok |
 | Switzerland | C | 2 | 2026-12-04 | 2026-12-14 | ok |
 | Czechia | C | 2 | 2026-12-04 | 2026-12-14 | ok |
-| Germany | C | 4 | 2026-12-04 | 2026-12-14 | warn: weekly check flagged this pack for review |
+| Germany | C | 4 | 2026-12-04 | 2026-12-14 | ok |
 | Denmark | A | 2 | 2026-12-04 | 2026-12-14 | ok |
 | Estonia | C | 2 | 2026-12-04 | 2026-12-14 | ok |
 | Spain | C | 2 | 2026-12-04 | 2026-12-14 | ok |

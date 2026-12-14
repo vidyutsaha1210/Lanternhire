@@ -8,9 +8,13 @@ on:
   workflow_dispatch:
 permissions:
   contents: read
+concurrency:
+  group: deploy-site
+  cancel-in-progress: true
 jobs:
   test:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
@@ -29,6 +33,7 @@ jobs:
   deploy:
     needs: test
     runs-on: ubuntu-latest
+    timeout-minutes: 20
     # Does nothing until the repo secret CLOUDFLARE_API_TOKEN exists (token template: Edit Cloudflare Pages).
     if: ${{ vars.CF_DEPLOY != 'off' }}
     steps:
@@ -38,6 +43,7 @@ jobs:
           cp data/sponsors_*.json extension/data/
           [ -f data/manifest.json ] && cp data/manifest.json extension/data/list-dates.json || true
           python3 tools/build_pack_index.py
+          python3 -I tools/build_site_pages.py   # list dates and row counts on the guide pages come from the data just copied
           python3 tools/publish_site_data.py
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:

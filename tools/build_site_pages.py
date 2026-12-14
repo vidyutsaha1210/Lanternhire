@@ -8,6 +8,8 @@ import html
 import json
 import os
 import re
+import shutil
+import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = os.path.join(ROOT, "site")
@@ -27,6 +29,9 @@ def contact():
     return m.group(0).rstrip(".")
 
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import site_guides  # noqa: E402
+
 EMAIL = contact()
 LINKEDIN = "https://www.linkedin.com/in/vidyut-saha-5b85833b/"
 
@@ -37,21 +42,29 @@ def template_parts():
     extra = (".card{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);border-radius:16px;padding:18px 22px;margin:18px 0}"
              ".grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:10px;padding:0;list-style:none}"
              ".grid a{display:block;padding:10px 14px;border-radius:12px;background:rgba(255,255,255,.06);text-decoration:none}"
-             ".src{font-size:13px;color:#a4acd0}.doc ul{padding-left:1.2em}.doc li{margin:.35em 0}a.pill{text-decoration:none}")
+             ".src{font-size:13px;color:#a4acd0}.doc ul{padding-left:1.2em}.doc li{margin:.35em 0}a.pill{text-decoration:none}"
+             "button.pill{cursor:pointer;font:inherit;font-weight:600}input,select{width:100%;max-width:420px;padding:10px 12px;border-radius:10px;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.08);color:#eef1ff;font:inherit}"
+             "table{border-collapse:collapse;width:100%;font-size:14px}th,td{border-bottom:1px solid rgba(255,255,255,.12);padding:8px 10px;text-align:left;vertical-align:top}"
+             ".res{border-left:4px solid #ffc857}.res.ok{border-left-color:#34d399}.caution{color:#ffc857}.nw{white-space:nowrap}")
     return s[a:b].replace("</style>", extra + "</style>")
 
 
-def page(css, title, desc, path, body):
+def page(css, title, desc, path, body, ld=None, scripts=()):
     canon = BASE + path
     nav = ('<nav><a class="brand" href="/"><img src="/favicon.svg" width="30" height="30" alt="">Lanternhire</a>'
-           '<div class="links"><a href="/#features">Features</a><a href="/countries/">Countries</a><a href="/privacy-policy">Privacy policy</a>'
+           '<div class="links"><a href="/#features">Features</a><a href="/guides/">Guides</a><a href="/sponsor-check/">Sponsor check</a><a href="/countries/">Countries</a><a href="/privacy-policy">Privacy policy</a>'
            f'<a class="pill" href="{STORE}" rel="noopener">Get it on Chrome</a></div></nav>')
     foot = ('<footer><span>Free guidance, not legal advice. Always confirm on the official source.</span>'
             f'<span>Owner: Vidyut Saha &middot; <a href="mailto:{EMAIL}">{EMAIL}</a> &middot; <a href="{LINKEDIN}" target="_blank" rel="noopener">LinkedIn</a> &middot; <a href="/support/">Support</a> &middot; <a href="/terms/">Terms</a> &middot; <a href="/data-sources/">Data sources</a></span></footer>')
     return ('<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
             f'<title>{E(title)}</title><meta name="description" content="{E(desc)}"><link rel="canonical" href="{canon}">'
-            '<link rel="icon" href="/favicon.svg" type="image/svg+xml">' + css +
-            f'</head><body><div class="wrap">{nav}<div class="doc">{body}</div>{foot}</div></body></html>\n')
+            f'<meta property="og:type" content="website"><meta property="og:site_name" content="Lanternhire"><meta property="og:title" content="{E(title)}">'
+            f'<meta property="og:description" content="{E(desc)}"><meta property="og:url" content="{canon}"><meta property="og:image" content="{BASE}/logo-512.png">'
+            f'<meta name="twitter:card" content="summary"><meta name="twitter:title" content="{E(title)}"><meta name="twitter:description" content="{E(desc)}">'
+            '<link rel="icon" href="/favicon.svg" type="image/svg+xml">' + css
+            + "".join(f'<script type="application/ld+json">{json.dumps(x, ensure_ascii=False).replace("<", chr(92) + "u003c")}</script>' for x in (ld or []))
+            + "".join(f'<script src="{E(x)}" defer></script>' for x in scripts)
+            + f'</head><body><div class="wrap">{nav}<div class="doc">{body}</div>{foot}</div></body></html>\n')
 
 
 def link(url, text):
@@ -158,7 +171,21 @@ def main():
             f'<p>If a credit or a fact is wrong, write to <a href="mailto:{EMAIL}">{EMAIL}</a>.</p>')
     write("data-sources/index.html", page(css, "Data sources and credits | Lanternhire", "Where Lanternhire's information comes from, with credits.", "/data-sources/", srcs))
 
-    urls = ["/", "/privacy-policy", "/countries/", "/support/", "/terms/", "/data-sources/"] + [f"/countries/{c}/" for _, c in countries]
+    # --- growth pages: guides, hub and the company lookup (original wording; list facts read from list-dates.json)
+    gl = []
+    for slug, t, d, _h, _d2, fn, faq in site_guides.GUIDES:
+        write(f"guides/{slug}/index.html", page(css, t, d, f"/guides/{slug}/", fn(STORE), ld=[site_guides.faq_ld(faq)]))
+        gl.append(f"/guides/{slug}/")
+    write("guides/index.html", page(css, "Job search guides | Lanternhire", "Plain guides on spotting fake job postings, checking visa sponsors and filling applications, from the makers of Lanternhire.", "/guides/", site_guides.hub_body(STORE)))
+    write("sponsor-check/index.html", page(css, "Does this company sponsor visas? Free sponsor check | Lanternhire",
+          "Type a company name and see whether it appears on the official visa sponsor lists of the UK, US, Canada, Netherlands, Denmark, Finland and Ireland.",
+          "/sponsor-check/", site_guides.sponsor_check_body(STORE), scripts=("/js/normalize.js", "/js/sponsor.js", "/js/sponsor-check.js")))
+    # the lookup runs the extension's own matching code, so the website and the extension can never disagree
+    os.makedirs(os.path.join(SITE, "js"), exist_ok=True)
+    for f in ("normalize.js", "sponsor.js"):
+        shutil.copyfile(os.path.join(ROOT, "extension", "lib", f), os.path.join(SITE, "js", f))
+
+    urls = ["/", "/privacy-policy", "/guides/", "/sponsor-check/"] + gl + ["/countries/", "/support/", "/terms/", "/data-sources/"] + [f"/countries/{c}/" for _, c in countries]
     write("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join(f"<url><loc>{BASE}{u}</loc></url>\n" for u in urls) + "</urlset>\n")
     write("robots.txt", f"User-agent: *\nAllow: /\nSitemap: {BASE}/sitemap.xml\n")
     print("pages:", len(countries) + 4, "countries:", len(countries))

@@ -281,6 +281,27 @@
       app.prepend(card);
     } catch (e) {}
   }
-  async function main() { try { await (view === "profile" ? profileView() : view === "resume" ? resumeView() : jobView()); await welcomeCard(); } catch (e) { show(h("p", {}, "Something went wrong reading this page. Please try again.")); } }
+
+  // After a few real checks, once: ask for a rating and offer a share link. Counts live only in settings on this device; nothing is sent.
+  const STORE_URL = "https://chromewebstore.google.com/detail/lanternhire/dfbkmiecblipfnifkgadbdnmfncckifg";
+  let counted = false;
+  async function growthCard() {
+    try {
+      if (!document.getElementById("save-job")) return; // only after a job page was read
+      const cur = (await store.get("settings")).settings || {};
+      if (cur.askDone) return;
+      let n = cur.checks || 0;
+      if (!counted) { counted = true; n = Math.min(50, n + 1); await store.set({ settings: { ...cur, checks: n } }); }
+      if (!cur.welcomed || n < 3) return; // never on top of the welcome card
+      const done = async () => { const c2 = (await store.get("settings")).settings || {}; await store.set({ settings: { ...c2, askDone: true } }); };
+      const rate = h("button", { class: "btn", id: "ask-rate" }, "Rate it"), share = h("button", { class: "btn", id: "ask-share" }, "Copy link to share"), no = h("button", { class: "btn", id: "ask-no" }, "No thanks");
+      const card = h("div", { class: "card", id: "ask-card" }, h("b", {}, "Finding Lanternhire useful?"), h("p", { class: "small" }, "A rating helps other job seekers find it. It is free."), h("div", { class: "row" }, rate, share, no));
+      rate.onclick = async () => { await done(); chrome.tabs.create({ url: STORE_URL + "/reviews" }); card.remove(); };
+      share.onclick = async () => { try { await navigator.clipboard.writeText("https://getlanternhire.com"); share.textContent = "Link copied"; } catch (e) { share.textContent = "Copy not allowed here"; } };
+      no.onclick = async () => { await done(); card.remove(); };
+      app.append(card);
+    } catch (e) {}
+  }
+  async function main() { try { await (view === "profile" ? profileView() : view === "resume" ? resumeView() : jobView()); await welcomeCard(); await growthCard(); } catch (e) { show(h("p", {}, "Something went wrong reading this page. Please try again.")); } }
   main();
 })();

@@ -226,5 +226,20 @@
   "Express Entry fees did not load on the official page; check the IRCC fee list.",
   "Live IRCC processing time results could not be read; the processing times tool shows them."
  ],
- "checked": "2026-12-14"
+ "checked": "2026-12-14",
+ "review": {
+  "since": "2026-12-14",
+  "changed_urls": [],
+  "unreadable_urls": [
+   "https://www.canada.ca/en/employment-social-development/services/foreign-workers/global-talent.html",
+   "https://www.canada.ca/en/immigration-refugees-citizenship/services/application/application-forms-guides/guide-5487-applying-work-permit-outside-canada.html",
+   "https://www.canada.ca/en/immigration-refugees-citizenship/services/application/check-processing-times.html",
+   "https://www.canada.ca/en/immigration-refugees-citizenship/services/immigrate-canada/express-entry.html",
+   "https://www.canada.ca/en/immigration-refugees-citizenship/services/immigrate-canada/express-entry/documents.html",
+   "https://www.canada.ca/en/immigration-refugees-citizenship/services/study-canada/work/after-graduation.html",
+   "https://www.canada.ca/en/immigration-refugees-citizenship/services/study-canada/work/after-graduation/apply.html",
+   "https://www.canada.ca/en/immigration-refugees-citizenship/services/study-canada/work/after-graduation/get-documents.html",
+   "https://www.canada.ca/en/immigration-refugees-citizenship/services/work-canada/hire-temporary-foreign/global-skills-strategy/2-week-processing.html"
+  ]
+ }
 }

@@ -157,5 +157,14 @@
   "The Blue Card page gives both one year and six months as the minimum contract length. Check with the Ministry.",
   "Fee amounts come from the official pages as read on 2026-12-04."
  ],
- "checked": "2026-12-14"
+ "checked": "2026-12-14",
+ "review": {
+  "since": "2026-12-14",
+  "changed_urls": [],
+  "unreadable_urls": [
+   "https://ipc.gov.cz/en/administrative-proceedings/time-limits/",
+   "https://ipc.gov.cz/en/visa-and-residence-permit-types/third-country-nationals/long-term-residence-permits/blue-card/",
+   "https://ipc.gov.cz/en/visa-and-residence-permit-types/third-country-nationals/long-term-residence-permits/employee-card/"
+  ]
+ }
 }

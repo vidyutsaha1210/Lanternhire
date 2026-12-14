@@ -71,5 +71,14 @@
   "UDI gives the application fee on a separate page that was not read, so no fee is listed here.",
   "Norway's job-seeker permit is only for recent graduates from Norway and some researchers, so it is not listed here."
  ],
- "checked": "2026-12-14"
+ "checked": "2026-12-14",
+ "review": {
+  "since": "2026-12-14",
+  "changed_urls": [
+   "https://www.udi.no/en/want-to-apply/work-immigration/skilled-workers/",
+   "https://www.udi.no/en/word-definitions/checklists-which-explain-which-documents-you-must-hand-in-with-your-application/",
+   "https://www.udi.no/en/word-definitions/employers-employing-someone-who-is-not-an-eueea-national-/"
+  ],
+  "unreadable_urls": []
+ }
 }

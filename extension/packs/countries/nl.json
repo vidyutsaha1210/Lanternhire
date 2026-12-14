@@ -168,5 +168,12 @@
   "Income thresholds and fees are on separate IND pages and are not listed here.",
   "The ICT and regular work (TWV) pages could not be read, so those routes are not included."
  ],
- "checked": "2026-12-14"
+ "checked": "2026-12-14",
+ "review": {
+  "since": "2026-12-14",
+  "changed_urls": [
+   "https://ind.nl/en/residence-permits/work/residence-permit-for-orientation-year"
+  ],
+  "unreadable_urls": []
+ }
 }

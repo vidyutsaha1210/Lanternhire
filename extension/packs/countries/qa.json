@@ -58,5 +58,14 @@
    ]
   }
  ],
- "checked": "2026-12-14"
+ "checked": "2026-12-14",
+ "review": {
+  "since": "2026-12-14",
+  "changed_urls": [],
+  "unreadable_urls": [
+   "https://hukoomi.gov.qa/en/categories/workforce-management/apply-for-issuing-work-approvals",
+   "https://hukoomi.gov.qa/en/services/request-to-issue-or-reactivate-residence-permit-by-visa-number",
+   "https://portal.www.gov.qa/wps/wcm/connect/Hukoomi+Web+Content/Hukoomi/Topics/Visas+and+Official+Documents/residenceandworkpermits"
+  ]
+ }
 }

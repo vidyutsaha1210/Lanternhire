@@ -188,5 +188,13 @@
   "The Blue Card page shows two different salary figures (65,562 and 65,652 euro). Check the current amount with the authorities.",
   "Fees are not stated on the pages read."
  ],
- "checked": "2026-12-14"
+ "checked": "2026-12-14",
+ "review": {
+  "since": "2026-12-14",
+  "changed_urls": [
+   "https://guichet.public.lu/en/citoyens/immigration/vivre/non-luxembourg/immigration/pays-tiers/salarie/salarie-pays-tiers.html",
+   "https://guichet.public.lu/fr/citoyens/immigration/vivre/non-luxembourg/immigration/pays-tiers/hautement-qualifie/salarie-hautement-qualifie.html"
+  ],
+  "unreadable_urls": []
+ }
 }

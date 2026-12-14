@@ -9,42 +9,42 @@ Limits: warn after 90 days, fail after 180 days (lists warn after 45). Level: A 
 | United Arab Emirates | C | 2 | 2026-12-04 | 2026-12-14 | ok |
 | Austria | C | 3 | 2026-12-04 | 2026-12-14 | ok |
 | Australia | C | 4 | 2026-12-08 | 2026-12-14 | ok |
-| Belgium | C | 2 | 2026-12-04 | 2026-12-14 | ok |
-| Canada | A | 4 | 2026-12-04 | 2026-12-14 | ok |
-| Switzerland | C | 2 | 2026-12-04 | 2026-12-14 | ok |
-| Czechia | C | 2 | 2026-12-04 | 2026-12-14 | ok |
-| Germany | C | 4 | 2026-12-04 | 2026-12-14 | ok |
-| Denmark | A | 2 | 2026-12-04 | 2026-12-14 | ok |
+| Belgium | C | 2 | 2026-12-04 | 2026-12-14 | warn: weekly check flagged this pack for review |
+| Canada | A | 4 | 2026-12-04 | 2026-12-14 | warn: weekly check flagged this pack for review |
+| Switzerland | C | 2 | 2026-12-04 | 2026-12-14 | warn: weekly check flagged this pack for review |
+| Czechia | C | 2 | 2026-12-04 | 2026-12-14 | warn: weekly check flagged this pack for review |
+| Germany | C | 4 | 2026-12-04 | 2026-12-14 | warn: weekly check flagged this pack for review |
+| Denmark | A | 2 | 2026-12-04 | 2026-12-14 | warn: weekly check flagged this pack for review |
 | Estonia | C | 2 | 2026-12-04 | 2026-12-14 | ok |
-| Spain | C | 2 | 2026-12-04 | 2026-12-14 | ok |
-| Finland | A | 3 | 2026-12-04 | 2026-12-14 | ok |
-| France | C | 4 | 2026-12-04 | 2026-12-14 | ok |
+| Spain | C | 2 | 2026-12-04 | 2026-12-14 | warn: weekly check flagged this pack for review |
+| Finland | A | 3 | 2026-12-04 | 2026-12-14 | warn: weekly check flagged this pack for review |
+| France | C | 4 | 2026-12-04 | 2026-12-14 | warn: weekly check flagged this pack for review |
 | Hong Kong | C | 2 | 2026-12-04 | 2026-12-14 | ok |
 | Ireland | B | 3 | 2026-12-04 | 2026-12-14 | ok |
 | Italy | C | 3 | 2026-12-04 | 2026-12-14 | ok |
-| Japan | C | 2 | 2026-12-04 | 2026-12-14 | ok |
+| Japan | C | 2 | 2026-12-04 | 2026-12-14 | warn: weekly check flagged this pack for review |
 | South Korea | C | 2 | 2026-12-04 | 2026-12-14 | ok |
-| Luxembourg | C | 3 | 2026-12-04 | 2026-12-14 | ok |
-| Malta | C | 3 | 2026-12-04 | 2026-12-14 | ok |
+| Luxembourg | C | 3 | 2026-12-04 | 2026-12-14 | warn: weekly check flagged this pack for review |
+| Malta | C | 3 | 2026-12-04 | 2026-12-14 | warn: weekly check flagged this pack for review |
 | Malaysia | C | 1 | 2026-12-04 | 2026-12-14 | ok |
-| Netherlands | A | 3 | 2026-12-04 | 2026-12-14 | ok |
-| Norway | C | 1 | 2026-12-04 | 2026-12-14 | ok |
+| Netherlands | A | 3 | 2026-12-04 | 2026-12-14 | warn: weekly check flagged this pack for review |
+| Norway | C | 1 | 2026-12-04 | 2026-12-14 | warn: weekly check flagged this pack for review |
 | New Zealand | C | 4 | 2026-12-04 | 2026-12-14 | ok |
-| Poland | C | 3 | 2026-12-04 | 2026-12-14 | ok |
-| Portugal | C | 2 | 2026-12-04 | 2026-12-14 | ok |
-| Qatar | C | 1 | 2026-12-08 | 2026-12-14 | ok |
-| Saudi Arabia | C | 2 | 2026-12-04 | 2026-12-14 | ok |
+| Poland | C | 3 | 2026-12-04 | 2026-12-14 | warn: weekly check flagged this pack for review |
+| Portugal | C | 2 | 2026-12-04 | 2026-12-14 | warn: weekly check flagged this pack for review |
+| Qatar | C | 1 | 2026-12-08 | 2026-12-14 | warn: weekly check flagged this pack for review |
+| Saudi Arabia | C | 2 | 2026-12-04 | 2026-12-14 | warn: weekly check flagged this pack for review |
 | Sweden | C | 3 | 2026-12-04 | 2026-12-14 | ok |
 | Singapore | C | 3 | 2026-12-04 | 2026-12-14 | ok |
-| United Kingdom | A | 3 | 2026-12-04 | 2026-12-14 | ok |
-| United States | A | 5 | 2026-12-04 | 2026-12-14 | ok |
+| United Kingdom | A | 3 | 2026-12-04 | 2026-12-14 | warn: weekly check flagged this pack for review |
+| United States | A | 5 | 2026-12-04 | 2026-12-14 | warn: weekly check flagged this pack for review |
 
 | Sponsor list | Date | Rows | Status |
 |---|---|---|---|
-| sponsors_ca.json | 2026-12-13 | 6501 | ok |
-| sponsors_dk.json | 2026-12-13 | 991 | ok |
+| sponsors_ca.json | 2026-12-14 | 6501 | ok |
+| sponsors_dk.json | 2026-12-14 | 991 | ok |
 | sponsors_fi.json | 2026-12-12 | 68 | ok |
-| sponsors_ie.json | 2026-12-13 | 9083 | ok |
-| sponsors_nl.json | 2026-12-13 | 13152 | ok |
-| sponsors_uk.json | 2026-12-13 | 126467 | ok |
+| sponsors_ie.json | 2026-12-14 | 9083 | ok |
+| sponsors_nl.json | 2026-12-14 | 13152 | ok |
+| sponsors_uk.json | 2026-12-14 | 126467 | ok |
 | sponsors_us.json | 2026-12-11 | 22452 | ok |

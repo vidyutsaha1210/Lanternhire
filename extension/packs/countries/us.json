@@ -265,5 +265,19 @@
   "Regular USCIS processing times for Form I-129 and OPT are not shown on pages that could be read; USCIS shows them in its Processing Times tool.",
   "The US has no points-based skilled migration route."
  ],
- "checked": "2026-12-14"
+ "checked": "2026-12-14",
+ "review": {
+  "since": "2026-12-14",
+  "changed_urls": [
+   "https://flag.dol.gov/processingtimes"
+  ],
+  "unreadable_urls": [
+   "https://egov.uscis.gov/processing-times/more-info",
+   "https://travel.state.gov/content/travel/en/us-visas/employment/temporary-worker-visas.html",
+   "https://travel.state.gov/content/travel/en/us-visas/visa-information-resources/wait-times.html",
+   "https://www.dol.gov/agencies/eta/foreign-labor/programs/h-1b",
+   "https://www.dol.gov/agencies/eta/foreign-labor/programs/permanent",
+   "https://www.dol.gov/agencies/whd/immigration/h1b"
+  ]
+ }
 }

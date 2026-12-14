@@ -104,5 +104,12 @@
   "HSP: annual pay under 3 million yen disqualifies the (i)(b) and (i)(c) categories, per the official FAQ.",
   "No fee amounts were found on the pages read."
  ],
- "checked": "2026-12-14"
+ "checked": "2026-12-14",
+ "review": {
+  "since": "2026-12-14",
+  "changed_urls": [],
+  "unreadable_urls": [
+   "https://www.mofa.go.jp/j_info/visit/visa/long/visa1.html"
+  ]
+ }
 }

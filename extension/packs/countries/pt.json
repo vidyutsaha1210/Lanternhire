@@ -137,5 +137,17 @@
   "AIMA's pages on highly qualified work, the EU Blue Card and the Tech Visa could not be opened (blocked to automated reading), so those routes are not listed and the highly qualified route shows only the general residence visa documents.",
   "The visa portal lists no document list specific to the highly qualified category; the consular post may ask for more."
  ],
- "checked": "2026-12-14"
+ "checked": "2026-12-14",
+ "review": {
+  "since": "2026-12-14",
+  "changed_urls": [],
+  "unreadable_urls": [
+   "https://caracas.consuladoportugal.mne.gov.pt/images/residence_visa_for_a_subordinate_work_activity.pdf",
+   "https://newark.consuladoportugal.mne.gov.pt/images/documentos/vistos/checklists/vistos_de_residencia_jan_2025_en.pdf",
+   "https://vistos.mne.gov.pt/en/national-visas/general-information/deadlines",
+   "https://vistos.mne.gov.pt/en/national-visas/general-information/fees",
+   "https://vistos.mne.gov.pt/en/national-visas/general-information/type-of-visa",
+   "https://vistos.mne.gov.pt/en/national-visas/necessary-documentation/residency"
+  ]
+ }
 }

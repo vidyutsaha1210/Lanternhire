@@ -7,7 +7,7 @@
  },
  "https://caracas.consuladoportugal.mne.gov.pt/images/residence_visa_for_a_subordinate_work_activity.pdf": {
   "error": "HTTP Error 403: Forbidden",
-  "fails": 2
+  "fails": 3
  },
  "https://consistanbul.esteri.it/wp-content/uploads/2026/05/03b_LAVORO-SUBORDINATO-Carta-blu_.pdf": {
   "checked": "2026-12-14",
@@ -23,7 +23,7 @@
  },
  "https://egov.uscis.gov/processing-times/more-info": {
   "error": "HTTP Error 403: Forbidden",
-  "fails": 2
+  "fails": 3
  },
  "https://enterprise.gov.ie/en/what-we-do/workplace-and-skills/employment-permits/current-application-processing-dates": {
   "checked": "2026-12-14",
@@ -69,7 +69,7 @@
  },
  "https://france-visas.gouv.fr/en/activite-salariee": {
   "error": "HTTP Error 403: Forbidden",
-  "fails": 2
+  "fails": 3
  },
  "https://guichet.public.lu/en/citoyens/immigration/visite/travail/pays-tiers/transfert-intragroupe-ict.html": {
   "checked": "2026-12-14",
@@ -103,11 +103,11 @@
  },
  "https://hukoomi.gov.qa/en/categories/workforce-management/apply-for-issuing-work-approvals": {
   "error": "HTTP Error 403: Forbidden",
-  "fails": 2
+  "fails": 3
  },
  "https://hukoomi.gov.qa/en/services/request-to-issue-or-reactivate-residence-permit-by-visa-number": {
   "error": "HTTP Error 403: Forbidden",
-  "fails": 2
+  "fails": 3
  },
  "https://icp.gov.ae/en/services-details/?serviceid=68e34f2a5ae59b00117383dc": {
   "checked": "2026-12-14",
@@ -255,15 +255,15 @@
  },
  "https://ipc.gov.cz/en/administrative-proceedings/time-limits/": {
   "error": "<urlopen error timed out>",
-  "fails": 2
+  "fails": 3
  },
  "https://ipc.gov.cz/en/visa-and-residence-permit-types/third-country-nationals/long-term-residence-permits/blue-card/": {
   "error": "<urlopen error timed out>",
-  "fails": 2
+  "fails": 3
  },
  "https://ipc.gov.cz/en/visa-and-residence-permit-types/third-country-nationals/long-term-residence-permits/employee-card/": {
   "error": "<urlopen error timed out>",
-  "fails": 2
+  "fails": 3
  },
  "https://mex.mofa.go.kr/ca-en/brd/m_5238/view.do?seq=727689": {
   "checked": "2026-12-14",
@@ -273,23 +273,23 @@
  },
  "https://migri.fi/en/eu-blue-card": {
   "error": "HTTP Error 403: Forbidden",
-  "fails": 2
+  "fails": 3
  },
  "https://migri.fi/en/fast-track": {
   "error": "HTTP Error 403: Forbidden",
-  "fails": 2
+  "fails": 3
  },
  "https://migri.fi/en/processing-times": {
   "error": "HTTP Error 403: Forbidden",
-  "fails": 2
+  "fails": 3
  },
  "https://migri.fi/en/residence-permit-for-an-employed-person": {
   "error": "HTTP Error 403: Forbidden",
-  "fails": 2
+  "fails": 3
  },
  "https://migri.fi/en/specialist": {
   "error": "HTTP Error 403: Forbidden",
-  "fails": 2
+  "fails": 3
  },
  "https://mos.cudzoziemcy.gov.pl/en/categories-information/possibilities-legalization/non-eu-continued-stay/permit-temporary/work/permit-uniform/": {
   "checked": "2026-12-14",
@@ -299,11 +299,11 @@
  },
  "https://mos.cudzoziemcy.gov.pl/en/informacje/zezw-praca_EN/objasnienie_EN": {
   "error": "HTTP Error 404: Not Found",
-  "fails": 2
+  "fails": 3
  },
  "https://my.gov.sa/en/services/187911": {
   "error": "HTTP Error 403: Forbidden",
-  "fails": 2
+  "fails": 3
  },
  "https://mzv.gov.cz/jnp/en/information_for_aliens/long_stay_visa/employment_card.html": {
   "checked": "2026-12-14",
@@ -313,11 +313,11 @@
  },
  "https://newark.consuladoportugal.mne.gov.pt/images/documentos/vistos/checklists/vistos_de_residencia_jan_2025_en.pdf": {
   "error": "HTTP Error 403: Forbidden",
-  "fails": 2
+  "fails": 3
  },
  "https://nyidanmark.dk/en-GB/Applying/Work/Pay%20limit%20scheme": {
   "error": "<urlopen error timed out>",
-  "fails": 2
+  "fails": 3
  },
  "https://open.canada.ca/data/en/dataset/90fed587-1364-4f33-a9ee-208181dc0b97": {
   "checked": "2026-12-14",
@@ -339,7 +339,7 @@
  },
  "https://portal.www.gov.qa/wps/wcm/connect/Hukoomi+Web+Content/Hukoomi/Topics/Visas+and+Official+Documents/residenceandworkpermits": {
   "error": "<urlopen error [SSL: SSLV3_ALERT_HANDSHAKE_FAILURE] ssl/tls alert handshake fail",
-  "fails": 2
+  "fails": 3
  },
  "https://taipei.diplomatie.belgium.be/en/travel-belgium/visa-belgium/long-stays-over-90-days/employee-single-permit": {
   "checked": "2026-12-14",
@@ -349,11 +349,11 @@
  },
  "https://travel.state.gov/content/travel/en/us-visas/employment/temporary-worker-visas.html": {
   "error": "HTTP Error 403: Forbidden",
-  "fails": 2
+  "fails": 3
  },
  "https://travel.state.gov/content/travel/en/us-visas/visa-information-resources/wait-times.html": {
   "error": "HTTP Error 403: Forbidden",
-  "fails": 2
+  "fails": 3
  },
  "https://u.ae/en/information-and-services/jobs/Sector-of-employment/employment-in-the-private-sector/expatriates-employment-in-private-sector": {
   "checked": "2026-12-14",
@@ -363,67 +363,67 @@
  },
  "https://vistos.mne.gov.pt/en/national-visas/general-information/deadlines": {
   "error": "HTTP Error 403: Forbidden",
-  "fails": 2
+  "fails": 3
  },
  "https://vistos.mne.gov.pt/en/national-visas/general-information/fees": {
   "error": "HTTP Error 403: Forbidden",
-  "fails": 2
+  "fails": 3
  },
  "https://vistos.mne.gov.pt/en/national-visas/general-information/type-of-visa": {
   "error": "HTTP Error 403: Forbidden",
-  "fails": 2
+  "fails": 3
  },
  "https://vistos.mne.gov.pt/en/national-visas/necessary-documentation/residency": {
   "error": "HTTP Error 403: Forbidden",
-  "fails": 2
+  "fails": 3
  },
  "https://www.canada.ca/en/employment-social-development/services/foreign-workers/global-talent.html": {
   "error": "The read operation timed out",
-  "fails": 2
+  "fails": 3
  },
  "https://www.canada.ca/en/immigration-refugees-citizenship/services/application/application-forms-guides/guide-5487-applying-work-permit-outside-canada.html": {
   "error": "The read operation timed out",
-  "fails": 2
+  "fails": 3
  },
  "https://www.canada.ca/en/immigration-refugees-citizenship/services/application/check-processing-times.html": {
   "error": "The read operation timed out",
-  "fails": 2
+  "fails": 3
  },
  "https://www.canada.ca/en/immigration-refugees-citizenship/services/immigrate-canada/express-entry.html": {
   "error": "The read operation timed out",
-  "fails": 2
+  "fails": 3
  },
  "https://www.canada.ca/en/immigration-refugees-citizenship/services/immigrate-canada/express-entry/documents.html": {
   "error": "The read operation timed out",
-  "fails": 2
+  "fails": 3
  },
  "https://www.canada.ca/en/immigration-refugees-citizenship/services/study-canada/work/after-graduation.html": {
   "error": "The read operation timed out",
-  "fails": 2
+  "fails": 3
  },
  "https://www.canada.ca/en/immigration-refugees-citizenship/services/study-canada/work/after-graduation/apply.html": {
   "error": "The read operation timed out",
-  "fails": 2
+  "fails": 3
  },
  "https://www.canada.ca/en/immigration-refugees-citizenship/services/study-canada/work/after-graduation/get-documents.html": {
   "error": "The read operation timed out",
-  "fails": 2
+  "fails": 3
  },
  "https://www.canada.ca/en/immigration-refugees-citizenship/services/work-canada/hire-temporary-foreign/global-skills-strategy/2-week-processing.html": {
   "error": "The read operation timed out",
-  "fails": 2
+  "fails": 3
  },
  "https://www.dol.gov/agencies/eta/foreign-labor/programs/h-1b": {
   "error": "HTTP Error 403: Forbidden",
-  "fails": 2
+  "fails": 3
  },
  "https://www.dol.gov/agencies/eta/foreign-labor/programs/permanent": {
   "error": "HTTP Error 403: Forbidden",
-  "fails": 2
+  "fails": 3
  },
  "https://www.dol.gov/agencies/whd/immigration/h1b": {
   "error": "HTTP Error 403: Forbidden",
-  "fails": 2
+  "fails": 3
  },
  "https://www.gov.uk/government/publications/register-of-licensed-sponsors-workers": {
   "checked": "2026-12-14",
@@ -553,11 +553,11 @@
  },
  "https://www.inclusion.gob.es/en/web/migraciones/w/66.-autorizacion-inicial-de-residencia-y-trabajo-de-profesionales-altamente-cualificados": {
   "error": "HTTP Error 403: Forbidden",
-  "fails": 2
+  "fails": 3
  },
  "https://www.inclusion.gob.es/en/web/migraciones/w/autorizacion-inicial-de-residencia-temporal-y-trabajo-por-cuenta-ajena-hi-16-": {
   "error": "HTTP Error 403: Forbidden",
-  "fails": 2
+  "fails": 3
  },
  "https://www.irishimmigration.ie/coming-to-work-in-ireland/": {
   "checked": "2026-12-14",
@@ -633,7 +633,7 @@
  },
  "https://www.mofa.go.jp/j_info/visit/visa/long/visa1.html": {
   "error": "HTTP Error 403: Forbidden",
-  "fails": 2
+  "fails": 3
  },
  "https://www.mohre.gov.ae/en/services/recruiting-a-worker-from-overseas-2022": {
   "checked": "2026-12-14",
@@ -733,15 +733,15 @@
  },
  "https://www.nyidanmark.dk/en-GB/Words-and-concepts/SIRI/Case-processing-times-in-SIRI": {
   "error": "<urlopen error timed out>",
-  "fails": 2
+  "fails": 3
  },
  "https://www.nyidanmark.dk/en-GB/Words-and-concepts/SIRI/Certified-companies/": {
   "error": "<urlopen error timed out>",
-  "fails": 2
+  "fails": 3
  },
  "https://www.nyidanmark.dk/en-GB/You-want-to-apply/Work/Fast-track": {
   "error": "<urlopen error timed out>",
-  "fails": 2
+  "fails": 3
  },
  "https://www.oesterreich.gv.at/de/themen/menschen_aus_anderen_staaten/aufenthalt/3/2/2/Seite.120231": {
   "checked": "2026-12-14",
@@ -793,7 +793,7 @@
  },
  "https://www.sem.admin.ch/sem/en/home/themen/arbeit/nicht-eu_efta-angehoerige/grundlagen_zur_arbeitsmarktzulassung.html": {
   "error": "HTTP Error 404: Not Found",
-  "fails": 2
+  "fails": 3
  },
  "https://www.service-public.gouv.fr/particuliers/vosdroits/F16922?lang=en": {
   "checked": "2026-12-14",
@@ -857,6 +857,6 @@
  },
  "https://www.workinginbelgium.fgov.be/en/single-permit.html": {
   "error": "HTTP Error 404: Not Found",
-  "fails": 2
+  "fails": 3
  }
 }

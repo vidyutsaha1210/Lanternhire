@@ -145,5 +145,15 @@
   "Pay limits are updated each year on 1 January.",
   "Denmark's job-seeking permit is only for people who already hold certain Danish work permits and lost their job, so it is not listed here."
  ],
- "checked": "2026-12-14"
+ "checked": "2026-12-14",
+ "review": {
+  "since": "2026-12-14",
+  "changed_urls": [],
+  "unreadable_urls": [
+   "https://nyidanmark.dk/en-GB/Applying/Work/Pay%20limit%20scheme",
+   "https://www.nyidanmark.dk/en-GB/Words-and-concepts/SIRI/Case-processing-times-in-SIRI",
+   "https://www.nyidanmark.dk/en-GB/Words-and-concepts/SIRI/Certified-companies/",
+   "https://www.nyidanmark.dk/en-GB/You-want-to-apply/Work/Fast-track"
+  ]
+ }
 }

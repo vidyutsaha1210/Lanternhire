@@ -60,5 +60,6 @@ Before any UI/UX build, show screenshots of the current screen and the proposed 
 
 ## Backups
 - Folder: `OneDrive\Documents\Project-Backups\Lanternhire` (one folder, no duplicates). Each full zip is named `Lanternhire-YYYYMMDD-HHMMSS.zip` and contains all code. Keep only the latest 2 full zips.
+- Backups stay on the owner's laptop only (decided 14 Dec 2026); nothing is moved to GitHub. The script updates itself from `tools/Backup-Lanternhire.ps1` on GitHub, so never ask the owner to copy it by hand: change it in the repo.
 - `Backup-Lanternhire.ps1` in that folder runs automatically (at sign-in and every 2 hours) and makes a backup when the extension version changes. `status` checks that `backup-log.txt` shows a recent OK and that `ATTENTION-backup-failed.txt` is absent.
 - Before any production data change, run the backup first and check it is green.

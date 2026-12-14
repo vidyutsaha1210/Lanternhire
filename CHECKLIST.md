@@ -4,10 +4,10 @@ Pending items only. Zero-cost rules are in docs/ZERO-COST-RULES.md.
 ## Immediate / Unfinished tasks
 
 ### Vidyut
-- When Google's "published" email arrives, tell me.
+- Nothing pending.
 
 ### Claude
-- Deep scan of the live site and extension (all devices and resolutions) for 1.7.5: only partly possible from my side (no access to job sites); needs the store version live for the extension part.
+- Deep scan of the live site and extension (all devices and resolutions) for 1.7.5: the store now has 1.7.5; the extension part is only possible from my side as far as the product's own pages go (no access to job sites).
 - After the store version is live: have you open "My saved jobs" and read the "Last checked" line. If it still says it could not reach the website, find the reason.
 
 ## Future / Upcoming tasks

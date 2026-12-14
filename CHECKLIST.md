@@ -4,7 +4,7 @@ Pending items only. Zero-cost rules are in docs/ZERO-COST-RULES.md.
 ## Immediate / Unfinished tasks
 
 ### Vidyut
-- Open the extension's "My saved jobs" page and read the "Last checked" line; tell me if it says it could not reach the website. (Only your own Chrome can show it; the site's data file is live and fresh.)
+- Nothing pending.
 
 ### Claude
 - Nothing pending.

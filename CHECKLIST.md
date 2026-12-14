@@ -4,13 +4,13 @@ Pending items only. Zero-cost rules are in docs/ZERO-COST-RULES.md.
 ## Immediate / Unfinished tasks
 
 ### Vidyut
-- Chrome Web Store dashboard, once the 1.9.0 review is done: send Claude a screenshot of the Analytics page (views, installs, weekly users) so the growth review has numbers.
-- Upload `lanternhire-chrome-1.9.0.zip` (GitHub release v1.9.0; 1.8.0 was never uploaded, skip it) to the Chrome Web Store and submit for review (needs your login). New store text for "Fill from my resume" is in `docs/store-listing.md`; the store screenshots are in `docs/screenshots/proposal-1.8/`.
+- Chrome Web Store dashboard, once the 2.0.0 review is done: send Claude a screenshot of the Analytics page (views, installs, weekly users) so the growth review has numbers.
+- Upload `lanternhire-chrome-2.0.0.zip` (GitHub release v2.0.0; 1.8.0 and 1.9.0 were never uploaded, skip them) to the Chrome Web Store and submit for review (needs your login). New store text for "Fill from my resume" is in `docs/store-listing.md`; the store screenshots are in `docs/screenshots/proposal-1.8/`.
 
 ### Claude
-- Confirm the 1.9.0 backup zip appeared in the Lanternhire backup folder.
-- Once the store shows 1.9.0: one deep scan of the live site and the extension (all devices and resolutions), fix every defect in one batch.
-- Run the GitHub AI Scan once on 1.9.0 (rule in `CLAUDE.md`), fix all verified findings in one batch for the next planned release.
+- Confirm the 2.0.0 backup zip appeared in the Lanternhire backup folder.
+- Once the store shows 2.0.0: one deep scan of the live site and the extension (all devices and resolutions), fix every defect in one batch.
+- Run the GitHub AI Scan once on 2.0.0 (rule in `CLAUDE.md`), fix all verified findings in one batch for the next planned release.
 
 ## Future / Upcoming tasks
 

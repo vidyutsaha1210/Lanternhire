@@ -4,10 +4,12 @@ Pending items only. Zero-cost rules are in docs/ZERO-COST-RULES.md.
 ## Immediate / Unfinished tasks
 
 ### Vidyut
-- Approve or change the 1.8 "Fill from my resume" screenshots (`docs/UI-PROPOSAL-1.8.md`, images in `docs/screenshots/proposal-1.8/`). Nothing is built until you say yes.
+- Upload `lanternhire-chrome-1.8.0.zip` (GitHub release v1.8.0) to the Chrome Web Store and submit for review (needs your login). New store text for "Fill from my resume" is in `docs/store-listing.md`; the store screenshots are in `docs/screenshots/proposal-1.8/`.
 
 ### Claude
-- After Vidyut approves: build 1.8 "Fill from my resume" as one release (plan in `docs/UI-PROPOSAL-1.8.md`), test once, release, backup, deep scan.
+- Confirm the 1.8.0 backup zip appeared in the Lanternhire backup folder.
+- Once the store shows 1.8.0: one deep scan of the live site and the extension (all devices and resolutions), fix every defect in one batch.
+- Run the GitHub AI Scan once on 1.8.0 (rule in `CLAUDE.md`), fix all verified findings in one batch for the next planned release.
 
 ## Future / Upcoming tasks
 

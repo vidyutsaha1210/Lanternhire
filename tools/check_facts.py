@@ -37,7 +37,7 @@ def check_pack(path, today):
     err, w = validate_packs.check(path)
     fail += ["unsourced/invalid: " + e for e in err]
     non_official = len(set(w))
-    dates = [x for x in [_d(d.get("updated"))] + [_d((r.get("processing") or {}).get("as_of")) for r in d.get("routes", [])] if x]
+    dates = [x for x in [_d(d.get("updated"))] + [_d((r.get("processing") or {}).get("as_of")) for r in d.get("routes", [])] + [_d((r.get("job_loss") or {}).get("as_of")) for r in d.get("routes", []) if r.get("job_loss")] if x]
     oldest = min(dates) if dates else None
     if oldest is None:
         fail.append("no dates at all")

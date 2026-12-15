@@ -145,6 +145,11 @@
     "kind": "not_published",
     "source_url": "https://identita.gov.mt/expatriates-unit-main-page/noneu-nationals/employment-related-permits/highly-qualified-individuals/blue-card/"
    },
+   "job_loss": {
+    "text": "Under the EU Blue Card rules, if you lose your job you have three months to find a new one if you have held the card for less than 2 years, and six months if you have held it for more than 2 years. If you are still without a job after that, the card can be withdrawn and you may have to leave the country. Your country's own page may add detail.",
+    "source_url": "https://home-affairs.ec.europa.eu/policies/migration-and-asylum/eu-immigration-portal/eu-blue-card_en",
+    "as_of": "2026-11-14"
+   },
    "work_permit": true,
    "fees": [
     {

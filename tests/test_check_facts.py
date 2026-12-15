@@ -14,6 +14,10 @@ import check_facts as cf
 
 class T(unittest.TestCase):
     def test_repo_packs_are_fresh_today_and_stale_later(self):
+        # The weekly page check may flag a pack for review. The release workflow runs check_facts with --allow-review (a flagged pack still
+        # publishes, with its notice to users), so this freshness test allows it too. Flag handling itself is tested in test_review_flag_and_missing_date_fail.
+        cf.ALLOW_REVIEW = True
+        self.addCleanup(setattr, cf, "ALLOW_REVIEW", False)
         packs, _ = cf.run(datetime.date(2026, 12, 10), write=False)
         self.assertEqual([p["code"] for p in packs if p["fail"]], [])
         packs, _ = cf.run(datetime.date(2027, 7, 1), write=False)  # ~200 days later: everything is stale

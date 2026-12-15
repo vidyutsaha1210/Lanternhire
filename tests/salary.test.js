@@ -29,4 +29,8 @@ t("extract min/max", () => assert.strictEqual(JSON.stringify(extract({ "@type": 
 t("extract single value hour gbp", () => assert.strictEqual(JSON.stringify(extract({ currency: "gbp", value: { value: "25.50", unitText: "hour" } }).salary), JSON.stringify({ min: 25.5, max: 25.5, currency: "GBP", period: "HOUR" })));
 t("extract plain number value", () => assert.strictEqual(extract({ currency: "EUR", value: 50000 }).salary.min, 50000));
 t("extract absent", () => assert.strictEqual(extract(undefined).salary, undefined));
+t("range flag: very wide range", () => { const f = S.rangeFlag({ salary: { min: 30000, max: 90000, currency: "GBP", period: "YEAR" } }); assert(f.includes("very wide") && f.includes("£30,000 to £90,000")); assert(!/law|illegal|required|scam|fake/i.test(f)); });
+t("range flag: exactly double is flagged", () => assert(S.rangeFlag({ salary: { min: 50000, max: 100000, currency: "USD", period: "YEAR" } })));
+t("range flag: normal range is quiet", () => assert.strictEqual(S.rangeFlag({ salary: { min: 90000, max: 120000, currency: "USD", period: "YEAR" } }), ""));
+t("range flag: single value, none, bad input are quiet", () => { assert.strictEqual(S.rangeFlag({ salary: { min: 5000, max: 5000, currency: "USD", period: "MONTH" } }), ""); assert.strictEqual(S.rangeFlag({}), ""); assert.strictEqual(S.rangeFlag(null), ""); assert.strictEqual(S.rangeFlag({ salary: { min: 0, max: 100 } }), ""); });
 console.log("salary:", pass, "passed,", fail, "failed"); process.exit(fail ? 1 : 0);

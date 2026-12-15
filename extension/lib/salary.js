@@ -24,6 +24,12 @@
     if (!valid(s)) return "No pay range is shown in this posting.";
     return "The posting shows pay of " + format(s) + ".";
   }
-  const api = { format, annualise, note };
+  // A very wide range (top more than twice the bottom) says little about what the job really pays. A plain heads-up, never a verdict.
+  function rangeFlag(job) {
+    const s = job && job.salary;
+    if (!valid(s) || s.min === s.max || s.max < 2 * s.min) return "";
+    return "The pay range is very wide (" + format(s) + "), so it says little about what this job really pays. Ask what the role pays before you spend time on it.";
+  }
+  const api = { format, annualise, note, rangeFlag };
   if (typeof module !== "undefined" && module.exports) module.exports = api; else root.JC_salary = api;
 })(typeof self !== "undefined" ? self : this);

@@ -7,6 +7,14 @@ Pending items only. Zero-cost rules are in docs/ZERO-COST-RULES.md.
 - Upload each new release zip to the Chrome Web Store (Claude cannot reach the store dashboard). Nothing else is waiting on you.
 
 ### Claude
+- Logo refresh: Vidyut picks one of three new options (A lantern with check, B magnifier with spark, C L with light) or keeps the current hex-flame; then apply it to the extension icons, store listing and site in the next release.
+- Next release (build once, test once; Vidyut asked for these on 15 Dec after comparing JobCopilot and other extensions), all on-device and free:
+  - Cover letter draft from the resume and the job page (on-device AI assist, nothing sent out).
+  - Saved answers that learn from Vidyut's own edits (stored locally).
+  - Preview of what will be filled before "Fill from my resume" runs (still never submits).
+  - Company posting history kept on the device (how often and for how long a role was seen), as one more real-versus-ghost signal.
+  - Application activity log with CSV export (useful as a record, for example for unemployment claims).
+  - UI screenshots (current vs new) go to Vidyut before building, per the UI/UX rule.
 - One deep scan of the live site (all devices and resolutions) now that the sponsor check and guides are live, fix every defect in one batch. First check done 14 Dec: the live sponsor check works under the real security headers with no console errors.
 - Once the store shows 2.1.0: one deep scan of the extension, and run the GitHub AI Scan once on 2.1.0 (rule in `CLAUDE.md`; 2.0.0 was only an interim upload), fix all verified findings in one batch for the next planned release.
 

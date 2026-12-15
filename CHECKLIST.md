@@ -14,6 +14,10 @@ Pending items only. Zero-cost rules are in docs/ZERO-COST-RULES.md.
   - Company posting history kept on the device (how often and for how long a role was seen), as one more real-versus-ghost signal.
   - Application activity log with CSV export (useful as a record, for example for unemployment claims).
   - UK sponsor result: show licence type and visa routes if the official UK register carries them (check the data first; skip if it does not).
+  - Pay transparency flag on the job page: pay missing, vague or very wide; where a country's law requires pay ranges, say so with the official source (Ontario is one, from 1 Jan 2026).
+  - Scam sign coverage check: compare the existing warning signs with the common ones people report (move to Telegram/WhatsApp or off the platform, asks for payment or personal and financial details, vague company, pay too good to be true) and add any that are missing, as on-device rules with plain-language explanations.
+  - Posted pay against the permit salary threshold (start with the EU Blue Card countries already in the packs): shown as a check, official source and date on every figure, added to the weekly pack check because thresholds change yearly and sources disagree.
+  - Job-loss grace period on each country's permit page (for example how long a permit holder has to find a new job), official source only.
   - UI screenshots (current vs new) go to Vidyut before building, per the UI/UX rule.
 - One deep scan of the live site (all devices and resolutions) now that the sponsor check and guides are live, fix every defect in one batch. First check done 14 Dec: the live sponsor check works under the real security headers with no console errors.
 - Once the store shows 2.1.0: one deep scan of the extension, and run the GitHub AI Scan once on 2.1.0 (rule in `CLAUDE.md`; 2.0.0 was only an interim upload), fix all verified findings in one batch for the next planned release.

@@ -13,6 +13,7 @@ Pending items only. Zero-cost rules are in docs/ZERO-COST-RULES.md.
   - Preview of what will be filled before "Fill from my resume" runs (still never submits).
   - Company posting history kept on the device (how often and for how long a role was seen), as one more real-versus-ghost signal.
   - Application activity log with CSV export (useful as a record, for example for unemployment claims).
+  - UK sponsor result: show licence type and visa routes if the official UK register carries them (check the data first; skip if it does not).
   - UI screenshots (current vs new) go to Vidyut before building, per the UI/UX rule.
 - One deep scan of the live site (all devices and resolutions) now that the sponsor check and guides are live, fix every defect in one batch. First check done 14 Dec: the live sponsor check works under the real security headers with no console errors.
 - Once the store shows 2.1.0: one deep scan of the extension, and run the GitHub AI Scan once on 2.1.0 (rule in `CLAUDE.md`; 2.0.0 was only an interim upload), fix all verified findings in one batch for the next planned release.

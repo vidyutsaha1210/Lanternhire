@@ -4,21 +4,14 @@ Pending items only. Zero-cost rules are in docs/ZERO-COST-RULES.md.
 ## Immediate / Unfinished tasks
 
 ### Vidyut
+- Look at the two screenshots for 2.2.0 (current vs new: pay heads-up, visa routes on the sponsor result, "If you lose your job" line on EU Blue Card routes) and say yes or no. The code is built and all tests pass on branch `release-2.2.0`; nothing ships until you say yes.
+- Decide: a per-field preview before "Fill from my resume" runs. It means changing the autofill engine, so it needs your yes. Saved answers that learn from what you type are not planned (they would have to watch every page you type on).
 - Upload each new release zip to the Chrome Web Store (Claude cannot reach the store dashboard). Nothing else is waiting on you.
 
 ### Claude
-- Next release (build once, test once; Vidyut asked for these on 15 Dec after comparing JobCopilot and other extensions), all on-device and free:
-  - Cover letter draft from the resume and the job page (on-device AI assist, nothing sent out).
-  - Saved answers that learn from Vidyut's own edits (stored locally).
-  - Preview of what will be filled before "Fill from my resume" runs (still never submits).
-  - Company posting history kept on the device (how often and for how long a role was seen), as one more real-versus-ghost signal.
-  - Application activity log with CSV export (useful as a record, for example for unemployment claims).
-  - UK sponsor result: show licence type and visa routes if the official UK register carries them (check the data first; skip if it does not).
-  - Pay transparency flag on the job page: pay missing, vague or very wide; where a country's law requires pay ranges, say so with the official source (Ontario is one, from 1 Jan 2026).
-  - Scam sign coverage check: compare the existing warning signs with the common ones people report (move to Telegram/WhatsApp or off the platform, asks for payment or personal and financial details, vague company, pay too good to be true) and add any that are missing, as on-device rules with plain-language explanations.
-  - Posted pay against the permit salary threshold (start with the EU Blue Card countries already in the packs): shown as a check, official source and date on every figure, added to the weekly pack check because thresholds change yearly and sources disagree.
-  - Job-loss grace period on each country's permit page (for example how long a permit holder has to find a new job), official source only.
-  - UI screenshots (current vs new) go to Vidyut before building, per the UI/UX rule.
+- After your yes on the 2.2.0 screenshots: merge `release-2.2.0` to `main`, let the release workflow tag it, keep the backup, then run the deep scan of the live site and extension (below) and fix everything found in one batch.
+- Permit salary threshold check (posted pay against the permit minimum), asked for on 15 Dec: the European Commission pages carry 2024 figures or point to national pages, so each country's current figure has to come from its own immigration authority first. Build it country by country from those pages, with source and date on every figure, in a later release.
+- Pay transparency law note (for example Ontario): only if the official page can be read and the wording can stay free of legal claims.
 - One deep scan of the live site (all devices and resolutions) now that the sponsor check and guides are live, fix every defect in one batch. First check done 14 Dec: the live sponsor check works under the real security headers with no console errors.
 - Once the store shows 2.1.0: one deep scan of the extension, and run the GitHub AI Scan once on 2.1.0 (rule in `CLAUDE.md`; 2.0.0 was only an interim upload), fix all verified findings in one batch for the next planned release.
 

@@ -4,12 +4,10 @@ Pending items only. Zero-cost rules are in docs/ZERO-COST-RULES.md.
 ## Immediate / Unfinished tasks
 
 ### Vidyut
-- Look at the two screenshots for 2.2.0 (current vs new: pay heads-up, visa routes on the sponsor result, "If you lose your job" line on EU Blue Card routes) and say yes or no. The code is built and all tests pass on branch `release-2.2.0`; nothing ships until you say yes.
-- Decide: a per-field preview before "Fill from my resume" runs. It means changing the autofill engine, so it needs your yes. Saved answers that learn from what you type are not planned (they would have to watch every page you type on).
-- Upload each new release zip to the Chrome Web Store (Claude cannot reach the store dashboard). Nothing else is waiting on you.
+- Upload the 2.2.0 zip to the Chrome Web Store (Claude cannot reach the store dashboard). Nothing else is waiting on you.
 
 ### Claude
-- After your yes on the 2.2.0 screenshots: merge `release-2.2.0` to `main`, let the release workflow tag it, keep the backup, then run the deep scan of the live site and extension (below) and fix everything found in one batch.
+- 2.2.0 is merged and tagged (v2.2.0). Once the store shows 2.2.0: one deep scan of the extension and the live site (all devices and resolutions) and fix everything found in one batch for the next planned release. Per-field fill preview and learn-from-typing saved answers are not planned (decided 15 Dec: the autofill engine stays as it is).
 - Permit salary threshold check (posted pay against the permit minimum), asked for on 15 Dec: the European Commission pages carry 2024 figures or point to national pages, so each country's current figure has to come from its own immigration authority first. Build it country by country from those pages, with source and date on every figure, in a later release.
 - Pay transparency law note (for example Ontario): only if the official page can be read and the wording can stay free of legal claims.
 - One deep scan of the live site (all devices and resolutions) now that the sponsor check and guides are live, fix every defect in one batch. First check done 14 Dec: the live sponsor check works under the real security headers with no console errors.

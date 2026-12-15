@@ -7,7 +7,6 @@ Pending items only. Zero-cost rules are in docs/ZERO-COST-RULES.md.
 - Upload each new release zip to the Chrome Web Store (Claude cannot reach the store dashboard). Nothing else is waiting on you.
 
 ### Claude
-- Logo refresh: Vidyut picks one of three new options (A lantern with check, B magnifier with spark, C L with light) or keeps the current hex-flame; then apply it to the extension icons, store listing and site in the next release.
 - Next release (build once, test once; Vidyut asked for these on 15 Dec after comparing JobCopilot and other extensions), all on-device and free:
   - Cover letter draft from the resume and the job page (on-device AI assist, nothing sent out).
   - Saved answers that learn from Vidyut's own edits (stored locally).

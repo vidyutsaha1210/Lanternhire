@@ -6,6 +6,6 @@ Lanternhire is a free Chrome extension that checks job postings: does it look re
 - [Store listing text](store-listing.md)
 - Source: https://github.com/vidyutsaha1210/lanternhire
 - Website: https://getlanternhire.com
-- Contact: vidyut.saha12@gmail.com
+- Contact: hello@getlanternhire.com
 
 Free guidance, not legal advice.

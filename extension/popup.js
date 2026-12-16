@@ -170,7 +170,7 @@
     const scam = JC_scam.flags(job); const { tracker } = await store.get("tracker");
     render(job, res, sp, packs, fit, internal, adv, needs, { sp, lists, man, resumeText: resume ? resume.text : "", years: resume ? resume.analysis.stats.years : 0, nosp, scam, tracker: tracker || { jobs: [] }, res });
   }
-  const REPORT_MAIL = "mailto:vidyut.saha12@gmail.com?subject=" + encodeURIComponent("Lanternhire: mistake report") + "&body=" + encodeURIComponent("What looks wrong, and what is right (please do not include personal details):\n\n");
+  const REPORT_MAIL = "mailto:hello@getlanternhire.com?subject=" + encodeURIComponent("Lanternhire: mistake report") + "&body=" + encodeURIComponent("What looks wrong, and what is right (please do not include personal details):\n\n");
   function srcLine(text) { return h("div", { class: "src" }, h("span", {}, "Source: " + text), h("a", { href: REPORT_MAIL, target: "_blank", rel: "noopener" }, "Report a mistake")); }
   function nextStep(res, fit, hasResume) {
     let t, d, b, go;

@@ -13,7 +13,7 @@
 //   REPORT_REPO -> the single config constant ("vidyutsaha1210/lanternhire"); change it here only.
 (function (root) {
   const N = (typeof module !== "undefined" && module.exports) ? require("./normalize.js") : root.JC_normalize;
-  const REPORT_EMAIL = "vidyut.saha12@gmail.com"; // the contact already shown on the site
+  const REPORT_EMAIL = "hello@getlanternhire.com"; // the contact shown on the site
   const REPORT_REPO = "vidyutsaha1210/lanternhire";
   const COUNTRY = { US: "us", USA: "us", "UNITED STATES": "us", GB: "uk", UK: "uk", "UNITED KINGDOM": "uk", CA: "ca", CAN: "ca", CANADA: "ca",
     NL: "nl", NLD: "nl", NETHERLANDS: "nl", "THE NETHERLANDS": "nl", HOLLAND: "nl",

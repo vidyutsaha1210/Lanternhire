@@ -36,7 +36,7 @@ On a job posting, click Lanternhire to see:
 - Compare countries: work-permit routes, processing times and official links side by side.
 - Optional on-device AI help (letter polish, posting summary) when Chrome offers its built-in model. Nothing is uploaded.
 
-Private by design: your information stays on your device. No account, no analytics, nothing about you uploaded. Free.
+Private by design: your information stays on your device. No account, no analytics, nothing about you uploaded. Free to use. The Lanternhire website has an optional support page (UPI and PayPal); supporting is voluntary and never changes any result.
 
 Free guidance, not legal advice. Always confirm on the official source.
 

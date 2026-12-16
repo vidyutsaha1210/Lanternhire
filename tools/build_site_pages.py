@@ -34,7 +34,6 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import site_guides  # noqa: E402
 
 EMAIL = contact()
-LINKEDIN = "https://www.linkedin.com/in/vidyut-saha-5b85833b/"
 
 SUPPORT_CSS = (
     "body{background:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px) 0 0/44px 44px,linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px) 0 0/44px 44px,"
@@ -49,11 +48,18 @@ SUPPORT_CSS = (
     ".ico{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;background:linear-gradient(135deg,rgba(255,200,87,.25),rgba(139,92,246,.25));border:1px solid rgba(255,255,255,.18);box-shadow:0 0 28px rgba(255,200,87,.45),inset 0 1px 0 rgba(255,255,255,.3)}"
     ".ico svg{width:24px;height:24px;stroke:#ffc857;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}"
     ".tile h2{margin:6px 0 0;font-size:22px}.tile p{margin:0;color:#c3c9e6}.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:auto;padding-top:10px}.fine{font-size:13px;color:#a4acd0}.help{margin-top:8px}.help h2{font-size:22px}"
+    ".tile.give{grid-column:1/-1}.bands{display:grid;gap:12px;margin-top:6px}"
+    ".band{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;padding:14px 16px;border-radius:14px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12)}"
+    ".band h3{margin:0 0 2px;font-size:16px}.band p{margin:0;font-size:14px;color:#a4acd0}.band .btns{margin:0;padding:0}"
+    ".pill.rec{box-shadow:0 0 0 2px rgba(255,200,87,.9),0 6px 22px rgba(255,200,87,.35)}.qr{border-radius:12px;background:#fff;padding:6px;border:1px solid rgba(255,255,255,.3)}"
     "@keyframes sheen{0%,55%{left:-60%}100%{left:130%}}@media (prefers-reduced-motion:reduce){.tile::after{animation:none;display:none}.tile{transition:none}.tile:hover{transform:none}}"
 )
-# Donations: nothing is shown until the owner supplies the PayPal link and amounts (decided 16 Dec 2026).
-PAYPAL_URL = ""
-AMOUNTS = []  # list of (label, amount) pairs, e.g. [("Spotted a ghost job", 3)]
+# Optional support (decided 16 Dec 2026): PayPal for the rest of the world, UPI for India, both to the owner's Indian
+# bank account. The card is built only when the owner supplies the PayPal link and/or the UPI QR image path.
+PAYPAL_URL = ""   # e.g. the owner's PayPal.me link
+UPI_QR = ""       # site path of the UPI QR image, e.g. "/support/upi.png"
+PAYPAL_AMOUNTS = [5, 10, 25]   # dollars; the middle one is the suggested amount (no very low option, decided 16 Dec 2026)
+UPI_AMOUNTS = ["199", "499", "999"]  # rupees; the middle one is suggested; the supporter enters the amount in their UPI app
 GITHUB_ISSUES = "https://github.com/vidyutsaha1210/Lanternhire/issues/new"
 
 
@@ -76,7 +82,7 @@ def page(css, title, desc, path, body, ld=None, scripts=(), wide=False):
            '<div class="links"><a href="/#features">Features</a><a href="/guides/">Guides</a><a href="/sponsor-check/">Sponsor check</a><a href="/countries/">Countries</a><a href="/privacy-policy">Privacy policy</a>'
            f'<a class="pill" href="{STORE}" rel="noopener">Get it on Chrome</a></div></nav>')
     foot = ('<footer><span>Free guidance, not legal advice. Always confirm on the official source.</span>'
-            f'<span>Owner: Vidyut Saha &middot; <a href="mailto:{EMAIL}">{EMAIL}</a> &middot; <a href="{LINKEDIN}" target="_blank" rel="noopener">LinkedIn</a> &middot; <a href="/support/">Support</a> &middot; <a href="/terms/">Terms</a> &middot; <a href="/data-sources/">Data sources</a></span></footer>')
+            f'<span>Contact: <a href="mailto:{EMAIL}">{EMAIL}</a> &middot; <a href="/support/">Support</a> &middot; <a href="/terms/">Terms</a> &middot; <a href="/data-sources/">Data sources</a></span></footer>')
     return ('<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
             f'<title>{E(title)}</title><meta name="description" content="{E(desc)}"><link rel="canonical" href="{canon}">'
             f'<meta property="og:type" content="website"><meta property="og:site_name" content="Lanternhire"><meta property="og:title" content="{E(title)}">'
@@ -171,24 +177,35 @@ def main():
         f'<div class="btns"><a class="pill" href="{E(reviews_url)}" target="_blank" rel="noopener">Leave a review</a><a class="pill" href="{E(reviews_url)}" target="_blank" rel="noopener">Read reviews</a></div>'
         '<p class="fine">We never offer anything in return for a review.</p></div>',
     ]
-    if PAYPAL_URL and AMOUNTS:
-        chips = "".join(f'<a class="pill" href="{E(PAYPAL_URL.rstrip("/") + "/" + str(a))}" target="_blank" rel="noopener">{E(l)}: ${a}</a>' for l, a in AMOUNTS)
-        tiles.append('<div class="tile">' + ico('<path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21l7.8-7.5 1-1.1a5.5 5.5 0 0 0 0-7.8z"/>')
-                     + "<h2>Support Lanternhire</h2><p>Free for everyone. If it helped, you can chip in. It's optional and never changes a result.</p>" + f'<div class="btns">{chips}</div></div>')
+    if PAYPAL_URL or UPI_QR:
+        rows = ""
+        if UPI_QR:
+            mid = UPI_AMOUNTS[len(UPI_AMOUNTS) // 2]
+            rows += ('<div class="band upi"><div><h3>India: pay with UPI</h3><p>Scan with any UPI app and enter the amount. Suggested: <b>&#8377;' + mid + '</b>, or '
+                     + " / ".join("&#8377;" + a for a in UPI_AMOUNTS if a != mid) + '.</p></div>'
+                     f'<img class="qr" src="{E(UPI_QR)}" width="132" height="132" alt="UPI QR code"></div>')
+        if PAYPAL_URL:
+            mid = PAYPAL_AMOUNTS[len(PAYPAL_AMOUNTS) // 2]
+            chips = "".join(f'<a class="pill{" rec" if a == mid else ""}" href="{E(PAYPAL_URL.rstrip("/") + "/" + str(a) + "USD")}" target="_blank" rel="noopener">${a}{" &middot; suggested" if a == mid else ""}</a>' for a in PAYPAL_AMOUNTS)
+            rows += f'<div class="band"><div><h3>Everywhere else: pay with PayPal</h3><p>PayPal or a card, in US dollars.</p></div><div class="btns">{chips}</div></div>'
+        tiles.append('<div class="tile give">' + ico('<path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21l7.8-7.5 1-1.1a5.5 5.5 0 0 0 0-7.8z"/>')
+                     + "<h2>Support Lanternhire</h2><p>Free for everyone. If it helped, you can chip in. It's optional, and it never changes a result.</p>"
+                     + f'<div class="bands">{rows}</div></div>')
     support = ('<span class="badge">Free to use</span><h1>We\'d love to <em>hear from you</em></h1><p class="lead">Spotted a mistake, have an idea, or found Lanternhire useful? Pick what suits you.</p>'
                '<div class="tiles">' + "".join(tiles) + "</div>"
                '<div class="help"><h2>Something looks wrong?</h2><ul>'
                "<li>A wrong sponsor match: use <b>Report a wrong match</b> on the result in the extension.</li>"
                "<li>A wrong or outdated fact: every fact has a source link. Check it, then email the country and the link.</li></ul>"
-               f'<h2>Contact</h2><p><a href="mailto:{EMAIL}">{EMAIL}</a>. Owner: Vidyut Saha (<a href="{LINKEDIN}" target="_blank" rel="noopener">LinkedIn</a>). This is run by one person, so please allow a few days for a reply.</p>'
+               f'<h2>Contact</h2><p><a href="mailto:{EMAIL}">{EMAIL}</a>. Please allow a few days for a reply.</p>'
                '<h2>Your data</h2><p>Everything is stored on your own device. See the <a href="/privacy-policy">privacy policy</a>.</p></div>')
     write("support/index.html", page(css.replace("</style>", SUPPORT_CSS + "</style>"), "Support | Lanternhire", "Send feedback, read reviews or get help with Lanternhire.", "/support/", support, wide=True))
 
-    terms = ('<h1>Terms of use</h1><p class="muted">Last updated: 2026-12-11</p>'
-             "<p>Lanternhire is a free browser extension and website provided by Vidyut Saha. By using it you agree to these terms.</p>"
+    terms = ('<h1>Terms of use</h1><p class="muted">Last updated: 2026-12-16</p>'
+             "<p>Lanternhire is a free browser extension and website provided by its owner. By using it you agree to these terms.</p>"
              "<h2>Guidance, not advice</h2><p>Lanternhire gives general information about job postings, sponsorship lists and permits, taken from official public sources. It is not legal, immigration or career advice and it does not guarantee any outcome. Always confirm on the official source before you act.</p>"
              "<h2>Checks are signals</h2><p>A verdict such as &ldquo;looks like a ghost job&rdquo; or a sponsor match is a signal based on wording, dates and public lists. It can be wrong. Lists can be incomplete, and a company on a list is not a promise of a job or a visa.</p>"
              "<h2>No warranty</h2><p>The service is provided as is, without warranties. To the extent the law allows, the owner is not liable for losses from using it.</p>"
+             "<h2>Optional support</h2><p>Lanternhire is free. If you choose to support it, that is a voluntary gift to the owner. It does not change any result, ranking or access, and nothing is offered in return.</p>"
              "<h2>Your content</h2><p>Your resume, answers and saved jobs stay on your device. We do not receive them.</p>"
              "<h2>Changes</h2><p>These terms may change. The date above changes when they do.</p>"
              f'<h2>Contact</h2><p><a href="mailto:{EMAIL}">{EMAIL}</a></p>')

@@ -60,7 +60,6 @@ PAYPAL_URL = ""   # e.g. the owner's PayPal.me link
 UPI_QR = ""       # site path of the UPI QR image, e.g. "/support/upi.png"
 PAYPAL_AMOUNTS = [5, 10, 25]   # dollars; the middle one is the suggested amount (no very low option, decided 16 Dec 2026)
 UPI_AMOUNTS = ["199", "499", "999"]  # rupees; the middle one is suggested; the supporter enters the amount in their UPI app
-GITHUB_ISSUES = "https://github.com/vidyutsaha1210/Lanternhire/issues/new"
 
 
 def template_parts():
@@ -167,12 +166,12 @@ def main():
     write("countries/index.html", page(css, "Work permits and sponsorship by country | Lanternhire", "Country guides built from official government pages.", "/countries/", body))
 
     ico = lambda d: f'<div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true">{d}</svg></div>'
-    bug_url = GITHUB_ISSUES + "?title=" + urllib.parse.quote("Bug report") + "&body=" + urllib.parse.quote("What happened, and what did you expect? (please do not include personal details)\n\n")
+    bug_url = f"mailto:{EMAIL}?subject=" + urllib.parse.quote("Lanternhire bug report") + "&body=" + urllib.parse.quote("What happened, and what did you expect? (please do not include personal details)\n\n")
     mail_url = f"mailto:{EMAIL}?subject=" + urllib.parse.quote("Lanternhire feedback") + "&body=" + urllib.parse.quote("What would you like to tell us? (please do not include personal details)\n\n")
     reviews_url = STORE.rstrip("/") + "/reviews"
     tiles = [
         '<div class="tile">' + ico('<path d="M21 15a2 2 0 0 1-2 2H8l-5 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>') + "<h2>Send feedback</h2><p>Found a bug or have an idea? Tell us.</p>"
-        f'<div class="btns"><a class="pill" href="{E(bug_url)}" target="_blank" rel="noopener">Report a bug</a><a class="pill" href="{E(mail_url)}">Email feedback</a></div></div>',
+        f'<div class="btns"><a class="pill" href="{E(bug_url)}">Report a bug</a><a class="pill" href="{E(mail_url)}">Email feedback</a></div></div>',
         '<div class="tile">' + ico('<path d="M12 2l2.9 6 6.6.8-4.9 4.5 1.3 6.5L12 16.4 6.1 19.8l1.3-6.5L2.5 8.8 9.1 8z"/>') + "<h2>Reviews</h2><p>Read what others say, or share your own.</p>"
         f'<div class="btns"><a class="pill" href="{E(reviews_url)}" target="_blank" rel="noopener">Leave a review</a><a class="pill" href="{E(reviews_url)}" target="_blank" rel="noopener">Read reviews</a></div>'
         '<p class="fine">We never offer anything in return for a review.</p></div>',

@@ -56,7 +56,7 @@ with sync_playwright() as p:
     # 1.7.0 wording and controls
     check("welcome card shown on first run", pop.locator("#welcome").count() == 1)
     pop.click("#welcome-ok"); pop.wait_for_timeout(300); check("welcome card can be dismissed", pop.locator("#welcome").count() == 0)
-    check("email report link present", pop.locator("#report-match-email").count() == 0 or pop.get_attribute("#report-match-email", "href").startswith("mailto:"))
+    check("report link is an email link", pop.locator("#report-match").count() == 0 or pop.get_attribute("#report-match", "href").startswith("mailto:hello@getlanternhire.com"))
     check("old wording gone", "Strong match" not in t and "Weak match" not in t and "Partial match" not in t, t[:300])
     check("erase-all link present", pop.locator("#erase-all").count() == 1)
     # Save, My saved jobs

@@ -8,13 +8,12 @@
 //       not_listed results also carry related:[up to 5 listed names that start with the searched name] (a hint only, never counted as a match).
 //   countryKey(c) -> "us"|"uk"|"ca"|"nl"|"fi"|"dk"|"ie"|null
 //   nameVariants(company) -> [normalised key, then safe fallbacks...]
-//   reportWrongMatchUrl(info) -> GitHub "new issue" URL string (no network call). info: {company, country?, lists?:[..]|results?:[..]}
-//   buildReport(info) -> {title, body} used by the URL builder. Only the company name and the matched lists are included.
-//   REPORT_REPO -> the single config constant ("vidyutsaha1210/lanternhire"); change it here only.
+//   reportWrongMatchMailto(info) -> prefilled mailto: link to the contact address (no network call). info: {company, country?, lists?:[..]|results?:[..]}
+//   buildReport(info) -> {title, body} used by the mail builder. Only the company name and the matched lists are included.
+//   REPORT_EMAIL -> the single config constant for the contact address; change it here only.
 (function (root) {
   const N = (typeof module !== "undefined" && module.exports) ? require("./normalize.js") : root.JC_normalize;
   const REPORT_EMAIL = "hello@getlanternhire.com"; // the contact shown on the site
-  const REPORT_REPO = "vidyutsaha1210/lanternhire";
   const COUNTRY = { US: "us", USA: "us", "UNITED STATES": "us", GB: "uk", UK: "uk", "UNITED KINGDOM": "uk", CA: "ca", CAN: "ca", CANADA: "ca",
     NL: "nl", NLD: "nl", NETHERLANDS: "nl", "THE NETHERLANDS": "nl", HOLLAND: "nl",
     FI: "fi", FIN: "fi", FINLAND: "fi", DK: "dk", DNK: "dk", DENMARK: "dk", IE: "ie", IRL: "ie", IRELAND: "ie" };
@@ -70,14 +69,10 @@
       "", "**What is wrong?** (e.g. different company with a similar name / company is listed but was not matched)", "", "_No other data is sent by the extension._"].join("\n");
     return { title, body };
   }
-  function reportWrongMatchUrl(info) {
-    const r = buildReport(info);
-    return "https://github.com/" + REPORT_REPO + "/issues/new?labels=" + encodeURIComponent("wrong-match") + "&title=" + encodeURIComponent(r.title) + "&body=" + encodeURIComponent(r.body);
-  }
   function reportWrongMatchMailto(info) {
     const r = buildReport(info);
     return "mailto:" + REPORT_EMAIL + "?subject=" + encodeURIComponent(r.title) + "&body=" + encodeURIComponent(r.body.replace(/\*\*/g, "").replace(/_No other data is sent by the extension\._/, "Only what is written above is in this email."));
   }
-  const api = { reportWrongMatchMailto, REPORT_EMAIL, lookup, countryKey, listsToLoad, nameVariants, buildReport, reportWrongMatchUrl, REPORT_REPO };
+  const api = { reportWrongMatchMailto, REPORT_EMAIL, lookup, countryKey, listsToLoad, nameVariants, buildReport };
   if (typeof module !== "undefined" && module.exports) module.exports = api; else root.JC_sponsor = api;
 })(typeof self !== "undefined" ? self : this);

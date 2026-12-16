@@ -3,7 +3,7 @@
 Lanternhire is a free Chrome extension and the website getlanternhire.com.
 
 ## Report a problem privately
-Use GitHub's private vulnerability reporting: open the Security tab of this repository and choose "Report a vulnerability". Please do not open a public issue for a security problem.
+Email hello@getlanternhire.com with the subject "Security". Please do not open a public issue for a security problem.
 
 Details to include: what you found, which version (extension version or page address), and how to reproduce it. No personal data is needed.
 

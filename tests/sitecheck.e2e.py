@@ -51,7 +51,7 @@ with sync_playwright() as p:
     check("an unknown company is 'not found' and never called listed", "Not found" in t and "Appears" not in t)
     k = pick("nl"); t = ask(" ".join(w.capitalize() for w in k.split()) + " India", "nl")
     check("a regional-arm name matches as a variant with a caution", "similar company name" in t)
-    check("the wrong-match link goes to GitHub", (pg.get_attribute("#sc-out a[href^='https://github.com/']", "href") or "").startswith("https://github.com/"))
+    check("the wrong-match link goes to the contact email", (pg.get_attribute("#sc-out a[href^='mailto:hello@getlanternhire.com']", "href") or "").startswith("mailto:hello@getlanternhire.com"))
     pg.fill("#sc-company", "a"); pg.click("#sc-go"); pg.wait_for_timeout(200)
     check("a one-letter name is refused with a message", "at least two letters" in pg.inner_text("#sc-out"))
     # the company name is never sent anywhere: record every request made while searching

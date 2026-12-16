@@ -8,8 +8,8 @@
 - After this change, data files must be rebuilt (keys changed for names with "and" or the new suffixes): run tools/build_all.py (daily action does it).
 
 ## Report wrong match
-- `JC_sponsor.reportWrongMatchUrl({company, country?, results?|lists?})` returns a prefilled GitHub new-issue URL (no network call). Open it with chrome.tabs.create / a link target=_blank.
-- Content: company name + matched list names only. Repo is the single constant `REPORT_REPO = "vidyutsaha1210/lanternhire"` at top of sponsor.js (also exported). Change it there only.
+- `JC_sponsor.reportWrongMatchMailto({company, country?, results?|lists?})` returns a prefilled mailto: link to the contact address (no network call). Open it as a normal link.
+- Content: company name + matched list names only. The contact address is the single constant `REPORT_EMAIL` at the top of sponsor.js (also exported). Change it there only.
 - `buildReport(info)` returns {title, body}.
 
 ## Netherlands

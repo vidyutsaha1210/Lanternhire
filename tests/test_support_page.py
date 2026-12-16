@@ -7,7 +7,7 @@ class SupportPage(unittest.TestCase):
     def setUp(self): self.s = read("site/support/index.html")
     def test_feedback_and_reviews_present(self):
         self.assertIn("Report a bug", self.s); self.assertIn("Email feedback", self.s)
-        self.assertIn("https://github.com/vidyutsaha1210/Lanternhire/issues/new?title=", self.s)
+        self.assertIn("mailto:hello@getlanternhire.com?subject=Lanternhire%20bug%20report", self.s); self.assertNotIn("github.com", self.s)
         self.assertIn("mailto:", self.s)
         self.assertIn("Leave a review", self.s); self.assertIn("Read reviews", self.s)
         self.assertRegex(self.s, r"chromewebstore\.google\.com/detail/lanternhire/[a-z]+/reviews")
@@ -37,6 +37,7 @@ class GenericContact(unittest.TestCase):
             self.assertNotIn("Vidyut", t.replace("vidyutsaha1210", ""), f)
             self.assertNotIn("linkedin.com/in/", t, f)
             self.assertNotIn("gmail.com", t, f)
+            self.assertNotIn("github.com", t, f)
     def test_contact_address_on_main_pages(self):
         for rel in ("index.html", "privacy-policy/index.html", "terms/index.html", "support/index.html"):
             self.assertIn(self.ADDR, read("site/" + rel), rel)

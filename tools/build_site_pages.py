@@ -10,6 +10,7 @@ import os
 import re
 import shutil
 import sys
+import urllib.parse
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = os.path.join(ROOT, "site")
@@ -35,6 +36,26 @@ import site_guides  # noqa: E402
 EMAIL = contact()
 LINKEDIN = "https://www.linkedin.com/in/vidyut-saha-5b85833b/"
 
+SUPPORT_CSS = (
+    "body{background:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px) 0 0/44px 44px,linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px) 0 0/44px 44px,"
+    "radial-gradient(90% 40% at 80% 0,rgba(139,92,246,.40),transparent 60%),radial-gradient(60% 30% at 0 10%,rgba(34,211,238,.18),transparent 60%),#0b1020}"
+    ".doc.wide{max-width:70rem}.badge{display:inline-block;padding:6px 14px;border-radius:999px;border:1px solid rgba(255,200,87,.45);background:rgba(255,200,87,.10);color:#ffc857;font-size:13px;font-weight:600;box-shadow:0 0 22px rgba(255,200,87,.25)}"
+    ".doc.wide h1{font-size:clamp(34px,6vw,56px);margin:16px 0 8px;letter-spacing:-.02em}.doc.wide h1 em{font-style:normal;background:linear-gradient(90deg,#ffc857,#ff8a5b);-webkit-background-clip:text;background-clip:text;color:transparent}"
+    ".lead{font-size:18px;color:#a4acd0;max-width:40rem}.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px;margin:34px 0}"
+    ".tile{position:relative;padding:24px;border-radius:20px;background:radial-gradient(120% 80% at 0% 0%,rgba(255,200,87,.20),transparent 55%),radial-gradient(100% 70% at 100% 100%,rgba(139,92,246,.22),transparent 60%),linear-gradient(160deg,rgba(255,255,255,.10),rgba(255,255,255,.03));"
+    "border:1px solid rgba(255,255,255,.14);box-shadow:0 14px 50px rgba(0,0,0,.45),0 0 40px rgba(255,170,60,.10),inset 0 1px 0 rgba(255,255,255,.22);display:flex;flex-direction:column;gap:10px;overflow:hidden;transition:transform .25s,box-shadow .25s}"
+    ".tile::after{content:\"\";position:absolute;top:0;bottom:0;left:-60%;width:40%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.16),transparent);transform:skewX(-18deg);animation:sheen 6s ease-in-out infinite;pointer-events:none}"
+    ".tile:hover{transform:translateY(-4px);box-shadow:0 18px 60px rgba(0,0,0,.5),0 0 60px rgba(255,170,60,.28),inset 0 1px 0 rgba(255,255,255,.3)}"
+    ".ico{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;background:linear-gradient(135deg,rgba(255,200,87,.25),rgba(139,92,246,.25));border:1px solid rgba(255,255,255,.18);box-shadow:0 0 28px rgba(255,200,87,.45),inset 0 1px 0 rgba(255,255,255,.3)}"
+    ".ico svg{width:24px;height:24px;stroke:#ffc857;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}"
+    ".tile h2{margin:6px 0 0;font-size:22px}.tile p{margin:0;color:#c3c9e6}.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:auto;padding-top:10px}.fine{font-size:13px;color:#a4acd0}.help{margin-top:8px}.help h2{font-size:22px}"
+    "@keyframes sheen{0%,55%{left:-60%}100%{left:130%}}@media (prefers-reduced-motion:reduce){.tile::after{animation:none;display:none}.tile{transition:none}.tile:hover{transform:none}}"
+)
+# Donations: nothing is shown until the owner supplies the PayPal link and amounts (decided 16 Dec 2026).
+PAYPAL_URL = ""
+AMOUNTS = []  # list of (label, amount) pairs, e.g. [("Spotted a ghost job", 3)]
+GITHUB_ISSUES = "https://github.com/vidyutsaha1210/Lanternhire/issues/new"
+
 
 def template_parts():
     s = open(os.path.join(SITE, "privacy-policy", "index.html"), encoding="utf-8").read()
@@ -49,7 +70,7 @@ def template_parts():
     return s[a:b].replace("</style>", extra + "</style>")
 
 
-def page(css, title, desc, path, body, ld=None, scripts=()):
+def page(css, title, desc, path, body, ld=None, scripts=(), wide=False):
     canon = BASE + path
     nav = ('<nav><a class="brand" href="/"><img src="/favicon.svg" width="30" height="30" alt="">Lanternhire</a>'
            '<div class="links"><a href="/#features">Features</a><a href="/guides/">Guides</a><a href="/sponsor-check/">Sponsor check</a><a href="/countries/">Countries</a><a href="/privacy-policy">Privacy policy</a>'
@@ -64,7 +85,7 @@ def page(css, title, desc, path, body, ld=None, scripts=()):
             '<link rel="icon" href="/favicon.svg" type="image/svg+xml">' + css
             + "".join(f'<script type="application/ld+json">{json.dumps(x, ensure_ascii=False).replace("<", chr(92) + "u003c")}</script>' for x in (ld or []))
             + "".join(f'<script src="{E(x)}" defer></script>' for x in scripts)
-            + f'</head><body><div class="wrap">{nav}<div class="doc">{body}</div>{foot}</div></body></html>\n')
+            + f'</head><body><div class="wrap">{nav}<div class="doc{" wide" if wide else ""}">{body}</div>{foot}</div></body></html>\n')
 
 
 def link(url, text):
@@ -139,13 +160,29 @@ def main():
             '<ul class="grid">' + "".join(f'<li><a href="/countries/{c}/">{E(n)}</a></li>' for n, c in countries) + "</ul>")
     write("countries/index.html", page(css, "Work permits and sponsorship by country | Lanternhire", "Country guides built from official government pages.", "/countries/", body))
 
-    support = ("<h1>Support</h1><p>Lanternhire has no accounts and no server, so there is nothing to log in to.</p>"
-               "<h2>Something looks wrong</h2><ul>"
-               "<li>A wrong sponsor match: use <b>Report a wrong match</b> on the result in the extension. It opens a prefilled report.</li>"
+    ico = lambda d: f'<div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true">{d}</svg></div>'
+    bug_url = GITHUB_ISSUES + "?title=" + urllib.parse.quote("Bug report") + "&body=" + urllib.parse.quote("What happened, and what did you expect? (please do not include personal details)\n\n")
+    mail_url = f"mailto:{EMAIL}?subject=" + urllib.parse.quote("Lanternhire feedback") + "&body=" + urllib.parse.quote("What would you like to tell us? (please do not include personal details)\n\n")
+    reviews_url = STORE.rstrip("/") + "/reviews"
+    tiles = [
+        '<div class="tile">' + ico('<path d="M21 15a2 2 0 0 1-2 2H8l-5 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>') + "<h2>Send feedback</h2><p>Found a bug or have an idea? Tell us.</p>"
+        f'<div class="btns"><a class="pill" href="{E(bug_url)}" target="_blank" rel="noopener">Report a bug</a><a class="pill" href="{E(mail_url)}">Email feedback</a></div></div>',
+        '<div class="tile">' + ico('<path d="M12 2l2.9 6 6.6.8-4.9 4.5 1.3 6.5L12 16.4 6.1 19.8l1.3-6.5L2.5 8.8 9.1 8z"/>') + "<h2>Reviews</h2><p>Read what others say, or share your own.</p>"
+        f'<div class="btns"><a class="pill" href="{E(reviews_url)}" target="_blank" rel="noopener">Leave a review</a><a class="pill" href="{E(reviews_url)}" target="_blank" rel="noopener">Read reviews</a></div>'
+        '<p class="fine">We never offer anything in return for a review.</p></div>',
+    ]
+    if PAYPAL_URL and AMOUNTS:
+        chips = "".join(f'<a class="pill" href="{E(PAYPAL_URL.rstrip("/") + "/" + str(a))}" target="_blank" rel="noopener">{E(l)}: ${a}</a>' for l, a in AMOUNTS)
+        tiles.append('<div class="tile">' + ico('<path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21l7.8-7.5 1-1.1a5.5 5.5 0 0 0 0-7.8z"/>')
+                     + "<h2>Support Lanternhire</h2><p>Free for everyone. If it helped, you can chip in. It's optional and never changes a result.</p>" + f'<div class="btns">{chips}</div></div>')
+    support = ('<span class="badge">Free to use</span><h1>We\'d love to <em>hear from you</em></h1><p class="lead">Spotted a mistake, have an idea, or found Lanternhire useful? Pick what suits you.</p>'
+               '<div class="tiles">' + "".join(tiles) + "</div>"
+               '<div class="help"><h2>Something looks wrong?</h2><ul>'
+               "<li>A wrong sponsor match: use <b>Report a wrong match</b> on the result in the extension.</li>"
                "<li>A wrong or outdated fact: every fact has a source link. Check it, then email the country and the link.</li></ul>"
                f'<h2>Contact</h2><p><a href="mailto:{EMAIL}">{EMAIL}</a>. Owner: Vidyut Saha (<a href="{LINKEDIN}" target="_blank" rel="noopener">LinkedIn</a>). This is run by one person, so please allow a few days for a reply.</p>'
-               '<h2>Your data</h2><p>Everything is stored on your own device. Remove the extension, or clear its storage, and it is gone. See the <a href="/privacy-policy">privacy policy</a>.</p>')
-    write("support/index.html", page(css, "Support | Lanternhire", "How to report a mistake or get help with Lanternhire.", "/support/", support))
+               '<h2>Your data</h2><p>Everything is stored on your own device. See the <a href="/privacy-policy">privacy policy</a>.</p></div>')
+    write("support/index.html", page(css.replace("</style>", SUPPORT_CSS + "</style>"), "Support | Lanternhire", "Send feedback, read reviews or get help with Lanternhire.", "/support/", support, wide=True))
 
     terms = ('<h1>Terms of use</h1><p class="muted">Last updated: 2026-12-11</p>'
              "<p>Lanternhire is a free browser extension and website provided by Vidyut Saha. By using it you agree to these terms.</p>"

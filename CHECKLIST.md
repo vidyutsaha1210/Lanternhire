@@ -4,10 +4,13 @@ Pending items only. Zero-cost rules are in docs/ZERO-COST-RULES.md.
 ## Immediate / Unfinished tasks
 
 ### Vidyut
-- Upload the 2.2.0 zip to the Chrome Web Store (Claude cannot reach the store dashboard). Nothing else is waiting on you.
+- Upload the 2.2.0 zip to the Chrome Web Store (Claude cannot reach the store dashboard).
+- Support and donations (decided 16 Dec: payments go to your Indian bank account through PayPal): open or log in to PayPal India and finish its steps (verify your PAN, add the Indian bank account, choose the purpose code). Claude cannot do this, it needs your identity and login. Then tell Claude the PayPal link.
+- Support and donations: decide the suggested amounts and wording (job seekers; "it helped" by experience), and whether companies and colleges may give as supporters only (money never changes a verdict or ranking). Ask a tax adviser how donation income is treated in India and in Poland before the first payment.
 
 ### Claude
 - 2.2.0 is merged and tagged (v2.2.0). Once the store shows 2.2.0: one deep scan of the extension and the live site (all devices and resolutions) and fix everything found in one batch for the next planned release. Per-field fill preview and learn-from-typing saved answers are not planned (decided 15 Dec: the autofill engine stays as it is).
+- Support and donations plus a general feedback button, in one release with the other work: draft a "Support Lanternhire" section and a "Send feedback" section (prefilled GitHub issue, email fallback) on the site support page and a footer link in the popup. No payment code inside the extension (PayPal link only on the site). Show screenshots of current against proposed to Vidyut first (UI rule). Before release: disclose the donation link in the store listing, recheck privacy policy and terms, run the permission and store-policy recheck. Nothing goes live until Vidyut's yes on the amounts.
 - Permit salary threshold check (posted pay against the permit minimum), asked for on 15 Dec: the European Commission pages carry 2024 figures or point to national pages, so each country's current figure has to come from its own immigration authority first. Build it country by country from those pages, with source and date on every figure, in a later release.
 - Pay transparency law note (for example Ontario): only if the official page can be read and the wording can stay free of legal claims.
 - One deep scan of the live site (all devices and resolutions) now that the sponsor check and guides are live, fix every defect in one batch. First check done 14 Dec: the live sponsor check works under the real security headers with no console errors.

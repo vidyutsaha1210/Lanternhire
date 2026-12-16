@@ -55,7 +55,7 @@ Before any UI/UX build, show screenshots of the current screen and the proposed 
 - Independent review for high-stakes content (permit and visa facts).
 
 ## Public wording
-- Site and store texts show only the owner's name, contact and LinkedIn page. No location. Keep wording generic. The privacy policy stays generic and does not describe how the product operates.
+- Site and store texts show one generic contact address only (`hello@getlanternhire.com`, decided 16 Dec 2026): no personal name, no LinkedIn page, no personal email, no location. Keep wording generic. The privacy policy stays generic and does not describe how the product operates.
 - The product is free. No announcements (WhatsApp, LinkedIn or elsewhere) until the owner says so, and no LinkedIn posts after releases unless he asks. Chrome only for now.
 
 ## Backups

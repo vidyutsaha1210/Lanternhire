@@ -4,12 +4,11 @@ Pending items only. Zero-cost rules are in docs/ZERO-COST-RULES.md.
 ## Immediate / Unfinished tasks
 
 ### Vidyut
-- Approve or change the company sponsor page mock-ups (screenshots sent 18 Dec).
 - Tell Claude when the Chrome Web Store shows 2.3.0 (submitted 18 Dec, status Pending review; the review is Google's).
 
 ### Claude
 - 2.3.0 is submitted and in Google's review; nothing to do until it shows live. Then: record the outcome, run one deep scan of the extension and the GitHub AI Scan once on 2.3.0 (rule in `CLAUDE.md`; the 2.1.0 and 2.2.0 scans are replaced by this one), and fix all verified findings in one batch for the next planned release. The live-site scan was done 18 Dec (43 pages at 4 widths, no defects). Per-field fill preview and learn-from-typing saved answers are not planned (decided 15 Dec).
-- After the mock-up approval: build the company sponsor pages (pilot: largest US sponsors, with a site-only display-name data file), structured data on the country pages and the meta tidy-ups, and add the site to Bing Webmaster Tools; test once, one site release (plan in `docs/GROWTH-PLAN.md`).
+- Company sponsor pages (40 US pilot pages, `/sponsors/`) are live since 18 Dec (commit 0edffdd, deploy green). Still to do: add the site to Bing Webmaster Tools and resubmit the sitemap (84 pages) in Search Console (both through the owner's signed-in Chrome, so when the laptop is on); push the release tag `site-20261218` (made locally; this workspace's proxy refused the push, retry next session); then, from Search Console, widen the pilot to the UK and other countries (plan in `docs/GROWTH-PLAN.md`).
 
 ## Future / Upcoming tasks
 

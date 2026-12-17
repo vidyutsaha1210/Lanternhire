@@ -2,7 +2,7 @@
 
 ## Website, 18 Dec 2026 (no extension change; the extension stays 2.3.0)
 Company sponsor pages, to help people find the free sponsor check through search.
-- New: 40 pages "Does [company] sponsor visas?" for some of the largest US sponsors, plus a list page at /sponsors/. Each page shows, per country, whether the company appears on the official list under the same normalised name, with the source link and build date. Entries are never described as a promise, and the Irish statistics list is not called a sponsor register.
+- New: 83 pages "Does [company] sponsor visas?" for well-known employers (including some of the largest US sponsors), plus a list page at /sponsors/. Each page shows, per country, whether the company appears on the official list under the same normalised name, with the source link and build date. Entries are never described as a promise, and the Irish statistics list is not called a sponsor register.
 - New: structured data (breadcrumbs) on the 32 country pages and the new pages; the pages are in the sitemap and linked from the sponsorship guide.
 - Fixed (phone): table text on the sponsorship guide page was squeezed into narrow columns; tables now keep readable columns and scroll sideways.
 - Not changed: the extension, permissions, data lists, privacy policy.

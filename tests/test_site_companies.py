@@ -14,10 +14,10 @@ class CompanyPages(unittest.TestCase):
         self.data = site_companies.load()
         self.items = site_companies.entries(self.data)
 
-    def test_every_pilot_company_is_in_the_us_list_and_has_a_page(self):
-        self.assertGreaterEqual(len(self.items), 30)
+    def test_every_pilot_company_is_on_a_list_and_has_a_page(self):
+        self.assertGreaterEqual(len(self.items), 80)
         for name, key, sl in self.items:
-            self.assertIn(key, self.data["us"])
+            self.assertTrue(any(key in self.data[c] for c in site_companies.ORDER), key)
             self.assertTrue(os.path.isfile(os.path.join(ROOT, "site", "sponsors", sl, "index.html")), sl)
 
     def test_slugs_unique(self):
@@ -27,8 +27,9 @@ class CompanyPages(unittest.TestCase):
     def test_page_facts_match_the_data(self):
         for name, key, sl in self.items:
             t = read(f"site/sponsors/{sl}/index.html")
-            e = self.data["us"][key]
-            self.assertIn(f'{e["n"]} certified labor condition applications', t, name)
+            if key in self.data["us"]:
+                e = self.data["us"][key]
+                self.assertIn(f'{e["n"]} certified labor condition applications', t, name)
             found = [c for c in site_companies.ORDER if key in self.data[c]]
             for c in found:
                 self.assertIn(site_companies.NAMES[c], t, (name, c))

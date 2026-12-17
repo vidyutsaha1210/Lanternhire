@@ -17,7 +17,7 @@ ORDER = ["us", "uk", "ca", "nl", "dk", "fi", "ie"]
 NAMES = site_guides.NAMES
 
 # (display name, key exactly as in data/sponsors_us.json). Chosen from the largest US entries; well-known employers only.
-PILOT = [
+PILOT = [  # from the largest US entries first, then the second batch below
     ("Amazon.com Services", "amazoncom services"), ("Apple", "apple"), ("Google", "google"),
     ("Cognizant Technology Solutions US", "cognizant technology solutions us"), ("Deloitte Consulting", "deloitte consulting"),
     ("Tata Consultancy Services", "tata consultancy services"), ("Microsoft", "microsoft"), ("Meta Platforms", "meta platforms"),
@@ -30,6 +30,17 @@ PILOT = [
     ("ServiceNow", "servicenow"), ("Databricks", "databricks"), ("Capital One Services", "capital one services"),
     ("Ford Motor", "ford motor"), ("General Motors", "general motors"), ("Morgan Stanley Services Group", "morgan stanley services group"),
     ("Palo Alto Networks", "palo alto networks"), ("Applied Materials", "applied materials"), ("ByteDance", "bytedance"),
+    # second batch: well-known employers found on at least one official list under exactly this normalised name
+    ("Vodafone", "vodafone"), ("BP", "bp"), ("GSK", "gsk"), ("Rolls-Royce", "rolls royce"), ("BAE Systems", "bae systems"),
+    ("Revolut", "revolut"), ("Spotify", "spotify"), ("Adyen", "adyen"), ("Stripe", "stripe"), ("Shopify", "shopify"),
+    ("Royal Bank of Canada", "royal bank of canada"), ("IKEA", "ikea"), ("Ericsson", "ericsson"), ("Novo Nordisk", "novo nordisk"),
+    ("LEGO", "lego"), ("Pandora", "pandora"), ("Carlsberg", "carlsberg"), ("Ryanair", "ryanair"), ("Workday", "workday"),
+    ("Zendesk", "zendesk"), ("Pfizer", "pfizer"), ("KPMG", "kpmg"), ("PricewaterhouseCoopers", "pricewaterhousecoopers"),
+    ("Ernst & Young", "ernst young"), ("Boston Consulting Group", "boston consulting group"), ("PayPal", "paypal"),
+    ("Qualcomm", "qualcomm"), ("Netflix", "netflix"), ("American Express", "american express"), ("Deutsche Bank", "deutsche bank"),
+    ("UBS", "ubs"), ("Deloitte", "deloitte"), ("Klarna", "klarna"), ("Atlassian", "atlassian"), ("AstraZeneca", "astrazeneca"),
+    ("Novartis", "novartis"), ("Siemens", "siemens"), ("Nokia", "nokia"), ("Airbnb", "airbnb"), ("Lyft", "lyft"),
+    ("HubSpot", "hubspot"), ("Amazon UK Services", "amazon uk services"),
 ]
 
 
@@ -46,11 +57,11 @@ def load():
 
 
 def entries(data):
-    """Pilot entries that really exist in the US list (a missing key is a build error, never a silent skip)."""
+    """Pilot entries that really exist on at least one list (a missing key is a build error, never a silent skip)."""
     out = []
     for name, key in PILOT:
-        if key not in data["us"]:
-            raise SystemExit(f"pilot company not in the US list: {key}")
+        if not any(key in data[c] for c in ORDER):
+            raise SystemExit(f"pilot company not on any list: {key}")
         out.append((name, key, slug(name)))
     return out
 
@@ -108,8 +119,8 @@ def page_parts(name, key, data, dates, store):
 def hub_body(items):
     lis = "".join(f'<li><a href="/sponsors/{s}/">{E(n)}</a></li>' for n, _k, s in sorted(items))
     return ("<h1>Companies that sponsor visas</h1>"
-            '<p class="muted">Pick a company to see which official lists it appears on. This pilot covers some of the largest US sponsors by certified applications. Free guidance, not legal advice.</p>'
-            f'<div class="card"><h2>United States, largest sponsors</h2><ul class="grid">{lis}</ul></div>'
+            '<p class="muted">Pick a company to see which official lists it appears on. This pilot covers well-known employers, including some of the largest US sponsors. Free guidance, not legal advice.</p>'
+            f'<div class="card"><h2>Companies</h2><ul class="grid">{lis}</ul></div>'
             '<div class="card"><h2>Not in the list?</h2><p>Use the free <a href="/sponsor-check/">company sponsor check</a> for any company name, in seven countries.</p></div>')
 
 

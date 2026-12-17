@@ -47,3 +47,21 @@ button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible,te
 .pf-item{border-top:1px solid var(--line);padding:8px 0}.pf-item:first-of-type{border-top:0}.pf-two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .pf-btns{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0}.pf-btns .btn{min-height:40px;display:flex;align-items:center;justify-content:center}
 .btn.plain::before{display:none!important}.btn.small{font-size:12px;padding:4px 10px}
+
+/* Action tiles: colour by purpose (jobs amber, visas and countries cyan, applying faster violet, people and writing pink). Icons and labels stay, so colour is only a help. */
+:root{--base:#fbfbff;--sheen:rgba(255,255,255,.85);--glass:#fff;--hl:rgba(255,255,255,.9)}
+@media (prefers-color-scheme:dark){:root{--base:#131936;--sheen:rgba(255,255,255,.10);--glass:rgba(255,255,255,.04);--hl:rgba(255,255,255,.16)}}
+#save-job,#open-tracker{--c:#c9810a}#open-permit,#open-compare{--c:#0b8aa8}#quick-copy,#fill-details{--c:#6d4fe0}#find-people,#cover-letter{--c:#cf2a74}
+@media (prefers-color-scheme:dark){#save-job,#open-tracker{--c:#ffc857}#open-permit,#open-compare{--c:#5ee0f2}#quick-copy,#fill-details{--c:#a995ff}#find-people,#cover-letter{--c:#f58ac6}}
+.row #save-job,.row #open-tracker,.row #open-permit,.row #open-compare,.row #quick-copy,.row #fill-details,.row #find-people,.row #cover-letter{
+ border:1px solid transparent;border-radius:14px;font-weight:600;letter-spacing:.01em;
+ background:
+  linear-gradient(180deg,var(--sheen),transparent 55%) padding-box,
+  linear-gradient(180deg,color-mix(in srgb,var(--c) 13%,var(--glass)),color-mix(in srgb,var(--c) 4%,var(--glass))) padding-box,
+  linear-gradient(var(--base),var(--base)) padding-box,
+  linear-gradient(150deg,color-mix(in srgb,var(--c) 85%,#fff),color-mix(in srgb,var(--c) 18%,transparent) 42%,color-mix(in srgb,var(--c) 55%,transparent)) border-box;
+ box-shadow:0 1px 2px rgba(20,20,60,.10),0 10px 24px -10px color-mix(in srgb,var(--c) 55%,transparent),inset 0 1px 0 var(--hl);
+ transition:transform .18s ease,box-shadow .18s ease}
+.row .btn:is(#save-job,#open-tracker,#open-permit,#open-compare,#quick-copy,#fill-details,#find-people,#cover-letter):hover{transform:translateY(-2px);box-shadow:0 1px 2px rgba(20,20,60,.12),0 16px 30px -10px color-mix(in srgb,var(--c) 70%,transparent),inset 0 1px 0 var(--hl)}
+.row .btn:is(#save-job,#open-tracker,#open-permit,#open-compare,#quick-copy,#fill-details,#find-people,#cover-letter)::before{width:22px;height:22px;background:linear-gradient(135deg,color-mix(in srgb,var(--c) 70%,#fff),var(--c) 55%,color-mix(in srgb,var(--c) 70%,#000));filter:drop-shadow(0 2px 5px color-mix(in srgb,var(--c) 45%,transparent))}
+#foot{margin:14px 0 4px;text-align:center}#foot a{color:var(--mut)}

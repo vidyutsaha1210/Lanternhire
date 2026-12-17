@@ -1,6 +1,6 @@
 # Lanternhire Privacy Policy
 
-Last updated: 2026-12-13
+Last updated: 2026-12-17
 
 Lanternhire is a browser extension that helps people review job postings and read general visa information. It is designed to respect your privacy.
 
@@ -28,4 +28,4 @@ If this policy changes, the date above changes and the new version is published 
 Lanternhire provides general information only, not legal advice. Please check official sources.
 
 ## Contact
-vidyut.saha12@gmail.com. Owner: Vidyut Saha.
+hello@getlanternhire.com

@@ -1,5 +1,15 @@
 # Changelog
 
+## 2.3.0
+Support, feedback and a new look. Permissions unchanged; nothing new leaves the device; the extension stays free, with no paid unlock.
+- New (website): a support page that is easy to use: "Send feedback" (a prefilled bug report and a prefilled email), "Reviews" (links to the store's reviews page; nothing is ever offered in return for a review) and a contact section. There is no payment or donation option; the product stays free.
+- New (extension): a small "Feedback and reviews" link at the bottom of the popup opens that page.
+- Changed (look): main action buttons use one pastel gradient pill in the popup, the tracker and the website, in light and dark. The eight popup action tiles are colour-coded by purpose (jobs, visas and countries, applying faster, people and writing) with a glossy premium finish. The website stays dark.
+- Changed (contact): the site, privacy policy, terms, store listing text and the extension's "Report a mistake" links now show one generic contact address, hello@getlanternhire.com, instead of a personal name, personal profile link and personal email. The page data no longer names a person as author. Every report link (bug report on the support page, "Report a wrong match" in the extension and on the sponsor check, security reports in `SECURITY.md`) now opens an email to that address instead of a GitHub issue, so no GitHub account is needed. The licence file keeps the copyright holder's real name, as copyright law needs one.
+- Changed (legal pages): the generic contact wording is applied to the privacy policy and terms (dated 2026-12-17). No payment or donation wording anywhere.
+- Not changed: autofill, data lists, permissions, country packs.
+- Tests: `tests/test_support_page.py` (12), `tests/release230.e2e.py` (31, real browser, popup and site in light and dark, phone to desktop); the full existing suite still passes.
+
 ## 2.2.0
 Small trust release from a market review (JobCopilot and other extensions) checked against the code. Permissions unchanged; nothing new leaves the device.
 - New (extension): the sponsor result for the UK, Canada and the Netherlands now names the visa routes the employer is listed for (for example Skilled Worker), read from the official list already bundled. Other lists carry no route detail worth showing.

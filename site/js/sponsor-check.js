@@ -43,7 +43,7 @@
       if (r.matchType === "variant") card.appendChild(el("p", "caution", "Matched on a similar company name (" + r.matchedKey + "), so check it is the same company."));
       if (r.routes && r.routes.length) card.appendChild(el("p", "src", "Routes in the list: " + r.routes.join(", ")));
       var rep = el("a", "src", "Report a wrong match");
-      rep.href = JC_sponsor.reportWrongMatchUrl({ company: company, country: c, results: res.results }); rep.rel = "noopener";
+      rep.href = JC_sponsor.reportWrongMatchMailto({ company: company, country: c, results: res.results });
       var p = el("p"); p.appendChild(rep); card.appendChild(p);
     } else {
       card.appendChild(el("p", null, (NOT[c] || "Not found under this exact name. The company may use another name, or may not sponsor.")));

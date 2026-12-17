@@ -8,8 +8,6 @@ Pending items only. Zero-cost rules are in docs/ZERO-COST-RULES.md.
 
 ### Claude
 - 2.3.0 is submitted and in Google's review; nothing to do until it shows live. Then: record the outcome, run one deep scan of the extension and the GitHub AI Scan once on 2.3.0 (rule in `CLAUDE.md`; the 2.1.0 and 2.2.0 scans are replaced by this one), and fix all verified findings in one batch for the next planned release. The live-site scan was done 18 Dec (43 pages at 4 widths, no defects). Per-field fill preview and learn-from-typing saved answers are not planned (decided 15 Dec).
-- Permit salary threshold check (posted pay against the permit minimum), asked for on 15 Dec: the European Commission pages carry 2024 figures or point to national pages, so each country's current figure has to come from its own immigration authority first. Build it country by country from those pages, with source and date on every figure, in a later release.
-- Pay transparency law note (for example Ontario): only if the official page can be read and the wording can stay free of legal claims.
 
 ## Future / Upcoming tasks
 
@@ -17,6 +15,7 @@ Pending items only. Zero-cost rules are in docs/ZERO-COST-RULES.md.
 
 - Claude, 21 Dec 2026 (then every Monday): review the weekly pack check, clear or fix flagged countries, and re-load the Finland list.
 - Claude, 2 Jan 2027 (then the 2nd of every month): GitHub free-allowance check (Actions minutes and AI credits, rule in `CLAUDE.md`) together with the full package and entitlement audit (`docs/PACKAGE-AUDIT.md`; also runs any time Vidyut types `audit`).
+- Claude, 4 Jan 2027: permit salary check (asked for 15 Dec) and the Ontario pay transparency note. Research notes are in `docs/salary-thresholds-research.md` (6 countries verified 18 Dec; the other countries still to read). Most figures change on 1 January, so re-read each official page first, then show the owner current-vs-proposed screenshots (UI rule) and ship in the next planned release with source and date on every figure.
 - Claude, 3 Jan 2027 (Copilot Pro+ ends): check whether AI Scan still runs and switch it off if it needs paid credits (the credits are free until then; the findings so far are fixed).
 - Claude, 4 Mar 2027 (then every 3 months): full re-read of every country pack against its official pages.
 - Claude, 13 Jun 2027 (then every 6 months): rebuild the bundled Public Suffix List with `tools/build_psl.sh`, run the full tests, include it in the next release.

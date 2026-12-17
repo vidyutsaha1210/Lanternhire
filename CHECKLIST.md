@@ -5,7 +5,6 @@ Pending items only. Zero-cost rules are in docs/ZERO-COST-RULES.md.
 
 ### Vidyut
 - Upload the 2.3.0 zip to the Chrome Web Store (it replaces the 2.2.0 upload, which is skipped; Claude sends the zip after the release is merged, deployed and tagged; Claude cannot reach the store dashboard). In the dashboard, also paste the new long description from `docs/store-listing.md`.
-- Store account, Trader or Non-trader (your legal decision): you declared Trader on 16 Dec because support payments were planned. Monetisation is dropped (17 Dec) and nothing is charged, so the Trader declaration may no longer be needed. Trader shows your legal name, address and phone publicly on the listing; changing it restarts verification. Decide with the store's own wording and your own judgement; Claude does not change it.
 
 ### Claude
 - Release 2.3.0 is merged, deployed and tagged v2.3.0 (17 Dec; commit d789606; all workflows green; live support page checked, no payment wording). Waiting only on the store upload by Vidyut; then record the outcome and run the deep scan once the store shows 2.3.0.

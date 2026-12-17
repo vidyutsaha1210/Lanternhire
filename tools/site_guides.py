@@ -108,7 +108,7 @@ def guide_sponsor(store):
     o = ["<h1>Does this company sponsor visas?</h1>",
          '<p class="muted">Official government lists, matched the careful way. Free guidance, not legal advice.</p>',
          '<div class="card"><h2>Look a company up now</h2><p>Use the free <a href="/sponsor-check/">company sponsor check</a>. '
-         "Type a company name, pick a country, and see whether it appears on that country's official list.</p></div>",
+         "Type a company name, pick a country, and see whether it appears on that country's official list. Or browse the <a href=\"/sponsors/\">company sponsor pages</a>.</p></div>",
          '<div class="card"><h2>What the lists are</h2><div style="overflow-x:auto"><table><thead><tr><th>Country</th><th>List</th><th>Rows</th><th>Built</th><th>Link</th></tr></thead><tbody>'
          + "".join(rows) + "</tbody></table></div>"
          '<p class="src">Dates and row counts come from the last automatic build. Credits are on the <a href="/data-sources/">data sources page</a>.</p></div>',

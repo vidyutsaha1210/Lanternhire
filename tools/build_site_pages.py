@@ -32,6 +32,7 @@ def contact():
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import site_guides  # noqa: E402
+import site_companies  # noqa: E402
 
 EMAIL = contact()
 
@@ -61,7 +62,7 @@ def template_parts():
              ".src{font-size:13px;color:#a4acd0}.doc ul{padding-left:1.2em}.doc li{margin:.35em 0}a.pill{text-decoration:none}"
              "button.pill{cursor:pointer;font:inherit;font-weight:600}input,select{width:100%;max-width:420px;padding:10px 12px;border-radius:10px;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.08);color:#eef1ff;font:inherit}"
              "table{border-collapse:collapse;width:100%;font-size:14px}th,td{border-bottom:1px solid rgba(255,255,255,.12);padding:8px 10px;text-align:left;vertical-align:top}"
-             ".res{border-left:4px solid #ffc857}.res.ok{border-left-color:#34d399}.caution{color:#ffc857}.nw{white-space:nowrap}")
+             ".doc table{overflow-wrap:normal}.doc td{min-width:7em}.doc td.nw{min-width:0}.lr{padding:12px 0;border-top:1px solid rgba(255,255,255,.12)}.lr:first-of-type{border-top:0}.lr h3{margin:0 0 4px;font-size:17px}.lr p{margin:.3em 0}.res{border-left:4px solid #ffc857}.res.ok{border-left-color:#34d399}.caution{color:#ffc857}.nw{white-space:nowrap}")
     return s[a:b].replace("</style>", extra + "</style>")
 
 
@@ -148,7 +149,11 @@ def main():
         countries.append((d["name"], code))
         t = f"Work permits and sponsorship in {d['name']} | Lanternhire"
         desc = f"Routes, documents, processing times and official links for working in {d['name']}, copied from government pages."
-        write(f"countries/{code}/index.html", page(css, t, desc, f"/countries/{code}/", country_body(d)))
+        bc = {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
+            {"@type": "ListItem", "position": 1, "name": "Lanternhire", "item": BASE + "/"},
+            {"@type": "ListItem", "position": 2, "name": "Countries", "item": BASE + "/countries/"},
+            {"@type": "ListItem", "position": 3, "name": d["name"], "item": BASE + f"/countries/{code}/"}]}
+        write(f"countries/{code}/index.html", page(css, t, desc, f"/countries/{code}/", country_body(d), ld=[bc]))
     countries.sort()
     body = ("<h1>Work permits and sponsorship by country</h1>"
             '<p class="muted">Every page is built from official government sources, with a link and a date next to each fact. Free guidance, not legal advice.</p>'
@@ -208,12 +213,27 @@ def main():
     write("sponsor-check/index.html", page(css, "Does this company sponsor visas? Free sponsor check | Lanternhire",
           "Type a company name and see whether it appears on the official visa sponsor lists of the UK, US, Canada, Netherlands, Denmark, Finland and Ireland.",
           "/sponsor-check/", site_guides.sponsor_check_body(STORE), scripts=("/js/normalize.js", "/js/sponsor.js", "/js/sponsor-check.js")))
+    # --- company sponsor pages (pilot): one page per company, one hub
+    cdata = site_companies.load()
+    cdates = site_guides.list_dates()
+    citems = site_companies.entries(cdata)
+    cl = ["/sponsors/"]
+    for name, key, sl in citems:
+        body, faq = site_companies.page_parts(name, key, cdata, cdates, STORE)
+        path = f"/sponsors/{sl}/"
+        write(f"sponsors/{sl}/index.html", page(css, f"Does {name} sponsor visas? Official lists checked | Lanternhire",
+              f"See which official government sponsor lists {name} appears on, with the source and build date. Free guidance, not legal advice.",
+              path, body, ld=[site_guides.faq_ld(faq), site_companies.breadcrumb(name, path, BASE)]))
+        cl.append(path)
+    write("sponsors/index.html", page(css, "Companies that sponsor visas, checked against official lists | Lanternhire",
+          "Pick a company to see which official visa sponsor lists it appears on. Free guidance, not legal advice.", "/sponsors/",
+          site_companies.hub_body(citems), ld=[site_companies.breadcrumb(None, "/sponsors/", BASE)]))
     # the lookup runs the extension's own matching code, so the website and the extension can never disagree
     os.makedirs(os.path.join(SITE, "js"), exist_ok=True)
     for f in ("normalize.js", "sponsor.js"):
         shutil.copyfile(os.path.join(ROOT, "extension", "lib", f), os.path.join(SITE, "js", f))
 
-    urls = ["/", "/privacy-policy", "/guides/", "/sponsor-check/"] + gl + ["/countries/", "/support/", "/terms/", "/data-sources/"] + [f"/countries/{c}/" for _, c in countries]
+    urls = ["/", "/privacy-policy", "/guides/", "/sponsor-check/"] + gl + cl + ["/countries/", "/support/", "/terms/", "/data-sources/"] + [f"/countries/{c}/" for _, c in countries]
     write("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join(f"<url><loc>{BASE}{u}</loc></url>\n" for u in urls) + "</urlset>\n")
     write("robots.txt", f"User-agent: *\nAllow: /\nSitemap: {BASE}/sitemap.xml\n")
     print("pages:", len(countries) + 4, "countries:", len(countries))

@@ -4,11 +4,10 @@ Pending items only. Zero-cost rules are in docs/ZERO-COST-RULES.md.
 ## Immediate / Unfinished tasks
 
 ### Vidyut
-- Upload the 2.3.0 zip to the Chrome Web Store (it replaces the 2.2.0 upload, which is skipped; Claude sends the zip after the release is merged, deployed and tagged; Claude cannot reach the store dashboard). In the dashboard, also paste the new long description from `docs/store-listing.md`.
+- Tell Claude when the Chrome Web Store shows 2.3.0 (submitted 18 Dec, status Pending review; the review is Google's).
 
 ### Claude
-- Release 2.3.0 is merged, deployed and tagged v2.3.0 (17 Dec; commit d789606; all workflows green; live support page checked, no payment wording). Waiting only on the store upload by Vidyut; then record the outcome and run the deep scan once the store shows 2.3.0.
-- Store listing text (generic, no promises, no support line): the new long description is in `docs/store-listing.md`. When the 2.3.0 zip is sent, tell Vidyut to paste that text in the store dashboard (Claude cannot edit the dashboard). The short description stays as the manifest has it.
+- Release 2.3.0 is merged, deployed and tagged v2.3.0 (17 Dec; commit d789606; all workflows green; live support page checked, no payment wording). 2.3.0 is submitted and in Google's review; when it shows live, record the outcome and run the deep scan once the store shows 2.3.0.
 - Once the store shows 2.3.0: one deep scan of the extension and the live site (all devices and resolutions) and fix everything found in one batch for the next planned release (this replaces the 2.2.0 scan). Per-field fill preview and learn-from-typing saved answers are not planned (decided 15 Dec: the autofill engine stays as it is).
 - Permit salary threshold check (posted pay against the permit minimum), asked for on 15 Dec: the European Commission pages carry 2024 figures or point to national pages, so each country's current figure has to come from its own immigration authority first. Build it country by country from those pages, with source and date on every figure, in a later release.
 - Pay transparency law note (for example Ontario): only if the official page can be read and the wording can stay free of legal claims.

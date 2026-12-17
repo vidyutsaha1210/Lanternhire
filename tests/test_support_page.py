@@ -12,13 +12,12 @@ class SupportPage(unittest.TestCase):
         self.assertIn("Leave a review", self.s); self.assertIn("Read reviews", self.s)
         self.assertRegex(self.s, r"chromewebstore\.google\.com/detail/lanternhire/[a-z]+/reviews")
         self.assertIn("never offer anything in return for a review", self.s)
-    def test_no_donation_block_until_owner_supplies_link_and_amounts(self):
-        import importlib.util
-        sp = importlib.util.spec_from_file_location("b", os.path.join(ROOT, "tools", "build_site_pages.py")); m = importlib.util.module_from_spec(sp); sp.loader.exec_module(m)
-        if not (m.PAYPAL_URL or m.UPI_QR):
-            self.assertNotIn("Support Lanternhire", self.s); self.assertNotIn("paypal", self.s.lower())
-        else:
-            self.assertIn("Support Lanternhire", self.s); self.assertIn("never changes a result", self.s)
+    def test_no_payment_or_donation_wording_anywhere(self):
+        low = self.s.lower()
+        for bad in ("paypal", "upi", "donat", "chip in", "support lanternhire", "buy me a coffee", "tip jar"):
+            self.assertNotIn(bad, low)
+        for page in ("site/privacy-policy/index.html", "site/terms/index.html"):
+            self.assertNotIn("optional support", read(page).lower())
     def test_generic_wording_no_internals_no_location(self):
         low = self.s.lower()
         for bad in ("poland", "citi", "google account", "needs a github account", "never sees your payment"):
@@ -46,25 +45,6 @@ class GenericContact(unittest.TestCase):
             t = read(rel); self.assertIn(self.ADDR, t, rel); self.assertNotIn("gmail.com", t, rel)
         for rel in ("docs/privacy-policy.md", "docs/store-listing.md"):
             self.assertNotIn("Owner: Vidyut", read(rel), rel)
-
-class SupportCardWhenConfigured(unittest.TestCase):
-    """Builds the pages in memory with placeholder links (nothing written) and checks the approved card."""
-    def build(self):
-        import importlib.util
-        sp = importlib.util.spec_from_file_location("b2", os.path.join(ROOT, "tools", "build_site_pages.py")); m = importlib.util.module_from_spec(sp); sp.loader.exec_module(m)
-        m.PAYPAL_URL = "https://www.paypal.me/EXAMPLE"; m.UPI_QR = "/support/upi.png"
-        out = {}; m.write = lambda path, text: out.__setitem__(path, text)
-        m.main(); return out["support/index.html"]
-    def test_two_methods_one_suggested_amount_no_low_options(self):
-        s = self.build()
-        self.assertEqual(len(re.findall(r'class="band( upi)?"', s)), 2)  # UPI and PayPal only
-        self.assertIn("India: pay with UPI", s); self.assertIn("Everywhere else: pay with PayPal", s)
-        self.assertIn("&#8377;499</b>", s)  # suggested rupee amount
-        self.assertEqual(s.count("paypal.me/EXAMPLE/"), 3)
-        for a in (5, 10, 25): self.assertIn(f"/EXAMPLE/{a}USD", s)
-        for low in ("/1USD", "/2USD", "/3USD", "&#8377;99<", "&#8377;99,"): self.assertNotIn(low, s)
-        self.assertEqual(s.count("pill rec"), 1); self.assertIn("$10 &middot; suggested", s)
-        self.assertIn('src="/support/upi.png"', s); self.assertIn("never changes a result", s)
 
 class SharedStyles(unittest.TestCase):
     def test_popup_footer_link(self):

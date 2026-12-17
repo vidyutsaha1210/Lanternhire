@@ -8,10 +8,9 @@ Pending items only. Zero-cost rules are in docs/ZERO-COST-RULES.md.
 
 ### Claude
 - Release 2.3.0 is merged, deployed and tagged v2.3.0 (17 Dec; commit d789606; all workflows green; live support page checked, no payment wording). 2.3.0 is submitted and in Google's review; when it shows live, record the outcome and run the deep scan once the store shows 2.3.0.
-- Once the store shows 2.3.0: one deep scan of the extension and the live site (all devices and resolutions) and fix everything found in one batch for the next planned release (this replaces the 2.2.0 scan). Per-field fill preview and learn-from-typing saved answers are not planned (decided 15 Dec: the autofill engine stays as it is).
+- Once the store shows 2.3.0: one deep scan of the extension (the live-site part was done 18 Dec: 43 pages at 4 widths, no defects)  and fix everything found in one batch for the next planned release (this replaces the 2.2.0 scan). Per-field fill preview and learn-from-typing saved answers are not planned (decided 15 Dec: the autofill engine stays as it is).
 - Permit salary threshold check (posted pay against the permit minimum), asked for on 15 Dec: the European Commission pages carry 2024 figures or point to national pages, so each country's current figure has to come from its own immigration authority first. Build it country by country from those pages, with source and date on every figure, in a later release.
 - Pay transparency law note (for example Ontario): only if the official page can be read and the wording can stay free of legal claims.
-- One deep scan of the live site (all devices and resolutions) now that the sponsor check and guides are live, fix every defect in one batch. First check done 14 Dec: the live sponsor check works under the real security headers with no console errors.
 - Once the store shows 2.1.0: one deep scan of the extension, and run the GitHub AI Scan once on 2.1.0 (rule in `CLAUDE.md`; 2.0.0 was only an interim upload), fix all verified findings in one batch for the next planned release.
 
 ## Future / Upcoming tasks

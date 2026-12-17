@@ -1,4 +1,4 @@
-## Zero-cost rules (the product must cost Vidyut nothing, in money or time)
+## Zero-cost rules (the product must cost the owner nothing, in money or time)
 - Everything runs on the user's device. No server, no database, no paid API, no AI tokens.
 - Hosting and automation: public GitHub repo, GitHub Actions (free for public repos), GitHub Pages for the privacy policy and site on the free github.io address. No paid domain until the product earns.
 - Free-only distribution first: GitHub release zip, then Firefox add-ons (free). Chrome Web Store has a one-time fee; open it only when ready.

@@ -1,6 +1,6 @@
 # Lanternhire: rules for every Claude session
 
-Lanternhire is a free Chrome extension (plus the site getlanternhire.com) that checks whether a job is real, how old it is, whether the company sponsors visas and which documents are needed. Owner: Vidyut Saha. Each product has its own sessions: work on Lanternhire only here.
+Lanternhire is a free Chrome extension (plus the site getlanternhire.com) that checks whether a job is real, how old it is, whether the company sponsors visas and which documents are needed. Owner: the product owner. Each product has its own sessions: work on Lanternhire only here.
 
 ## The `status` keyword
 When the owner types just `status`, run the whole review without asking anything:

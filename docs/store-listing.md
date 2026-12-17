@@ -59,7 +59,7 @@ Guidance only, not legal advice. Always confirm on the official source.
 - Privacy policy URL: https://getlanternhire.com/privacy-policy (hosted free on Cloudflare Pages from the site/ folder)
 
 ## Screenshots checklist (1280x800 or 640x400, up to 5)
-- [x] Popup on a job page (1.7.3 wording) and Resume clarity checklist: drafted 13 Dec 2026 as `store-job-1280x800.png` and `store-resume-1280x800.png`, sent to Vidyut to upload
+- [x] Popup on a job page (1.7.3 wording) and Resume clarity checklist: drafted 13 Dec 2026 as `store-job-1280x800.png` and `store-resume-1280x800.png`, sent to the owner to upload
 - [ ] Sponsorship history result
 - [ ] Document checklist for a country
 - [ ] Permit finder page with results
@@ -67,8 +67,8 @@ Guidance only, not legal advice. Always confirm on the official source.
 - [x] Small promo tile 440x280
 - [x] Icon 128x128 present in package
 
-## Edge Add-ons and Firefox Add-ons (ready to submit when Vidyut decides)
-Same name, descriptions, screenshots and single purpose as above; only the browser name changes where it appears. No announcement until Vidyut says so.
+## Edge Add-ons and Firefox Add-ons (ready to submit when the owner decides)
+Same name, descriptions, screenshots and single purpose as above; only the browser name changes where it appears. No announcement until the owner says so.
 
 ### Edge (Microsoft Partner Center)
 - Upload `dist/lanternhire-chrome-<version>.zip` unchanged (Edge runs Chrome extensions). Category: Productivity. Privacy policy: the same page as Chrome.

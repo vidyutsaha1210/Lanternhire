@@ -40,7 +40,7 @@ On a job posting, click Lanternhire to see:
 
 Your saved information is kept on your device. See the privacy policy for details.
 
-Questions or feedback: hello@getlanternhire.com. Optional support is available on the Lanternhire website.
+Questions or feedback: hello@getlanternhire.com.
 
 Guidance only, not legal advice. Always confirm on the official source.
 

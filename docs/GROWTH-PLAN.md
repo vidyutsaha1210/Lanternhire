@@ -1,0 +1,14 @@
+# Growth plan (free, organic; set 18 Dec 2026)
+
+Goal: reach as many job seekers as possible without paid promotion and without announcements (no WhatsApp, LinkedIn or other posts until the owner says so). Chrome only for now.
+
+## Levers, in order
+1. Chrome Web Store listing: search words in the name and short description ("ghost job", "visa sponsor", "fake job"), screenshots that match the real product, honest ratings through the Reviews link. Change the listing only with a release, because each upload restarts the store review.
+2. Company pages on the site: "Does [Company] sponsor visas?", built from the official lists. Pilot first: the largest US sponsors, then the UK and other countries after Search Console shows which pages get shown. Each page shows the result per country, the official source and the build date, and says a list entry is not a promise. Needs a site-only data file that keeps the company's proper display name, because the extension data keeps only normalised lowercase names. Mock-ups sent to the owner 18 Dec; no build before approval (UI rule).
+3. Site basics, no visual change: structured data on the 39 country pages that have none, and a few meta description lengths. Ships in the same site release as point 2.
+4. Bing Webmaster Tools (free): add the site and the sitemap.
+5. Answer engines: short factual pages with official links, which points 2 and 3 provide.
+6. Edge and Firefox stores: same code, more reach, free. Not done while the owner's rule is Chrome only.
+
+## Rhythm
+Every Monday and Thursday: read Search Console and the public store page, note the change in one line, do one free step from the list above.

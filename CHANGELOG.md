@@ -1,5 +1,14 @@
 # Changelog
 
+## 2.3.1
+Security hardening from the GitHub AI scan of 2.3.0. Permissions unchanged; nothing new leaves the device.
+- Fixed (autofill): "Fill from my resume" attaches the resume only to an upload box that shows a resume question the person can read. A hidden box that is merely named "resume" gets nothing (scan alert #51).
+- Fixed (autofill): a placeholder that padding squeezes out of sight no longer counts as a question, so it cannot be matched to a saved answer (scan alert #52).
+- Fixed (tests): a test-only URL check no longer trips the code scanner (alert #49).
+- Dismissed with a written reason: alert #47 (already fixed in an earlier release and covered by a test: a tenant on a shared host such as vercel.app never counts as the employer's own site) and alert #50 (won't fix: only a future-quantum-computer warning about the signing curve; changing it would break the data check on older versions).
+- Not changed: data lists, country packs, permissions, look.
+- Tests: new case in `tests/resumefill.e2e.py` (fails on 2.3.0, passes on 2.3.1); all node, Python and browser tests pass.
+
 ## Website, 18 Dec 2026 (no extension change; the extension stays 2.3.0)
 Company sponsor pages, to help people find the free sponsor check through search.
 - New: 83 pages "Does [company] sponsor visas?" for well-known employers (including some of the largest US sponsors), plus a list page at /sponsors/. Each page shows, per country, whether the company appears on the official list under the same normalised name, with the source link and build date. Entries are never described as a promise, and the Irish statistics list is not called a sponsor register.

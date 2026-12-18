@@ -11,7 +11,6 @@ Pending items only, one line each. Rules and details live in `CLAUDE.md` and `do
 
 ## Future / Upcoming tasks
 
-- When the store shows 2.3.1 (submitted 18 Dec, in review) (Claude): confirm and record it. Checked at each `status`.
 - 21 Dec 2026 (Claude): Bing sitemap check, more company pages and countries from Search Console, weekly pack check.
 - Every Mon, Wed, Fri from 21 Dec (Claude): discovery push.
 - 2 Jan 2027, then monthly on the 2nd (Claude): GitHub allowance check and package audit.

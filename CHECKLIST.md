@@ -4,11 +4,12 @@ Pending items only. Zero-cost rules are in docs/ZERO-COST-RULES.md.
 ## Immediate / Unfinished tasks
 
 ### Vidyut
+- Sign in to Bing Webmaster Tools (bing.com/webmasters) with a Microsoft account of your choice, then tell Claude; Claude adds the site and the sitemap. Only you can sign in.
 - Tell Claude when the Chrome Web Store shows 2.3.0 (submitted 18 Dec, status Pending review; the review is Google's).
 
 ### Claude
 - 2.3.0 is submitted and in Google's review; nothing to do until it shows live. Then: record the outcome, run one deep scan of the extension and the GitHub AI Scan once on 2.3.0 (rule in `CLAUDE.md`; the 2.1.0 and 2.2.0 scans are replaced by this one), and fix all verified findings in one batch for the next planned release. The live-site scan was done 18 Dec (43 pages at 4 widths, no defects). Per-field fill preview and learn-from-typing saved answers are not planned (decided 15 Dec).
-- Company sponsor pages (40 US pilot pages, `/sponsors/`) are live since 18 Dec (commit 0edffdd, deploy green). Still to do: add the site to Bing Webmaster Tools and resubmit the sitemap (84 pages) in Search Console (both through the owner's signed-in Chrome, so when the laptop is on); push the release tag `site-20261218` (made locally; this workspace's proxy refused the push, retry next session); then, from Search Console, widen the pilot to the UK and other countries (plan in `docs/GROWTH-PLAN.md`).
+- Company sponsor pages (83 pages for well-known employers, `/sponsors/`) are live since 18 Dec (commit 36a1c1b, deploy green); the sitemap was resubmitted in Search Console on 18 Dec. Still to do: add the site to Bing Webmaster Tools once the owner has signed in; push the release tag `site-20261218` (made locally; this workspace's proxy refused the push, retry next session); from Search Console numbers, add more companies and countries (plan in `docs/GROWTH-PLAN.md`).
 
 ## Future / Upcoming tasks
 

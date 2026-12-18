@@ -6,6 +6,7 @@ Company sponsor pages, to help people find the free sponsor check through search
 - New: structured data (breadcrumbs) on the 32 country pages and the new pages; the pages are in the sitemap and linked from the sponsorship guide.
 - Fixed (phone): table text on the sponsorship guide page was squeezed into narrow columns; tables now keep readable columns and scroll sideways.
 - Not changed: the extension, permissions, data lists, privacy policy.
+- Release record (no tag for site-only releases): commits 0edffdd (40 pages), 36a1c1b (widened to 83), aea9a0a (Bing verification tag).
 - Tests: `tests/test_site_companies.py` (7); full Python suite 69, all node and browser tests pass; page scan of 84 pages at four widths with no broken links.
 
 ## 2.3.0

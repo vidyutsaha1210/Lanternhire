@@ -4,11 +4,10 @@ Pending items only. Zero-cost rules are in docs/ZERO-COST-RULES.md.
 ## Immediate / Unfinished tasks
 
 ### Vidyut
-- Say yes or no to dismissing scan alert #47 (stale: it describes shared hosts such as vercel.app counting as an employer's own site; fixed already and covered by a test) and alert #50 (won't fix: a warning that a future quantum computer could forge the signing key, and moving to a bigger curve would break the data check for everyone on older versions). Alerts are only dismissed with your yes.
-- Say yes or no to showing the autofill fixes first (UI rule): alert #51 means a hidden file box named "resume" with no resume question on screen no longer receives your resume; alert #52 means a placeholder squeezed out of sight by padding no longer counts as a question. Nothing visible changes for normal forms.
+- Upload the 2.3.1 zip to the Chrome Web Store (zip `lanternhire-chrome-2.3.1.zip`: GitHub, Releases, Lanternhire 2.3.1; the backup folder also gets a copy). Tell Claude when it shows as published.
 
 ### Claude
-- Branch `fix/scan-2.3.0` holds the fixes for scan alerts #49, #51 and #52 (all unit tests and the autofill and resume tests pass; new test fails without the fix). It is not merged: it ships with the next planned release, after your yes above. Then run one deep scan of the extension (rule in `CLAUDE.md`). The live-site scan was done 18 Dec (43 pages at 4 widths, no defects). Per-field fill preview and learn-from-typing saved answers are not planned (decided 15 Dec).
+- 2.3.1 is merged, tested and tagged (scan fixes for alerts #49, #51, #52; #47 and #50 dismissed with written reasons on 18 Dec). Waiting for it to show live on the store. Then: record it, and run one deep scan of the extension. Alerts #51 and #52 close by themselves at the next AI Scan (the one after the next feature release; do not scan again before that, rule in `CLAUDE.md`). The live-site scan was done 18 Dec (43 pages at 4 widths, no defects). Per-field fill preview and learn-from-typing saved answers are not planned (decided 15 Dec).
 - Company sponsor pages (83 pages for well-known employers, `/sponsors/`) are live since 18 Dec (commit 36a1c1b, deploy green); the sitemap was resubmitted in Search Console on 18 Dec. Bing Webmaster Tools: site verified and sitemap submitted on 18 Dec (check it was read on 21 Dec). Still to do: from Search Console numbers, add more companies and countries (plan in `docs/GROWTH-PLAN.md`).
 
 ## Future / Upcoming tasks

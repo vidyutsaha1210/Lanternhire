@@ -3,11 +3,8 @@ Pending items only. Zero-cost rules are in docs/ZERO-COST-RULES.md.
 
 ## Immediate / Unfinished tasks
 
-### Vidyut
-- Open GitHub, Security, AI security scan, and start one scan on 2.3.0 (it needs your login). Tell Claude when it has finished.
-
 ### Claude
-- 2.3.0 is live on the Chrome Web Store (confirmed 18 Dec). To do: one deep scan of the extension and the GitHub AI Scan once on 2.3.0 (rule in `CLAUDE.md`; the 2.1.0 and 2.2.0 scans are replaced by this one), and fix all verified findings in one batch for the next planned release. The live-site scan was done 18 Dec (43 pages at 4 widths, no defects). Per-field fill preview and learn-from-typing saved answers are not planned (decided 15 Dec).
+- 2.3.0 is live on the Chrome Web Store (confirmed 18 Dec). AI Scan on 2.3.0 started 18 Dec (open alerts before it: 3 AI Scan on autofill.js and ats.js, 1 CodeQL in tests/sponsor.test.js). To do: read its results and run one deep scan of the extension (rule in `CLAUDE.md`; the 2.1.0 and 2.2.0 scans are replaced by this one), and fix all verified findings in one batch for the next planned release. The live-site scan was done 18 Dec (43 pages at 4 widths, no defects). Per-field fill preview and learn-from-typing saved answers are not planned (decided 15 Dec).
 - Company sponsor pages (83 pages for well-known employers, `/sponsors/`) are live since 18 Dec (commit 36a1c1b, deploy green); the sitemap was resubmitted in Search Console on 18 Dec. Bing Webmaster Tools: site verified and sitemap submitted on 18 Dec (check it was read on 21 Dec). Still to do: from Search Console numbers, add more companies and countries (plan in `docs/GROWTH-PLAN.md`).
 
 ## Future / Upcoming tasks

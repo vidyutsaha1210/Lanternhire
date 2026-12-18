@@ -13,6 +13,7 @@ body{margin:0;font:14px sans-serif;background:#fff;color:#111} label{display:blo
 <label for="ctry">Country</label><select id="ctry"><option value="">Select...</option><option value="us">United States</option><option value="de">Germany</option><option value="in">India</option></select>
 <label for="cc">Current company</label><input id="cc">
 <label for="ct">Current title</label><input id="ct">
+<div class="dz"><input id="sneak" name="resume" class="vh" type="file"></div>
 <div class="dz"><label for="cv" id="cvl">Resume/CV</label><input id="cv" class="vh" type="file" accept=".pdf,.docx"></div>
 <div class="dz"><label for="cl">Cover letter</label><input id="cl" type="file"></div>
 <div style="display:none"><label for="hcv">Resume</label><input id="hcv" type="file"></div>
@@ -58,6 +59,7 @@ with sync_playwright() as p:
     check("a second education row was added; schools in order", v("sc1") == "TU Berlin" and v("sc2") == "Delhi University", [v("sc1"), v("sc2")])
     check("degree dropdowns match by meaning", v("dg1") == "m" and v("dg2") == "b", [v("dg1"), v("dg2")])
     check("resume file attached to the visible Resume box", pg.eval_on_selector("#cv", "e => e.files.length === 1 && e.files[0].name") == "Asha-Rao-Resume.pdf")
+    check("a file box named resume but with no resume question is not touched (scan alert #51)", pg.eval_on_selector("#sneak", "e => e.files.length") == 0)
     check("cover letter box not touched", pg.eval_on_selector("#cl", "e => e.files.length") == 0)
     check("a resume box that is hidden is not touched", pg.eval_on_selector("#hcv", "e => e.files.length") == 0)
     check("hidden company field gets nothing", v("hid") == "", v("hid"))

@@ -125,6 +125,8 @@
         if (c.display === "none" || c.visibility === "hidden" || base.visibility === "hidden") return false;
         if (parseFloat(c.opacity) < 0.3 || alphaOf(c.color) < 0.3 || alphaOf(c.webkitTextFillColor || c.color) < 0.3) return false;
         if (parseFloat(c.fontSize) < 8) return false;
+        const pw = el.clientWidth - (parseFloat(base.paddingLeft) || 0) - (parseFloat(base.paddingRight) || 0), ph = el.clientHeight - (parseFloat(base.paddingTop) || 0) - (parseFloat(base.paddingBottom) || 0);
+        if (el.clientWidth && (pw < 24 || ph < Math.min(parseFloat(c.fontSize) || 8, 8))) return false; // padding that squeezes the text out of the box hides it (scan alert #52)
         if (Math.abs(parseFloat(c.textIndent) || 0) > 40 || Math.abs(parseFloat(c.letterSpacing) || 0) > 20) return false;
         if (c.color === base.backgroundColor && alphaOf(base.backgroundColor) > 0.9) return false;
         return true;
@@ -237,7 +239,7 @@
       // the resume file, only into a box about the resume that the person can see
       const f = R.file; if (f && f.b64 && f.name) { try {
         const inputs = [...document.querySelectorAll("input[type=file]")].filter((el) => !el.disabled && !(el.files && el.files.length));
-        for (const el of inputs) { const box = el.closest("label, [class*=upload], [class*=drop], [class*=attach], fieldset, div"); const around = (labelText(box || el) + " " + qOf(el) + " " + String(el.getAttribute("aria-label") || "") + " " + String(el.name || "") + " " + String(el.id || "")).toLowerCase();
+        for (const el of inputs) { const box = el.closest("label, [class*=upload], [class*=drop], [class*=attach], fieldset, div"); const around = (labelText(box || el) + " " + qOf(el) + " " + String(el.getAttribute("aria-label") || "")).toLowerCase(); // only text the person can read counts: a hidden input named "resume" is not a resume question (scan alert #51)
           if (!/resume|\bcv\b|curriculum/.test(around) || /cover.?letter|photo|portfolio/.test(around)) continue;
           const acc = String(el.getAttribute("accept") || "").toLowerCase(); const ext = (f.name.split(".").pop() || "").toLowerCase(); if (acc && !(acc.split(",").some((a) => { a = a.trim(); return a === "." + ext || a === (f.type || "").toLowerCase() || a === "application/*" || a === "*/*"; }))) continue;
           let shown = visibleToUser(el);

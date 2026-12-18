@@ -4,7 +4,6 @@ Pending items only. Zero-cost rules are in docs/ZERO-COST-RULES.md.
 ## Immediate / Unfinished tasks
 
 ### Vidyut
-- Allow Git tag pushes for this Claude workspace (its network policy refuses them with HTTP 403), then tell Claude; Claude pushes the local tag `site-20261218` (commit 0edffdd) and removes this item.
 - Tell Claude when the Chrome Web Store shows 2.3.0 (submitted 18 Dec, status Pending review; the review is Google's).
 
 ### Claude

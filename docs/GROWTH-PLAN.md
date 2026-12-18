@@ -11,4 +11,4 @@ Goal: reach as many job seekers as possible without paid promotion and without a
 6. Edge and Firefox stores: same code, more reach, free. Not done while the owner's rule is Chrome only.
 
 ## Rhythm
-Every Monday and Thursday: read Search Console and the public store page, note the change in one line, do one free step from the list above.
+Every Monday, Wednesday and Friday (a gap of 2 to 3 days, set by the owner 18 Dec 2026): read Search Console, Bing Webmaster Tools and the public store page, note the change in one line, research what competitors and the wider job-search world are doing (web search; official or public pages only), and do at least one free step that reaches more people. Rules are in `CLAUDE.md`, section Discovery push.

@@ -27,6 +27,7 @@ When the owner types `audit`, run the full package and entitlement audit in `doc
 - Only these belong on the list: recurring health and security work (scans, backups, restore tests), things the owner asked for or reported, and things required to keep the product running or compliant (including the per-release regulatory and store-policy check and the yearly compliance review). No speculative or nice-to-have items from Claude.
 - A new feature or release adds its pre-launch steps under Immediate.
 - Keep the list current at every step. Checklist-only, `docs/` and `CLAUDE.md` changes are committed straight to `main` as their own commit touching no other file, message ending `[skip ci]`.
+- One short line per item: what and when. No rules, history or reasons on the list (they live here and in `docs/`). Group repeating items in one line each. (owner's ask, 18 Dec 2026)
 - Give steps and owner items in plain English, one step at a time. Keep discussion short to save tokens.
 
 ## Free-allowance rule (thumb rule, set by the owner 13 Dec 2026)

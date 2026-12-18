@@ -12,7 +12,7 @@ Pending items only. Zero-cost rules are in docs/ZERO-COST-RULES.md.
 
 ## Future / Upcoming tasks
 
-- Claude, 21 Dec 2026 (then every Monday, Wednesday and Friday): discovery push (rule in `CLAUDE.md`, plan in `docs/GROWTH-PLAN.md`). Read Search Console and Bing Webmaster Tools through Vidyut's signed-in Chrome and the public store listing (the store dashboard cannot be read by Claude), note the change in one line, research competitors and what job seekers search for, and do at least one free step to reach more people. No announcements or LinkedIn posts unless Vidyut asks.
+- Claude, 21 Dec 2026 (then every Monday, Wednesday and Friday): discovery push, also run by the scheduled task 'Lanternhire discovery push' at 14:23 Warsaw time on those days (needs Vidyut's computer on with Chrome; created 18 Dec; rule in `CLAUDE.md`, plan in `docs/GROWTH-PLAN.md`). Read Search Console and Bing Webmaster Tools through Vidyut's signed-in Chrome and the public store listing (the store dashboard cannot be read by Claude), note the change in one line, research competitors and what job seekers search for, and do at least one free step to reach more people. No announcements or LinkedIn posts unless Vidyut asks.
 
 - Claude, 21 Dec 2026 (then every Monday): review the weekly pack check, clear or fix flagged countries, and re-load the Finland list.
 - Claude, 2 Jan 2027 (then the 2nd of every month): GitHub free-allowance check (Actions minutes and AI credits, rule in `CLAUDE.md`) together with the full package and entitlement audit (`docs/PACKAGE-AUDIT.md`; also runs any time Vidyut types `audit`).

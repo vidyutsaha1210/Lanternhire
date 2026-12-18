@@ -45,6 +45,11 @@ GitHub's free allowances (Actions minutes, AI credits) must never run out becaus
 - Before every release: permission and store-policy recheck.
 - A new thought from the owner mid-task never stops background work. Add it to the checklist and carry on.
 
+## Discovery push (rule set by the owner 18 Dec 2026)
+- The goal is to reach as many people as possible, fast. Every 2 to 3 days (Monday, Wednesday, Friday on the checklist) Claude pushes discovery: reads Search Console, Bing Webmaster Tools and the public store page, notes the change in one line, researches competitors and the outside world (what they rank for, what they ship, what job seekers ask, with WebSearch and public pages), and does at least one free step that brings people in. Plan and levers: `docs/GROWTH-PLAN.md`.
+- Limits that stay: free only (no ads, no spend, no paid tokens without his yes); Chrome only for now; no announcements or LinkedIn posts unless he asks; generic wording and the one contact address only; official-source facts only; nothing from his employer; nothing copied from competitors (learn from them, write original wording). Site changes are batched into one release per the Releases rule; UI changes need his approval first.
+- Each push ends with one line in the reply (what changed, what was done), not a report. A step that needs his money, login or a decision goes on the checklist under Vidyut.
+
 ## UI/UX rule
 Before any UI/UX build, show screenshots of the current screen and the proposed one and get the owner's approval. Everything approved or awaiting approval is shown again with the checklist status before it is built. No UI/UX build starts without it.
 

@@ -4,14 +4,14 @@ Pending items only, one line each. Rules and details live in `CLAUDE.md` and `do
 ## Immediate / Unfinished tasks
 
 ### Vidyut
-- Upload `lanternhire-chrome-2.3.1.zip` (GitHub, Releases) to the Chrome Web Store, then tell Claude.
+- Nothing pending.
 
 ### Claude
 - Nothing pending.
 
 ## Future / Upcoming tasks
 
-- When 2.3.1 is published (Claude): confirm the store shows it.
+- When the store shows 2.3.1 (submitted 18 Dec, in review) (Claude): confirm and record it. Checked at each `status`.
 - 21 Dec 2026 (Claude): Bing sitemap check, more company pages and countries from Search Console, weekly pack check.
 - Every Mon, Wed, Fri from 21 Dec (Claude): discovery push.
 - 2 Jan 2027, then monthly on the 2nd (Claude): GitHub allowance check and package audit.

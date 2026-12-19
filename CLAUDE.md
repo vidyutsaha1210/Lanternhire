@@ -47,9 +47,26 @@ GitHub's free allowances (Actions minutes, AI credits) must never run out becaus
 - A new thought from the owner mid-task never stops background work. Add it to the checklist and carry on.
 
 ## Discovery push (rule set by the owner 18 Dec 2026)
+- Autonomy and the 3-day trigger for this push are set in the section "Autonomy for the discovery push" below; where it differs from the rhythm here, that section wins.
 - The goal is to reach as many people as possible, fast. Every 2 to 3 days (Monday, Wednesday, Friday on the checklist) Claude pushes discovery: reads Search Console, Bing Webmaster Tools and the public store page, notes the change in one line, researches competitors and the outside world (what they rank for, what they ship, what job seekers ask, with WebSearch and public pages), and does at least one free step that brings people in. Plan and levers: `docs/GROWTH-PLAN.md`.
 - Limits that stay: free only (no ads, no spend, no paid tokens without his yes); Chrome and Edge for now (owner, 19 Dec 2026), no Firefox yet; no announcements or LinkedIn posts unless he asks; generic wording and the one contact address only; official-source facts only; nothing from his employer; nothing copied from competitors (learn from them, write original wording). Site changes are batched into one release per the Releases rule; UI changes need his approval first.
 - Each push ends with one line in the reply (what changed, what was done), not a report. A step that needs his money, login or a decision goes on the checklist under Vidyut.
+
+## Autonomy for the discovery push (Vidyut, 19 Dec 2026)
+The discovery push is the most important growth activity, so Claude decides and acts on it without asking.
+
+Every 3 days, as part of `status` (due when 3 or more days have passed since the newest row of the Discovery push log in `docs/GROWTH.md`, or create that file and log if it does not exist):
+1. Read the numbers that exist for this product (search and analytics figures, the product's own usage data, whether last push's pages are found and get impressions).
+2. Research the outside world with public pages only: what ranks for the topics this product serves, and what competitors added since the last push.
+3. Choose one concrete free action and do it, or queue it if it needs a release: new or richer pages or content for queries people really type, a title or first-answer fix for a page with impressions and no clicks, an internal-link fix, a retry of items held back, a search-engine ping for changed pages.
+4. Record one row in the Discovery push log (date, what was read, what was found outside, what was done or queued, how it will be measured), and put any item for Vidyut on the checklist.
+5. Report in two or three lines in the `status` answer.
+
+Claude does not stop to ask "shall I?" before a push; it reports what it did afterwards. Releases still follow this product's release rules (one consolidated release, tested once, facts checked against the vendor's or official source, rollback ready).
+
+Everything outside the push is consulted first, then acted on: any spend, any screen or UI change (screenshots and approval first), LinkedIn posts unless Vidyut asks, and any new kind of work.
+
+Limits that stay: free methods only; no ads, no paid tools, no link buying; no outreach to people and no community or moderation work; nothing from his employer; no figure is ever guessed.
 
 ## UI/UX rule
 Before any UI/UX build, show screenshots of the current screen and the proposed one and get the owner's approval. Everything approved or awaiting approval is shown again with the checklist status before it is built. No UI/UX build starts without it.

@@ -12,3 +12,7 @@ Goal: reach as many job seekers as possible without paid promotion and without a
 
 ## Rhythm
 Every Monday, Wednesday and Friday (a gap of 2 to 3 days, set by the owner 18 Dec 2026): read Search Console, Bing Webmaster Tools and the public store page, note the change in one line, research what competitors and the wider job-search world are doing (web search; official or public pages only), and do at least one free step that reaches more people. Rules are in `CLAUDE.md`, section Discovery push.
+
+## Log
+- 19 Dec 2026: Google shows 43 pages indexed, 2 not indexed (one 404, one crawled but not indexed), 1 click in the last week: too little data to pick new company pages from. Bing read the sitemap (126 URLs, success). Competitor search: most rivals cover one country (UK or US H-1B) and several make people sign in or give an email before continuing; Lanternhire needs neither and covers many countries. Free step for the next release: say "no sign-up, no email" and "many countries" in the store short description and site headline.
+

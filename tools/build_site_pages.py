@@ -72,7 +72,7 @@ def page(css, title, desc, path, body, ld=None, scripts=(), wide=False):
            '<div class="links"><a href="/#features">Features</a><a href="/guides/">Guides</a><a href="/sponsor-check/">Sponsor check</a><a href="/countries/">Countries</a><a href="/privacy-policy">Privacy policy</a>'
            f'<a class="pill" href="{STORE}" rel="noopener">Get it on Chrome</a></div></nav>')
     foot = ('<footer><span>Free guidance, not legal advice. Always confirm on the official source.</span>'
-            f'<span>Contact: <a href="mailto:{EMAIL}">{EMAIL}</a> &middot; <a href="/support/">Support</a> &middot; <a href="/terms/">Terms</a> &middot; <a href="/data-sources/">Data sources</a></span></footer>')
+            f'<span>Contact: <a href="mailto:{EMAIL}">{EMAIL}</a> &middot; <a href="/sponsors/">Company pages</a> &middot; <a href="/support/">Support</a> &middot; <a href="/terms/">Terms</a> &middot; <a href="/data-sources/">Data sources</a></span></footer>')
     return ('<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
             f'<title>{E(title)}</title><meta name="description" content="{E(desc)}"><link rel="canonical" href="{canon}">'
             f'<meta property="og:type" content="website"><meta property="og:site_name" content="Lanternhire"><meta property="og:title" content="{E(title)}">'
@@ -235,7 +235,7 @@ def main():
 
     urls = ["/", "/privacy-policy", "/guides/", "/sponsor-check/"] + gl + cl + ["/countries/", "/support/", "/terms/", "/data-sources/"] + [f"/countries/{c}/" for _, c in countries]
     write("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join(f"<url><loc>{BASE}{u}</loc></url>\n" for u in urls) + "</urlset>\n")
-    write("robots.txt", f"User-agent: *\nAllow: /\nSitemap: {BASE}/sitemap.xml\n")
+    write("robots.txt", f"User-agent: *\nAllow: /\nDisallow: /cdn-cgi/\nSitemap: {BASE}/sitemap.xml\n")
     print("pages:", len(countries) + 4, "countries:", len(countries))
 
 

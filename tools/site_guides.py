@@ -187,4 +187,9 @@ def sponsor_check_body(store):
             "<li>Not found means not found under this exact name. The company may use another legal name, or may not sponsor.</li>"
             "<li>The Irish data is permit statistics, not a sponsor register.</li></ul>"
             '<p>Read <a href="/guides/does-company-sponsor-visas/">how matching works</a>. Free guidance, not legal advice.</p></div>'
+            '<div class="card"><h2>Which lists are checked</h2><ul>'
+            + "".join(f"<li><b>{E(NAMES[c])}:</b> {E(LIST_KIND[c])}</li>" for c in ["uk", "us", "ca", "nl", "dk", "fi", "ie"]) + "</ul>"
+            "<p>Each country keeps its own list, so a company can be listed in one country and absent in another.</p>"
+            '<p>A match is made on the company name after spelling variants such as Ltd, Inc and punctuation are removed. If a company is not found, try its full legal name, or the name of its local branch.</p>'
+            '<p>Prefer to browse? Open the <a href="/sponsors/">company sponsor pages</a>, each with the lists it appears on and the date the data was built, or read the <a href="/countries/">work permit guides by country</a>.</p></div>'
             + cta(store))

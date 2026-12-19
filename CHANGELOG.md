@@ -1,5 +1,14 @@
 # Changelog
 
+## Website, 19 Dec 2026 (no extension change; the extension stays 2.3.1)
+Make the 83 company pages and the sponsor check easier to find, and tidy what Google reported.
+- New: a "Company pages" link in the footer of every page and a "Company sponsor pages" card on the home page. Until now the company pages were linked from one guide only.
+- New: the sponsor check page now lists the seven official sources it reads, in the same words as the data sources page, and links to the company pages and country guides.
+- Changed: the home page lead, description and share text say "no sign-up, no email" and "32 countries".
+- Fixed: `robots.txt` keeps crawlers off Cloudflare's own `/cdn-cgi/` helper path, which Google had reported as the one "Not found (404)" page.
+- Tests: all node, Python and site browser tests pass; no horizontal overflow at 390, 820 and 1366 px; no script errors.
+- Release record (no tag for site-only releases): see the commit that carries this entry.
+
 ## 2.3.1
 Security hardening from the GitHub AI scan of 2.3.0. Permissions unchanged; nothing new leaves the device.
 - Fixed (autofill): "Fill from my resume" attaches the resume only to an upload box that shows a resume question the person can read. A hidden box that is merely named "resume" gets nothing (scan alert #51).

@@ -4,14 +4,14 @@ Pending items only, one line each. Rules and details live in `CLAUDE.md` and `do
 ## Immediate / Unfinished tasks
 
 ### Vidyut
-- Nothing pending.
+- Create a free Microsoft Edge Add-ons developer account and sign in on the laptop.
 
 ### Claude
-- Nothing pending.
+- Edge: build the Edge package and listing text with the next extension release; store wording "no sign-up, no email, 32 countries" in the same release.
 
 ## Future / Upcoming tasks
 
-- 21 Dec 2026 (Claude): weekly pack check, then more company pages and countries once Search Console shows enough clicks.
+- 21 Dec 2026 (Claude): weekly pack check; re-test the sponsor check page in Google (soft 404 flagged 19 Dec); more company pages once Search Console shows enough clicks.
 - Every Mon, Wed, Fri from 21 Dec (Claude): discovery push.
 - 2 Jan 2027, then monthly on the 2nd (Claude): GitHub allowance check and package audit.
 - 3 Jan 2027 (Claude): check whether AI Scan still runs once Copilot Pro+ ends.

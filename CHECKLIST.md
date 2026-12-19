@@ -7,6 +7,7 @@ Pending items only, one line each. Rules and details live in `CLAUDE.md` and `do
 - Nothing pending.
 
 ### Claude
+- Site: country dropdown on the sponsor check page shows light text on a white list, so options are unreadable. Fix the option colours in the next site release; show before and after screenshots first.
 - Chrome and Edge 2.3.2: check the review result in `status` until both are Published (both submitted 19 Dec).
 
 ## Future / Upcoming tasks

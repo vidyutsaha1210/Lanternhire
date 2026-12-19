@@ -11,6 +11,11 @@ When the owner types just `status`, run the whole review without asking anything
 5. Update `CHECKLIST.md`: remove what is done, move repeating items to their next real date, add anything found. Commit it on its own to `main` (see Checklist and reports).
 6. End the reply with the full, updated checklist, both sections, exactly as in `CHECKLIST.md`, so the owner never has to type `checklist` afterwards. Above it, at most three short lines: what was done, what is waiting on him and why. Do not re-audit finished items. `status` does not include a full fact review; that is a separate `review` task on request.
 
+## Traction and reviews (owner's ask, 19 Dec 2026)
+- Every `status` reads the store pages for review results, user counts, ratings and new reviews (Chrome and Edge). A new review or support message is worked the same day: fix what is real, never argue, never ask for reviews.
+- On the 2nd with the audit, add one row to the Traction log in `docs/GROWTH.md`: users per store, Search Console clicks and impressions, Bing clicks, review count and rating, and one line on what it means. Figures come from the dashboards only, never guessed. If two rows in a row show no growth, say so in the reply with the likely cause and one free change to try.
+- Weekly `status` runs as a scheduled task (Mondays, cloud only). When the laptop is off it skips the browser-only checks and says so in one line.
+
 ## The `audit` keyword
 When the owner types `audit`, run the full package and entitlement audit in `docs/PACKAGE-AUDIT.md` (read-only, Lanternhire providers only) and report verified findings, data gaps and a prioritized action list. It also runs on the 2nd of every month from the checklist. Never change a subscription, plan, token or setting without his explicit yes.
 

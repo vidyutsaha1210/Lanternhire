@@ -1,6 +1,7 @@
 # Changelog
 
 ## Website fix, 19 Dec 2026 (no extension change)
+- Changed: two lines on `/sponsor-check/` said "not found" in the page text ("No match" now). Google's live test still reported the page as a soft 404 after the first fix, and that wording is the likely trigger. Commit: see Git log.
 - Fixed: the country dropdown on the sponsor check page showed light text on a white list, so the options could not be read. The options now have a dark background with light text. Page: `/sponsor-check/` (the only generated page with a dropdown). Tools change: `tools/build_site_pages.py`.
 - Tests: all node, Python and browser tests pass; no horizontal overflow or page errors.
 

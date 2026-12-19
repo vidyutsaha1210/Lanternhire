@@ -184,12 +184,12 @@ def sponsor_check_body(store):
             '<noscript><p>This check needs JavaScript. The lists and their sources are on the <a href="/guides/does-company-sponsor-visas/">sponsor guide</a>.</p></noscript>'
             '<div class="card"><h2>How to read the result</h2><ul>'
             "<li>Listed means the company appears on that country's official list. It is not a promise of a visa or a job.</li>"
-            "<li>Not found means not found under this exact name. The company may use another legal name, or may not sponsor.</li>"
+            "<li>No match means the exact name is not on that list. The company may use another legal name, or may not sponsor.</li>"
             "<li>The Irish data is permit statistics, not a sponsor register.</li></ul>"
             '<p>Read <a href="/guides/does-company-sponsor-visas/">how matching works</a>. Free guidance, not legal advice.</p></div>'
             '<div class="card"><h2>Which lists are checked</h2><ul>'
             + "".join(f"<li><b>{E(NAMES[c])}:</b> {E(LIST_KIND[c])}</li>" for c in ["uk", "us", "ca", "nl", "dk", "fi", "ie"]) + "</ul>"
             "<p>Each country keeps its own list, so a company can be listed in one country and absent in another.</p>"
-            '<p>A match is made on the company name after spelling variants such as Ltd, Inc and punctuation are removed. If a company is not found, try its full legal name, or the name of its local branch.</p>'
+            '<p>A match is made on the company name after spelling variants such as Ltd, Inc and punctuation are removed. If there is no match, try its full legal name, or the name of its local branch.</p>'
             '<p>Prefer to browse? Open the <a href="/sponsors/">company sponsor pages</a>, each with the lists it appears on and the date the data was built, or read the <a href="/countries/">work permit guides by country</a>.</p></div>'
             + cta(store))

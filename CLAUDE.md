@@ -14,7 +14,7 @@ When the owner types just `status`, run the whole review without asking anything
 ## Traction and reviews (owner's ask, 19 Dec 2026)
 - Every `status` reads the store pages for review results, user counts, ratings and new reviews (Chrome and Edge). A new review or support message is worked the same day: fix what is real, never argue, never ask for reviews.
 - On the 2nd with the audit, add one row to the Traction log in `docs/GROWTH.md`: users per store, Search Console clicks and impressions, Bing clicks, review count and rating, and one line on what it means. Figures come from the dashboards only, never guessed. If two rows in a row show no growth, say so in the reply with the likely cause and one free change to try.
-- Weekly `status` runs as a scheduled task (Mondays, cloud only). When the laptop is off it skips the browser-only checks and says so in one line.
+- `status` runs only when the owner types it (no scheduled task, owner's choice 19 Dec 2026). When the laptop is off it skips the browser-only checks and says so in one line.
 
 ## The `audit` keyword
 When the owner types `audit`, run the full package and entitlement audit in `docs/PACKAGE-AUDIT.md` (read-only, Lanternhire providers only) and report verified findings, data gaps and a prioritized action list. It also runs on the 2nd of every month from the checklist. Never change a subscription, plan, token or setting without his explicit yes.

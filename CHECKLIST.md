@@ -4,7 +4,7 @@ Pending items only, one line each. Rules and details live in `CLAUDE.md` and `do
 ## Immediate / Unfinished tasks
 
 ### Vidyut
-- Create a free Microsoft Edge Add-ons developer account and sign in on the laptop.
+- Nothing pending.
 
 ### Claude
 - Edge: build the Edge package and listing text with the next extension release; store wording "no sign-up, no email, 32 countries" in the same release.

@@ -4,11 +4,10 @@ Pending items only, one line each. Rules and details live in `CLAUDE.md` and `do
 ## Immediate / Unfinished tasks
 
 ### Vidyut
-- Upload the 2.3.2 zip to Edge Add-ons once the Edge dashboard opens.
+- Nothing pending.
 
 ### Claude
-- Chrome 2.3.2: check the review result in `status` until it is Published.
-- Edge: retry the Edge dashboard until it opens (it returns to Partner Center Home on 19 Dec), then submit 2.3.2 there.
+- Chrome and Edge 2.3.2: check the review result in `status` until both are Published (both submitted 19 Dec).
 
 ## Future / Upcoming tasks
 

@@ -135,6 +135,33 @@ def write(rel, text):
     os.makedirs(os.path.dirname(p), exist_ok=True)
     open(p, "w", encoding="utf-8").write(text)
 
+EMAIL_ANCHOR = re.compile(r'<a [^>]*href="mailto:[^"]*"[^>]*>.*?</a>', re.S)
+EMAIL_TEXT = re.compile(r'(?<=>)([^<]*?)(' + re.escape(EMAIL) + r')')
+
+
+def email_off(html):
+    """Wrap every visible contact address in Cloudflare's email_off comments, so the edge leaves it as written.
+    Without this Cloudflare swaps it for a /cdn-cgi/ link and script that Googlebot cannot use. Idempotent."""
+    parts = re.split(r"(<!--email_off-->.*?<!--/email_off-->)", html, flags=re.S)
+    for i in range(0, len(parts), 2):
+        seg = EMAIL_ANCHOR.sub(lambda m: "<!--email_off-->" + m.group(0) + "<!--/email_off-->", parts[i])
+        segs = re.split(r"(<!--email_off-->.*?<!--/email_off-->)", seg, flags=re.S)
+        for j in range(0, len(segs), 2):
+            segs[j] = EMAIL_TEXT.sub(lambda m: m.group(1) + "<!--email_off-->" + m.group(2) + "<!--/email_off-->", segs[j])
+        parts[i] = "".join(segs)
+    return "".join(parts)
+
+
+def apply_email_off():
+    for dp, _dn, fns in os.walk(SITE):
+        for fn in fns:
+            if fn.endswith(".html"):
+                fp = os.path.join(dp, fn)
+                t = open(fp, encoding="utf-8").read()
+                u = email_off(t)
+                if u != t:
+                    open(fp, "w", encoding="utf-8").write(u)
+
 
 def main():
     css = template_parts()
@@ -235,7 +262,8 @@ def main():
 
     urls = ["/", "/privacy-policy", "/guides/", "/sponsor-check/"] + gl + cl + ["/countries/", "/support/", "/terms/", "/data-sources/"] + [f"/countries/{c}/" for _, c in countries]
     write("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join(f"<url><loc>{BASE}{u}</loc></url>\n" for u in urls) + "</urlset>\n")
-    write("robots.txt", f"User-agent: *\nAllow: /\nDisallow: /cdn-cgi/\nSitemap: {BASE}/sitemap.xml\n")
+    write("robots.txt", f"User-agent: *\nAllow: /\nSitemap: {BASE}/sitemap.xml\n")
+    apply_email_off()
     print("pages:", len(countries) + 4, "countries:", len(countries))
 
 

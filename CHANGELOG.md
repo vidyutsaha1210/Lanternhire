@@ -5,7 +5,7 @@ Make the 83 company pages and the sponsor check easier to find, and tidy what Go
 - New: a "Company pages" link in the footer of every page and a "Company sponsor pages" card on the home page. Until now the company pages were linked from one guide only.
 - New: the sponsor check page now lists the seven official sources it reads, in the same words as the data sources page, and links to the company pages and country guides.
 - Changed: the home page lead, description and share text say "no sign-up, no email" and "32 countries".
-- Fixed: `robots.txt` keeps crawlers off Cloudflare's own `/cdn-cgi/` helper path, which Google had reported as the one "Not found (404)" page.
+- Fixed: Cloudflare was rewriting the contact address on every page into a `/cdn-cgi/` link and script that Googlebot cannot use (Google had reported the link as the one "Not found (404)" page). The address is now marked so Cloudflare leaves it as written. `robots.txt` is unchanged.
 - Tests: all node, Python and site browser tests pass; no horizontal overflow at 390, 820 and 1366 px; no script errors.
 - Release record (no tag for site-only releases): see the commit that carries this entry.
 

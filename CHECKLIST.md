@@ -11,7 +11,7 @@ Pending items only, one line each. Rules and details live in `CLAUDE.md` and `do
 
 ## Future / Upcoming tasks
 
-- 21 Dec 2026 (Claude): weekly pack check; re-test the sponsor check page in Google (soft 404 flagged 19 Dec); more company pages once Search Console shows enough clicks.
+- 21 Dec 2026 (Claude): weekly pack check; sponsor check page still a soft 404 in Google after two fixes (19 Dec): open the tested page's HTML in Search Console and compare it with an indexed page; more company pages once Search Console shows enough clicks.
 - Every Mon, Wed, Fri from 21 Dec (Claude): discovery push.
 - 2 Jan 2027, then monthly on the 2nd (Claude): GitHub allowance check, package audit and traction row in `docs/GROWTH.md`.
 - 3 Jan 2027 (Claude): check whether AI Scan still runs once Copilot Pro+ ends.

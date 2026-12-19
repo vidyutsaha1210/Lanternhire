@@ -11,7 +11,7 @@ Pending items only, one line each. Rules and details live in `CLAUDE.md` and `do
 
 ## Future / Upcoming tasks
 
-- 21 Dec 2026 (Claude): Bing sitemap check, more company pages and countries from Search Console, weekly pack check.
+- 21 Dec 2026 (Claude): weekly pack check, then more company pages and countries once Search Console shows enough clicks.
 - Every Mon, Wed, Fri from 21 Dec (Claude): discovery push.
 - 2 Jan 2027, then monthly on the 2nd (Claude): GitHub allowance check and package audit.
 - 3 Jan 2027 (Claude): check whether AI Scan still runs once Copilot Pro+ ends.

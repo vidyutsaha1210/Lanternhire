@@ -1,4 +1,4 @@
-Lanternhire helps you review a job posting before you apply. It shows possible scam and ghost-job warning signs, the posting age where the job board publishes it, whether the company appears on public visa sponsor lists, and which documents official pages list. It runs on your device.
+Lanternhire is free, needs no sign-up and asks for no email address. It helps you review a job posting before you apply. It shows possible scam and ghost-job warning signs, the posting age where the job board publishes it, whether the company appears on public visa sponsor lists, and which documents official pages list. It runs on your device.
 
 It also includes work-permit guides with links to official government pages, an application tracker and a form filler.
 

@@ -1,5 +1,11 @@
 # Changelog
 
+## 2.3.2
+Store wording and the Edge release. No code change; permissions, data and look are unchanged.
+- Changed: the short description in the manifest (the one-line summary shown on the store page) now says "Free ... No sign-up." The long listing text says Lanternhire is free, needs no sign-up and asks for no email.
+- New: this package is also submitted to Microsoft Edge Add-ons. Same code and permissions as the Chrome package.
+- Tests: all node, Python and browser tests pass.
+
 ## Website, 19 Dec 2026 (no extension change; the extension stays 2.3.1)
 Make the 83 company pages and the sponsor check easier to find, and tidy what Google reported.
 - New: a "Company pages" link in the footer of every page and a "Company sponsor pages" card on the home page. Until now the company pages were linked from one guide only.

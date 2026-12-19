@@ -4,7 +4,7 @@
 Lanternhire: Ghost Job & Visa Sponsor Checker
 
 ## Short description (max 132 characters; also the manifest description)
-Ghost job checker and visa sponsor lookup. See if a job is real, how old it is and which documents you need. Private, on-device.
+Free ghost job checker and visa sponsor lookup. See if a job is real, how old it is and which documents you need. No sign-up.
 
 ## Category
 Productivity (alternative: Workflow & Planning)
@@ -13,7 +13,7 @@ Productivity (alternative: Workflow & Planning)
 Lanternhire helps job seekers evaluate a job posting they are viewing (legitimacy, age, visa sponsorship history, required documents) and track the jobs they apply to.
 
 ## Long description
-Lanternhire helps you review a job posting before you apply. It shows possible scam and ghost-job warning signs, the posting age where the job board publishes it, whether the company appears on public visa sponsor lists, and which documents official pages list. It runs on your device.
+Lanternhire is free, needs no sign-up and asks for no email address. It helps you review a job posting before you apply. It shows possible scam and ghost-job warning signs, the posting age where the job board publishes it, whether the company appears on public visa sponsor lists, and which documents official pages list. It runs on your device.
 
 It also includes work-permit guides with links to official government pages, an application tracker and a form filler.
 

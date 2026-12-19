@@ -60,7 +60,7 @@ def template_parts():
              ".grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:10px;padding:0;list-style:none}"
              ".grid a{display:block;padding:10px 14px;border-radius:12px;background:rgba(255,255,255,.06);text-decoration:none}"
              ".src{font-size:13px;color:#a4acd0}.doc ul{padding-left:1.2em}.doc li{margin:.35em 0}a.pill{text-decoration:none}"
-             "button.pill{cursor:pointer;font:inherit;font-weight:600}input,select{width:100%;max-width:420px;padding:10px 12px;border-radius:10px;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.08);color:#eef1ff;font:inherit}"
+             "button.pill{cursor:pointer;font:inherit;font-weight:600}input,select{width:100%;max-width:420px;padding:10px 12px;border-radius:10px;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.08);color:#eef1ff;font:inherit}select{color-scheme:dark}select option{background:#1b1b3a;color:#eef1ff}"
              "table{border-collapse:collapse;width:100%;font-size:14px}th,td{border-bottom:1px solid rgba(255,255,255,.12);padding:8px 10px;text-align:left;vertical-align:top}"
              ".doc table{overflow-wrap:normal}.doc td{min-width:7em}.doc td.nw{min-width:0}.lr{padding:12px 0;border-top:1px solid rgba(255,255,255,.12)}.lr:first-of-type{border-top:0}.lr h3{margin:0 0 4px;font-size:17px}.lr p{margin:.3em 0}.res{border-left:4px solid #ffc857}.res.ok{border-left-color:#34d399}.caution{color:#ffc857}.nw{white-space:nowrap}")
     return s[a:b].replace("</style>", extra + "</style>")

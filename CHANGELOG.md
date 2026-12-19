@@ -1,5 +1,9 @@
 # Changelog
 
+## Website fix, 19 Dec 2026 (no extension change)
+- Fixed: the country dropdown on the sponsor check page showed light text on a white list, so the options could not be read. The options now have a dark background with light text. Page: `/sponsor-check/` (the only generated page with a dropdown). Tools change: `tools/build_site_pages.py`.
+- Tests: all node, Python and browser tests pass; no horizontal overflow or page errors.
+
 ## 2.3.2
 Store wording and the Edge release. No code change; permissions, data and look are unchanged.
 - Changed: the short description in the manifest (the one-line summary shown on the store page) now says "Free ... No sign-up." The long listing text says Lanternhire is free, needs no sign-up and asks for no email.

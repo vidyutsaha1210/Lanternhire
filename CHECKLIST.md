@@ -7,9 +7,8 @@ Pending items only, one line each. Rules and details live in `CLAUDE.md` and `do
 - Nothing pending.
 
 ### Claude
-- Check this offer: retry the official pages for Philippines, Bangladesh, Pakistan, Indonesia, Kenya and Saudi Arabia (could not be read 20 Dec) and add each once verified.
+- Check this offer: retry the official pages for Philippines, Bangladesh, Pakistan, Kenya and Saudi Arabia (did not load or gave nothing verifiable 20 Dec) and add each once verified.
 - Search Console: re-inspect /check-offer/ until indexed (indexing requested 20 Dec).
-- Code scanning: fix the 2 open AI Scan alerts (#51, #52, autofill.js) in the next feature release.
 - Edge 2.3.2: check the review result in `status` until it is Published (submitted 19 Dec).
 
 ## Future / Upcoming tasks

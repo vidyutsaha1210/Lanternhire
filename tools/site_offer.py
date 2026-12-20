@@ -51,11 +51,19 @@ ROUTES = [
          "विभाग की ऑनलाइन शिकायत और मामला प्रणाली है, और टोल-फ़्री नंबर है: 1140।",
          "Department of Foreign Employment, Nepal", "https://dofe.gov.np/"),
     ], [("Licensed agencies list", "https://foreignjob.dofe.gov.np/Home/RecruitmentAgency"), ("Complaints", "https://ujuri.dofe.gov.np/")]),
+    ("indonesia", "Recruited from Indonesia", "इंडोनेशिया से भर्ती", [
+        ("The Indonesian Migrant Worker Protection Agency (KP2MI) lists the licensed placement companies (P3MI) on its site. Check the company there before you pay or sign.",
+         "इंडोनेशियाई प्रवासी श्रमिक संरक्षण एजेंसी (KP2MI) अपनी साइट पर लाइसेंस प्राप्त प्लेसमेंट कंपनियों (P3MI) की सूची देती है। पैसे देने या हस्ताक्षर करने से पहले कंपनी को वहाँ जाँचें।",
+         "KP2MI, Indonesia", "https://kp2mi.go.id/", "19 Dec 2026"),
+        ("KP2MI complaint lines: 08001000 inside Indonesia, +62 21 29244800 from abroad, and WhatsApp 0811-8080-141.",
+         "KP2MI की शिकायत लाइनें: इंडोनेशिया के अंदर 08001000, विदेश से +62 21 29244800, और WhatsApp 0811-8080-141।",
+         "KP2MI, Indonesia", "https://kp2mi.go.id/", "19 Dec 2026"),
+    ], [("Licensed companies (P3MI)", "https://aim.bp2mi.go.id/profil/p3mi"), ("Complaints", "https://kp2mi.go.id/pengaduan/indeks")]),
 ]
 
 # Routes where the official pages are not yet verified here: the page says so and lets people ask for them.
 PENDING = [("Philippines", "फ़िलीपींस"), ("Bangladesh", "बांग्लादेश"), ("Pakistan", "पाकिस्तान"),
-           ("Indonesia", "इंडोनेशिया"), ("Kenya", "केन्या"), ("Saudi Arabia", "सऊदी अरब"), ("Mexico to the United States", "मेक्सिको से अमेरिका")]
+           ("Kenya", "केन्या"), ("Saudi Arabia", "सऊदी अरब"), ("Mexico to the United States", "मेक्सिको से अमेरिका")]
 
 FAQ = [
     ("Is this a list of good and bad agents?",
@@ -95,8 +103,8 @@ def body(email, base):
          + "".join(f'<li><a href="#{rid}">{both(en, hi)}</a></li>' for rid, en, hi, _f, _l in ROUTES) + "</ul></div>"]
     for rid, en, hi, facts, links in ROUTES:
         o.append(f'<div class="card" id="{rid}"><h2>{both(en, hi)}</h2><ul>')
-        for fen, fhi, sl, su in facts:
-            o.append(f'<li>{both(fen, fhi)} <span class="src">(<a href="{E(su)}" rel="noopener">{E(sl)}</a>, read {READ})</span></li>')
+        for fen, fhi, sl, su, *rd in facts:
+            o.append(f'<li>{both(fen, fhi)} <span class="src">(<a href="{E(su)}" rel="noopener">{E(sl)}</a>, read {rd[0] if rd else READ})</span></li>')
         o.append("</ul>")
         if links:
             o.append('<p class="btns">' + " ".join(f'<a class="pill" href="{E(u)}" rel="noopener">{E(t)}</a>' for t, u in links) + "</p>")

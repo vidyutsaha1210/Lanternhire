@@ -1,5 +1,10 @@
 # Changelog
 
+## Website, 20 Dec 2026 (second batch, no extension change)
+- Added: Indonesia route on `/check-offer/` (KP2MI licensed placement companies list and complaint lines, read 19 Dec 2026 on kp2mi.go.id). Philippines, Bangladesh, Pakistan, Kenya and Saudi Arabia stay on the request list: their official pages did not load or gave nothing verifiable on 20 Dec.
+- Changed: the page can show a read date per fact.
+- Tests: 70 Python tests and all JS tests pass; site pages rebuilt.
+
 ## Website, 20 Dec 2026 (PROPOSED, not released; no extension change)
 - New: `/check-offer/` "Check a job offer before you pay": phone-first, English and Hindi, official-page checks for India (eMigrate, MADAD), the UAE (MOHRE) and Sri Lanka (SLBFE), each fact with its source and read date. Other routes are listed as "not yet checked" with request buttons (email). WhatsApp share and report-a-mistake links. No form, nothing stored or sent.
 - Changed: nav link on generated pages, card on the home page and guides hub, line on the data sources page, sitemap entry.

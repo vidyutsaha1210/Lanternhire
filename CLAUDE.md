@@ -73,6 +73,13 @@ Everything outside the push is consulted first, then acted on: any spend, any sc
 
 Limits that stay: free methods only; no ads, no paid tools, no link buying; no outreach to people and no community or moderation work; nothing from his employer; no figure is ever guessed.
 
+## Weekly official-source scan (owner's rule, 20 Dec 2026)
+Every week, Claude re-reads the official pages behind everything the product shows, for every country, so no fact goes stale. It runs as part of the first `status` of each week (Monday item on the checklist) and covers:
+- Every country pack: visa and permit routes, documents needed, processing times, fees, salary thresholds, sponsor lists. Start from the Monday `refresh-packs` result and `docs/FACTS.md`: every pack flagged for review is re-read against its official pages that week, the facts are corrected, source and date are recorded, and the flag is cleared.
+- Every Check this offer route in `tools/site_offer.py`, and any other fact on the site or in the store text (guides, FAQ, document checklists).
+- Rules: official government or employer pages only, current version, never third-party sources; a fact that cannot be confirmed is removed, never guessed; corrections go into one release (Releases rule), with a changelog line saying what changed and why; no spend.
+- Log one row per week in `docs/WEEKLY-SCAN.md` (date, countries re-read, flags cleared, facts changed, facts removed, pages that would not load). A page that would not load is retried next week and shown in the reply. This weekly scan does not replace the 3-monthly full re-read on the checklist.
+
 ## UI/UX rule
 Before any UI/UX build, show screenshots of the current screen and the proposed one and get the owner's approval. Everything approved or awaiting approval is shown again with the checklist status before it is built. No UI/UX build starts without it.
 

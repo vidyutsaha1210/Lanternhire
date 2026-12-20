@@ -5,7 +5,6 @@ Pending items only, one line each. Rules and details live in `CLAUDE.md` and `do
 
 ### Vidyut
 - Upload the 2.4.0 zip to the Chrome Web Store and Edge Add-ons (zip in the GitHub release once tagged).
-- Decide on a WhatsApp chat or bot: needs your WhatsApp Business number and Meta sign-in, and Meta's service-message pricing is changing; Claude recommends not now.
 
 ### Claude
 - 2.4.0 live check: after the deploy and tag, deep scan of /phone/, /my-jobs/ and the forward card at phone, tablet and desktop widths; fix defects in one batch.

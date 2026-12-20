@@ -7,7 +7,6 @@ Pending items only, one line each. Rules and details live in `CLAUDE.md` and `do
 - Nothing pending.
 
 ### Claude
-- Search Console: re-inspect /check-offer/ until indexed (indexing requested 20 Dec).
 - Edge 2.3.2: check the review result in `status` until it is Published (submitted 19 Dec).
 
 ## Future / Upcoming tasks

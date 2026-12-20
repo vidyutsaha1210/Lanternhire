@@ -8,7 +8,7 @@ Pending items only, one line each. Rules and details live in `CLAUDE.md` and `do
 
 ### Claude
 - Check this offer: retry the official pages for Philippines, Bangladesh, Pakistan, Indonesia, Kenya and Saudi Arabia (could not be read 20 Dec) and add each once verified.
-- Search Console (account vidyut.saha12@gmail.com, URL prefix property): check in the next `status` that /check-offer/ is indexed.
+- Search Console: re-inspect /check-offer/ until indexed (indexing requested 20 Dec).
 - Edge 2.3.2: check the review result in `status` until it is Published (submitted 19 Dec).
 
 ## Future / Upcoming tasks

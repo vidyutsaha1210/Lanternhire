@@ -121,7 +121,14 @@ if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("--backup-log")
     ap.add_argument("--store-version")
+    ap.add_argument("--laptop", choices=["on", "off"], help="result of the device-bridge check, made by the session before this script")
     a = ap.parse_args()
+    if a.laptop == "on":
+        say("OK", "laptop connected: browser checks (GitHub billing, Code scanning, Search Console, Bing, store dashboards) are run in the built-in browser")
+    elif a.laptop == "off":
+        say("ATTENTION", "laptop NOT connected: browser-only checks skipped, backup log not readable; run them at the next status with the laptop on")
+    else:
+        say("UNKNOWN", "laptop connection not checked: pass --laptop on|off")
     v = None
     try:
         v = version_and_tag()

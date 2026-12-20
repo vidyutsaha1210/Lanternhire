@@ -4,6 +4,8 @@
 - New: `/check-offer/` "Check a job offer before you pay": phone-first, English and Hindi, official-page checks for India (eMigrate, MADAD), the UAE (MOHRE) and Sri Lanka (SLBFE), each fact with its source and read date. Other routes are listed as "not yet checked" with request buttons (email). WhatsApp share and report-a-mistake links. No form, nothing stored or sent.
 - Changed: nav link on generated pages, card on the home page and guides hub, line on the data sources page, sitemap entry.
 - Tests: 70 Python tests pass; no overflow at 390 and 1280 px; no script errors.
+- Added (same day): Nepal route (Department of Foreign Employment: licensed agencies list, complaints system, hotline 1140, read 20 Dec 2026). Philippines, Bangladesh, Pakistan, Kenya and Saudi Arabia stay "not yet checked": their official pages could not be read.
+- Tools: backup script keeps its update file outside OneDrive and also backs up when `site/` changes.
 
 ## Website fix, 19 Dec 2026 (no extension change)
 - Changed: two lines on `/sponsor-check/` said "not found" in the page text ("No match" now). Google's live test still reported the page as a soft 404 after the first fix, and that wording is the likely trigger. Commit: see Git log.

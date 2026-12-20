@@ -43,10 +43,18 @@ ROUTES = [
          "SLBFE हॉटलाइन: 1989 या +94 11 2 880 500।",
          "SLBFE, licensed recruitment agencies", "https://www.slbfe.lk/licensed-recruitment-agencies-in-sri-lanka"),
     ], []),
+    ("nepal", "Recruited from Nepal", "नेपाल से भर्ती", [
+        ("The Department of Foreign Employment lists licensed recruitment institutions on its foreign-job site.",
+         "विदेश रोजगार विभाग अपनी विदेशी रोज़गार साइट पर लाइसेंस प्राप्त भर्ती संस्थाओं की सूची देता है।",
+         "Department of Foreign Employment, Nepal", "https://dofe.gov.np/"),
+        ("The Department runs an online complaint and case system, and a toll-free number: 1140.",
+         "विभाग की ऑनलाइन शिकायत और मामला प्रणाली है, और टोल-फ़्री नंबर है: 1140।",
+         "Department of Foreign Employment, Nepal", "https://dofe.gov.np/"),
+    ], [("Licensed agencies list", "https://foreignjob.dofe.gov.np/Home/RecruitmentAgency"), ("Complaints", "https://ujuri.dofe.gov.np/")]),
 ]
 
 # Routes where the official pages are not yet verified here: the page says so and lets people ask for them.
-PENDING = [("Philippines", "फ़िलीपींस"), ("Bangladesh", "बांग्लादेश"), ("Pakistan", "पाकिस्तान"), ("Nepal", "नेपाल"),
+PENDING = [("Philippines", "फ़िलीपींस"), ("Bangladesh", "बांग्लादेश"), ("Pakistan", "पाकिस्तान"),
            ("Indonesia", "इंडोनेशिया"), ("Kenya", "केन्या"), ("Saudi Arabia", "सऊदी अरब"), ("Mexico to the United States", "मेक्सिको से अमेरिका")]
 
 FAQ = [

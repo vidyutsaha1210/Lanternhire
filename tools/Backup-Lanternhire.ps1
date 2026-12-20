@@ -62,7 +62,7 @@ if ($Loop) {
 #    It is only used if it parses cleanly; the old copy is kept as .previous.
 try {
     [Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12
-    $new = $PSCommandPath + '.new'
+    $new = Join-Path $env:TEMP 'Backup-Lanternhire.ps1.new'   # outside OneDrive, so sync cannot lock it
     Invoke-WebRequest -UseBasicParsing -Uri 'https://raw.githubusercontent.com/vidyutsaha1210/Lanternhire/main/tools/Backup-Lanternhire.ps1' -OutFile $new
     $perr = $null
     [void][System.Management.Automation.Language.Parser]::ParseFile($new, [ref]$null, [ref]$perr)
@@ -76,7 +76,7 @@ try {
     }
     Remove-Item $new -Force -ErrorAction SilentlyContinue
 } catch {
-    Remove-Item ($PSCommandPath + '.new') -Force -ErrorAction SilentlyContinue
+    Remove-Item (Join-Path $env:TEMP 'Backup-Lanternhire.ps1.new') -Force -ErrorAction SilentlyContinue
     Log "script self-update skipped: $($_.Exception.Message)"
 }
 
@@ -119,6 +119,9 @@ try {
         try { $sha = (Invoke-RestMethod -Uri "https://api.github.com/repos/$Repo/commits/main" -Headers $hdr).sha } catch {}
     }
     $fingerprint = "$version|$tag"
+    if ($remote) {   # a website-only release has no new extension version: also back up when site/ changed
+        try { $siteSha = (Invoke-RestMethod -Uri "https://api.github.com/repos/$Repo/commits?path=site&per_page=1" -Headers $hdr)[0].sha; $fingerprint = "$version|$tag|site-" + $siteSha.Substring(0, 8) } catch {}
+    }
     $last = ''; $lastSha = ''; $lastAt = $null
     if (Test-Path $StateFile) {
         try { $st = Get-Content $StateFile -Raw | ConvertFrom-Json; $last = $st.fingerprint; $lastSha = $st.sha; $lastAt = [datetime]$st.at } catch {}

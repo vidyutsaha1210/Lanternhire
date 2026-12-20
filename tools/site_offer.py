@@ -59,11 +59,39 @@ ROUTES = [
          "KP2MI की शिकायत लाइनें: इंडोनेशिया के अंदर 08001000, विदेश से +62 21 29244800, और WhatsApp 0811-8080-141।",
          "KP2MI, Indonesia", "https://kp2mi.go.id/", "19 Dec 2026"),
     ], [("Licensed companies (P3MI)", "https://aim.bp2mi.go.id/profil/p3mi"), ("Complaints", "https://kp2mi.go.id/pengaduan/indeks")]),
+    ("philippines", "Recruited from the Philippines", "फ़िलीपींस से भर्ती", [
+        ("The Department of Migrant Workers (DMW) lists approved job orders, which come from licensed recruitment agencies. Always ask the agency whether a job order is still active before you apply.",
+         "प्रवासी श्रमिक विभाग (DMW) स्वीकृत जॉब ऑर्डर की सूची देता है, जो लाइसेंस प्राप्त भर्ती एजेंसियों से आते हैं। आवेदन से पहले एजेंसी से पूछें कि जॉब ऑर्डर अभी चालू है या नहीं।",
+         "DMW, Approved Job Orders", "https://dmw.gov.ph/inquiry/approved-job-orders"),
+    ], [("Approved job orders", "https://dmw.gov.ph/inquiry/approved-job-orders")]),
+    ("pakistan", "Recruited from Pakistan", "पाकिस्तान से भर्ती", [
+        ("The Bureau of Emigration and Overseas Employment (BEOE) lists Overseas Employment Promoters with their licence number, status and expiry date. Ask the promoter for the licence number and check it there.",
+         "ब्यूरो ऑफ़ एमिग्रेशन एंड ओवरसीज़ एम्प्लॉयमेंट (BEOE) ओवरसीज़ एम्प्लॉयमेंट प्रमोटरों की सूची उनके लाइसेंस नंबर, स्थिति और समाप्ति तिथि के साथ देता है। प्रमोटर से लाइसेंस नंबर माँगें और उसे वहाँ जाँचें।",
+         "BEOE, List of Overseas Employment Promoters", "https://beoe.gov.pk/list-of-oeps?show=active"),
+        ("BEOE also publishes a public complaints list that shows the licence number of the promoter each complaint is against.",
+         "BEOE एक सार्वजनिक शिकायत सूची भी प्रकाशित करता है, जिसमें हर शिकायत के सामने संबंधित प्रमोटर का लाइसेंस नंबर दिखता है।",
+         "BEOE, Complaints", "https://beoe.gov.pk/complaints"),
+    ], [("Licensed promoters", "https://beoe.gov.pk/list-of-oeps?show=active"), ("Complaints", "https://beoe.gov.pk/complaints")]),
+    ("kenya", "Recruited from Kenya", "केन्या से भर्ती", [
+        ("Private recruitment agencies must be vetted and accredited by the Ministry of Labour. The National Employment Authority (NEA) says the registration status of an agency can be checked on its website.",
+         "निजी भर्ती एजेंसियों को श्रम मंत्रालय से जाँच और मान्यता लेनी होती है। राष्ट्रीय रोज़गार प्राधिकरण (NEA) के अनुसार एजेंसी की पंजीकरण स्थिति उसकी वेबसाइट पर जाँची जा सकती है।",
+         "NEA, caution to the public", "https://nea.go.ke/news/caution-to-members-of-the-public"),
+        ("NEA publishes a list of accredited recruitment agencies on its accreditation page.",
+         "NEA अपने मान्यता पेज पर मान्यता प्राप्त भर्ती एजेंसियों की सूची प्रकाशित करता है।",
+         "NEA, accreditation for recruitment agencies", "https://nea.go.ke/web/accreditation-for-recruitment-agencies/"),
+    ], [("Accredited agencies", "https://nea.go.ke/web/accreditation-for-recruitment-agencies/")]),
+    ("saudi", "Job in Saudi Arabia", "सऊदी अरब में नौकरी", [
+        ("Private-sector employment contracts are documented on the Qiwa platform. The worker can approve, reject or ask for changes in their own Qiwa account, and the contract counts as certified by the Ministry when both sides agree.",
+         "निजी क्षेत्र के रोज़गार अनुबंध Qiwa प्लेटफ़ॉर्म पर दर्ज होते हैं। कर्मचारी अपने Qiwa खाते में उसे मंज़ूर, अस्वीकार या बदलाव के लिए कह सकता है, और दोनों पक्षों के सहमत होने पर अनुबंध मंत्रालय द्वारा प्रमाणित माना जाता है।",
+         "HRSD, Contract Management", "https://www.hrsd.gov.sa/en/ministry-services/services/%D8%A5%D8%AF%D8%A7%D8%B1%D8%A9-%D8%A7%D9%84%D8%B9%D9%82%D9%88%D8%AF"),
+        ("For domestic workers, the Ministry says recruitment transactions should go through the Musaned platform, and it inspects unlicensed recruitment offices.",
+         "घरेलू कामगारों के लिए मंत्रालय का कहना है कि भर्ती के लेन-देन Musaned प्लेटफ़ॉर्म से होने चाहिए, और वह बिना लाइसेंस वाले भर्ती कार्यालयों का निरीक्षण करता है।",
+         "HRSD, Musaned and contractual rights", "https://www.hrsd.gov.sa/en/media-center/news/%D8%AD%D9%81%D8%B8-%D8%A7%D9%84%D8%AD%D9%82%D9%88%D9%82-%D8%A7%D9%84%D8%AA%D8%B9%D8%A7%D9%82%D8%AF%D9%8A%D8%A9-%D8%A8%D9%8A%D9%86-%D8%A3%D8%B5%D8%AD%D8%A7%D8%A8-%D8%A7%D9%84%D8%B9%D9%85%D9%84-%D9%88%D8%A7%D9%84%D8%B9%D9%85%D8%A7%D9%84%D8%A9"),
+    ], []),
 ]
 
 # Routes where the official pages are not yet verified here: the page says so and lets people ask for them.
-PENDING = [("Philippines", "फ़िलीपींस"), ("Bangladesh", "बांग्लादेश"), ("Pakistan", "पाकिस्तान"),
-           ("Kenya", "केन्या"), ("Saudi Arabia", "सऊदी अरब"), ("Mexico to the United States", "मेक्सिको से अमेरिका")]
+PENDING = [("Bangladesh", "बांग्लादेश"), ("Mexico to the United States", "मेक्सिको से अमेरिका")]
 
 FAQ = [
     ("Is this a list of good and bad agents?",

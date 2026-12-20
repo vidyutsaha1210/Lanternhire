@@ -7,7 +7,7 @@ Pending items only, one line each. Rules and details live in `CLAUDE.md` and `do
 - Nothing pending.
 
 ### Claude
-- Check this offer: retry the official pages for Philippines, Bangladesh, Pakistan, Kenya and Saudi Arabia (did not load or gave nothing verifiable 20 Dec) and add each once verified.
+- Check this offer: Bangladesh (BMET) still needs a current official agency list; retry its page and add once verified.
 - Search Console: re-inspect /check-offer/ until indexed (indexing requested 20 Dec).
 - Edge 2.3.2: check the review result in `status` until it is Published (submitted 19 Dec).
 

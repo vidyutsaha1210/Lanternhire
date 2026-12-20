@@ -88,10 +88,15 @@ ROUTES = [
          "घरेलू कामगारों के लिए मंत्रालय का कहना है कि भर्ती के लेन-देन Musaned प्लेटफ़ॉर्म से होने चाहिए, और वह बिना लाइसेंस वाले भर्ती कार्यालयों का निरीक्षण करता है।",
          "HRSD, Musaned and contractual rights", "https://www.hrsd.gov.sa/en/media-center/news/%D8%AD%D9%81%D8%B8-%D8%A7%D9%84%D8%AD%D9%82%D9%88%D9%82-%D8%A7%D9%84%D8%AA%D8%B9%D8%A7%D9%82%D8%AF%D9%8A%D8%A9-%D8%A8%D9%8A%D9%86-%D8%A3%D8%B5%D8%AD%D8%A7%D8%A8-%D8%A7%D9%84%D8%B9%D9%85%D9%84-%D9%88%D8%A7%D9%84%D8%B9%D9%85%D8%A7%D9%84%D8%A9"),
     ], []),
+    ("bangladesh", "Recruited from Bangladesh", "बांग्लादेश से भर्ती", [
+        ("The Bureau of Manpower, Employment and Training (BMET) runs a recruiting agents' directory (RAIMS) that lists each agent's RL licence number, name, address, office phone, licence status (such as Active, Expired, Cancelled or Suspended) and validity date. Ask the agent for the RL number and check it there.",
+         "जनशक्ति, रोज़गार और प्रशिक्षण ब्यूरो (BMET) भर्ती एजेंटों की निर्देशिका (RAIMS) चलाता है, जिसमें हर एजेंट का RL लाइसेंस नंबर, नाम, पता, कार्यालय फ़ोन, लाइसेंस की स्थिति (जैसे Active, Expired, Cancelled या Suspended) और वैधता तिथि दी जाती है। एजेंट से RL नंबर माँगें और उसे वहाँ जाँचें।",
+         "BMET, OEP RAIMS agents directory", "https://raims.oep.gov.bd/agencies", "19 Dec 2026"),
+    ], [("Licensed agents (RAIMS)", "https://raims.oep.gov.bd/agencies")]),
 ]
 
 # Routes where the official pages are not yet verified here: the page says so and lets people ask for them.
-PENDING = [("Bangladesh", "बांग्लादेश"), ("Mexico to the United States", "मेक्सिको से अमेरिका")]
+PENDING = [("Mexico to the United States", "मेक्सिको से अमेरिका")]
 
 FAQ = [
     ("Is this a list of good and bad agents?",

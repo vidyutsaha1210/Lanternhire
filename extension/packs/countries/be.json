@@ -1,10 +1,10 @@
 {
  "country": "BE",
  "name": "Belgium",
- "updated": "2026-12-04",
+ "updated": "2026-12-20",
  "sponsorship": {
   "available": false,
-  "what": "No public sponsor list found on the official site. Belgian employers apply to the region for the single permit; work permits are handled by Flanders, Wallonia and Brussels.",
+  "what": "No public sponsor list found on the official site. Employers apply through the one-stop counter and the file goes to the competent region (Flanders, Wallonia or Brussels).",
   "source_name": "Working in Belgium: single permit",
   "source_url": "https://www.workinginbelgium.fgov.be/en/single-permit.html"
  },
@@ -13,7 +13,7 @@
    "id": "be-single-permit-highly-qualified",
    "title": "Single permit: highly qualified worker",
    "summary": "A combined work and residence permit that your employer applies for.",
-   "applies_when": "You have a higher education degree, a contract of at least 1 year, and pay of at least the average gross annual salary.",
+   "applies_when": "You have a higher education degree, a contract of at least 1 year, and pay of at least the average gross annual salary. In Flanders the pay threshold is 80% of that for workers under 30 and for nurses.",
    "steps": [
     {
      "text": "Your employer or its agent applies for the single permit to the region where the job is.",
@@ -141,10 +141,9 @@
   "The EU Blue Card in Belgium could not be confirmed on the official pages read, so it is not listed."
  ],
  "checked": "2026-12-14",
- "review": {
-  "since": "2026-12-14",
-  "changed_urls": [],
-  "unreadable_urls": [
+ "manual_check": {
+  "date": "2026-12-20",
+  "urls": [
    "https://www.workinginbelgium.fgov.be/en/single-permit.html"
   ]
  }

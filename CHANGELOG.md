@@ -1,5 +1,12 @@
 # Changelog
 
+## Country packs, 20 Dec 2026 (data and site only, no extension code change)
+- Reviewed: the 20 packs flagged on 14 Dec (BE, CA, CH, CZ, DE, DK, ES, FI, FR, JP, LU, MT, NL, NO, PL, PT, QA, SA, UK, US), each fact re-read against its official page; the review flags are cleared.
+- Corrected: BE (where employers apply, Flanders 80% threshold for under-30s and nurses); CH (sponsorship source now the SEM FAQ; admission needs an overriding scientific or economic interest); JP (removed the claim that the certificate helps at landing; proxy in Japan; photo rules; HSP salary under 3 million yen); FR (visa mark salarie or travailleur temporaire; work-permit exemption limited to 90 days or less; 90-day silence rule); DE (over-45 pension rule 55,770 euro; Blue Card fee lines); LU (ICT route rebuilt from the official ICT note, the old page described mobile ICT; Blue Card 65,652 euro); NL, NO, PL, QA, SA, ES, CZ, PT, CA (small wording and figure fixes, unsupported sentences removed); DK (all links moved from the retired pay-limit page to the current one: pay limit 552,000, fee 6,810).
+- Corrected: UK (salary minimums 41,700 / 33,400 and 52,500 / 73,900 now shown; HPI yearly limit); US (interview age range removed, the page does not state it; PERM figure dated 12 Dec 2026).
+- Tools: `manual_check` on a pack (date and URLs) stops bot-blocked pages re-flagging every Monday for 14 days after a person re-read them; a new test covers it.
+- Tests: 71 Python tests and all JS tests pass; packs validated, facts check 0 failing, site pages rebuilt.
+
 ## Website, 20 Dec 2026 (second batch, no extension change)
 - Added: Indonesia route on `/check-offer/` (KP2MI licensed placement companies list and complaint lines, read 19 Dec 2026 on kp2mi.go.id). Philippines, Bangladesh, Pakistan, Kenya and Saudi Arabia stay on the request list: their official pages did not load or gave nothing verifiable on 20 Dec.
 - Added (same day): Philippines (DMW approved job orders), Pakistan (BEOE promoter list and complaints list), Kenya (NEA accreditation and registration check) and Saudi Arabia (HRSD: Qiwa contracts, Musaned) routes, each fact with its official page. Bangladesh (BMET RAIMS agents directory with licence number, status and validity date, read 19 Dec 2026; the older BMET PDF list is dated 31 May 2021 and is not used).

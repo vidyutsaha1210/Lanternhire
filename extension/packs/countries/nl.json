@@ -1,7 +1,7 @@
 {
  "country": "NL",
  "name": "Netherlands",
- "updated": "2026-12-04",
+ "updated": "2026-12-20",
  "sponsorship": {
   "available": true,
   "what": "The IND publishes a public register of recognised sponsors, updated monthly. A highly skilled migrant permit needs a recognised sponsor. The Blue Card does not.",
@@ -125,8 +125,8 @@
   {
    "id": "nl-orientation-year",
    "title": "Orientation year permit for graduates",
-   "summary": "A 1-year permit to look for work after recent study or research.",
-   "applies_when": "You recently finished a qualifying study, doctorate or research in the Netherlands, or at a qualifying foreign institution.",
+   "summary": "A 1-year permit to look for work after recent study or research. It cannot be extended.",
+   "applies_when": "You finished a qualifying study, doctorate or research in the Netherlands, or at a qualifying foreign institution, within the 3 years before you apply.",
    "steps": [
     {
      "text": "Check the requirements.",
@@ -174,11 +174,10 @@
   "The ICT and regular work (TWV) pages could not be read, so those routes are not included."
  ],
  "checked": "2026-12-14",
- "review": {
-  "since": "2026-12-14",
-  "changed_urls": [
+ "manual_check": {
+  "date": "2026-12-20",
+  "urls": [
    "https://ind.nl/en/residence-permits/work/residence-permit-for-orientation-year"
-  ],
-  "unreadable_urls": []
+  ]
  }
 }

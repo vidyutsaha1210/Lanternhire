@@ -1,7 +1,7 @@
 {
  "country": "US",
  "name": "United States",
- "updated": "2026-12-04",
+ "updated": "2026-12-20",
  "sponsorship": {
   "available": true,
   "what": "The US Department of Labor publishes lists of H-1B employers found to be willful violators or debarred, and posts employment-based immigration disclosure data by quarter and fiscal year.",
@@ -36,7 +36,7 @@
      "source_url": "https://travel.state.gov/content/travel/en/us-visas/employment/temporary-worker-visas.html"
     },
     {
-     "text": "Attend the interview. Interviews are generally required for ages 14 to 79, and fingerprints are usually taken there.",
+     "text": "Attend the interview. Interviews are generally required, with limited exceptions, and fingerprints are usually taken there.",
      "source_url": "https://travel.state.gov/content/travel/en/us-visas/employment/temporary-worker-visas.html"
     },
     {
@@ -86,7 +86,7 @@
      "source_url": "https://travel.state.gov/content/travel/en/us-visas/employment/temporary-worker-visas.html"
     },
     {
-     "text": "Attend the interview. Interviews are generally required for ages 14 to 79, and fingerprints are usually taken there.",
+     "text": "Attend the interview. Interviews are generally required, with limited exceptions, and fingerprints are usually taken there.",
      "source_url": "https://travel.state.gov/content/travel/en/us-visas/employment/temporary-worker-visas.html"
     },
     {
@@ -136,7 +136,7 @@
      "source_url": "https://travel.state.gov/content/travel/en/us-visas/employment/temporary-worker-visas.html"
     },
     {
-     "text": "Attend the interview. Interviews are generally required for ages 14 to 79, and fingerprints are usually taken there.",
+     "text": "Attend the interview. Interviews are generally required, with limited exceptions, and fingerprints are usually taken there.",
      "source_url": "https://travel.state.gov/content/travel/en/us-visas/employment/temporary-worker-visas.html"
     },
     {
@@ -240,7 +240,7 @@
    ],
    "official_url": "https://www.dol.gov/agencies/eta/foreign-labor/programs/permanent",
    "processing": {
-    "text": "The Department of Labor's PERM analyst review was 300 calendar days (last 30 days), as of 31 October 2026. USCIS premium processing for Form I-140 has a stated time of 15 calendar days for most classifications and 45 for multinational managers and national interest waivers. Regular I-140 time is not shown on pages that could be read.",
+    "text": "The Department of Labor's PERM analyst review was 300 calendar days (last 30 days), as of 12 December 2026. USCIS premium processing for Form I-140 has a stated time of 15 calendar days for most classifications and 45 for multinational managers and national interest waivers. Regular I-140 time is not shown on pages that could be read.",
     "source_url": "https://flag.dol.gov/processingtimes",
     "as_of": "2026-12-04",
     "kind": "current_average"
@@ -266,13 +266,11 @@
   "The US has no points-based skilled migration route."
  ],
  "checked": "2026-12-14",
- "review": {
-  "since": "2026-12-14",
-  "changed_urls": [
-   "https://flag.dol.gov/processingtimes"
-  ],
-  "unreadable_urls": [
+ "manual_check": {
+  "date": "2026-12-20",
+  "urls": [
    "https://egov.uscis.gov/processing-times/more-info",
+   "https://flag.dol.gov/processingtimes",
    "https://travel.state.gov/content/travel/en/us-visas/employment/temporary-worker-visas.html",
    "https://travel.state.gov/content/travel/en/us-visas/visa-information-resources/wait-times.html",
    "https://www.dol.gov/agencies/eta/foreign-labor/programs/h-1b",

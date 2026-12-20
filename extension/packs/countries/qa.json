@@ -1,7 +1,7 @@
 {
  "country": "QA",
  "name": "Qatar",
- "updated": "2026-12-08",
+ "updated": "2026-12-20",
  "sponsorship": {
   "available": true,
   "what": "Everyone who comes to work and live in Qatar needs a Qatari employer (company or individual), who normally handles the paperwork for the residence permit.",
@@ -28,7 +28,7 @@
      "source_url": "https://hukoomi.gov.qa/en/services/request-to-issue-or-reactivate-residence-permit-by-visa-number"
     },
     {
-     "text": "The employer renews the work residence permit each year.",
+     "text": "The employer renews the residence permit before it expires. Renewal is available for 1 to 3 years.",
      "source_url": "https://portal.www.gov.qa/wps/wcm/connect/Hukoomi+Web+Content/Hukoomi/Topics/Visas+and+Official+Documents/residenceandworkpermits"
     }
    ],
@@ -53,16 +53,15 @@
    "fees": [
     {
      "text": "Work visa issue fee: QR300. Residence permit fees vary by permit type.",
-     "source_url": "https://hukoomi.gov.qa/en/categories/workforce-management/apply-for-issuing-work-approvals"
+     "source_url": "https://hukoomi.gov.qa/en/categories/citizenship-and-residency/query-and-pay-sponsors-visas-fee"
     }
    ]
   }
  ],
  "checked": "2026-12-14",
- "review": {
-  "since": "2026-12-14",
-  "changed_urls": [],
-  "unreadable_urls": [
+ "manual_check": {
+  "date": "2026-12-20",
+  "urls": [
    "https://hukoomi.gov.qa/en/categories/workforce-management/apply-for-issuing-work-approvals",
    "https://hukoomi.gov.qa/en/services/request-to-issue-or-reactivate-residence-permit-by-visa-number",
    "https://portal.www.gov.qa/wps/wcm/connect/Hukoomi+Web+Content/Hukoomi/Topics/Visas+and+Official+Documents/residenceandworkpermits"

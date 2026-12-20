@@ -1,7 +1,7 @@
 {
  "country": "CZ",
  "name": "Czechia",
- "updated": "2026-12-04",
+ "updated": "2026-12-20",
  "sponsorship": {
   "available": true,
   "what": "Open jobs must be registered in the Central Vacancies Database run by the Labour Office. No public sponsor list found on the official site.",
@@ -28,7 +28,7 @@
      "source_url": "https://mzv.gov.cz/jnp/en/information_for_aliens/long_stay_visa/employment_card.html"
     },
     {
-     "text": "After arrival, register with the Ministry of the Interior and collect your card after the biometrics appointment.",
+     "text": "After arrival, register at a Ministry of the Interior office within 30 calendar days (3 days if you entered visa-free on a biometric passport), attend the biometrics appointment and collect your card within 60 days of the scan.",
      "source_url": "https://ipc.gov.cz/en/visa-and-residence-permit-types/third-country-nationals/long-term-residence-permits/employee-card/"
     }
    ],
@@ -163,10 +163,9 @@
   "Fee amounts come from the official pages as read on 2026-12-04."
  ],
  "checked": "2026-12-14",
- "review": {
-  "since": "2026-12-14",
-  "changed_urls": [],
-  "unreadable_urls": [
+ "manual_check": {
+  "date": "2026-12-20",
+  "urls": [
    "https://ipc.gov.cz/en/administrative-proceedings/time-limits/",
    "https://ipc.gov.cz/en/visa-and-residence-permit-types/third-country-nationals/long-term-residence-permits/blue-card/",
    "https://ipc.gov.cz/en/visa-and-residence-permit-types/third-country-nationals/long-term-residence-permits/employee-card/"

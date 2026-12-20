@@ -1,7 +1,7 @@
 {
  "country": "NO",
  "name": "Norway",
- "updated": "2026-12-04",
+ "updated": "2026-12-20",
  "sponsorship": {
   "available": true,
   "what": "Your employer makes a concrete job offer and can apply on your behalf. No public sponsor list found on the official site.",
@@ -52,7 +52,7 @@
    ],
    "official_url": "https://www.udi.no/en/want-to-apply/work-immigration/skilled-workers/",
    "processing": {
-    "text": "UDI says it may take up to 1.5 months (45 days) before it goes through your application. The page was updated on 26 November 2026. Vocational-level jobs may take longer.",
+    "text": "UDI says it may take up to 1.5 months (45 days) before it goes through a first application for a skilled worker permit handed in abroad. Vocational-level jobs may take longer.",
     "source_url": "https://www.udi.no/en/word-definitions/guide-to-case-processing-times-for-application-for-work-immigration/",
     "as_of": "2026-12-04",
     "kind": "current_average"
@@ -72,13 +72,12 @@
   "Norway's job-seeker permit is only for recent graduates from Norway and some researchers, so it is not listed here."
  ],
  "checked": "2026-12-14",
- "review": {
-  "since": "2026-12-14",
-  "changed_urls": [
+ "manual_check": {
+  "date": "2026-12-20",
+  "urls": [
    "https://www.udi.no/en/want-to-apply/work-immigration/skilled-workers/",
    "https://www.udi.no/en/word-definitions/checklists-which-explain-which-documents-you-must-hand-in-with-your-application/",
    "https://www.udi.no/en/word-definitions/employers-employing-someone-who-is-not-an-eueea-national-/"
-  ],
-  "unreadable_urls": []
+  ]
  }
 }

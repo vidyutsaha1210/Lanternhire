@@ -1,7 +1,7 @@
 {
  "country": "MT",
  "name": "Malta",
- "updated": "2026-12-04",
+ "updated": "2026-12-20",
  "sponsorship": {
   "available": false,
   "what": "No public sponsor list found. The employer must be registered with Jobsplus and applies online for you.",
@@ -167,9 +167,9 @@
   "identita.gov.mt is the official Maltese Identità site."
  ],
  "checked": "2026-12-14",
- "review": {
-  "since": "2026-12-14",
-  "changed_urls": [
+ "manual_check": {
+  "date": "2026-12-20",
+  "urls": [
    "https://identita.gov.mt/expatriates-unit-main-page/noneu-nationals/employment-related-permits/highly-qualified-individuals/blue-card/",
    "https://identita.gov.mt/expatriates-unit-main-page/noneu-nationals/employment-related-permits/highly-qualified-individuals/key-employee-initiative/",
    "https://identita.gov.mt/expatriates-unit-main-page/noneu-nationals/employment-related-permits/highly-qualified-individuals/key-employee-initiative/who-is-eligible/",
@@ -178,7 +178,6 @@
    "https://identita.gov.mt/expatriates-unit-main-page/noneu-nationals/employment-related-permits/single-permit/documents-required/",
    "https://identita.gov.mt/expatriates-unit-main-page/noneu-nationals/employment-related-permits/single-permit/single-permit-application/",
    "https://identita.gov.mt/expatriates-unit-main-page/noneu-nationals/employment-related-permits/single-permit/who-is-eligible/"
-  ],
-  "unreadable_urls": []
+  ]
  }
 }

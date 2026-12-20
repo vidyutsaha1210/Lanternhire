@@ -1,7 +1,7 @@
 {
  "country": "ES",
  "name": "Spain",
- "updated": "2026-12-04",
+ "updated": "2026-12-20",
  "sponsorship": {
   "available": true,
   "what": "The Spanish employer applies for the authorisation for you. No public sponsor list found on the official site.",
@@ -90,7 +90,7 @@
      "source_url": "https://www.inclusion.gob.es/en/web/migraciones/w/66.-autorizacion-inicial-de-residencia-y-trabajo-de-profesionales-altamente-cualificados"
     },
     {
-     "text": "Enter Spain within the visa's three months, register with Social Security and request the TIE within one month.",
+     "text": "Enter Spain within the visa's three months, register with Social Security, then request the foreigner identity card (TIE) within one month. The page requires the card for authorisations of more than six months.",
      "source_url": "https://www.inclusion.gob.es/en/web/migraciones/w/66.-autorizacion-inicial-de-residencia-y-trabajo-de-profesionales-altamente-cualificados"
     }
    ],
@@ -136,7 +136,7 @@
  ],
  "general_documents": [
   {
-   "text": "Fees are paid with Model 790. The official pages do not state the amounts.",
+   "text": "Fees are paid with Model 790: code 052 by the worker and code 062 by the employer when the authorisation lasts six months or more. The official pages do not state the amounts.",
    "source_url": "https://www.inclusion.gob.es/en/web/migraciones/w/autorizacion-inicial-de-residencia-temporal-y-trabajo-por-cuenta-ajena-hi-16-"
   }
  ],
@@ -146,10 +146,9 @@
   "The job-seeker authorisation page could not be read, so it is not listed."
  ],
  "checked": "2026-12-14",
- "review": {
-  "since": "2026-12-14",
-  "changed_urls": [],
-  "unreadable_urls": [
+ "manual_check": {
+  "date": "2026-12-20",
+  "urls": [
    "https://www.inclusion.gob.es/en/web/migraciones/w/66.-autorizacion-inicial-de-residencia-y-trabajo-de-profesionales-altamente-cualificados",
    "https://www.inclusion.gob.es/en/web/migraciones/w/autorizacion-inicial-de-residencia-temporal-y-trabajo-por-cuenta-ajena-hi-16-"
   ]

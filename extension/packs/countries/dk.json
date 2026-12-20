@@ -1,7 +1,7 @@
 {
  "country": "DK",
  "name": "Denmark",
- "updated": "2026-12-04",
+ "updated": "2026-12-20",
  "sponsorship": {
   "available": true,
   "what": "SIRI publishes a list of companies certified for the Fast-track Scheme, with company name and CVR number. Fast-track needs a certified employer.",
@@ -81,47 +81,47 @@
    "steps": [
     {
      "text": "Create a case order ID and pay the fee.",
-     "source_url": "https://nyidanmark.dk/en-GB/Applying/Work/Pay%20limit%20scheme"
+     "source_url": "https://www.nyidanmark.dk/en-GB/You-want-to-apply/Work/Pay-limit-scheme"
     },
     {
      "text": "You and your employer complete form AR1 separately, or your employer completes AR6 under a power of attorney.",
-     "source_url": "https://nyidanmark.dk/en-GB/Applying/Work/Pay%20limit%20scheme"
+     "source_url": "https://www.nyidanmark.dk/en-GB/You-want-to-apply/Work/Pay-limit-scheme"
     },
     {
      "text": "Give your photo and fingerprints within 14 days of applying.",
-     "source_url": "https://nyidanmark.dk/en-GB/Applying/Work/Pay%20limit%20scheme"
+     "source_url": "https://www.nyidanmark.dk/en-GB/You-want-to-apply/Work/Pay-limit-scheme"
     },
     {
      "text": "Wait for the decision. SIRI may contact you or your employer for more information.",
-     "source_url": "https://nyidanmark.dk/en-GB/Applying/Work/Pay%20limit%20scheme"
+     "source_url": "https://www.nyidanmark.dk/en-GB/You-want-to-apply/Work/Pay-limit-scheme"
     }
    ],
    "documents": [
     {
      "text": "Receipt for the fee.",
-     "source_url": "https://nyidanmark.dk/en-GB/Applying/Work/Pay%20limit%20scheme"
+     "source_url": "https://www.nyidanmark.dk/en-GB/You-want-to-apply/Work/Pay-limit-scheme"
     },
     {
      "text": "Copy of all passport pages, including blank pages and covers.",
-     "source_url": "https://nyidanmark.dk/en-GB/Applying/Work/Pay%20limit%20scheme"
+     "source_url": "https://www.nyidanmark.dk/en-GB/You-want-to-apply/Work/Pay-limit-scheme"
     },
     {
      "text": "Employment contract or job offer with salary, terms and job description.",
-     "source_url": "https://nyidanmark.dk/en-GB/Applying/Work/Pay%20limit%20scheme"
+     "source_url": "https://www.nyidanmark.dk/en-GB/You-want-to-apply/Work/Pay-limit-scheme"
     },
     {
      "text": "Proof of relevant work experience and education, if any.",
-     "source_url": "https://nyidanmark.dk/en-GB/Applying/Work/Pay%20limit%20scheme"
+     "source_url": "https://www.nyidanmark.dk/en-GB/You-want-to-apply/Work/Pay-limit-scheme"
     },
     {
      "text": "Danish authorisation, if the job needs it.",
-     "source_url": "https://nyidanmark.dk/en-GB/Applying/Work/Pay%20limit%20scheme"
+     "source_url": "https://www.nyidanmark.dk/en-GB/You-want-to-apply/Work/Pay-limit-scheme"
     }
    ],
-   "official_url": "https://nyidanmark.dk/en-GB/Applying/Work/Pay%20limit%20scheme",
+   "official_url": "https://www.nyidanmark.dk/en-GB/You-want-to-apply/Work/Pay-limit-scheme",
    "processing": {
     "text": "Normally about 1 month, or up to 3 months if more information is needed.",
-    "source_url": "https://nyidanmark.dk/en-GB/Applying/Work/Pay%20limit%20scheme",
+    "source_url": "https://www.nyidanmark.dk/en-GB/You-want-to-apply/Work/Pay-limit-scheme",
     "as_of": "2026-12-04",
     "kind": "published_standard"
    },
@@ -129,7 +129,7 @@
    "fees": [
     {
      "text": "Fee: DKK 6,810.",
-     "source_url": "https://nyidanmark.dk/en-GB/Applying/Work/Pay%20limit%20scheme"
+     "source_url": "https://www.nyidanmark.dk/en-GB/You-want-to-apply/Work/Pay-limit-scheme"
     }
    ]
   }
@@ -146,14 +146,13 @@
   "Denmark's job-seeking permit is only for people who already hold certain Danish work permits and lost their job, so it is not listed here."
  ],
  "checked": "2026-12-14",
- "review": {
-  "since": "2026-12-14",
-  "changed_urls": [],
-  "unreadable_urls": [
-   "https://nyidanmark.dk/en-GB/Applying/Work/Pay%20limit%20scheme",
+ "manual_check": {
+  "date": "2026-12-20",
+  "urls": [
    "https://www.nyidanmark.dk/en-GB/Words-and-concepts/SIRI/Case-processing-times-in-SIRI",
    "https://www.nyidanmark.dk/en-GB/Words-and-concepts/SIRI/Certified-companies/",
-   "https://www.nyidanmark.dk/en-GB/You-want-to-apply/Work/Fast-track"
+   "https://www.nyidanmark.dk/en-GB/You-want-to-apply/Work/Fast-track",
+   "https://www.nyidanmark.dk/en-GB/You-want-to-apply/Work/Pay-limit-scheme"
   ]
  }
 }

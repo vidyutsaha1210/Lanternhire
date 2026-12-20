@@ -1,7 +1,7 @@
 {
  "country": "PL",
  "name": "Poland",
- "updated": "2026-12-04",
+ "updated": "2026-12-20",
  "sponsorship": {
   "available": true,
   "what": "The Polish employer applies for a work permit or signs the employer annex. No public sponsor list found on the official site.",
@@ -57,7 +57,7 @@
    "id": "pl-single-permit",
    "title": "Temporary residence and work permit (single permit)",
    "summary": "One permit for living and working in Poland with an employer.",
-   "applies_when": "You are lawfully in Poland when you apply, and earn at least PLN 4,806 gross a month.",
+   "applies_when": "You are lawfully in Poland when you apply, and earn at least PLN 4,806 gross a month (PLN 4,950 from 1 January 2027).",
    "steps": [
     {
      "text": "Create a MOS account and log in through login.gov.pl.",
@@ -192,10 +192,9 @@
   "The official work permit page does not publish a processing time for type A permits."
  ],
  "checked": "2026-12-14",
- "review": {
-  "since": "2026-12-14",
-  "changed_urls": [],
-  "unreadable_urls": [
+ "manual_check": {
+  "date": "2026-12-20",
+  "urls": [
    "https://mos.cudzoziemcy.gov.pl/en/informacje/zezw-praca_EN/objasnienie_EN"
   ]
  }

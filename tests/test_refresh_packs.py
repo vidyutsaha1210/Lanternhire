@@ -31,4 +31,13 @@ class T(unittest.TestCase):
         for i in range(2): R.run(self.d, f"d{i+2}", fetcher=self.f, delay=0)
         self.assertNotIn("review", json.load(open(os.path.join(self.d, "zz.json"))))
         R.run(self.d, "d4", fetcher=self.f, delay=0); self.assertEqual(json.load(open(os.path.join(self.d, "zz.json")))["review"]["unreadable_urls"], ["https://a.example/s"])
+    def test_manual_check_stops_reflag(self):
+        for u in R.urls_of(PACK): self.pages[u] = "<p>ok</p>"
+        R.run(self.d, "2026-12-01", fetcher=self.f, delay=0)
+        self.pages["https://a.example/s"] = IOError("blocked"); self.pages["https://a.example/p"] = "<p>new text</p>"
+        fp = os.path.join(self.d, "zz.json"); p = json.load(open(fp)); p["manual_check"] = {"date": "2026-12-20", "urls": ["https://a.example/s", "https://a.example/p"]}; json.dump(p, open(fp, "w"))
+        for i in range(4): R.run(self.d, "2026-12-2%d" % (1 + i), fetcher=self.f, delay=0)
+        self.assertNotIn("review", json.load(open(fp)))
+        R.run(self.d, "2027-01-10", fetcher=self.f, delay=0)
+        self.assertEqual(json.load(open(fp))["review"]["unreadable_urls"], ["https://a.example/s"])
 if __name__ == "__main__": unittest.main()

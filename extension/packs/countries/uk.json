@@ -1,7 +1,7 @@
 {
  "country": "UK",
  "name": "United Kingdom",
- "updated": "2026-12-04",
+ "updated": "2026-12-20",
  "sponsorship": {
   "available": true,
   "what": "The Home Office publishes a downloadable register of organisations licensed to sponsor workers, with the worker category and rating for each. The register is public at the linked page.",
@@ -13,7 +13,7 @@
    "id": "uk-skilled-worker",
    "title": "Skilled Worker visa",
    "summary": "You work in the UK for an employer approved by the Home Office to sponsor you.",
-   "applies_when": "You have a confirmed job offer in an eligible occupation, with a certificate of sponsorship from your employer.",
+   "applies_when": "You have a confirmed job offer in an eligible occupation, with a certificate of sponsorship from your employer, and pay of at least £41,700 a year or the going rate for the job, whichever is higher. A lower minimum of £33,400 applies in some cases; check the official page.",
    "steps": [
     {
      "text": "Get a job offer from an approved sponsor and receive your electronic certificate of sponsorship.",
@@ -83,7 +83,7 @@
    "id": "uk-gbm-senior-specialist",
    "title": "Senior or Specialist Worker (Global Business Mobility)",
    "summary": "A company transfers an existing employee to its UK branch.",
-   "applies_when": "You already work for the company abroad and have a certificate of sponsorship for an eligible job.",
+   "applies_when": "You already work for the company abroad and have a certificate of sponsorship for an eligible job paying at least £52,500 a year or the going rate, whichever is higher.",
    "steps": [
     {
      "text": "Get an electronic certificate of sponsorship from the UK employer.",
@@ -94,7 +94,7 @@
      "source_url": "https://www.gov.uk/senior-specialist-worker-visa/eligibility"
     },
     {
-     "text": "Check you meet the work-abroad period: 12 months if earning under the stated threshold, none above it.",
+     "text": "Check you meet the work-abroad period: 12 months if you earn under £73,900 a year, none at or above it.",
      "source_url": "https://www.gov.uk/senior-specialist-worker-visa/eligibility"
     },
     {
@@ -120,7 +120,7 @@
   {
    "id": "uk-high-potential-individual",
    "title": "High Potential Individual visa",
-   "summary": "A visa for recent graduates of eligible universities. You do not need a job offer or sponsor.",
+   "summary": "A visa for recent graduates of eligible universities. You do not need a job offer or sponsor. There is a yearly limit on applications; the application year runs 1 November to 31 October.",
    "applies_when": "You were awarded a qualification by an eligible university in the last 5 years.",
    "steps": [
     {
@@ -188,11 +188,10 @@
   "The Skilled Worker and Senior or Specialist pages give decision times only for applications made outside the UK; a faster paid service may exist."
  ],
  "checked": "2026-12-14",
- "review": {
-  "since": "2026-12-14",
-  "changed_urls": [
+ "manual_check": {
+  "date": "2026-12-20",
+  "urls": [
    "https://www.gov.uk/government/publications/register-of-licensed-sponsors-workers"
-  ],
-  "unreadable_urls": []
+  ]
  }
 }

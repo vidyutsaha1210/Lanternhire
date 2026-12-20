@@ -1,7 +1,7 @@
 {
  "country": "FR",
  "name": "France",
- "updated": "2026-12-04",
+ "updated": "2026-12-20",
  "sponsorship": {
   "available": false,
   "what": "No public sponsor list found on the official site. The employer must obtain a work permit for most salaried visas.",
@@ -16,15 +16,15 @@
    "applies_when": "You have a job offer in France and your employer obtains the work permit.",
    "steps": [
     {
-     "text": "Check whether you need a visa using the France-Visas online support.",
+     "text": "Check whether you need a visa before you start the online application.",
      "source_url": "https://france-visas.gouv.fr/en/activite-salariee"
     },
     {
-     "text": "Your employer gets a work permit from the French authorities, unless your activity is exempt.",
+     "text": "Your employer gets a work permit from the French authorities. The page lists a narrow exemption for contracts of 90 days or less in listed categories.",
      "source_url": "https://france-visas.gouv.fr/en/activite-salariee"
     },
     {
-     "text": "Apply online for the long-stay visa marked salarié.",
+     "text": "Apply online for the long-stay visa. It is marked salarié for a permanent contract and travailleur temporaire for a fixed-term one.",
      "source_url": "https://france-visas.gouv.fr/en/activite-salariee"
     },
     {
@@ -97,7 +97,7 @@
     }
    ],
    "processing": {
-    "text": "The official page does not publish a processing time. The page says silence from the prefecture after 90 days counts as an implied refusal.",
+    "text": "The official page does not publish a processing time. The page says silence from the prefecture counts as an implied refusal after 90 days from a complete file, or 120 days if the prefecture extended its review by 30 days.",
     "source_url": "https://www.service-public.gouv.fr/particuliers/vosdroits/F16922?lang=en",
     "as_of": "2026-12-04",
     "kind": "not_published"
@@ -224,10 +224,9 @@
   "Missions over 12 months and up to 12 months have different permits; see the France-Visas page."
  ],
  "checked": "2026-12-14",
- "review": {
-  "since": "2026-12-14",
-  "changed_urls": [],
-  "unreadable_urls": [
+ "manual_check": {
+  "date": "2026-12-20",
+  "urls": [
    "https://france-visas.gouv.fr/en/activite-salariee"
   ]
  }

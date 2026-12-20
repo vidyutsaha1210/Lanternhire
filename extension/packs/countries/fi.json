@@ -1,7 +1,7 @@
 {
  "country": "FI",
  "name": "Finland",
- "updated": "2026-12-04",
+ "updated": "2026-12-20",
  "sponsorship": {
   "available": true,
   "what": "Your employer adds the terms of employment in Enter Finland for Employers. No public sponsor list found on the official site; Migri's pages mention employer certification only for applying for a D visa at the same time.",
@@ -199,10 +199,9 @@
   "The fee for the employed person and specialist permits is on a separate Migri fees page that was not read."
  ],
  "checked": "2026-12-14",
- "review": {
-  "since": "2026-12-14",
-  "changed_urls": [],
-  "unreadable_urls": [
+ "manual_check": {
+  "date": "2026-12-20",
+  "urls": [
    "https://migri.fi/en/eu-blue-card",
    "https://migri.fi/en/fast-track",
    "https://migri.fi/en/processing-times",

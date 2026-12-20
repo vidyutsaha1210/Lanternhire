@@ -34,23 +34,37 @@ def urls_of(pack):
             for it in r.get(k, []): add(it.get("source_url"))
     for it in pack.get("general_documents", []): add(it.get("source_url") if isinstance(it, dict) else None)
     return sorted(u)
+def manual_urls(pack, today, days=14):
+    """URLs a person re-read by hand in the last `days` days (pack field manual_check {date, urls}).
+    Pages that block robots stay unreadable for the weekly fetch; this stops them re-flagging every Monday."""
+    m = pack.get("manual_check") or {}
+    try:
+        import datetime as dt
+        age = (dt.date.fromisoformat(today) - dt.date.fromisoformat(m.get("date", ""))).days
+    except Exception:
+        return set(), ""
+    return (set(m.get("urls", [])), m["date"]) if 0 <= age <= days else (set(), "")
+
 def run(dirp, today, fetcher=fetch, accept=None, delay=0.5):
     hp = os.path.join(dirp, "_hashes.json")
     hashes = json.load(open(hp)) if os.path.exists(hp) else {}
     summary = {}
     for f in sorted(glob.glob(os.path.join(dirp, "[a-z][a-z].json"))):
         pack = json.load(open(f)); code = pack["country"].lower(); changed, unreadable = [], []
+        manual, mdate = manual_urls(pack, today)
         for u in urls_of(pack):
             h = hashes.setdefault(u, {})
             try:
                 txt = readable(fetcher(u)); dig = hashlib.sha256(txt[:60000].encode()).hexdigest()
                 h["fails"] = 0
                 if accept == code or "hash" not in h: h["hash"] = dig; h["len"] = len(txt)
-                elif h["hash"] != dig: changed.append(u)
+                elif h["hash"] != dig:
+                    if u in manual and h.get("checked", "") <= mdate: h["hash"] = dig; h["len"] = len(txt)
+                    else: changed.append(u)
                 h["checked"] = today
             except Exception as e:
                 h["fails"] = h.get("fails", 0) + 1; h["error"] = str(e)[:80]
-                if h["fails"] >= 3: unreadable.append(u)
+                if h["fails"] >= 3 and u not in manual: unreadable.append(u)
             time.sleep(delay)
         pack["checked"] = today
         if accept == code: pack.pop("review", None)

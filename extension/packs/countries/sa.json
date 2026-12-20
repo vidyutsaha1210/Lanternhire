@@ -1,7 +1,7 @@
 {
  "country": "SA",
  "name": "Saudi Arabia",
- "updated": "2026-12-04",
+ "updated": "2026-12-20",
  "sponsorship": {
   "available": false,
   "what": "No public list of employers who can sponsor workers was found on the official pages read. The HRSD visa service says it is for businesses and is done on the Qiwa platform.",
@@ -16,7 +16,7 @@
    "applies_when": "You have a job offer from a Saudi business that will recruit you.",
    "steps": [
     {
-     "text": "The employer issues your visa on the Qiwa platform. The ministry page says the service is free and immediate.",
+     "text": "The employer issues your visa through the ministry's visa service on Qiwa. The page lists it as free and immediate, and mentions permanent visas, temporary visas and temporary work visas for Hajj and Umrah services.",
      "source_url": "https://www.hrsd.gov.sa/en/ministry-services/services/%D8%B7%D9%84%D8%A8-%D8%A5%D8%B5%D8%AF%D8%A7%D8%B1-%D8%A7%D9%84%D8%AA%D8%A3%D8%B4%D9%8A%D8%B1%D8%A7%D8%AA"
     },
     {
@@ -34,7 +34,7 @@
    ],
    "documents": [
     {
-     "text": "The official pages read do not list the documents needed. They say the work permit is a condition for issuing or renewing residency for expatriate workers.",
+     "text": "The official pages read do not list the documents needed.",
      "source_url": "https://www.hrsd.gov.sa/en/ministry-services/services/%D8%A5%D8%B5%D8%AF%D8%A7%D8%B1-%D9%88-%D8%AA%D8%AC%D8%AF%D9%8A%D8%AF-%D8%B1%D8%AE%D8%B5-%D8%A7%D9%84%D8%B9%D9%85%D9%84"
     }
    ],
@@ -106,10 +106,9 @@
   "hrsd.gov.sa and my.gov.sa are official Saudi government sites."
  ],
  "checked": "2026-12-14",
- "review": {
-  "since": "2026-12-14",
-  "changed_urls": [],
-  "unreadable_urls": [
+ "manual_check": {
+  "date": "2026-12-20",
+  "urls": [
    "https://my.gov.sa/en/services/187911"
   ]
  }

@@ -1,7 +1,7 @@
 {
  "country": "LU",
  "name": "Luxembourg",
- "updated": "2026-12-04",
+ "updated": "2026-12-20",
  "sponsorship": {
   "available": false,
   "what": "No public sponsor list found on the official site. For most salaried routes the employer must first get a certificate from ADEM, the national employment agency.",
@@ -13,7 +13,7 @@
    "id": "lu-eu-blue-card",
    "title": "EU Blue Card (highly qualified worker)",
    "summary": "A visa D then a residence permit for highly qualified employees.",
-   "applies_when": "You have a contract of at least 6 months for a highly qualified job, with pay at or above the legal threshold.",
+   "applies_when": "You have a contract of at least 6 months for a highly qualified job, with pay of at least 65,652 euro gross a year.",
    "steps": [
     {
      "text": "Before you enter Luxembourg, apply for a long-stay visa D at a Luxembourg or Belgian embassy or consulate. Applications made inside Luxembourg are not accepted.",
@@ -46,7 +46,7 @@
      "source_url": "https://guichet.public.lu/fr/citoyens/immigration/vivre/non-luxembourg/immigration/pays-tiers/hautement-qualifie/salarie-hautement-qualifie.html"
     },
     {
-     "text": "Travel health insurance valid in Schengen for the whole visa period.",
+     "text": "Travel health insurance valid in Schengen for the whole visa period, shown when the visa is issued.",
      "source_url": "https://guichet.public.lu/fr/citoyens/immigration/vivre/non-luxembourg/immigration/pays-tiers/hautement-qualifie/salarie-hautement-qualifie.html"
     },
     {
@@ -75,7 +75,7 @@
    "applies_when": "You have a signed contract and your employer got an ADEM certificate after the vacancy test.",
    "steps": [
     {
-     "text": "Your employer declares the vacancy with ADEM. After 3 weeks without a suitable local candidate, it can ask ADEM for a certificate to hire you.",
+     "text": "Your employer declares the vacancy with ADEM. After 3 weeks without a suitable candidate on the national labour market, it can ask ADEM for a certificate to hire you.",
      "source_url": "https://guichet.public.lu/en/citoyens/immigration/vivre/non-luxembourg/immigration/pays-tiers/salarie/salarie-pays-tiers.html"
     },
     {
@@ -129,56 +129,64 @@
   {
    "id": "lu-ict",
    "title": "Intra-corporate transferee (ICT)",
-   "summary": "For managers, specialists and trainees moved to a Luxembourg branch of their group.",
-   "applies_when": "You have worked for the group abroad for at least 3 months without a break and have a transfer agreement.",
+   "summary": "For managers, specialists and trainees moved to a Luxembourg branch of their group. Specialists and managers can stay up to 3 years, trainees up to 1 year.",
+   "applies_when": "You have worked for the group abroad for at least 3 uninterrupted months immediately before the transfer and have a transfer agreement.",
    "steps": [
     {
-     "text": "Before you enter Luxembourg, apply for a long-stay visa D at a Luxembourg or Belgian embassy or consulate. Applications made inside Luxembourg are not accepted.",
-     "source_url": "https://guichet.public.lu/en/citoyens/immigration/visite/travail/pays-tiers/transfert-intragroupe-ict.html"
+     "text": "Apply for the authorisation to stay as an intra-corporate transferee before you enter Luxembourg. An application made after entry is not admissible.",
+     "source_url": "https://guichet.public.lu/dam-assets/catalogue-formulaires/immigration/document/tiers/transfere/autorisation-sejour-note-ICT/autorisation-sejour-transfere-ict-note-en.pdf"
     },
     {
-     "text": "After you arrive, declare your arrival to your commune and have a medical check-up.",
-     "source_url": "https://guichet.public.lu/en/citoyens/immigration/visite/travail/pays-tiers/transfert-intragroupe-ict.html"
-    },
-    {
-     "text": "Apply for your residence permit before the visa D expires.",
-     "source_url": "https://guichet.public.lu/en/citoyens/immigration/visite/travail/pays-tiers/transfert-intragroupe-ict.html"
+     "text": "Submit a complete application. An incomplete one is sent back.",
+     "source_url": "https://guichet.public.lu/dam-assets/catalogue-formulaires/immigration/document/tiers/transfere/autorisation-sejour-note-ICT/autorisation-sejour-transfere-ict-note-en.pdf"
     }
    ],
    "documents": [
     {
-     "text": "Employment contract with the transferring company, valid before and after the transfer.",
-     "source_url": "https://guichet.public.lu/en/citoyens/immigration/visite/travail/pays-tiers/transfert-intragroupe-ict.html"
+     "text": "Copy of your full passport, all pages.",
+     "source_url": "https://guichet.public.lu/dam-assets/catalogue-formulaires/immigration/document/tiers/transfere/autorisation-sejour-note-ICT/autorisation-sejour-transfere-ict-note-en.pdf"
     },
     {
-     "text": "Transfer agreement or assignment letter with the host company.",
-     "source_url": "https://guichet.public.lu/en/citoyens/immigration/visite/travail/pays-tiers/transfert-intragroupe-ict.html"
+     "text": "Recent police record extract, or an affidavit, issued in your country of residence.",
+     "source_url": "https://guichet.public.lu/dam-assets/catalogue-formulaires/immigration/document/tiers/transfere/autorisation-sejour-note-ICT/autorisation-sejour-transfere-ict-note-en.pdf"
     },
     {
-     "text": "Proof the two companies belong to the same group.",
-     "source_url": "https://guichet.public.lu/en/citoyens/immigration/visite/travail/pays-tiers/transfert-intragroupe-ict.html"
+     "text": "Work contract with the sending company outside the EU, valid before and during the transfer.",
+     "source_url": "https://guichet.public.lu/dam-assets/catalogue-formulaires/immigration/document/tiers/transfere/autorisation-sejour-note-ICT/autorisation-sejour-transfere-ict-note-en.pdf"
     },
     {
-     "text": "Proof of social security affiliation, or certificate A1.",
-     "source_url": "https://guichet.public.lu/en/citoyens/immigration/visite/travail/pays-tiers/transfert-intragroupe-ict.html"
+     "text": "Assignment letter covering the transfer duration, the Luxembourg location, the position, pay and conditions, and your return to the company abroad.",
+     "source_url": "https://guichet.public.lu/dam-assets/catalogue-formulaires/immigration/document/tiers/transfere/autorisation-sejour-note-ICT/autorisation-sejour-transfere-ict-note-en.pdf"
     },
     {
-     "text": "Criminal record extract, under 3 months old.",
-     "source_url": "https://guichet.public.lu/en/citoyens/immigration/visite/travail/pays-tiers/transfert-intragroupe-ict.html"
+     "text": "Proof that the two companies belong to the same group.",
+     "source_url": "https://guichet.public.lu/dam-assets/catalogue-formulaires/immigration/document/tiers/transfere/autorisation-sejour-note-ICT/autorisation-sejour-transfere-ict-note-en.pdf"
     },
     {
-     "text": "CV and diplomas.",
-     "source_url": "https://guichet.public.lu/en/citoyens/immigration/visite/travail/pays-tiers/transfert-intragroupe-ict.html"
+     "text": "Proof of at least 3 uninterrupted months of employment in the group immediately before the transfer.",
+     "source_url": "https://guichet.public.lu/dam-assets/catalogue-formulaires/immigration/document/tiers/transfere/autorisation-sejour-note-ICT/autorisation-sejour-transfere-ict-note-en.pdf"
+    },
+    {
+     "text": "Evidence of your professional qualifications and experience (for trainees, the required university degree).",
+     "source_url": "https://guichet.public.lu/dam-assets/catalogue-formulaires/immigration/document/tiers/transfere/autorisation-sejour-note-ICT/autorisation-sejour-transfere-ict-note-en.pdf"
+    },
+    {
+     "text": "Evidence of sickness insurance, or that you applied for it.",
+     "source_url": "https://guichet.public.lu/dam-assets/catalogue-formulaires/immigration/document/tiers/transfere/autorisation-sejour-note-ICT/autorisation-sejour-transfere-ict-note-en.pdf"
+    },
+    {
+     "text": "Sworn translation of any document not in German, French or English.",
+     "source_url": "https://guichet.public.lu/dam-assets/catalogue-formulaires/immigration/document/tiers/transfere/autorisation-sejour-note-ICT/autorisation-sejour-transfere-ict-note-en.pdf"
     }
    ],
    "processing": {
-    "text": "The official page does not publish a processing time. It only says an approved visa D is valid for 6 months.",
-    "source_url": "https://guichet.public.lu/en/citoyens/immigration/visite/travail/pays-tiers/transfert-intragroupe-ict.html",
+    "text": "The official note does not state a processing time or a fee.",
+    "source_url": "https://guichet.public.lu/dam-assets/catalogue-formulaires/immigration/document/tiers/transfere/autorisation-sejour-note-ICT/autorisation-sejour-transfere-ict-note-en.pdf",
     "as_of": "2026-12-04",
     "kind": "not_published"
    },
    "work_permit": true,
-   "official_url": "https://guichet.public.lu/en/citoyens/immigration/visite/travail/pays-tiers/transfert-intragroupe-ict.html"
+   "official_url": "https://guichet.public.lu/dam-assets/catalogue-formulaires/immigration/document/tiers/transfere/autorisation-sejour-note-ICT/autorisation-sejour-transfere-ict-note-en.pdf"
   }
  ],
  "general_documents": [
@@ -194,12 +202,11 @@
   "Fees are not stated on the pages read."
  ],
  "checked": "2026-12-14",
- "review": {
-  "since": "2026-12-14",
-  "changed_urls": [
+ "manual_check": {
+  "date": "2026-12-20",
+  "urls": [
    "https://guichet.public.lu/en/citoyens/immigration/vivre/non-luxembourg/immigration/pays-tiers/salarie/salarie-pays-tiers.html",
    "https://guichet.public.lu/fr/citoyens/immigration/vivre/non-luxembourg/immigration/pays-tiers/hautement-qualifie/salarie-hautement-qualifie.html"
-  ],
-  "unreadable_urls": []
+  ]
  }
 }

@@ -1,7 +1,7 @@
 {
  "country": "PT",
  "name": "Portugal",
- "updated": "2026-12-08",
+ "updated": "2026-12-20",
  "sponsorship": {
   "available": true,
   "what": "No public sponsor list found on the official site. The AIMA work pages could not be opened to check for a certified-employer route.",
@@ -46,7 +46,7 @@
      "source_url": "https://newark.consuladoportugal.mne.gov.pt/images/documentos/vistos/checklists/vistos_de_residencia_jan_2025_en.pdf"
     },
     {
-     "text": "Police clearance certificate with apostille or legalisation.",
+     "text": "Police clearance certificate with the Hague Apostille, if applicable, or legalised.",
      "source_url": "https://newark.consuladoportugal.mne.gov.pt/images/documentos/vistos/checklists/vistos_de_residencia_jan_2025_en.pdf"
     },
     {
@@ -100,7 +100,7 @@
      "source_url": "https://vistos.mne.gov.pt/en/national-visas/necessary-documentation/residency"
     },
     {
-     "text": "Criminal record certificate with the Hague Apostille or legalisation.",
+     "text": "Criminal record certificate from your country of nationality or long-term residence, dated within 90 days before submission, with the Hague Apostille or legalisation.",
      "source_url": "https://vistos.mne.gov.pt/en/national-visas/necessary-documentation/residency"
     },
     {
@@ -138,10 +138,9 @@
   "The visa portal lists no document list specific to the highly qualified category; the consular post may ask for more."
  ],
  "checked": "2026-12-14",
- "review": {
-  "since": "2026-12-14",
-  "changed_urls": [],
-  "unreadable_urls": [
+ "manual_check": {
+  "date": "2026-12-20",
+  "urls": [
    "https://caracas.consuladoportugal.mne.gov.pt/images/residence_visa_for_a_subordinate_work_activity.pdf",
    "https://newark.consuladoportugal.mne.gov.pt/images/documentos/vistos/checklists/vistos_de_residencia_jan_2025_en.pdf",
    "https://vistos.mne.gov.pt/en/national-visas/general-information/deadlines",

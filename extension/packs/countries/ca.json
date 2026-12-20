@@ -1,7 +1,7 @@
 {
  "country": "CA",
  "name": "Canada",
- "updated": "2026-12-04",
+ "updated": "2026-12-20",
  "sponsorship": {
   "available": true,
   "what": "Employment and Social Development Canada publishes a quarterly list of employers that received a positive LMIA, with occupation, stream and location, though it excludes some employers such as those with personal names.",
@@ -38,7 +38,7 @@
      "source_url": "https://www.canada.ca/en/immigration-refugees-citizenship/services/work-canada/hire-temporary-foreign/global-skills-strategy/2-week-processing.html"
     },
     {
-     "text": "Medical exam results, and biometrics if required.",
+     "text": "Biometric results within 2 weeks of applying, if required. A medical exam is also required.",
      "source_url": "https://www.canada.ca/en/immigration-refugees-citizenship/services/work-canada/hire-temporary-foreign/global-skills-strategy/2-week-processing.html"
     }
    ],
@@ -94,7 +94,7 @@
    ],
    "official_url": "https://www.canada.ca/en/immigration-refugees-citizenship/services/application/application-forms-guides/guide-5487-applying-work-permit-outside-canada.html",
    "processing": {
-    "text": "IRCC shows live estimates in its processing times tool. It says times are not a maximum or a guarantee. A medical exam may add over 3 months.",
+    "text": "IRCC shows estimates in its processing times tool. It says times are not a maximum or a guarantee. A medical exam may add over 3 months.",
     "source_url": "https://www.canada.ca/en/immigration-refugees-citizenship/services/application/check-processing-times.html",
     "as_of": "2026-12-04",
     "kind": "varies"
@@ -102,7 +102,7 @@
    "work_permit": true,
    "fees": [
     {
-     "text": "Work permit: CAD 155 per person. Biometrics: CAD 85 per person. Fees can change at any time.",
+     "text": "Work permit: CAD 155 per person. Biometrics: CAD 85 per person, if you must give them. Fees can change at any time.",
      "source_url": "https://www.canada.ca/en/immigration-refugees-citizenship/services/application/application-forms-guides/guide-5487-applying-work-permit-outside-canada.html"
     }
    ]
@@ -136,7 +136,7 @@
      "source_url": "https://www.canada.ca/en/immigration-refugees-citizenship/services/immigrate-canada/express-entry/documents.html"
     },
     {
-     "text": "Education records, or an educational credential assessment for study outside Canada.",
+     "text": "Education records, or an educational credential assessment for study outside Canada, if you apply under the Federal Skilled Worker Program or claim points for foreign education.",
      "source_url": "https://www.canada.ca/en/immigration-refugees-citizenship/services/immigrate-canada/express-entry/documents.html"
     },
     {
@@ -227,10 +227,9 @@
   "Live IRCC processing time results could not be read; the processing times tool shows them."
  ],
  "checked": "2026-12-14",
- "review": {
-  "since": "2026-12-14",
-  "changed_urls": [],
-  "unreadable_urls": [
+ "manual_check": {
+  "date": "2026-12-20",
+  "urls": [
    "https://www.canada.ca/en/employment-social-development/services/foreign-workers/global-talent.html",
    "https://www.canada.ca/en/immigration-refugees-citizenship/services/application/application-forms-guides/guide-5487-applying-work-permit-outside-canada.html",
    "https://www.canada.ca/en/immigration-refugees-citizenship/services/application/check-processing-times.html",

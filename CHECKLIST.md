@@ -4,10 +4,11 @@ Pending items only, one line each. Rules and details live in `CLAUDE.md` and `do
 ## Immediate / Unfinished tasks
 
 ### Vidyut
-- Submit /check-offer/ in Search Console and Bing Webmaster Tools (needs your sign-ins).
+- Sign in to the Google account that owns getlanternhire.com in the Claude desktop browser so Claude can submit /check-offer/ in Search Console.
+- Tell Claude where the Lanternhire backup folder is (not found on this laptop).
 
 ### Claude
-- Check this offer: deep scan of the live page (phone, tablet, desktop); verify Philippines, Bangladesh, Pakistan, Nepal, Indonesia, Kenya, Saudi Arabia official pages and add them.
+- Check this offer: verify Philippines, Bangladesh, Pakistan, Nepal, Indonesia, Kenya, Saudi Arabia official pages and add them.
 - Edge 2.3.2: check the review result in `status` until it is Published (submitted 19 Dec).
 
 ## Future / Upcoming tasks

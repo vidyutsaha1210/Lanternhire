@@ -4,10 +4,11 @@ Pending items only, one line each. Rules and details live in `CLAUDE.md` and `do
 ## Immediate / Unfinished tasks
 
 ### Vidyut
-- Cross-device: approve the screenshots and the sync privacy choice when Claude shows them (see Claude items below).
+- Upload the 2.4.0 zip to the Chrome Web Store and Edge Add-ons (zip in the GitHub release once tagged).
+- Decide on a WhatsApp chat or bot: needs your WhatsApp Business number and Meta sign-in, and Meta's service-message pricing is changing; Claude recommends not now.
 
 ### Claude
-- Cross-device build (asked 20 Dec): phone page to check a job, sponsor and visa documents; saved jobs and visa tracker across devices (free, encrypted, no account); WhatsApp forward card; WhatsApp chat on Meta's free tier if its current terms allow. Show screenshots and the sync design first, then one release.
+- 2.4.0 live check: after the deploy and tag, deep scan of /phone/, /my-jobs/ and the forward card at phone, tablet and desktop widths; fix defects in one batch.
 - Edge 2.3.2: check the review result in `status` until it is Published (submitted 19 Dec).
 
 ## Future / Upcoming tasks

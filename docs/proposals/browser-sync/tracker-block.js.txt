@@ -1,0 +1,5 @@
+  const bs = document.getElementById("bsync"), bn = document.getElementById("bsync-note"), BS_OFF = bn.textContent;
+  const showBs = async () => { const { settings, syncState } = await chrome.storage.local.get(["settings", "syncState"]); bs.checked = !!(settings && settings.browserSync === true);
+    bn.textContent = !bs.checked ? BS_OFF : syncState && syncState.error ? syncState.error : syncState && syncState.at ? "On. Last in step " + new Date(syncState.at).toISOString().slice(0, 16).replace("T", " ") + " UTC. Removing a job here removes it on your other devices too, unless you changed the list there since." : "On. Waiting for the first sync."; };
+  bs.onchange = async () => { const { settings } = await chrome.storage.local.get("settings"); await chrome.storage.local.set({ settings: Object.assign({}, settings, { browserSync: bs.checked }) }); setTimeout(showBs, 600); };
+  showBs(); chrome.storage.onChanged.addListener((ch, area) => { if (area === "local" && (ch.syncState || ch.settings)) showBs(); });

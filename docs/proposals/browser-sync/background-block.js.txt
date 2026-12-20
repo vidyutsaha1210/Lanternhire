@@ -1,0 +1,26 @@
+// Optional browser-account sync of the saved jobs (settings.browserSync === true, off by default). The browser carries the data; Lanternhire has no server.
+let syncChain = Promise.resolve();
+const runSync = () => (syncChain = syncChain.then(doSync, doSync));
+async function doSync() {
+  const B = JC_browsersync;
+  try {
+    const { settings, tracker, syncState } = await chrome.storage.local.get(["settings", "tracker", "syncState"]);
+    if (!(settings && settings.browserSync === true)) return;
+    const items = await chrome.storage.sync.get(null), remote = await B.unpack(items), now = Date.now();
+    const d = B.decide(tracker || JC_tracker.empty(), syncState || null, remote, now);
+    if (d.action === "none") { if (syncState && syncState.error) await chrome.storage.local.set({ syncState: Object.assign({}, syncState, { error: null }) }); return; }
+    let store = d.store, ts = d.ts;
+    if (d.action === "apply" || d.action === "merge") await chrome.storage.local.set({ tracker: store });
+    if (d.action === "push" || d.action === "merge") {
+      const p = await B.pack(store, ts);
+      if (p.tooBig) { await chrome.storage.local.set({ syncState: { fp: syncState ? syncState.fp : null, ts: syncState ? syncState.ts : 0, error: "Your list is too large for browser sync. Use the sync code instead." } }); return; }
+      await chrome.storage.sync.set(p.items);
+      const stale = Object.keys(items).filter((k) => /^lh_\d+$/.test(k) && !(k in p.items)); if (stale.length) await chrome.storage.sync.remove(stale);
+    }
+    await chrome.storage.local.set({ syncState: { fp: B.fp(store), ts, error: null, at: now } });
+  } catch (e) {
+    try { const { syncState } = await chrome.storage.local.get("syncState"); await chrome.storage.local.set({ syncState: Object.assign({}, syncState, { error: "Browser sync could not finish: " + String(e && e.message || e).slice(0, 120) }) }); } catch (x) {}
+  }
+}
+chrome.storage.sync.onChanged.addListener((ch) => { if (ch.lh_meta) runSync(); });
+chrome.runtime.onStartup.addListener(runSync);

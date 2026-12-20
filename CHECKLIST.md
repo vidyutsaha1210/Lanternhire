@@ -4,10 +4,10 @@ Pending items only, one line each. Rules and details live in `CLAUDE.md` and `do
 ## Immediate / Unfinished tasks
 
 ### Vidyut
-- Upload the 2.4.0 zip to the Chrome Web Store and Edge Add-ons (zip in the GitHub release once tagged).
+- Upload the 2.4.1 zip (replaces 2.4.0, do not upload 2.4.0) to the Chrome Web Store and Edge Add-ons (zip in the GitHub release once tagged).
 
 ### Claude
-- 2.4.0 live check: after the deploy and tag, deep scan of /phone/, /my-jobs/ and the forward card at phone, tablet and desktop widths; fix defects in one batch.
+- 2.4.1 live check: after the deploy and tag, deep scan of /phone/, /my-jobs/ and the forward card at phone, tablet and desktop widths; fix defects in one batch.
 - Edge 2.3.2: check the review result in `status` until it is Published (submitted 19 Dec).
 
 ## Future / Upcoming tasks

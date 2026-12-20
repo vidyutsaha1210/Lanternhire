@@ -40,5 +40,7 @@
     (navigator.clipboard ? navigator.clipboard.writeText(v) : Promise.reject()).then(function () { sm("Copied."); }, function () { $("mj-code").select(); sm("Select the code and copy it."); }); };
   $("mj-join").onclick = function () { S.readCode($("mj-code").value, $("mj-pass").value).then(function (r) { var before = T.counts(load()).total, after = 0;
     apply(function (s) { var m = S.merge(s, r); after = m.jobs.length; return Object.assign({}, s, m); }); sm("Done. " + (after - before) + " new job" + (after - before === 1 ? "" : "s") + " added, " + after + " in total."); }, function (e) { sm(e.message); }); };
+  // A phone link from the extension carries the code after "#c=". The part after "#" is never sent to any server.
+  try { var m = /^#c=(LH[12]\.[A-Za-z0-9_-]+)$/.exec(location.hash); if (m) { $("mj-code").value = m[1]; history.replaceState(null, "", location.pathname); sm("Code found. Enter your passphrase, then press Add jobs from this code."); $("mj-pass").focus(); } } catch (e) {}
   render();
 })();

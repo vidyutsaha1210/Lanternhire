@@ -37,7 +37,7 @@ with sync_playwright() as p:
     pg.select_option(".job >> nth=0 >> select", "applied"); pg.fill(".card[data-status=applied] textarea", "call Sam"); pg.locator(".card[data-status=applied] textarea").blur()
     check("status moves to applied column", pg.locator(".card[data-status=applied] .job").count() == 1)
     pg.fill("#mj-pass", "short"); pg.click("#mj-make"); check("short passphrase explained", "at least 8" in pg.inner_text("#mj-msg"))
-    pg.fill("#mj-pass", "correct horse battery"); pg.click("#mj-make"); pg.wait_for_function("() => document.getElementById('mj-code').value.startsWith('LH1.')")
+    pg.fill("#mj-pass", "correct horse battery"); pg.click("#mj-make"); pg.wait_for_function("() => document.getElementById('mj-code').value.startsWith('LH')")
     code = pg.input_value("#mj-code"); check("code made and does not show job text", "Acme" not in code and len(code) > 100)
     if SHOTS: pg.screenshot(path=SHOTS + "/myjobs.png", full_page=True)
     # a second, empty browser profile joins from the code
@@ -58,7 +58,7 @@ with sync_playwright() as p:
     e.fill("#sync-code", code); e.fill("#sync-pass", "correct horse battery"); e.click("#sync-join"); e.wait_for_selector(".job")
     check("extension joins the website's code", e.locator(".job").count() == 2 and "2 new jobs" in e.inner_text("#sync-msg"), e.inner_text("#sync-msg"))
     e.select_option(".job >> nth=0 >> select", "interview"); e.fill("#sync-code", ""); e.fill("#sync-pass", "second passphrase"); e.click("#sync-make")
-    e.wait_for_function("() => document.getElementById('sync-code').value.startsWith('LH1.')"); code2 = e.input_value("#sync-code")
+    e.wait_for_function("() => document.getElementById('sync-code').value.startsWith('LH')"); code2 = e.input_value("#sync-code")
     p2.fill("#mj-code", code2); p2.fill("#mj-pass", "second passphrase"); p2.click("#mj-join"); p2.wait_for_selector(".card[data-status=interview] .job")
     check("website gets the extension's change", p2.locator(".card[data-status=interview] .job").count() == 1 and p2.locator(".job").count() == 2)
     check("no page errors in the extension page", not ee, ee)

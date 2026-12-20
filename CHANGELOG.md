@@ -1,5 +1,12 @@
 # Changelog
 
+## 2.4.1, 20 Dec 2026 (extension and website)
+- New: "Copy phone link" and "Show QR code" next to the sync code on My jobs. The link opens `/my-jobs/` on the phone with the code filled in; the part after `#` is never sent to any server, and the person still enters the passphrase. The QR code holds the same link (tested by scanning it back).
+- Changed: sync codes are compressed (LH2), about a quarter of the size; older LH1 codes still open; a code that would inflate to a huge size is refused.
+- Added: qrcode-generator 2.0.4 (MIT) in `extension/vendor/`, unmodified, licence included.
+- Not shipped: sync through the browser account. The extension's rule is that it never uses `chrome.storage.sync`; a tested proposal is in `docs/proposals/browser-sync/` for the owner to decide.
+- Tests: sync unit tests (17), `tests/phonelink.e2e.py` (7), cross-device e2e (22), full suite green.
+
 ## 2.4.0, 20 Dec 2026 (extension and website)
 - New: encrypted sync code. On the extension's My jobs page, "Use on another device" makes a code from a passphrase (PBKDF2 and AES-GCM, made on the device) and joins a code from another device. No server, no account, nothing uploaded; the code opens only with the passphrase, which cannot be recovered. Joining adds jobs from both sides and the more recently edited copy wins; a job removed on one device can come back from the other. A code can only add known fields, valid links and valid statuses.
 - New: `/my-jobs/` on the website: the same tracker on a phone (add a job by hand, status, follow-up date, notes), stored in that browser only, with the same sync code. It uses the extension's own tracker and sync code, so the two cannot disagree (a test checks the copies are identical).

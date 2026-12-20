@@ -11,7 +11,7 @@ Pending items only, one line each. Rules and details live in `CLAUDE.md` and `do
 
 ## Future / Upcoming tasks
 
-- 21 Dec 2026 (Claude): weekly pack check; sponsor check page still a soft 404 in Google after two fixes (19 Dec): open the tested page's HTML in Search Console and compare it with an indexed page; more company pages once Search Console shows enough clicks. Research which official Indian sources can verify a company (for the India-first decision).
+- 21 Dec 2026 (Claude): weekly pack check; sponsor check page: re-inspect in Search Console (indexing requested 20 Dec after the live test passed) until indexed; more company pages once Search Console shows enough clicks.
 - Every Mon, Wed, Fri from 21 Dec (Claude): discovery push.
 - Every Mon from 21 Dec (Claude): weekly official-source scan of all countries and every site fact; log in `docs/WEEKLY-SCAN.md`. 21 Dec: first re-read the pages listed in the 20 Dec row (and renew `manual_check` dates, valid 14 days).
 - 2 Jan 2027, then monthly on the 2nd (Claude): GitHub allowance check, package audit and traction row in `docs/GROWTH.md`.

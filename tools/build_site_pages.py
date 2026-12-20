@@ -33,6 +33,7 @@ def contact():
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import site_guides  # noqa: E402
 import site_companies  # noqa: E402
+import site_offer  # noqa: E402
 
 EMAIL = contact()
 
@@ -62,14 +63,14 @@ def template_parts():
              ".src{font-size:13px;color:#a4acd0}.doc ul{padding-left:1.2em}.doc li{margin:.35em 0}a.pill{text-decoration:none}"
              "button.pill{cursor:pointer;font:inherit;font-weight:600}input,select{width:100%;max-width:420px;padding:10px 12px;border-radius:10px;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.08);color:#eef1ff;font:inherit}select{color-scheme:dark}select option{background:#1b1b3a;color:#eef1ff}"
              "table{border-collapse:collapse;width:100%;font-size:14px}th,td{border-bottom:1px solid rgba(255,255,255,.12);padding:8px 10px;text-align:left;vertical-align:top}"
-             ".doc table{overflow-wrap:normal}.doc td{min-width:7em}.doc td.nw{min-width:0}.lr{padding:12px 0;border-top:1px solid rgba(255,255,255,.12)}.lr:first-of-type{border-top:0}.lr h3{margin:0 0 4px;font-size:17px}.lr p{margin:.3em 0}.res{border-left:4px solid #ffc857}.res.ok{border-left-color:#34d399}.caution{color:#ffc857}.nw{white-space:nowrap}")
+             ".doc table{overflow-wrap:normal}.doc td{min-width:7em}.doc td.nw{min-width:0}.lr{padding:12px 0;border-top:1px solid rgba(255,255,255,.12)}.lr:first-of-type{border-top:0}.lr h3{margin:0 0 4px;font-size:17px}.lr p{margin:.3em 0}.res{border-left:4px solid #ffc857}.res.ok{border-left-color:#34d399}.caution{color:#ffc857}.nw{white-space:nowrap}.btns{display:flex;flex-wrap:wrap;gap:10px}.btns a.pill,.btns button.pill{white-space:nowrap}.lang-bar{display:flex;gap:10px;margin:8px 0}.lang-bar button[aria-pressed=true]{outline:2px solid #ffc857}")
     return s[a:b].replace("</style>", extra + "</style>")
 
 
 def page(css, title, desc, path, body, ld=None, scripts=(), wide=False):
     canon = BASE + path
     nav = ('<nav><a class="brand" href="/"><img src="/favicon.svg" width="30" height="30" alt="">Lanternhire</a>'
-           '<div class="links"><a href="/#features">Features</a><a href="/guides/">Guides</a><a href="/sponsor-check/">Sponsor check</a><a href="/countries/">Countries</a><a href="/privacy-policy">Privacy policy</a>'
+           '<div class="links"><a href="/#features">Features</a><a href="/guides/">Guides</a><a href="/sponsor-check/">Sponsor check</a><a href="/check-offer/">Check an offer</a><a href="/countries/">Countries</a><a href="/privacy-policy">Privacy policy</a>'
            f'<a class="pill" href="{STORE}" rel="noopener">Get it on Chrome</a></div></nav>')
     foot = ('<footer><span>Free guidance, not legal advice. Always confirm on the official source.</span>'
             f'<span>Contact: <a href="mailto:{EMAIL}">{EMAIL}</a> &middot; <a href="/sponsors/">Company pages</a> &middot; <a href="/support/">Support</a> &middot; <a href="/terms/">Terms</a> &middot; <a href="/data-sources/">Data sources</a></span></footer>')
@@ -240,6 +241,9 @@ def main():
     write("sponsor-check/index.html", page(css, "Does this company sponsor visas? Free sponsor check | Lanternhire",
           "Type a company name and see whether it appears on the official visa sponsor lists of the UK, US, Canada, Netherlands, Denmark, Finland and Ireland.",
           "/sponsor-check/", site_guides.sponsor_check_body(STORE), scripts=("/js/normalize.js", "/js/sponsor.js", "/js/sponsor-check.js")))
+    write("check-offer/index.html", page(css, "Check a job offer or recruiter before you pay | Lanternhire",
+          "Free phone-friendly guide to checking an overseas job offer or recruiting agent on official government pages, in English and Hindi. No sign-up.",
+          "/check-offer/", site_offer.body(EMAIL, BASE), ld=[site_offer.faq_ld()], scripts=("/js/offer-check.js",)))
     # --- company sponsor pages (pilot): one page per company, one hub
     cdata = site_companies.load()
     cdates = site_guides.list_dates()
@@ -260,7 +264,7 @@ def main():
     for f in ("normalize.js", "sponsor.js"):
         shutil.copyfile(os.path.join(ROOT, "extension", "lib", f), os.path.join(SITE, "js", f))
 
-    urls = ["/", "/privacy-policy", "/guides/", "/sponsor-check/"] + gl + cl + ["/countries/", "/support/", "/terms/", "/data-sources/"] + [f"/countries/{c}/" for _, c in countries]
+    urls = ["/", "/privacy-policy", "/guides/", "/sponsor-check/", "/check-offer/"] + gl + cl + ["/countries/", "/support/", "/terms/", "/data-sources/"] + [f"/countries/{c}/" for _, c in countries]
     write("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join(f"<url><loc>{BASE}{u}</loc></url>\n" for u in urls) + "</urlset>\n")
     write("robots.txt", f"User-agent: *\nAllow: /\nSitemap: {BASE}/sitemap.xml\n")
     apply_email_off()

@@ -167,6 +167,7 @@ def hub_body(store):
     cards = "".join(f'<div class="card"><h2><a href="/guides/{s}/">{E(h)}</a></h2><p>{E(d)}</p></div>' for s, _t, _d, h, d, _f, _q in GUIDES)
     return ("<h1>Job search guides</h1><p class=\"muted\">Short, plain guides from the people behind Lanternhire. Facts come from official sources.</p>"
             + cards + '<div class="card"><h2><a href="/sponsor-check/">Company sponsor check</a></h2><p>Type a company, pick a country, see if it is on the official list.</p></div>'
+            + '<div class="card"><h2><a href="/check-offer/">Check a job offer before you pay</a></h2><p>Official pages to check an overseas offer or recruiting agent. English and Hindi.</p></div>'
             + '<div class="card"><h2><a href="/countries/">Work permits by country</a></h2><p>Routes, documents and processing times, with the official link next to each fact.</p></div>'
             + cta(store))
 

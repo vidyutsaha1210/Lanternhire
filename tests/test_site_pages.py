@@ -87,7 +87,7 @@ class SitePages(unittest.TestCase):
             self.assertIn(f"<loc>{BASE}{rel}</loc>", sm, rel)
 
     def test_faq_json_ld_matches_visible_text(self):
-        for slug in ("is-this-job-real", "does-company-sponsor-visas", "job-application-autofill"):
+        for slug in ("is-this-job-real", "does-company-sponsor-visas", "job-application-autofill", "../check-offer"):
             f = os.path.join(SITE, "guides", slug, "index.html"); p = parse(f); html = open(f, encoding="utf-8").read()
             self.assertEqual(len(p.ld), 1, slug)
             d = json.loads(p.ld[0].replace("\\u003c", "<"))
@@ -133,3 +133,13 @@ class SitePages(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class CheckOfferPage(unittest.TestCase):
+    def test_every_fact_has_an_official_source_and_both_languages(self):
+        t = open(os.path.join(SITE, "check-offer", "index.html"), encoding="utf-8").read()
+        self.assertEqual(t.count('class="l-en"'), t.count('class="l-hi" hidden'))
+        for host in ("mea.gov.in", "u.ae", "slbfe.lk"):
+            self.assertIn(host, t)
+        self.assertNotIn("<form", t)
+        self.assertIn("/js/offer-check.js", t)

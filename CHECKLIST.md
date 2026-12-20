@@ -7,7 +7,7 @@ Pending items only, one line each. Rules and details live in `CLAUDE.md` and `do
 - Nothing pending.
 
 ### Claude
-- Chrome and Edge 2.3.2: check the review result in `status` until both are Published (both submitted 19 Dec).
+- Edge 2.3.2: check the review result in `status` until it is Published (submitted 19 Dec).
 
 ## Future / Upcoming tasks
 

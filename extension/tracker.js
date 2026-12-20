@@ -68,6 +68,10 @@
     const r = T.importCsv(await load(), await f.text(), Date.now());
     if (r.error) { msg.textContent = r.error; return; }
     await apply(() => r.store); msg.textContent = "Imported " + r.added + " job" + (r.added === 1 ? "" : "s") + (r.skipped ? ", skipped " + r.skipped + (r.full ? " (already saved, no valid link, or your list is full)." : " (already saved, or no valid link).") : "."); };
+  const sm = (t) => { document.getElementById("sync-msg").textContent = t; };
+  document.getElementById("sync-make").onclick = async () => { try { document.getElementById("sync-code").value = await JC_sync.makeCode(await load(), document.getElementById("sync-pass").value); sm("Code made. Paste it on your other device and enter the same passphrase there. Keep the passphrase: it cannot be recovered."); } catch (e) { sm(e.message); } };
+  document.getElementById("sync-copy").onclick = async () => { const v = document.getElementById("sync-code").value; if (!v) { sm("Make a code first."); return; } try { await navigator.clipboard.writeText(v); sm("Copied."); } catch (e) { document.getElementById("sync-code").select(); sm("Select the code and copy it."); } };
+  document.getElementById("sync-join").onclick = async () => { try { const before = T.counts(await load()).total, r = await JC_sync.readCode(document.getElementById("sync-code").value, document.getElementById("sync-pass").value); let after = 0; await apply((s) => { const m = JC_sync.merge(s, r); after = m.jobs.length; return Object.assign({}, s, m); }); sm("Done. " + (after - before) + " new job" + (after - before === 1 ? "" : "s") + " added, " + after + " in total."); } catch (e) { sm(e.message); } };
   document.getElementById("goal-form").onsubmit = async (ev) => { ev.preventDefault(); const v = document.getElementById("goal-n").value; await apply((s) => T.setGoal(s, v)); };
   const ad = document.getElementById("auto-data"), dn = document.getElementById("data-note");
   const showData = async () => { const { settings, dataStatus } = await chrome.storage.local.get(["settings", "dataStatus"]); ad.checked = !(settings && settings.autoData === false);

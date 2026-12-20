@@ -1,0 +1,68 @@
+// Move the job tracker between devices with an encrypted "sync code". No server, no account: the code is made on this device
+// from a passphrase the user picks (PBKDF2 + AES-GCM) and is read on the other device with the same passphrase.
+// Shared by the extension and the website, so both always agree. Pure apart from the Web Crypto calls.
+(function (root) {
+  "use strict";
+  const PREFIX = "LH1.", ITER = 250000, MAXCODE = 2000000, MINPASS = 8, MAXJOBS = 1000;
+  const subtle = () => (root.crypto && root.crypto.subtle) || (typeof require === "function" ? require("crypto").webcrypto.subtle : null);
+  const rand = (n) => { const a = new Uint8Array(n); (root.crypto || require("crypto").webcrypto).getRandomValues(a); return a; };
+  const b64 = (u8) => { let s = ""; for (let i = 0; i < u8.length; i += 0x8000) s += String.fromCharCode.apply(null, u8.subarray(i, i + 0x8000)); return btoa(s).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, ""); };
+  const unb64 = (t) => { const s = atob(String(t).replace(/-/g, "+").replace(/_/g, "/")); const u = new Uint8Array(s.length); for (let i = 0; i < s.length; i++) u[i] = s.charCodeAt(i); return u; };
+  async function keyFor(pass, salt, usage) {
+    const S = subtle(), base = await S.importKey("raw", new TextEncoder().encode(String(pass)), "PBKDF2", false, ["deriveKey"]);
+    return S.deriveKey({ name: "PBKDF2", salt, iterations: ITER, hash: "SHA-256" }, base, { name: "AES-GCM", length: 256 }, false, [usage]);
+  }
+  // data: the tracker store ({jobs, goal}). Returns "LH1.<text>".
+  async function makeCode(data, pass) {
+    if (typeof pass !== "string" || pass.length < MINPASS) throw new Error("Use a passphrase of at least " + MINPASS + " characters.");
+    const salt = rand(16), iv = rand(12), key = await keyFor(pass, salt, "encrypt");
+    const plain = new TextEncoder().encode(JSON.stringify({ v: 1, t: data || { jobs: [] } }));
+    const ct = new Uint8Array(await subtle().encrypt({ name: "AES-GCM", iv }, key, plain));
+    const out = new Uint8Array(28 + ct.length); out.set(salt, 0); out.set(iv, 16); out.set(ct, 28);
+    return PREFIX + b64(out);
+  }
+  // Returns the store, or throws an Error with a plain-English message.
+  async function readCode(code, pass) {
+    const c = String(code || "").replace(/\s+/g, "");
+    if (c.length > MAXCODE) throw new Error("That code is too large.");
+    if (c.slice(0, PREFIX.length) !== PREFIX) throw new Error("That is not a Lanternhire sync code. It starts with LH1.");
+    let raw; try { raw = unb64(c.slice(PREFIX.length)); } catch (e) { throw new Error("That code is damaged. Copy it again in full."); }
+    if (raw.length < 45) throw new Error("That code is damaged. Copy it again in full.");
+    let plain;
+    try { plain = await subtle().decrypt({ name: "AES-GCM", iv: raw.subarray(16, 28) }, await keyFor(String(pass || ""), raw.subarray(0, 16), "decrypt"), raw.subarray(28)); }
+    catch (e) { throw new Error("The passphrase is wrong, or the code was changed."); }
+    let obj; try { obj = JSON.parse(new TextDecoder().decode(plain)); } catch (e) { throw new Error("That code could not be read."); }
+    if (!obj || obj.v !== 1 || !obj.t || !Array.isArray(obj.t.jobs)) throw new Error("That code is from a newer or different version.");
+    return clean(obj.t);
+  }
+  const STAT = ["saved", "applied", "interview", "offer", "rejected", "closed"];
+  const str = (x, n) => String(x == null ? "" : x).slice(0, n);
+  const num = (x) => (typeof x === "number" && isFinite(x) ? x : null);
+  // Keep only the known fields, so a code can never add anything else to the store.
+  function clean(store) {
+    const jobs = [];
+    for (const j of store.jobs || []) {
+      if (!j || typeof j.id !== "string" || !/^[a-z0-9]{1,30}$/.test(j.id) || !j.title || !/^https?:\/\//i.test(String(j.url))) continue;
+      const r = { id: j.id, url: str(j.url, 500), title: str(j.title, 200), company: str(j.company, 120), savedAt: num(j.savedAt) || 0, status: STAT.includes(j.status) ? j.status : "saved",
+        verdict: str(j.verdict, 60), match: num(j.match), note: str(j.note, 2000), followUp: /^\d{4}-\d{2}-\d{2}$/.test(j.followUp || "") ? j.followUp : null, lastChecked: num(j.lastChecked), liveState: ["live", "gone", "unknown"].includes(j.liveState) ? j.liveState : "unknown" };
+      if (num(j.appliedAt)) r.appliedAt = j.appliedAt; if (num(j.updatedAt)) r.updatedAt = j.updatedAt;
+      jobs.push(r);
+    }
+    const out = { jobs: jobs.slice(0, MAXJOBS) };
+    if (store.goal && Number.isInteger(store.goal.perWeek) && store.goal.perWeek >= 1 && store.goal.perWeek <= 100) out.goal = { perWeek: store.goal.perWeek };
+    return out;
+  }
+  const stamp = (j) => Math.max(j.updatedAt || 0, j.savedAt || 0);
+  // Join two stores: every job from both, and when the same job is in both the more recently edited copy wins.
+  // A job removed on one device comes back from the other, so nothing is lost by accident.
+  function merge(local, remote) {
+    const by = new Map();
+    for (const j of ((local && local.jobs) || []).concat((remote && remote.jobs) || [])) { const o = by.get(j.id); if (!o || stamp(j) > stamp(o)) by.set(j.id, j); }
+    const jobs = [...by.values()].sort((a, b) => b.savedAt - a.savedAt).slice(0, MAXJOBS);
+    const out = { jobs }, goal = (local && local.goal) || (remote && remote.goal);
+    if (goal) out.goal = goal;
+    return out;
+  }
+  const api = { makeCode, readCode, merge, clean, MINPASS };
+  if (typeof module !== "undefined" && module.exports) module.exports = api; else root.JC_sync = api;
+})(typeof self !== "undefined" ? self : globalThis);

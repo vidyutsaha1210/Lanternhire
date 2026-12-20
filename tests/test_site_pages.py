@@ -143,3 +143,27 @@ class CheckOfferPage(unittest.TestCase):
             self.assertIn(host, t)
         self.assertNotIn("<form", t)
         self.assertIn("/js/offer-check.js", t)
+
+
+class CrossDevicePages(unittest.TestCase):
+    def test_site_copies_match_the_extension_code(self):
+        for f in ("tracker.js", "sync.js", "normalize.js"):
+            a = open(os.path.join(ROOT, "extension", "lib", f), encoding="utf-8").read()
+            b = open(os.path.join(SITE, "js", f), encoding="utf-8").read()
+            self.assertEqual(a, b, f)
+
+    def test_phone_pages_are_static_and_listed(self):
+        sm = open(os.path.join(SITE, "sitemap.xml"), encoding="utf-8").read()
+        for p in ("phone", "my-jobs"):
+            t = open(os.path.join(SITE, p, "index.html"), encoding="utf-8").read()
+            self.assertNotIn("<form", t)
+            self.assertNotRegex(t, r"<script(?![^>]*\bsrc=)[^>]*>(?!\s*{)")  # no inline script except JSON-LD
+            self.assertIn(f"/{p}/", sm)
+        t = open(os.path.join(SITE, "my-jobs", "index.html"), encoding="utf-8").read()
+        for s in ("/js/tracker.js", "/js/sync.js", "/js/my-jobs.js"):
+            self.assertIn(s, t)
+
+    def test_forward_card_has_both_languages_and_a_copy_button(self):
+        t = open(os.path.join(SITE, "check-offer", "index.html"), encoding="utf-8").read()
+        self.assertIn("data-copy-fwd", t)
+        self.assertEqual(t.count("wa.me/?text="), 3)  # share (en), forward en, forward hi

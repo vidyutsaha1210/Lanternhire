@@ -15,4 +15,11 @@
     apply(l);
     try { localStorage.setItem("lh-offer-lang", l); } catch (e) {}
   });
+  var cp = document.querySelector("[data-copy-fwd]");
+  if (cp) cp.addEventListener("click", function () {
+    var spans = document.querySelectorAll(".fwd-text span"), t = "", i, note = document.getElementById("fwd-note");
+    for (i = 0; i < spans.length; i++) if (!spans[i].hidden) t = spans[i].textContent;
+    var ok = function () { if (note) note.textContent = "Copied."; }, no = function () { if (note) note.textContent = "Select the message and copy it."; };
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(ok, no); else no();
+  });
 })();

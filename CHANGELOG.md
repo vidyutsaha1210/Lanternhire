@@ -1,5 +1,13 @@
 # Changelog
 
+## 2.4.0, 20 Dec 2026 (extension and website)
+- New: encrypted sync code. On the extension's My jobs page, "Use on another device" makes a code from a passphrase (PBKDF2 and AES-GCM, made on the device) and joins a code from another device. No server, no account, nothing uploaded; the code opens only with the passphrase, which cannot be recovered. Joining adds jobs from both sides and the more recently edited copy wins; a job removed on one device can come back from the other. A code can only add known fields, valid links and valid statuses.
+- New: `/my-jobs/` on the website: the same tracker on a phone (add a job by hand, status, follow-up date, notes), stored in that browser only, with the same sync code. It uses the extension's own tracker and sync code, so the two cannot disagree (a test checks the copies are identical).
+- New: `/phone/` hub: sponsor check, Check this offer, visa documents by country and My jobs in one place for phones. "On your phone" link in the site navigation and the sitemap.
+- New: "Forward this message" card on `/check-offer/` in English and Hindi, with a WhatsApp forward link per language and a copy button.
+- Not built: a WhatsApp chat or bot. It needs a business number and Meta verification, and Meta's pricing for service messages is changing (see the checklist); decision is the owner's.
+- Tests: new unit tests (13) for the sync code and merge; new browser test covering the phone pages with the site's real security policy, the sync both ways between website and extension, wrong passphrase, tampered code, duplicate jobs, markup in titles; 74 Python tests and all JS tests pass.
+
 ## Country packs, 20 Dec 2026 (data and site only, no extension code change)
 - Reviewed: the 20 packs flagged on 14 Dec (BE, CA, CH, CZ, DE, DK, ES, FI, FR, JP, LU, MT, NL, NO, PL, PT, QA, SA, UK, US), each fact re-read against its official page; the review flags are cleared.
 - Corrected: BE (where employers apply, Flanders 80% threshold for under-30s and nurses); CH (sponsorship source now the SEM FAQ; admission needs an overriding scientific or economic interest); JP (removed the claim that the certificate helps at landing; proxy in Japan; photo rules; HSP salary under 3 million yen); FR (visa mark salarie or travailleur temporaire; work-permit exemption limited to 90 days or less; 90-day silence rule); DE (over-45 pension rule 55,770 euro; Blue Card fee lines); LU (ICT route rebuilt from the official ICT note, the old page described mobile ICT; Blue Card 65,652 euro); NL, NO, PL, QA, SA, ES, CZ, PT, CA (small wording and figure fixes, unsupported sentences removed); DK (all links moved from the retired pay-limit page to the current one: pay limit 552,000, fee 6,810).

@@ -34,6 +34,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import site_guides  # noqa: E402
 import site_companies  # noqa: E402
 import site_offer  # noqa: E402
+import site_phone  # noqa: E402
 
 EMAIL = contact()
 
@@ -70,7 +71,7 @@ def template_parts():
 def page(css, title, desc, path, body, ld=None, scripts=(), wide=False):
     canon = BASE + path
     nav = ('<nav><a class="brand" href="/"><img src="/favicon.svg" width="30" height="30" alt="">Lanternhire</a>'
-           '<div class="links"><a href="/#features">Features</a><a href="/guides/">Guides</a><a href="/sponsor-check/">Sponsor check</a><a href="/check-offer/">Check an offer</a><a href="/countries/">Countries</a><a href="/privacy-policy">Privacy policy</a>'
+           '<div class="links"><a href="/#features">Features</a><a href="/guides/">Guides</a><a href="/sponsor-check/">Sponsor check</a><a href="/check-offer/">Check an offer</a><a href="/phone/">On your phone</a><a href="/countries/">Countries</a><a href="/privacy-policy">Privacy policy</a>'
            f'<a class="pill" href="{STORE}" rel="noopener">Get it on Chrome</a></div></nav>')
     foot = ('<footer><span>Free guidance, not legal advice. Always confirm on the official source.</span>'
             f'<span>Contact: <a href="mailto:{EMAIL}">{EMAIL}</a> &middot; <a href="/sponsors/">Company pages</a> &middot; <a href="/support/">Support</a> &middot; <a href="/terms/">Terms</a> &middot; <a href="/data-sources/">Data sources</a></span></footer>')
@@ -244,6 +245,12 @@ def main():
     write("check-offer/index.html", page(css, "Check a job offer or recruiter before you pay | Lanternhire",
           "Free phone-friendly guide to checking an overseas job offer or recruiting agent on official government pages, in English and Hindi. No sign-up.",
           "/check-offer/", site_offer.body(EMAIL, BASE), ld=[site_offer.faq_ld()], scripts=("/js/offer-check.js",)))
+    write("phone/index.html", page(css, "Lanternhire on your phone: check jobs, sponsors and visa steps | Lanternhire",
+          "Check a job offer, a company's visa sponsorship or a country's visa documents from any phone, free and with no sign-up. Keep your saved jobs on every device.",
+          "/phone/", site_phone.hub_body(STORE)))
+    write("my-jobs/index.html", page(css, "My jobs: save jobs and follow-ups on your phone | Lanternhire",
+          "Save jobs, note where you applied and set follow-up dates in your browser. Join your list with the Lanternhire extension using an encrypted code. Nothing is uploaded.",
+          "/my-jobs/", site_phone.body(), scripts=("/js/normalize.js", "/js/tracker.js", "/js/sync.js", "/js/my-jobs.js")))
     # --- company sponsor pages (pilot): one page per company, one hub
     cdata = site_companies.load()
     cdates = site_guides.list_dates()
@@ -261,10 +268,10 @@ def main():
           site_companies.hub_body(citems), ld=[site_companies.breadcrumb(None, "/sponsors/", BASE)]))
     # the lookup runs the extension's own matching code, so the website and the extension can never disagree
     os.makedirs(os.path.join(SITE, "js"), exist_ok=True)
-    for f in ("normalize.js", "sponsor.js"):
+    for f in ("normalize.js", "sponsor.js", "tracker.js", "sync.js"):
         shutil.copyfile(os.path.join(ROOT, "extension", "lib", f), os.path.join(SITE, "js", f))
 
-    urls = ["/", "/privacy-policy", "/guides/", "/sponsor-check/", "/check-offer/"] + gl + cl + ["/countries/", "/support/", "/terms/", "/data-sources/"] + [f"/countries/{c}/" for _, c in countries]
+    urls = ["/", "/privacy-policy", "/guides/", "/sponsor-check/", "/check-offer/", "/phone/", "/my-jobs/"] + gl + cl + ["/countries/", "/support/", "/terms/", "/data-sources/"] + [f"/countries/{c}/" for _, c in countries]
     write("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join(f"<url><loc>{BASE}{u}</loc></url>\n" for u in urls) + "</urlset>\n")
     write("robots.txt", f"User-agent: *\nAllow: /\nSitemap: {BASE}/sitemap.xml\n")
     apply_email_off()

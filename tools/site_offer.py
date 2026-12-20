@@ -160,6 +160,12 @@ def body(email, base):
              + "</ul><p>"
              + f'<a class="pill" href="{E(mail("I need this page in my language", "Language I need:" + chr(10) + "Country:" + chr(10) + chr(10) + "(please do not include personal details)"))}">'
              + both("I need this in my language", "मुझे यह मेरी भाषा में चाहिए") + "</a></p></div>")
+    fwd_en, fwd_hi = "Before you pay anyone for an overseas job, check the offer and the agent on the official government page. Free, no sign-up: " + base + "/check-offer/", "विदेश में नौकरी के लिए किसी को भी पैसे देने से पहले, प्रस्ताव और एजेंट को सरकार के आधिकारिक पेज पर जाँचें। मुफ़्त, साइन-अप नहीं: " + base + "/check-offer/"
+    o.append('<div class="card"><h2>' + both("Forward this message", "यह संदेश आगे भेजें") + '</h2><p class="fwd-text"><span class="l-en">' + E(fwd_en) + '</span><span lang="hi" class="l-hi" hidden>' + E(fwd_hi) + '</span></p><p class="btns">'
+             f'<a class="pill l-en" lang="en" href="{E("https://wa.me/?text=" + urllib.parse.quote(fwd_en))}" rel="noopener">Forward on WhatsApp</a>'
+             f'<a class="pill l-hi" lang="hi" href="{E("https://wa.me/?text=" + urllib.parse.quote(fwd_hi))}" rel="noopener" hidden>WhatsApp पर भेजें</a> '
+             f'<button class="pill" type="button" data-copy-fwd><span lang="en" class="l-en">Copy message</span><span lang="hi" class="l-hi" hidden>संदेश कॉपी करें</span></button></p>'
+             '<p class="src" id="fwd-note" role="status" aria-live="polite"></p></div>')
     o.append('<div class="card"><h2>' + both("Share and report", "साझा करें और गलती बताएँ") + '</h2><p class="btns">'
              f'<a class="pill" href="{E(wa)}" rel="noopener">{both("Share on WhatsApp", "WhatsApp पर साझा करें")}</a> '
              f'<a class="pill" href="{E(mail("Mistake on the Check this offer page", "What is wrong, and which link shows the right fact?" + chr(10) + chr(10) + "(please do not include personal details)"))}">{both("Report a mistake", "गलती बताएँ")}</a></p></div>')

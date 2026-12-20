@@ -4,9 +4,10 @@ Pending items only, one line each. Rules and details live in `CLAUDE.md` and `do
 ## Immediate / Unfinished tasks
 
 ### Vidyut
-- Nothing pending.
+- Cross-device: approve the screenshots and the sync privacy choice when Claude shows them (see Claude items below).
 
 ### Claude
+- Cross-device build (asked 20 Dec): phone page to check a job, sponsor and visa documents; saved jobs and visa tracker across devices (free, encrypted, no account); WhatsApp forward card; WhatsApp chat on Meta's free tier if its current terms allow. Show screenshots and the sync design first, then one release.
 - Edge 2.3.2: check the review result in `status` until it is Published (submitted 19 Dec).
 
 ## Future / Upcoming tasks

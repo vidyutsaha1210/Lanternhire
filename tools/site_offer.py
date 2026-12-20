@@ -93,10 +93,21 @@ ROUTES = [
          "जनशक्ति, रोज़गार और प्रशिक्षण ब्यूरो (BMET) भर्ती एजेंटों की निर्देशिका (RAIMS) चलाता है, जिसमें हर एजेंट का RL लाइसेंस नंबर, नाम, पता, कार्यालय फ़ोन, लाइसेंस की स्थिति (जैसे Active, Expired, Cancelled या Suspended) और वैधता तिथि दी जाती है। एजेंट से RL नंबर माँगें और उसे वहाँ जाँचें।",
          "BMET, OEP RAIMS agents directory", "https://raims.oep.gov.bd/agencies", "19 Dec 2026"),
     ], [("Licensed agents (RAIMS)", "https://raims.oep.gov.bd/agencies")]),
+    ("mexico", "Mexico to the United States", "मेक्सिको से अमेरिका", [
+        ("In the US H-2A programme, workers may not pay any recruitment fee to get the job or the visa, and the employer must forbid its recruiters from taking payments from workers. The same principle applies to H-2B.",
+         "अमेरिका के H-2A कार्यक्रम में कामगार को नौकरी या वीज़ा पाने के लिए कोई भर्ती शुल्क नहीं देना होता, और नियोक्ता को अपने भर्तीकर्ताओं को कामगारों से पैसे लेने से रोकना होता है। यही सिद्धांत H-2B पर भी लागू होता है।",
+         "US Department of Labor, H-2A compliance review", "https://www.dol.gov/agencies/whd/h2a-compliance-review"),
+        ("The US Department of Labor publishes a Foreign Labor Recruiter List so workers can check whether a recruiter is recruiting for a real H-2B job. The case number on the list leads to the job order in the Electronic Job Registry.",
+         "अमेरिकी श्रम विभाग Foreign Labor Recruiter List प्रकाशित करता है, ताकि कामगार जाँच सकें कि कोई भर्तीकर्ता असली H-2B नौकरी के लिए भर्ती कर रहा है या नहीं। सूची में दिया केस नंबर Electronic Job Registry में उस जॉब ऑर्डर तक ले जाता है।",
+         "US Department of Labor, Foreign Labor Recruiter List", "https://www.dol.gov/agencies/eta/foreign-labor/recruiter-list"),
+        ("Mexico's National Employment Service (SNE) and the US and Canadian authorities offer personal help to check that a job vacancy abroad is real.",
+         "मेक्सिको की राष्ट्रीय रोज़गार सेवा (SNE) और अमेरिका व कनाडा के अधिकारी विदेश में किसी नौकरी की रिक्ति असली है या नहीं, यह जाँचने में व्यक्तिगत सहायता देते हैं।",
+         "Government of Mexico, joint SRE and STPS statement", "https://www.gob.mx/sre/prensa/acuerdan-autoridades-laborales-y-embajadas-verificar-ofertas-de-empleo-en-el-extranjero-para-evitar-fraudes-327086?idiom=es"),
+    ], [("Recruiter list (US)", "https://www.dol.gov/agencies/eta/foreign-labor/recruiter-list"), ("Empleo portal (Mexico)", "https://www.empleo.gob.mx/")]),
 ]
 
 # Routes where the official pages are not yet verified here: the page says so and lets people ask for them.
-PENDING = [("Mexico to the United States", "मेक्सिको से अमेरिका")]
+PENDING = [("Qatar", "क़तर"), ("Kuwait", "कुवैत"), ("Oman", "ओमान"), ("Bahrain", "बहरीन"), ("Malaysia", "मलेशिया"), ("Vietnam", "वियतनाम"), ("Nigeria", "नाइजीरिया"), ("Ghana", "घाना"), ("Uganda", "युगांडा"), ("Ethiopia", "इथियोपिया")]
 
 FAQ = [
     ("Is this a list of good and bad agents?",

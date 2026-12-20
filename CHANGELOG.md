@@ -3,6 +3,7 @@
 ## Website, 20 Dec 2026 (second batch, no extension change)
 - Added: Indonesia route on `/check-offer/` (KP2MI licensed placement companies list and complaint lines, read 19 Dec 2026 on kp2mi.go.id). Philippines, Bangladesh, Pakistan, Kenya and Saudi Arabia stay on the request list: their official pages did not load or gave nothing verifiable on 20 Dec.
 - Added (same day): Philippines (DMW approved job orders), Pakistan (BEOE promoter list and complaints list), Kenya (NEA accreditation and registration check) and Saudi Arabia (HRSD: Qiwa contracts, Musaned) routes, each fact with its official page. Bangladesh (BMET RAIMS agents directory with licence number, status and validity date, read 19 Dec 2026; the older BMET PDF list is dated 31 May 2021 and is not used).
+- Added (same day): Mexico to the United States route (US Department of Labor: no recruitment fees in H-2A, Foreign Labor Recruiter List; Mexico's National Employment Service verification help). The request list now names Qatar, Kuwait, Oman, Bahrain, Malaysia, Vietnam, Nigeria, Ghana, Uganda and Ethiopia, to be added only once their official pages are read.
 - Changed: the page can show a read date per fact.
 - Tests: 70 Python tests and all JS tests pass; site pages rebuilt.
 

@@ -8,12 +8,11 @@ Pending items only, one line each. Rules and details live in `CLAUDE.md` and `do
 - Upload the 2.4.1 zip (replaces 2.4.0, do not upload 2.4.0) to the Chrome Web Store and Edge Add-ons (zip in the GitHub release once tagged).
 
 ### Claude
-- 2.4.1 live check: deep scan of /phone/, /my-jobs/ and the forward card at phone, tablet and desktop widths; fix defects in one batch.
 - Edge 2.3.2: still In review on 21 Dec; check in `status` until Published (submitted 19 Dec).
 
 ## Future / Upcoming tasks
 
-- 23 Dec 2026 (Claude): sponsor check page: re-inspect in Search Console (indexing requested 20 Dec after the live test passed) until indexed; more company pages once Search Console shows enough clicks.
+- 28 Dec 2026 (Claude): read the Search Console validation result for the sponsor check page (started 21 Dec); more company pages once Search Console shows enough clicks.
 - Every Mon, Wed, Fri from 23 Dec (Claude): discovery push.
 - Every Mon from 28 Dec (Claude): weekly official-source scan of all countries and every site fact; log in `docs/WEEKLY-SCAN.md`. Renew `manual_check` dates (valid 14 days).
 - 2 Jan 2027, then monthly on the 2nd (Claude): GitHub allowance check, package audit and traction row in `docs/GROWTH.md`.

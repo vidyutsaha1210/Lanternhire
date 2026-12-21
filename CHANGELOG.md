@@ -1,5 +1,8 @@
 # Changelog
 
+## Site and data update, 21 Dec 2026 (no new extension version)
+- Weekly official-source scan: CH, FR, NL, NZ, SA and US re-read against their official pages. One fact changed: New Zealand post-study work visa, 80% of applications decided within 2 weeks (was 3). Backup script: self-update uses a unique temporary file so two overlapping runs no longer clash.
+
 ## 2.4.1, 20 Dec 2026 (extension and website)
 - New: "Copy phone link" and "Show QR code" next to the sync code on My jobs. The link opens `/my-jobs/` on the phone with the code filled in; the part after `#` is never sent to any server, and the person still enters the passphrase. The QR code holds the same link (tested by scanning it back).
 - Changed: sync codes are compressed (LH2), about a quarter of the size; older LH1 codes still open; a code that would inflate to a huge size is refused.

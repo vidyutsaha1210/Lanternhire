@@ -62,7 +62,7 @@ if ($Loop) {
 #    It is only used if it parses cleanly; the old copy is kept as .previous.
 try {
     [Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12
-    $new = Join-Path $env:TEMP 'Backup-Lanternhire.ps1.new'   # outside OneDrive, so sync cannot lock it
+    $new = Join-Path $env:TEMP ('Backup-Lanternhire.' + $PID + '.new')   # outside OneDrive, so sync cannot lock it
     Invoke-WebRequest -UseBasicParsing -Uri 'https://raw.githubusercontent.com/vidyutsaha1210/Lanternhire/main/tools/Backup-Lanternhire.ps1' -OutFile $new
     $perr = $null
     [void][System.Management.Automation.Language.Parser]::ParseFile($new, [ref]$null, [ref]$perr)
@@ -76,7 +76,7 @@ try {
     }
     Remove-Item $new -Force -ErrorAction SilentlyContinue
 } catch {
-    Remove-Item (Join-Path $env:TEMP 'Backup-Lanternhire.ps1.new') -Force -ErrorAction SilentlyContinue
+    if ($new) { Remove-Item $new -Force -ErrorAction SilentlyContinue }
     Log "script self-update skipped: $($_.Exception.Message)"
 }
 

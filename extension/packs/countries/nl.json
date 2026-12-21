@@ -1,7 +1,7 @@
 {
  "country": "NL",
  "name": "Netherlands",
- "updated": "2026-12-20",
+ "updated": "2026-12-21",
  "sponsorship": {
   "available": true,
   "what": "The IND publishes a public register of recognised sponsors, updated monthly. A highly skilled migrant permit needs a recognised sponsor. The Blue Card does not.",
@@ -179,12 +179,5 @@
   "urls": [
    "https://ind.nl/en/residence-permits/work/residence-permit-for-orientation-year"
   ]
- },
- "review": {
-  "since": "2026-12-21",
-  "changed_urls": [
-   "https://ind.nl/en/residence-permits/work/european-blue-card-residence-permit"
-  ],
-  "unreadable_urls": []
  }
 }

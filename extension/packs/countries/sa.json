@@ -1,7 +1,7 @@
 {
  "country": "SA",
  "name": "Saudi Arabia",
- "updated": "2026-12-20",
+ "updated": "2026-12-21",
  "sponsorship": {
   "available": false,
   "what": "No public list of employers who can sponsor workers was found on the official pages read. The HRSD visa service says it is for businesses and is done on the Qiwa platform.",
@@ -111,13 +111,5 @@
   "urls": [
    "https://my.gov.sa/en/services/187911"
   ]
- },
- "review": {
-  "since": "2026-12-21",
-  "changed_urls": [
-   "https://www.hrsd.gov.sa/en/ministry-services/services/%D8%A5%D8%B5%D8%AF%D8%A7%D8%B1-%D9%88-%D8%AA%D8%AC%D8%AF%D9%8A%D8%AF-%D8%B1%D8%AE%D8%B5-%D8%A7%D9%84%D8%B9%D9%85%D9%84",
-   "https://www.hrsd.gov.sa/en/ministry-services/services/%D8%B7%D9%84%D8%A8-%D8%A5%D8%B5%D8%AF%D8%A7%D8%B1-%D8%A7%D9%84%D8%AA%D8%A3%D8%B4%D9%8A%D8%B1%D8%A7%D8%AA"
-  ],
-  "unreadable_urls": []
  }
 }

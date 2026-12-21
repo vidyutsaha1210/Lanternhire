@@ -1,7 +1,7 @@
 {
  "country": "CH",
  "name": "Switzerland",
- "updated": "2026-12-20",
+ "updated": "2026-12-21",
  "sponsorship": {
   "available": false,
   "what": "No public sponsor list found on the official site. Employers must prove no suitable domestic or EU/EFTA candidate was found, then apply to the canton.",
@@ -112,12 +112,5 @@
   "urls": [
    "https://www.sem.admin.ch/sem/en/home/themen/arbeit/nicht-eu_efta-angehoerige/grundlagen_zur_arbeitsmarktzulassung.html"
   ]
- },
- "review": {
-  "since": "2026-12-21",
-  "changed_urls": [
-   "https://www.sem.admin.ch/en/faq-working"
-  ],
-  "unreadable_urls": []
  }
 }

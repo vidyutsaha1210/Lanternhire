@@ -1,7 +1,7 @@
 {
  "country": "NZ",
  "name": "New Zealand",
- "updated": "2026-12-04",
+ "updated": "2026-12-21",
  "sponsorship": {
   "available": true,
   "what": "Immigration New Zealand has a search tool showing whether an employer is currently accredited to hire overseas workers. It is updated daily. Some employers choose not to appear.",
@@ -216,9 +216,9 @@
    ],
    "official_url": "https://www.immigration.govt.nz/visas/post-study-work-visa",
    "processing": {
-    "text": "80% of applications are decided within 3 weeks.",
+    "text": "80% of applications are decided within 2 weeks.",
     "source_url": "https://www.immigration.govt.nz/visas/post-study-work-visa",
-    "as_of": "2026-12-04",
+    "as_of": "2026-12-21",
     "kind": "published_standard"
    },
    "work_permit": true,
@@ -242,12 +242,5 @@
   "Processing times are not published for the Skilled Migrant Category and Work to Residence visas.",
   "New Zealand has no separate intra-company transfer route in this pack."
  ],
- "checked": "2026-12-21",
- "review": {
-  "since": "2026-12-21",
-  "changed_urls": [
-   "https://www.immigration.govt.nz/visas/post-study-work-visa"
-  ],
-  "unreadable_urls": []
- }
+ "checked": "2026-12-21"
 }

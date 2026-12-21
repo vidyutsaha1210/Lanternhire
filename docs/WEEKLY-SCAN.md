@@ -6,4 +6,4 @@ Rule: `CLAUDE.md`, "Weekly official-source scan". One row per week.
 |---|---|---|---|---|---|
 | 20 Dec 2026 (Check this offer routes only) | 11 routes | n/a | 4 wordings corrected | 0 | Philippines (DMW), Pakistan promoter list, Mexican government statement |
 | 20 Dec 2026 (the 20 packs flagged 14 Dec) | BE, CA, CH, CZ, DE, DK, ES, FI, FR, JP, LU, MT, NL, NO, PL, PT, QA, SA, UK, US | 20 of 20 | about 45 wordings and figures corrected (LU ICT route rebuilt, DK links repointed to the current page) | 3 unsupported claims (JP landing, NO page date, SA residency condition) plus the US interview age range | Read from stored copies, not live, or only partly: DK fast-track and pay-limit checklists, MT Blue Card steps, NL salary thresholds (IND income page), CA Express Entry fees page, UK sponsor register detail, US USCIS processing times and travel.state.gov. Kept as read 4 Dec and listed under manual_check; re-read 21 Dec |
-
+| 21 Dec 2026 (flagged packs) | CH, FR, NL, NZ, SA, US | 6 of 6 | 1 (NZ post-study visa: decided within 2 weeks, was 3) | 0 | none |

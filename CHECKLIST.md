@@ -4,10 +4,10 @@ Pending items only, one line each. Rules and details live in `CLAUDE.md` and `do
 ## Immediate / Unfinished tasks
 
 ### Vidyut
-- Upload the 2.4.1 zip to Edge Add-ons once the 2.3.2 review finishes (Chrome upload done 21 Dec; zip in the GitHub release v2.4.1).
+- None.
 
 ### Claude
-- Edge 2.3.2: still In review on 21 Dec; check in `status` until Published (submitted 19 Dec).
+- Edge: 2.4.1 submitted 21 Dec (replaces 2.3.2, which was submitted 19 Dec); check in `status` until Published. Chrome 2.4.1 submitted 21 Dec; check until Published. If Edge is still In review after 30 Dec, contact Edge Add-ons support.
 
 ## Future / Upcoming tasks
 

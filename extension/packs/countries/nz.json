@@ -242,5 +242,12 @@
   "Processing times are not published for the Skilled Migrant Category and Work to Residence visas.",
   "New Zealand has no separate intra-company transfer route in this pack."
  ],
- "checked": "2026-12-14"
+ "checked": "2026-12-21",
+ "review": {
+  "since": "2026-12-21",
+  "changed_urls": [
+   "https://www.immigration.govt.nz/visas/post-study-work-visa"
+  ],
+  "unreadable_urls": []
+ }
 }

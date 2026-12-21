@@ -5,7 +5,7 @@
    "name": "Australia",
    "routes": 4,
    "updated": "2026-12-08",
-   "checked": "2026-12-14",
+   "checked": "2026-12-21",
    "review": false
   },
   {
@@ -13,7 +13,7 @@
    "name": "Austria",
    "routes": 3,
    "updated": "2026-12-04",
-   "checked": "2026-12-14",
+   "checked": "2026-12-21",
    "review": false
   },
   {
@@ -21,7 +21,7 @@
    "name": "Belgium",
    "routes": 2,
    "updated": "2026-12-20",
-   "checked": "2026-12-14",
+   "checked": "2026-12-21",
    "review": false
   },
   {
@@ -29,7 +29,7 @@
    "name": "Canada",
    "routes": 4,
    "updated": "2026-12-20",
-   "checked": "2026-12-14",
+   "checked": "2026-12-21",
    "review": false
   },
   {
@@ -37,7 +37,7 @@
    "name": "Czechia",
    "routes": 2,
    "updated": "2026-12-20",
-   "checked": "2026-12-14",
+   "checked": "2026-12-21",
    "review": false
   },
   {
@@ -45,7 +45,7 @@
    "name": "Denmark",
    "routes": 2,
    "updated": "2026-12-20",
-   "checked": "2026-12-14",
+   "checked": "2026-12-21",
    "review": false
   },
   {
@@ -53,7 +53,7 @@
    "name": "Estonia",
    "routes": 2,
    "updated": "2026-12-04",
-   "checked": "2026-12-14",
+   "checked": "2026-12-21",
    "review": false
   },
   {
@@ -61,7 +61,7 @@
    "name": "Finland",
    "routes": 3,
    "updated": "2026-12-20",
-   "checked": "2026-12-14",
+   "checked": "2026-12-21",
    "review": false
   },
   {
@@ -69,15 +69,15 @@
    "name": "France",
    "routes": 4,
    "updated": "2026-12-20",
-   "checked": "2026-12-14",
-   "review": false
+   "checked": "2026-12-21",
+   "review": true
   },
   {
    "code": "de",
    "name": "Germany",
    "routes": 4,
    "updated": "2026-12-20",
-   "checked": "2026-12-14",
+   "checked": "2026-12-21",
    "review": false
   },
   {
@@ -85,7 +85,7 @@
    "name": "Hong Kong",
    "routes": 2,
    "updated": "2026-12-04",
-   "checked": "2026-12-14",
+   "checked": "2026-12-21",
    "review": false
   },
   {
@@ -93,7 +93,7 @@
    "name": "Ireland",
    "routes": 3,
    "updated": "2026-12-04",
-   "checked": "2026-12-14",
+   "checked": "2026-12-21",
    "review": false
   },
   {
@@ -101,7 +101,7 @@
    "name": "Italy",
    "routes": 3,
    "updated": "2026-12-04",
-   "checked": "2026-12-14",
+   "checked": "2026-12-21",
    "review": false
   },
   {
@@ -109,7 +109,7 @@
    "name": "Japan",
    "routes": 2,
    "updated": "2026-12-20",
-   "checked": "2026-12-14",
+   "checked": "2026-12-21",
    "review": false
   },
   {
@@ -117,7 +117,7 @@
    "name": "Luxembourg",
    "routes": 3,
    "updated": "2026-12-20",
-   "checked": "2026-12-14",
+   "checked": "2026-12-21",
    "review": false
   },
   {
@@ -125,7 +125,7 @@
    "name": "Malaysia",
    "routes": 1,
    "updated": "2026-12-04",
-   "checked": "2026-12-14",
+   "checked": "2026-12-21",
    "review": false
   },
   {
@@ -133,7 +133,7 @@
    "name": "Malta",
    "routes": 3,
    "updated": "2026-12-20",
-   "checked": "2026-12-14",
+   "checked": "2026-12-21",
    "review": false
   },
   {
@@ -141,23 +141,23 @@
    "name": "Netherlands",
    "routes": 3,
    "updated": "2026-12-20",
-   "checked": "2026-12-14",
-   "review": false
+   "checked": "2026-12-21",
+   "review": true
   },
   {
    "code": "nz",
    "name": "New Zealand",
    "routes": 4,
    "updated": "2026-12-04",
-   "checked": "2026-12-14",
-   "review": false
+   "checked": "2026-12-21",
+   "review": true
   },
   {
    "code": "no",
    "name": "Norway",
    "routes": 1,
    "updated": "2026-12-20",
-   "checked": "2026-12-14",
+   "checked": "2026-12-21",
    "review": false
   },
   {
@@ -165,7 +165,7 @@
    "name": "Poland",
    "routes": 3,
    "updated": "2026-12-20",
-   "checked": "2026-12-14",
+   "checked": "2026-12-21",
    "review": false
   },
   {
@@ -173,7 +173,7 @@
    "name": "Portugal",
    "routes": 2,
    "updated": "2026-12-20",
-   "checked": "2026-12-14",
+   "checked": "2026-12-21",
    "review": false
   },
   {
@@ -181,7 +181,7 @@
    "name": "Qatar",
    "routes": 1,
    "updated": "2026-12-20",
-   "checked": "2026-12-14",
+   "checked": "2026-12-21",
    "review": false
   },
   {
@@ -189,15 +189,15 @@
    "name": "Saudi Arabia",
    "routes": 2,
    "updated": "2026-12-20",
-   "checked": "2026-12-14",
-   "review": false
+   "checked": "2026-12-21",
+   "review": true
   },
   {
    "code": "sg",
    "name": "Singapore",
    "routes": 3,
    "updated": "2026-12-04",
-   "checked": "2026-12-14",
+   "checked": "2026-12-21",
    "review": false
   },
   {
@@ -205,7 +205,7 @@
    "name": "South Korea",
    "routes": 2,
    "updated": "2026-12-08",
-   "checked": "2026-12-14",
+   "checked": "2026-12-21",
    "review": false
   },
   {
@@ -213,7 +213,7 @@
    "name": "Spain",
    "routes": 2,
    "updated": "2026-12-20",
-   "checked": "2026-12-14",
+   "checked": "2026-12-21",
    "review": false
   },
   {
@@ -221,7 +221,7 @@
    "name": "Sweden",
    "routes": 3,
    "updated": "2026-12-04",
-   "checked": "2026-12-14",
+   "checked": "2026-12-21",
    "review": false
   },
   {
@@ -229,15 +229,15 @@
    "name": "Switzerland",
    "routes": 2,
    "updated": "2026-12-20",
-   "checked": "2026-12-14",
-   "review": false
+   "checked": "2026-12-21",
+   "review": true
   },
   {
    "code": "ae",
    "name": "United Arab Emirates",
    "routes": 2,
    "updated": "2026-12-04",
-   "checked": "2026-12-14",
+   "checked": "2026-12-21",
    "review": false
   },
   {
@@ -245,7 +245,7 @@
    "name": "United Kingdom",
    "routes": 3,
    "updated": "2026-12-20",
-   "checked": "2026-12-14",
+   "checked": "2026-12-21",
    "review": false
   },
   {
@@ -253,8 +253,8 @@
    "name": "United States",
    "routes": 5,
    "updated": "2026-12-20",
-   "checked": "2026-12-14",
-   "review": false
+   "checked": "2026-12-21",
+   "review": true
   }
  ]
 }

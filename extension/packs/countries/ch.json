@@ -106,11 +106,18 @@
   "Fees were not stated on the pages read.",
   "The SEM FAQ did not mention the EU Blue Card or intra-company transfers, so those are not listed."
  ],
- "checked": "2026-12-14",
+ "checked": "2026-12-21",
  "manual_check": {
   "date": "2026-12-20",
   "urls": [
    "https://www.sem.admin.ch/sem/en/home/themen/arbeit/nicht-eu_efta-angehoerige/grundlagen_zur_arbeitsmarktzulassung.html"
   ]
+ },
+ "review": {
+  "since": "2026-12-21",
+  "changed_urls": [
+   "https://www.sem.admin.ch/en/faq-working"
+  ],
+  "unreadable_urls": []
  }
 }

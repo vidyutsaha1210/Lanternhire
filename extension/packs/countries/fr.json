@@ -223,11 +223,18 @@
   "Pay minimums may change; check the official page.",
   "Missions over 12 months and up to 12 months have different permits; see the France-Visas page."
  ],
- "checked": "2026-12-14",
+ "checked": "2026-12-21",
  "manual_check": {
   "date": "2026-12-20",
   "urls": [
    "https://france-visas.gouv.fr/en/activite-salariee"
   ]
+ },
+ "review": {
+  "since": "2026-12-21",
+  "changed_urls": [
+   "https://www.service-public.gouv.fr/particuliers/vosdroits/F16922?lang=en"
+  ],
+  "unreadable_urls": []
  }
 }

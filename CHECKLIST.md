@@ -4,7 +4,6 @@ Pending items only, one line each. Rules and details live in `CLAUDE.md` and `do
 ## Immediate / Unfinished tasks
 
 ### Vidyut
-- Decide whether to ship browser-account sync in a later version (yes or no; proposal in `docs/proposals/browser-sync/`).
 - Upload the 2.4.1 zip (replaces 2.4.0, do not upload 2.4.0) to the Chrome Web Store and Edge Add-ons (zip in the GitHub release once tagged).
 
 ### Claude

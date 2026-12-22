@@ -3,12 +3,8 @@ Pending items only, one line each. Rules and details live in `CLAUDE.md` and `do
 
 ## Immediate / Unfinished tasks
 
-### Vidyut
-- Upload `lanternhire-chrome-2.5.1.zip` to the Chrome Web Store, and to Edge once 2.4.1 is published (not 2.5.0).
-
 ### Claude
-- 2.5.1: check both stores until it is Published.
-- Edge: 2.4.1 (submitted 21 Dec) still In review on 22 Dec; check until Published. If still In review after 30 Dec, contact Edge Add-ons support.
+- 2.5.1 (uploaded to Chrome and Edge 22 Dec): check both stores until Published. If Edge is still In review after 31 Dec, contact Edge Add-ons support.
 
 ## Future / Upcoming tasks
 

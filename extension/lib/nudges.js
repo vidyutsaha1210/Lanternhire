@@ -12,6 +12,16 @@
   const count = (store, now, days) => due(store, now, days).length;
   // "Still waiting": restart the clock without changing anything else.
   function snooze(store, id, now) { if (!store || !Array.isArray(store.jobs)) return store || { jobs: [] }; return Object.assign({}, store, { jobs: store.jobs.map((j) => (j.id === id ? Object.assign({}, j, { updatedAt: now }) : j)) }); }
-  const api = { NUDGE_DAYS, due, count, daysSince, lastActivity, snooze };
+  // Replies, from the person's own statuses: interview, offer and rejected count as a reply; applied is still waiting.
+  function replyCount(store) {
+    const list = jobs(store), replied = list.filter((j) => ["interview", "offer", "rejected"].includes(j.status)).length;
+    return { replied, total: replied + list.filter((j) => j.status === "applied").length };
+  }
+  // A plain follow-up draft. The person edits and sends it; nothing is sent from here.
+  function followUpDraft(job) {
+    const title = String((job && job.title) || "the role"), at = job && job.company ? " at " + job.company : "";
+    return "Subject: Following up on my application for " + title + "\n\nHello,\n\nI applied for the " + title + " role" + at + " and wanted to ask if there is any news. I am still interested and happy to share anything else you need.\n\nThank you,\n";
+  }
+  const api = { replyCount, followUpDraft, NUDGE_DAYS, due, count, daysSince, lastActivity, snooze };
   if (typeof module !== "undefined" && module.exports) module.exports = api; else root.JC_nudges = api;
 })(typeof self !== "undefined" ? self : this);

@@ -2,7 +2,7 @@
 Free job-seeker browser extension (Chrome, Manifest V3). Everything runs on the user's device: no server, no account, no AI tokens, no tracking. Rules: `docs/ZERO-COST-RULES.md`. Privacy policy: `docs/privacy-policy.md`. Store text: `docs/store-listing.md`.
 
 ## What it does (popup, on a job page)
-- Is the job real? Ghost-job signals, repost history, "listed on the company's own hiring page" (Greenhouse, Lever, Ashby), and clues the job may already be promised to an insider.
+- Is the job real? Ghost-job signals, repost history, "listed on the company's own hiring page" (Greenhouse, Lever, Ashby, Workable), and clues the job may already be promised to an insider.
 - Pay, scam and ATS cards: pay range, scam warning signs, which hiring system hosts the page.
 - Resume: on-device rating, match against the job, and rule-based tailoring tips. Nothing is uploaded.
 - Advice: one plain verdict (apply / tailor / think / skip) with the reasons.

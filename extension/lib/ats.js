@@ -1,4 +1,4 @@
-// Checks whether the job is listed on the company's own hiring system (Greenhouse, Lever, Ashby public job boards).
+// Checks whether the job is listed on the company's own hiring system (Greenhouse, Lever, Ashby, Workable public job boards).
 // Runs in the user's browser. Only these public job-board addresses are contacted, with the company name as the board name.
 (function (root) {
   const N = (typeof module !== "undefined" && module.exports) ? require("./normalize.js") : root.JC_normalize;
@@ -16,6 +16,7 @@
     if (/(^|\.)greenhouse\.io$/.test(u.hostname) && parts[0]) return { kind: "greenhouse", slug: parts[0] };
     if (u.hostname === "jobs.lever.co" && parts[0]) return { kind: "lever", slug: parts[0] };
     if (u.hostname === "jobs.ashbyhq.com" && parts[0]) return { kind: "ashby", slug: parts[0] };
+    if (u.hostname === "apply.workable.com" && parts[0] && !/^(j|api)$/i.test(parts[0]) && /^[A-Za-z0-9_-]+$/.test(parts[0])) return { kind: "workable", slug: parts[0] };
     return null;
   }
   function slugGuesses(company) {
@@ -26,12 +27,14 @@
   const URLS = {
     greenhouse: (s) => "https://boards-api.greenhouse.io/v1/boards/" + encodeURIComponent(s) + "/jobs",
     lever: (s) => "https://api.lever.co/v0/postings/" + encodeURIComponent(s) + "?mode=json",
-    ashby: (s) => "https://api.ashbyhq.com/posting-api/job-board/" + encodeURIComponent(s)
+    ashby: (s) => "https://api.ashbyhq.com/posting-api/job-board/" + encodeURIComponent(s),
+    // Workable's public jobs feed. It allows cross-origin reads, so it needs no extension permission.
+    workable: (s) => "https://apply.workable.com/api/v1/widget/accounts/" + encodeURIComponent(s)
   };
   function titlesOf(kind, data) {
     if (kind === "greenhouse") return (data.jobs || []).map((j) => j.title);
     if (kind === "lever") return (Array.isArray(data) ? data : []).map((j) => j.text);
-    if (kind === "ashby") return (data.jobs || []).map((j) => j.title);
+    if (kind === "ashby" || kind === "workable") return (data.jobs || []).map((j) => j.title);
     return [];
   }
   async function fetchBoard(kind, slug, fetchFn) {
@@ -67,11 +70,11 @@
     return want.some((w) => w === info.name || asciiName(w) === info.name); // exact: "ac-me.com" is not "Acme"
   }
   // ---- Hiring board ownership ---------------------------------------------------------------------------------------
-  // Greenhouse publishes the board's own name. info.name is that name, info.matches says it equals the company once normalised.
+  // Greenhouse and Workable publish the board's own name. info.name is that name, info.matches says it equals the company once normalised.
   // A matching name is evidence, not proof: a different company can have the same name. Lever and Ashby publish no board name.
-  async function greenhouseBoardInfo(slug, company, fetchFn) {
+  async function boardInfo(kind, slug, company, fetchFn) {
     try {
-      const r = await fetchFn("https://boards-api.greenhouse.io/v1/boards/" + encodeURIComponent(slug));
+      const r = await fetchFn(kind === "workable" ? URLS.workable(slug) : "https://boards-api.greenhouse.io/v1/boards/" + encodeURIComponent(slug));
       if (!r.ok) return { name: "", matches: false };
       const d = await r.json(); const a = N.normalizeCompany(d && d.name), b = N.normalizeCompany(company);
       return { name: a ? String(d.name).slice(0, 80) : "", matches: !!a && a === b };
@@ -79,7 +82,7 @@
   }
   // Each result says how the board was tied to the company (method), how far that can be trusted (confidence) and what kind of tie it is (ownership).
   //   linked-from-employer-site  high    the page is on a registered domain named like the company and links to that board
-  //   board-name-match           medium  a Greenhouse board's published name equals the company name
+  //   board-name-match           medium  a Greenhouse or Workable board's published name equals the company name
   //   page-on-board              medium  the page is on a Greenhouse board whose name equals the company name
   //                              low     any other page on a hiring board: the job is listed there, but who owns the board is not confirmed
   const verification = (method, confidence, ownership, text, extra) => Object.assign({ method, confidence, ownership, text }, extra || {});
@@ -90,15 +93,16 @@
     pagePlain: (note, n) => verification("page-on-board", "low", "unconfirmed", "this page is hosted on that hiring board, so the job is listed there, but who owns the board is not confirmed" + (note || ""), n ? { boardName: n } : {}),
     none: () => verification("none", "none", "none", "no way to tie a hiring page to this company was found")
   };
+  const NAMED = ["greenhouse", "workable"]; // the systems whose feed gives the board's own name
   // returns {status:'found'|'not_found'|'unknown', where?, reason?, best?, certain?, verification}
   // found/not_found say whether the job is listed on that board. certain:true means the board is where the page itself lives or the company's own site points to,
   // so absence there is real evidence the job was taken down. The verification block says how much to trust that the board is the employer's.
   // Uncertain evidence is never upgraded: only a registered-domain match plus a link gives high confidence. Nothing is crawled.
   async function checkOnSite(job, fetchFn) {
     const known = boardFromUrl(job.url);
-    const linked = (Array.isArray(job.boardLinks) ? job.boardLinks : []).filter((l) => l && /^[A-Za-z0-9_-]{1,80}$/.test(l.slug || "") && ["greenhouse", "lever", "ashby"].includes(l.kind));
+    const linked = (Array.isArray(job.boardLinks) ? job.boardLinks : []).filter((l) => l && /^[A-Za-z0-9_-]{1,80}$/.test(l.slug || "") && ["greenhouse", "lever", "ashby", "workable"].includes(l.kind));
     const employerSite = !known && hostLooksLikeCompany(job.url || job.host, job.company);
-    const tries = known ? [known] : slugGuesses(job.company).flatMap((s) => ["greenhouse", "lever", "ashby"].map((k) => ({ kind: k, slug: s })));
+    const tries = known ? [known] : slugGuesses(job.company).flatMap((s) => ["greenhouse", "lever", "ashby", "workable"].map((k) => ({ kind: k, slug: s })));
     if (!tries.length) return { status: "unknown", reason: "company name not found on the page", verification: V.none() };
     let unverified = null, unverifiedMatch = null, empty = null;
     for (const t of tries) {
@@ -113,11 +117,11 @@
       const absent = (v, certain) => ({ status: "not_found", where, best: bt, bestScore: best, certain, verification: v, reason: certain ? undefined : "the board named like the company does not list it, but a name match alone does not prove the board is theirs" });
       if (known) { // the page lives on this board: the job being listed or missing there is a fact about the page, ownership is judged separately
         let v = V.pagePlain();
-        if (t.kind === "greenhouse") { const g = await greenhouseBoardInfo(t.slug, job.company, fetchFn); if (g.matches) v = V.pageNamed(g.name); else if (g.name) v = V.pagePlain(". The board's published name (" + g.name + ") differs from the company name on the page", g.name); }
+        if (NAMED.includes(t.kind)) { const g = await boardInfo(t.kind, t.slug, job.company, fetchFn); if (g.matches) v = V.pageNamed(g.name); else if (g.name) v = V.pagePlain(". The board's published name (" + g.name + ") differs from the company name on the page", g.name); }
         return matched ? found(v) : absent(v, true);
       }
       if (employerSite && linked.some((l) => l.kind === t.kind && l.slug === t.slug)) return matched ? found(V.linked()) : absent(V.linked(), true);
-      if (t.kind === "greenhouse") { const g = await greenhouseBoardInfo(t.slug, job.company, fetchFn); if (g.matches) return matched ? found(V.nameMatch(g.name)) : absent(V.nameMatch(g.name), false); }
+      if (NAMED.includes(t.kind)) { const g = await boardInfo(t.kind, t.slug, job.company, fetchFn); if (g.matches) return matched ? found(V.nameMatch(g.name)) : absent(V.nameMatch(g.name), false); }
       if (matched) { if (!unverifiedMatch) unverifiedMatch = where; } else if (!unverified) unverified = where;
     }
     if (unverifiedMatch) return { status: "unknown", reason: "a similar job title was listed on a hiring page with a similar name, but that page could not be tied to this company", where: unverifiedMatch, certain: false, verification: V.none() };

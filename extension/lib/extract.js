@@ -167,6 +167,7 @@ function __jcExtract() {
       if (/(^|\.)greenhouse\.io$/.test(u.hostname)) { kind = "greenhouse"; slug = parts[0] === "embed" ? (u.searchParams.get("for") || "") : (parts[0] || ""); }
       else if (u.hostname === "jobs.lever.co") { kind = "lever"; slug = parts[0] || ""; }
       else if (u.hostname === "jobs.ashbyhq.com") { kind = "ashby"; slug = parts[0] || ""; }
+      else if (u.hostname === "apply.workable.com" && !/^(j|api)$/i.test(parts[0] || "")) { kind = "workable"; slug = parts[0] || ""; }
       if (!kind || !/^[A-Za-z0-9_-]{1,80}$/.test(slug) || seen[kind + "/" + slug]) return;
       seen[kind + "/" + slug] = 1; links.push({ kind, slug });
     });

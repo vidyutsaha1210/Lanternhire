@@ -27,7 +27,7 @@ def mock_ats(route):
     return route.fulfill(status=404, body="{}")
 with sync_playwright() as p:
     ctx = p.chromium.launch_persistent_context(tempfile.mkdtemp(), headless=False, args=["--headless=new", f"--disable-extensions-except={EXT}", f"--load-extension={EXT}"])
-    ctx.route("**/boards-api.greenhouse.io/**", mock_ats); ctx.route("**/api.lever.co/**", mock_ats); ctx.route("**/api.ashbyhq.com/**", mock_ats)
+    ctx.route("**/boards-api.greenhouse.io/**", mock_ats); ctx.route("**/api.lever.co/**", mock_ats); ctx.route("**/api.ashbyhq.com/**", mock_ats); ctx.route("**/apply.workable.com/**", mock_ats)
     sw = ctx.service_workers[0] if ctx.service_workers else ctx.wait_for_event("serviceworker", timeout=15000)
     ext_id = sw.url.split("/")[2]; errs = []
     def open_popup(name):

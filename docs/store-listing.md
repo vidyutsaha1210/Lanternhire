@@ -50,7 +50,7 @@ Guidance only, not legal advice. Always confirm on the official source.
 - scripting: run the page reader on that tab after the click.
 - storage: keep settings, tracked jobs, saved answers and history on the device.
 - alarms: local reminders, the periodic refresh of public reference data, and checks of pages the user chose to watch; no personal data is sent.
-- Host permissions (boards-api.greenhouse.io, api.lever.co, api.ashbyhq.com): fetch public job listing details (e.g. posted date) for the job being checked.
+- Host permissions (boards-api.greenhouse.io, api.lever.co, api.ashbyhq.com): fetch public job listing details (e.g. posted date) for the job being checked. Workable's public jobs feed (apply.workable.com) is also read for the same check; it needs no permission.
 - Optional host permission (https://*/*): requested only when the user turns on a feature that needs it: filling more pages on one site, filling an application form that a company page embeds from a hiring system (Greenhouse, Lever and similar; asked for that one site), or watching saved job pages. Can be declined or removed.
 - Remote code: none. All code ships in the package.
 

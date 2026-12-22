@@ -4,7 +4,7 @@ Pending items only, one line each. Rules and details live in `CLAUDE.md` and `do
 ## Immediate / Unfinished tasks
 
 ### Claude
-- 2.5.1 (uploaded to Chrome and Edge 22 Dec): check both stores until Published. If Edge is still In review after 31 Dec, contact Edge Add-ons support.
+- 2.5.1: Chrome published 22 Dec; check Edge (uploaded 22 Dec) until Published. If still In review after 31 Dec, contact Edge Add-ons support.
 
 ## Future / Upcoming tasks
 

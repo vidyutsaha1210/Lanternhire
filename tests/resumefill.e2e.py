@@ -19,7 +19,8 @@ body{margin:0;font:14px sans-serif;background:#fff;color:#111} label{display:blo
 <div style="display:none"><label for="hcv">Resume</label><input id="hcv" type="file"></div>
 <fieldset id="work"><legend>Employment history</legend>
 <div class="row"><label for="c1">Company</label><input id="c1"><label for="t1">Title</label><input id="t1"><label for="s1">Start date</label><input id="s1" placeholder="MM/YYYY"><label for="e1">End date</label><input id="e1" placeholder="MM/YYYY"></div>
-<button type="button" id="addwork">Add another</button></fieldset>
+<button id="addwork">Add another</button></fieldset>
+<input id="far">
 <fieldset id="edu"><legend>Education</legend>
 <div class="row"><label for="sc1">School</label><input id="sc1"><label for="dg1">Degree</label><select id="dg1"><option value="">Select...</option><option value="hs">High School</option><option value="b">Bachelor's Degree</option><option value="m">Master's Degree</option><option value="p">Doctorate</option></select></div>
 <button type="button" id="addedu">Add another</button></fieldset>
@@ -30,7 +31,8 @@ body{margin:0;font:14px sans-serif;background:#fff;color:#111} label{display:blo
 <label for="sal">Desired salary</label><input id="sal">
 <label for="ach">Describe your biggest achievement*</label><textarea id="ach" required></textarea>
 <label for="pw">Password</label><input id="pw" type="password">
-<button type="submit" id="sub">Submit application</button></form>
+<button type="submit" id="sub">Submit application</button>
+<div style="height:3000px"></div><label for="far">Current location</label></form>
 <script>window.__submitted=0;var f=document.querySelector("form");f.addEventListener("submit",function(e){e.preventDefault();window.__submitted++});
 var n=1;document.getElementById("addwork").onclick=function(){n++;var d=document.createElement("div");d.className="row";d.innerHTML='<label for="c'+n+'">Company</label><input id="c'+n+'"><label for="t'+n+'">Title</label><input id="t'+n+'"><label for="s'+n+'">Start date</label><input id="s'+n+'" placeholder="MM/YYYY"><label for="e'+n+'">End date</label><input id="e'+n+'" placeholder="MM/YYYY">';this.parentNode.insertBefore(d,this)};
 var k=1;document.getElementById("addedu").onclick=function(){k++;var d=document.createElement("div");d.className="row";d.innerHTML='<label for="sc'+k+'">School</label><input id="sc'+k+'"><label for="dg'+k+'">Degree</label><select id="dg'+k+'"><option value="">Select...</option><option value="b">Bachelor\\'s Degree</option><option value="m">Master\\'s Degree</option></select>';this.parentNode.insertBefore(d,this)};
@@ -65,6 +67,8 @@ with sync_playwright() as p:
     check("hidden company field gets nothing", v("hid") == "", v("hid"))
     check("legal radios, sponsorship, gender and salary are untouched", pg.eval_on_selector_all("input[name=auth]", "a => a.every(x => !x.checked)") and v("spons") == "" and v("gen") == "" and v("sal") == "")
     check("password empty, nothing submitted", v("pw") == "" and pg.evaluate("window.__submitted") == 0)
+    check("a question parked far down the page does not fill the field it names (scan alert #55)", v("far") == "", v("far"))
+    check("an Add button with no type adds rows without sending the form, and is left as it was (scan alert #54)", pg.evaluate("window.__submitted") == 0 and pg.eval_on_selector("#addwork", "e => e.getAttribute('type')") is None)
     rs = res.get("resume") or {}
     check("report: fields, rows, file", rs.get("file") is True and rs.get("rowsAdded", 0) >= 3 and rs.get("fields", 0) >= 14, rs)
     check("report lists the questions left for the person", any("legally authorized" in x for x in res["left"]) and any("sponsorship" in x for x in res["left"]) and any("Gender" in x for x in res["left"]) and any("salary" in x.lower() for x in res["left"]), res["left"])

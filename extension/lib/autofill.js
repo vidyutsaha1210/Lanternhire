@@ -173,7 +173,9 @@
     const R = rich && typeof rich === "object" ? rich : null; const out = { fields: 0, jobs: 0, schools: 0, rowsAdded: 0, file: false }; let left = [], unmatched = [];
     if (R) {
       const planned = new Set(plan.map((x) => x.el));
-      const qOf = (el) => { let t = [...(el.labels || [])].map(labelText).join(" "); if (!t.trim()) { const ids = String(el.getAttribute("aria-labelledby") || "").split(/\s+/).filter(Boolean).slice(0, 3); t = ids.map((i) => { const n = document.getElementById(i); return n ? labelText(n) : ""; }).join(" "); } if (!t.trim() && placeholderVisible(el)) t = el.getAttribute("placeholder"); return String(t || "").replace(/[*✱∗]/g, " ").replace(/\s+/g, " ").trim().slice(0, 160); };
+      // A question only counts when its text sits next to the field: text parked far down the page cannot name a visible input.
+      const near = (n, el) => { const a = n.getBoundingClientRect(), b = el.getBoundingClientRect(); return Math.max(0, a.top - b.bottom, b.top - a.bottom) <= 400; };
+      const qOf = (el) => { let t = [...(el.labels || [])].filter((l) => near(l, el)).map(labelText).join(" "); if (!t.trim()) { const ids = String(el.getAttribute("aria-labelledby") || "").split(/\s+/).filter(Boolean).slice(0, 3); t = ids.map((i) => { const n = document.getElementById(i); return n && near(n, el) ? labelText(n) : ""; }).join(" "); } if (!t.trim() && placeholderVisible(el)) t = el.getAttribute("placeholder"); return String(t || "").replace(/[*✱∗]/g, " ").replace(/\s+/g, " ").trim().slice(0, 160); };
       const MON = ["jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec"];
       const parseD = (d) => { const m = /(?:(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\.?,?\s+)?((?:19|20)\d{2})/i.exec(String(d || "")); return m ? { m: m[1] ? MON.indexOf(m[1].toLowerCase()) + 1 : 0, y: m[2] } : null; };
       const fmtD = (d, el, q) => { const x = parseD(d); if (!x) return ""; const ph = String(el.getAttribute("placeholder") || ""); const two = (n) => (n < 10 ? "0" : "") + n;
@@ -211,7 +213,8 @@
       // add the missing rows (a click on "Add another" is the only button this ever presses), then look at the page again
       let cls = classify();
       for (const [sec, key, want] of [["job", "company", jobs.length], ["edu", "school", schools.length]]) {
-        for (let i = 0; i < 7 && countOf(cls, key) < want && countOf(cls, key) > 0; i++) { const b = addBtn(sec); if (!b) break; const before = cls.length; try { b.scrollIntoView({ block: "center", behavior: "instant" }); b.click(); } catch (e) { break; } out.rowsAdded++; await new Promise((res) => setTimeout(res, 350)); cls = classify(); if (cls.length <= before) break; }
+        for (let i = 0; i < 7 && countOf(cls, key) < want && countOf(cls, key) > 0; i++) { const b = addBtn(sec); if (!b) break; const before = cls.length; const type = b.getAttribute("type"), isButton = b.tagName === "BUTTON"; // a button with no type submits its form, so it is pressed as a plain button
+          try { b.scrollIntoView({ block: "center", behavior: "instant" }); if (isButton) b.setAttribute("type", "button"); b.click(); } catch (e) { break; } finally { if (isButton) { if (type === null) b.removeAttribute("type"); else b.setAttribute("type", type); } } out.rowsAdded++; await new Promise((res) => setTimeout(res, 350)); cls = classify(); if (cls.length <= before) break; }
       }
       const seen = {}; const nextOf = (k) => (seen[k] = (seen[k] || 0) + 1) - 1;
       cls.forEach((c) => { const idx = nextOf(c.d.k); let v = "", opt = null; const el = c.el, tag = el.tagName.toLowerCase();

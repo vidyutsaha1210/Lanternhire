@@ -1,5 +1,12 @@
 # Changelog
 
+## 2.5.1, 22 Dec 2026 (extension)
+
+- French screens no longer freeze (a fault in 2.5.0).
+- Fill from resume: a question placed far from a field no longer fills it, and pressing "Add another" can no longer send the form.
+- Sync codes keep the "imported from a file" mark, so those addresses are never fetched automatically.
+- My jobs page: long buttons now wrap on narrow windows.
+
 ## 2.5.0, 22 Dec 2026 (extension)
 - New: the company hiring-page check also reads Workable's public jobs feed. No new permission.
 - New: on My jobs, "Write follow-up" gives an editable draft for an application with no update for 14 days, and a line counts replies so far. Nothing is sent by the extension.

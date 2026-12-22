@@ -41,8 +41,10 @@
   if (!tr) return;
   const ATTRS = ["placeholder", "aria-label", "title"];
   const skip = (el) => !el || el.closest("textarea, script, style, [data-notranslate]");
-  function textNode(n) { if (skip(n.parentElement)) return; const v = tr(n.nodeValue); if (v !== n.nodeValue) n.nodeValue = v; }
-  function attrs(el) { if (el.closest("[data-notranslate]")) return; for (const a of ATTRS) { const v = el.getAttribute(a); if (v) { const x = tr(v); if (x !== v) el.setAttribute(a, x); } } }
+  // What was written here before is never translated again: French "Name :" still looks like "{0}:" and would grow for ever.
+  const written = new WeakMap(), writtenAttrs = new WeakMap();
+  function textNode(n) { if (skip(n.parentElement) || written.get(n) === n.nodeValue) return; const v = tr(n.nodeValue); if (v !== n.nodeValue) { written.set(n, v); n.nodeValue = v; } }
+  function attrs(el) { if (el.closest("[data-notranslate]")) return; const done = writtenAttrs.get(el) || {}; for (const a of ATTRS) { const v = el.getAttribute(a); if (v && done[a] !== v) { const x = tr(v); if (x !== v) { done[a] = x; writtenAttrs.set(el, done); el.setAttribute(a, x); } } } }
   function walk(node) {
     if (node.nodeType === 3) return textNode(node);
     if (node.nodeType !== 1) return;

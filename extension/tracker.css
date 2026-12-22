@@ -18,3 +18,5 @@ textarea{min-height:56px}label.f{display:block;font-size:12px;color:var(--mut);m
 
 .watch{border:1px solid var(--caut);border-radius:8px;padding:6px 8px;margin-top:8px}.watch ul{margin:0 0 6px;padding-left:16px}#watch[hidden]{display:none}
 .nudge .draft{flex-basis:100%}.draft textarea{width:100%;box-sizing:border-box;margin-bottom:6px}
+
+.bar{flex-wrap:wrap;row-gap:8px}.btn{max-width:100%;white-space:normal}

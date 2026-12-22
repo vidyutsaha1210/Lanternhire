@@ -25,7 +25,8 @@ On a job posting, click Lanternhire to see:
 - What documents will you need? Country checklists with links to official government pages.
 - Permit finder: pick a country and see work-permit routes, documents, processing times and official links.
 - Resume clarity checklist (layout and wording habits, not a prediction of interviews) and a High, Some or Low keyword-overlap hint against each job.
-- Track your applications in one place.
+- Track your applications in one place, with follow-up drafts for quiet ones.
+- Screens in English, Spanish, German, French, Portuguese and Hindi, following your browser language. Country information stays in English.
 - Fill from my resume: save your resume once, check the profile Lanternhire reads from it, then one click fills the visible fields of an application form (contact details, city and country, work history, education) and attaches your resume file when you press the button. Work-authorisation, visa, diversity and salary questions, passwords and the submit button are never touched; they are listed for you. Everything stays on your device. The job is added to your tracker for you. Works on forms embedded from common hiring systems (you allow that one site when asked) and on searchable dropdowns.
 - Also on the web at getlanternhire.com: a company sponsor check against official lists, short guides, and work-permit pages for 32 countries, each fact with its official link.
 - Privacy: Lanternhire is designed to run only when you click it, without always-on access to the sites you visit. See the privacy policy for what is stored and what is not.
@@ -50,7 +51,7 @@ Guidance only, not legal advice. Always confirm on the official source.
 - scripting: run the page reader on that tab after the click.
 - storage: keep settings, tracked jobs, saved answers and history on the device.
 - alarms: local reminders, the periodic refresh of public reference data, and checks of pages the user chose to watch; no personal data is sent.
-- Host permissions (boards-api.greenhouse.io, api.lever.co, api.ashbyhq.com): fetch public job listing details (e.g. posted date) for the job being checked.
+- Host permissions (boards-api.greenhouse.io, api.lever.co, api.ashbyhq.com): fetch public job listing details (e.g. posted date) for the job being checked. Workable's public jobs feed (apply.workable.com) is also read for the same check; it needs no permission.
 - Optional host permission (https://*/*): requested only when the user turns on a feature that needs it: filling more pages on one site, filling an application form that a company page embeds from a hiring system (Greenhouse, Lever and similar; asked for that one site), or watching saved job pages. Can be declined or removed.
 - Remote code: none. All code ships in the package.
 

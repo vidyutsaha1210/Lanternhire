@@ -1,0 +1,11 @@
+const assert = require("assert"), fs = require("fs"), path = require("path");
+const dir = path.join(__dirname, "../extension/lib/lang");
+fs.readdirSync(dir).forEach((f) => require(path.join(dir, f)));
+const I = require("../extension/lib/i18n.js"), L = globalThis.JC_lang;
+let pass = 0, fail = 0; const t = (n, f) => { try { f(); pass++; console.log("PASS " + n); } catch (e) { fail++; console.log("FAIL " + n + " " + e.message); } };
+t("every entry has English and five translations", () => L.forEach((e) => assert.ok(e.length === 6 && e.every((v) => typeof v === "string" && v.trim()), e[0])));
+t("placeholders survive translation", () => L.forEach((e) => { const want = [...new Set(e[0].match(/\{\d\}/g) || [])].sort(); e.slice(1).forEach((v) => assert.deepStrictEqual([...new Set(v.match(/\{\d\}/g) || [])].sort(), want, e[0] + " -> " + v)); }));
+t("no English line is listed twice with different text", () => { const m = new Map(); L.forEach((e) => { if (m.has(e[0])) assert.strictEqual(m.get(e[0]), e.slice(1).join("|"), e[0]); m.set(e[0], e.slice(1).join("|")); }); });
+t("English and unknown languages change nothing", () => { assert.strictEqual(I.build(L, "en"), null); assert.strictEqual(I.build(L, "ja"), null); });
+t("exact, filled, multi-sentence and unknown lines", () => { const es = I.build(L, "es"); assert.strictEqual(es("Save this job"), "Guardar oferta"); assert.strictEqual(es("Posted 3 days ago. A recent date alone does not show that the job is still open."), "Publicada hace 3 días. Una fecha reciente no demuestra por sí sola que siga abierta."); assert.strictEqual(es("  Senior Data Engineer "), "  Senior Data Engineer "); assert.strictEqual(es("Company: "), "Empresa: "); assert.strictEqual(es("Acme Robotics:"), "Acme Robotics:"); });
+console.log(`${pass}/${pass + fail} passed`); process.exit(fail ? 1 : 0);

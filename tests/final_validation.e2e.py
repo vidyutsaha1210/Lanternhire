@@ -74,7 +74,7 @@ with sync_playwright() as p:
     check("7. autofill never submits the application (covered in depth by autofill_hidden and popup_extra)", fp.evaluate("window.__submitted") == 0)
     # 8. privacy: every external request
     hosts = sorted({re.sub(r"^https?://([^/:]+).*$", r"\1", u) for u, _ in seen if not u.startswith(("chrome-extension:", "data:", "about:", "blob:")) and "127.0.0.1" not in u})
-    ok_hosts = {"boards-api.greenhouse.io", "api.lever.co", "api.ashbyhq.com", "getlanternhire.com", "jobs.lever.co", "jobs.ashbyhq.com", "boards.greenhouse.io"}
+    ok_hosts = {"boards-api.greenhouse.io", "api.lever.co", "api.ashbyhq.com", "apply.workable.com", "getlanternhire.com", "jobs.lever.co", "jobs.ashbyhq.com", "boards.greenhouse.io"}
     check("8. only the documented hosts were contacted: " + ", ".join(hosts), set(hosts) <= ok_hosts, set(hosts) - ok_hosts)
     check("8. no request carried a body", all(not body for u, body in seen if "127.0.0.1" not in u), [u for u, b in seen if b][:2])
     check("no popup script errors in any flow", not errs, errs[:2])

@@ -29,7 +29,12 @@
   const applyS = async (fn) => { await chrome.storage.local.set({ searches: fn(await loadSearches()) }); };
   function nudgeRow(j, now) {
     const href = safeHref(j.url), still = h("button", { class: "btn small" }, "Still waiting"); still.onclick = () => apply((s) => NG.snooze(s, j.id, Date.now()));
-    return h("div", { class: "nudge", "data-id": j.id }, h("b", {}, href ? h("a", { href, target: "_blank", rel: "noopener" }, j.title) : j.title), h("span", { class: "muted small" }, (j.company ? j.company + " - " : "") + "applied, no update for " + NG.daysSince(j, now) + " days. Consider a polite follow-up."), still);
+    const write = h("button", { class: "btn small primary", "data-act": "follow-up" }, "Write follow-up"), box = h("div", { class: "draft" });
+    write.onclick = () => { if (box.childNodes.length) { box.replaceChildren(); return; }
+      const ta = h("textarea", { rows: "8", "aria-label": "Follow-up draft for " + j.title }); ta.value = NG.followUpDraft(j);
+      const cp = h("button", { class: "btn small" }, "Copy draft"); cp.onclick = async () => { try { await navigator.clipboard.writeText(ta.value); cp.textContent = "Copied"; } catch (e) { cp.textContent = "Copy not allowed here"; } };
+      box.replaceChildren(ta, cp); };
+    return h("div", { class: "nudge", "data-id": j.id }, h("b", {}, href ? h("a", { href, target: "_blank", rel: "noopener" }, j.title) : j.title), h("span", { class: "muted small" }, (j.company ? j.company + " - " : "") + "applied, no update for " + NG.daysSince(j, now) + " days. Consider a polite follow-up."), still, write, box);
   }
   function searchRow(x, now) {
     const stale = AL.stale({ searches: [x] }, now).length > 0, del = h("button", { class: "btn small" }, "Remove"); del.onclick = () => applyS((s) => AL.remove(s, x.id));
@@ -48,6 +53,8 @@
   }
   async function renderExtras(now) {
     const s = await load(), nd = NG.due(s, now), box = document.getElementById("nudges"); renderGoal(s, now);
+    const rc = NG.replyCount(s), line = document.getElementById("reply-line"); line.hidden = !rc.total;
+    line.textContent = "Replies so far: " + rc.replied + " of " + rc.total + " application" + (rc.total === 1 ? "" : "s") + " (interview, offer or rejection). Counted only in this browser.";
     box.hidden = !nd.length; document.getElementById("nudge-list").replaceChildren(...nd.map((j) => nudgeRow(j, now)));
     const ss = AL.list(await loadSearches()); document.getElementById("search-list").replaceChildren(...(ss.length ? ss.map((x) => searchRow(x, now)) : [h("p", { class: "small muted" }, "No saved searches yet.")]));
   }

@@ -7,7 +7,7 @@ Pending items only, one line each. Rules and details live in `CLAUDE.md` and `do
 - None.
 
 ### Claude
-- Edge: 2.4.1 submitted 21 Dec (replaces 2.3.2, which was submitted 19 Dec); check in `status` until Published. Chrome 2.4.1 submitted 21 Dec; check until Published. If Edge is still In review after 30 Dec, contact Edge Add-ons support.
+- Edge: 2.4.1 (submitted 21 Dec) still In review on 22 Dec; check until Published. If still In review after 30 Dec, contact Edge Add-ons support.
 
 ## Future / Upcoming tasks
 

@@ -4,7 +4,7 @@ Pending items only, one line each. Rules and details live in `CLAUDE.md` and `do
 ## Immediate / Unfinished tasks
 
 ### Vidyut
-- None.
+- Pick the 2.5.0 features from `docs/proposals/features-2.5.md`.
 
 ### Claude
 - Edge: 2.4.1 (submitted 21 Dec) still In review on 22 Dec; check until Published. If still In review after 30 Dec, contact Edge Add-ons support.

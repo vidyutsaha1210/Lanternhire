@@ -4,9 +4,10 @@ Pending items only, one line each. Rules and details live in `CLAUDE.md` and `do
 ## Immediate / Unfinished tasks
 
 ### Vidyut
-- Approve the 2.5.0 screenshots in `docs/proposals/2.5.0/`.
+- Choose: release 2.5.0 now without the five languages, or wait for all three.
 
 ### Claude
+- 2.5.0: Workable checks and no-reply helper built on `release-2.5.0`; five languages; full test, policy recheck, release; then deep scan and AI Scan.
 - Edge: 2.4.1 (submitted 21 Dec) still In review on 22 Dec; check until Published. If still In review after 30 Dec, contact Edge Add-ons support.
 
 ## Future / Upcoming tasks

@@ -1,5 +1,12 @@
 # Changelog
 
+## 2.5.0, 22 Dec 2026 (extension)
+- New: the company hiring-page check also reads Workable's public jobs feed. No new permission.
+- New: on My jobs, "Write follow-up" gives an editable draft for an application with no update for 14 days, and a line counts replies so far. Nothing is sent by the extension.
+- New: the extension's screens follow the browser language: Spanish, German, French, Portuguese and Hindi. Country information from official pages, job text, letter and follow-up drafts and the downloaded record stay in English. Translations are not reviewed by native speakers.
+- Permissions: unchanged. No new data is stored or sent apart from the company name lookup on Workable.
+- Tests: JavaScript and Python unit tests, country-pack and fact checks, browser suites, new translation tests.
+
 ## Site and data update, 21 Dec 2026 (no new extension version)
 - Weekly official-source scan: CH, FR, NL, NZ, SA and US re-read against their official pages. One fact changed: New Zealand post-study work visa, 80% of applications decided within 2 weeks (was 3). Backup script: self-update uses a unique temporary file so two overlapping runs no longer clash.
 

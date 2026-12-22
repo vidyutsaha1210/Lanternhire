@@ -99,15 +99,6 @@ Before any UI/UX build, show screenshots of the current screen and the proposed 
 - `Backup-Lanternhire.ps1` in that folder runs automatically (at sign-in and every 2 hours) and makes a backup when the extension version changes. `status` checks that `backup-log.txt` shows a recent OK and that `ATTENTION-backup-failed.txt` is absent.
 - Before any production data change, run the backup first and check it is green.
 
-## GitHub budget rule, account-wide (read in every `status`)
+## Shared resources and GitHub budget (read in every `status`)
 
-GitHub Actions budget (account-wide, all products). Decided by Vidyut, 22 Dec 2026. Same text in every product. From 1 Jan 2027 it replaces any older GitHub budget figure, minute share or threshold in this repository's files.
-
-1. **Budget from 1 Jan 2027: US$0 extra, with "Stop usage when budget limit is reached" ON.** Vidyut approved this change on 22 Dec 2026. Do not change it before 1 Jan (US$25 stays for December).
-2. **Every `status` on or after 1 Jan 2027:** open GitHub Settings, Billing, Budgets in the signed-in browser. If the Actions budget is not US$0 with stop-usage on, set it, unless an emergency under rule 3 is still open. Laptop off: say so in one line and do it on the next `status`.
-3. **Paid use only for a real emergency:** a live site or app is broken, data is at risk (including a failing backup) or there is a security hole. Ask Vidyut first; with his yes set US$5, fix, then return to US$0. Running out of allowance for ordinary work is not an emergency.
-4. **Included allowance:** US$18 a month (about 3,000 Linux minutes), private repositories only. Starting shares in minutes: must-run jobs of all products (backups, monitors, Monday e-mails) 600, Mainframe Path 700, NEET Path India 700, Mainframe KIT 700, emergency buffer 300. Lanternhire is public, so its standard runs are free. Adjust after one month of real readings.
-5. **Use what is left:** in the last 10 days of the billing cycle, spare minutes may go to full cross-browser tests and deeper security scans, keeping the buffer and the must-run minutes still needed.
-6. **Slow down early:** at 50% used before mid-cycle, or 75% at any time, stop optional runs. At 90%, only must-run jobs and emergency fixes.
-7. **Every run:** test locally first, push in batches, one full cloud check per release, cancel superseded runs, set job time limits, Linux runners, delete artifacts after 3 days (1 GB limit).
-8. **Every `status`:** read the meter (billing usage by repository) and report one line only when rule 6 or 3 applies. Do not ask Vidyut to decide these rules again.
+The accounts and allowances behind this product are shared with the owner's other work. The rules (GitHub budget, shared pools, monthly cost review) are in `docs/SHARED-RESOURCES.md` and `docs/GOVERNANCE.md` section 28 of the private `Mainframe-Path` repository: add it with `add_repo` and follow them. This repository is public: never write amounts or account details here. Spend nothing without the owner's explicit yes.

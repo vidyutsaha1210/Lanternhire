@@ -24,7 +24,7 @@
      "source_url": "https://mex.mofa.go.kr/ca-en/brd/m_5238/view.do?seq=727689"
     },
     {
-     "text": "Take the required documents to the nearest Korean embassy or consulate to get the visa. They may ask for more documents.",
+     "text": "Take the required documents to the visa application centre or Korean mission that serves you. They may ask for more documents.",
      "source_url": "https://mex.mofa.go.kr/ca-en/brd/m_5238/view.do?seq=727689"
     }
    ],
@@ -39,11 +39,11 @@
     },
     {
      "text": "One recent colour passport photo, 3.5 x 4.5 cm.",
-     "source_url": "https://overseas.mofa.go.kr/gb-en/brd/m_20265/view.do?seq=669269"
+     "source_url": "https://mex.mofa.go.kr/ca-en/brd/m_5238/view.do?seq=727689"
     },
     {
      "text": "Confirmation of the visa issuance number issued by an immigration office in Korea.",
-     "source_url": "https://overseas.mofa.go.kr/gb-en/brd/m_20265/view.do?seq=669269"
+     "source_url": "https://mex.mofa.go.kr/ca-en/brd/m_5238/view.do?seq=727689"
     },
     {
      "text": "Copy of the employment contract signed by you and the employer.",
@@ -51,7 +51,7 @@
     },
     {
      "text": "Visa fee. The amount depends on your country.",
-     "source_url": "https://overseas.mofa.go.kr/gb-en/brd/m_20265/view.do?seq=669269"
+     "source_url": "https://mex.mofa.go.kr/ca-en/brd/m_5238/view.do?seq=727689"
     }
    ],
    "official_url": "https://mex.mofa.go.kr/ca-en/brd/m_5238/view.do?seq=727689",
@@ -70,7 +70,7 @@
    "applies_when": "You are a former employee of a Fortune Global 500 company (over 1 year, within the last 3 years), or a graduate within the last 3 years of a Times Higher World University Top 200 university or a Korean community college or higher.",
    "steps": [
     {
-     "text": "Prepare the documents and apply at the Korean embassy or consulate that serves you.",
+     "text": "Prepare the documents and apply at the Korean mission or visa application centre that serves you.",
      "source_url": "https://overseas.mofa.go.kr/sg-en/brd/m_2444/view.do?seq=761423"
     },
     {
@@ -106,9 +106,9 @@
    ],
    "official_url": "https://overseas.mofa.go.kr/sg-en/brd/m_2444/view.do?seq=761423",
    "processing": {
-    "text": "The Korean embassy in Singapore says 4 working days, with no express service. The Korean embassy in Norway says about 10 working days after all physical documents are submitted. Missions differ, so check the one that serves you.",
-    "source_url": "https://overseas.mofa.go.kr/sg-en/brd/m_2444/view.do?seq=761423",
-    "as_of": "2026-12-08",
+    "text": "The Korea Visa Application Center in Singapore gives a general time of 8 working days. The Korean embassy in Norway says about 10 working days after all physical documents are submitted. Apply where your local mission says to, which may be a visa application centre.",
+    "source_url": "https://overseas.mofa.go.kr/sg-en/brd/m_2444/view.do?seq=761501&page=1",
+    "as_of": "2026-12-23",
     "kind": "varies"
    },
    "work_permit": false

@@ -6,8 +6,7 @@ Pending items only, one line each. Rules and details live in `CLAUDE.md` and `do
 ### Claude
 - 2.6.0: check the Chrome and Edge reviews until Published. If Edge is still In review after 31 Dec, contact Edge Add-ons support.
 - Email alerts: check the first weekly email (from 24 Dec, about 07:30), then delete the test sign-up.
-- GitHub AI scan for 2.6.0 (once), after Vidyut's yes; fix findings in the next release.
-- Next release: clear the 3 CodeQL alerts in the test files.
+- 2.6.1 (after Vidyut's yes): fix AI scan alerts #61 (autofill dropdown button), #59 and #60 (alert email daily limit), and the 3 CodeQL test alerts.
 - Check the first daily visa-news refresh and the backup of 2.6.0.
 
 ## Future / Upcoming tasks

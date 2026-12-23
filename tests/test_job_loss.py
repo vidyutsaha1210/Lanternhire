@@ -15,7 +15,7 @@ EU_SOURCE = "https://home-affairs.ec.europa.eu/policies/migration-and-asylum/eu-
 class T(unittest.TestCase):
     def test_every_blue_card_route_carries_the_sourced_grace_period(self):
         found = 0
-        for base in ("extension/packs/countries", "packs/countries"):
+        for base in ("extension/packs/countries",):
             for f in sorted(glob.glob(os.path.join(ROOT, base, "[a-z][a-z].json"))):
                 d = json.load(open(f, encoding="utf-8"))
                 for r in d["routes"]:
@@ -26,15 +26,11 @@ class T(unittest.TestCase):
                         self.assertIn("three months", jl.get("text", ""), f)
                         self.assertIn("six months", jl.get("text", ""), f)
                         self.assertRegex(jl.get("as_of", ""), r"^\d{4}-\d{2}-\d{2}$", f)
-        self.assertEqual(found, 22)  # 11 countries, both pack folders
+        self.assertEqual(found, 11)  # 11 countries
 
-    def test_both_pack_folders_stay_in_step(self):
-        for f in sorted(glob.glob(os.path.join(ROOT, "extension/packs/countries", "[a-z][a-z].json"))):
-            other = os.path.join(ROOT, "packs/countries", os.path.basename(f))
-            a, b = json.load(open(f, encoding="utf-8")), json.load(open(other, encoding="utf-8"))
-            for d in (a, b):
-                d.pop("checked", None); d.pop("review", None)
-            self.assertEqual([r.get("job_loss") for r in a["routes"]], [r.get("job_loss") for r in b["routes"]], f)
+    def test_there_is_only_one_pack_folder(self):
+        # A second, stale copy once lived in packs/ and the pre-release sync would have overwritten the corrected files with it.
+        self.assertFalse(os.path.exists(os.path.join(ROOT, "packs")))
 
     def test_validator_rejects_a_grace_period_without_a_source(self):
         import tempfile, shutil

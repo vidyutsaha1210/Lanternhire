@@ -360,7 +360,7 @@
    "visa": "work status of residence",
    "currency": "JPY",
    "period": "year",
-   "source": "https://www.moj.go.jp/isa/content/001465649.pdf",
+   "source": "https://www.japaneselawtranslation.go.jp/en/laws/view/3548",
    "levels": [],
    "note": "",
    "fees": [
@@ -370,7 +370,7 @@
     }
    ],
    "payer": "",
-   "none": "We have no confirmed salary figure for this status."
+   "none": "There is no fixed yen minimum: pay must be no less than a Japanese national would receive for comparable work."
   },
   "kr": {
    "name": "South Korea",
@@ -529,18 +529,33 @@
    "name": "Estonia",
    "visa": "residence permit for employment",
    "currency": "EUR",
-   "period": "year",
-   "source": "https://www.politsei.ee/en/instructions/residence-permit-for-employment",
-   "levels": [],
-   "note": "",
+   "period": "month",
+   "source": "https://www.politsei.ee/en/instructions/working-in-estonia/for-employers",
+   "levels": [
+    {
+     "amount": 2092,
+     "label": "Ordinary employment (average salary), to March 2027",
+     "to": "2027-02-28"
+    },
+    {
+     "amount": 2594,
+     "label": "EU Blue Card, listed specialist occupations",
+     "to": "2027-02-28"
+    },
+    {
+     "amount": 3138,
+     "label": "EU Blue Card, general",
+     "to": "2027-02-28"
+    }
+   ],
+   "note": "Some roles have exceptions.",
    "fees": [
     {
      "text": "Employment residence permit: EUR 250 in Estonia, EUR 280 at a representation abroad.",
      "url": "https://www.politsei.ee/en/instructions/state-fee-amounts/residence-permit-and-rights-of-residence"
     }
    ],
-   "payer": "",
-   "none": "Pay is linked to the average gross salary in Estonia. Check the current amounts for your permit on the official page."
+   "payer": ""
   },
   "es": {
    "name": "Spain",

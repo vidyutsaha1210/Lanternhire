@@ -37,8 +37,18 @@
     if (kind === "ashby" || kind === "workable") return (data.jobs || []).map((j) => j.title);
     return [];
   }
-  async function fetchBoard(kind, slug, fetchFn) {
-    try { const r = await fetchFn(URLS[kind](slug)); if (!r.ok) return null; return titlesOf(kind, await r.json()); } catch (e) { return null; }
+  // Hiring pattern from the same public feed: what is open today and for how long. It says nothing about why, and no history is kept.
+  const DATE_OF = { greenhouse: (j) => j.first_published, lever: (j) => j.createdAt, ashby: (j) => j.publishedAt, workable: (j) => j.published_on };
+  function hiringPattern(kind, data, jobTitle, today) {
+    const jobs = (kind === "lever" ? data : data && data.jobs) || []; if (!Array.isArray(jobs) || !jobs.length) return null;
+    const days = jobs.map((j) => Math.floor((today - new Date(DATE_OF[kind](j) || NaN).getTime()) / 86400000)).filter((d) => d >= 0).sort((a, b) => a - b);
+    const norm = (t) => tokens(t).join(" "), want = norm(jobTitle);
+    const out = { open: jobs.length, sameTitle: want ? titlesOf(kind, data).filter((t) => norm(t) === want).length : 0 };
+    if (days.length >= jobs.length * 0.8) { out.medianDays = days[Math.floor(days.length / 2)]; out.over90 = days.filter((d) => d > 90).length; }
+    return out;
+  }
+  async function fetchBoard(kind, slug, fetchFn, jobTitle) {
+    try { const r = await fetchFn(URLS[kind](slug)); if (!r.ok) return null; const data = await r.json(), titles = titlesOf(kind, data); titles.pattern = hiringPattern(kind, data, jobTitle, Date.now()); return titles; } catch (e) { return null; }
   }
   // ---- Domain identity ----------------------------------------------------------------------------------------------
   // The registered domain comes from the Public Suffix List (extension/vendor/psl.min.js, ICANN and private sections, see VERSIONS.txt), never from
@@ -106,15 +116,15 @@
     if (!tries.length) return { status: "unknown", reason: "company name not found on the page", verification: V.none() };
     let unverified = null, unverifiedMatch = null, empty = null;
     for (const t of tries) {
-      const titles = await fetchBoard(t.kind, t.slug, fetchFn);
+      const titles = await fetchBoard(t.kind, t.slug, fetchFn, job.title);
       if (titles == null) continue;
       const where = t.kind + "/" + t.slug;
       if (!titles.length) { if (!empty) empty = where; continue; }
       let best = 0, bt = "";
       titles.forEach((x) => { const s = titleSimilarity(job.title, x); if (s > best) { best = s; bt = x; } });
       const matched = best >= 0.8;
-      const found = (v) => ({ status: "found", where, best: bt, verification: v });
-      const absent = (v, certain) => ({ status: "not_found", where, best: bt, bestScore: best, certain, verification: v, reason: certain ? undefined : "the board named like the company does not list it, but a name match alone does not prove the board is theirs" });
+      const found = (v) => ({ status: "found", where, best: bt, verification: v, pattern: titles.pattern });
+      const absent = (v, certain) => ({ status: "not_found", where, best: bt, bestScore: best, certain, verification: v, pattern: titles.pattern, reason: certain ? undefined : "the board named like the company does not list it, but a name match alone does not prove the board is theirs" });
       if (known) { // the page lives on this board: the job being listed or missing there is a fact about the page, ownership is judged separately
         let v = V.pagePlain();
         if (NAMED.includes(t.kind)) { const g = await boardInfo(t.kind, t.slug, job.company, fetchFn); if (g.matches) v = V.pageNamed(g.name); else if (g.name) v = V.pagePlain(". The board's published name (" + g.name + ") differs from the company name on the page", g.name); }
@@ -141,6 +151,6 @@
       return (isNaN(t) || t > Date.now() + 864e5 || t < Date.parse("2005-01-01")) ? "" : new Date(t).toISOString();
     } catch (e) { return ""; }
   }
-  const api = { titleSimilarity, boardFromUrl, slugGuesses, registeredDomain, hostLooksLikeCompany, checkOnSite, publishedDate };
+  const api = { titleSimilarity, boardFromUrl, slugGuesses, registeredDomain, hostLooksLikeCompany, checkOnSite, publishedDate, hiringPattern };
   if (typeof module !== "undefined" && module.exports) module.exports = api; else root.JC_ats = api;
 })(typeof self !== "undefined" ? self : this);

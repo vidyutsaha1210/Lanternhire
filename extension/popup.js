@@ -160,7 +160,7 @@
     const needs = !!(settings && settings.needsSponsorship);
     const [onSite, hist] = await Promise.all([withTimeout(JC_ats.checkOnSite(job, FETCH), 9000, { status: "unknown", reason: "timed out" }), store.get("history")]);
     const rec = JC_history.record(hist.history || {}, job, Date.now()); await store.set({ history: rec.store });
-    const res = JC_score.evaluate(job, { now: Date.now(), onSite, repost: rec.repost });
+    const res = JC_score.evaluate(job, { now: Date.now(), onSite, repost: rec.repost }); res.pattern = onSite.pattern;
     const need = JC_sponsor.listsToLoad(job.country); const lists = {}; // only the lists this job needs, read together
     (await Promise.all(need.map((k) => getJson("data/sponsors_" + k + ".json")))).forEach((d, i) => { lists[need[i]] = d; });
     const sp = JC_sponsor.lookup(job.company, job.country, lists); const man = (await getJson("data/list-dates.json")) || {};
@@ -246,6 +246,14 @@
     });
     if (job.company) { const share = h("button", { class: "btn", id: "share-sponsor" }, "Copy sponsor check link to share"), lc = { us: "us", uk: "uk", gb: "uk", ca: "ca", nl: "nl", dk: "dk", fi: "fi", ie: "ie" }[String(guess || "").toLowerCase()] || payCode;
       if (["us", "uk", "ca", "nl", "dk", "fi", "ie"].includes(lc)) { share.onclick = async () => { try { await navigator.clipboard.writeText("https://getlanternhire.com/sponsor-check/#c=" + lc + "&q=" + encodeURIComponent(job.company)); share.textContent = "Link copied"; } catch (e) { share.textContent = "Copy not allowed here"; } }; spBox.append(share); } }
+    // Only for a board the job was found on or checked against; counts of what that employer lists today.
+    const hp = res.pattern;
+    if (hp) {
+      const bits = [hp.open + (hp.open === 1 ? " role open" : " roles open") + " on this hiring page"];
+      if (hp.medianDays !== undefined) bits.push("half have been listed for " + hp.medianDays + " days or less", hp.over90 + " for more than 90 days");
+      if (hp.sameTitle > 1) bits.push("this title is listed " + hp.sameTitle + " times (it can be for different places)");
+      infoCard.append(h("p", { class: "small", id: "hiring-pattern" }, h("b", {}, "Hiring pattern: "), bits.join("; ") + "."));
+    }
     const scamCard = h("div", { class: "card", id: "scam" }, x.scam.flags.length ? h("ul", {}, x.scam.flags.map((f) => h("li", { class: "caution" }, f.text))) : h("p", { class: "small" }, "No common scam warning signs found in the text."), h("p", { class: "small muted" }, x.scam.note || "Warning signs only, not proof."));
     const saveBtn = h("button", { class: "btn", id: "save-job" }, JC_tracker.isSaved(x.tracker, job) ? "Saved ✓" : "Save this job");
     saveBtn.onclick = async () => { const { tracker: t0 } = await store.get("tracker"); const t1 = JC_tracker.save(t0 || { jobs: [] }, job, x.res.label, Date.now(), fit && fit.level !== "unknown" ? fit.coverage : null); const dates = {}; Object.keys(JC_evidence.NAMES).forEach((c) => { dates[c] = ((x.man || {})["sponsors_" + c + ".json"] || {}).date || ""; });

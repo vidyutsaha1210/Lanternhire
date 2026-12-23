@@ -1,5 +1,13 @@
 [
  {
+  "country": "Czech Republic",
+  "date": "2027-01-01",
+  "title": "Minimum wage rises",
+  "text": "CZK 24,900 a month from this date. This is the general minimum wage, not the EU Blue Card threshold.",
+  "source": "https://mpsv.gov.cz/minimalni-mzda-v-roce-2027-vzroste-na-24-900-korun",
+  "read": "2026-12-23"
+ },
+ {
   "country": "Poland",
   "date": "2027-01-01",
   "title": "National minimum wage rises",

@@ -23,4 +23,4 @@ GitHub, Claude, Cloudflare, Supabase and the other accounts are shared pools: wh
 5. Use the cheapest way that does the job, for Claude tokens and every metered service too.
 6. Anything that spends money, or changes a plan, limit or shared setting, is the owner's decision.
 
-Budget amounts, per-product minute shares and the monthly cost review: `docs/SHARED-RESOURCES.md` and `docs/GOVERNANCE.md` section 28 in `Mainframe-Path`. Release mechanics: `docs/SHARED-COST-RULE.md`.
+Budget amounts, per-product minute shares and the monthly cost review: `docs/SHARED-RESOURCES.md` and `docs/GOVERNANCE.md` section 28 of the private master repository. Release mechanics: `docs/SHARED-COST-RULE.md`.

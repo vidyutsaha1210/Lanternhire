@@ -95,7 +95,7 @@
      "label": "Minimum amount"
     }
    ],
-   "note": "The pay must also match Danish standards for the job, and only some parts of pay count.",
+   "note": "The pay must also match Danish standards for the job, and only some parts of pay count. From 2027 a new collective agreement scheme allows DKK 333,000 a year for citizens of 16 listed countries.",
    "fee_source": "https://www.nyidanmark.dk/en-GB/You-want-to-apply/Work/Pay-limit-scheme",
    "fees": [
     {
@@ -279,7 +279,12 @@
    "source": "https://www.hrsd.gov.sa/en/knowledge-centre/articles/64434",
    "levels": [],
    "note": "",
-   "fees": [],
+   "fees": [
+    {
+     "text": "Work permit: SAR 100. Other government fees can apply.",
+     "url": "https://www.hrsd.gov.sa/en/ministry-services/services/%D8%A5%D8%B5%D8%AF%D8%A7%D8%B1-%D9%88-%D8%AA%D8%AC%D8%AF%D9%8A%D8%AF-%D8%B1%D8%AE%D8%B5-%D8%A7%D9%84%D8%B9%D9%85%D9%84"
+    }
+   ],
    "payer": "The employer bears the recruitment, residence and work permit fees and their renewal.",
    "none": "We have no confirmed minimum salary for foreign workers."
   },
@@ -510,7 +515,7 @@
      "to": "2027-12-31"
     }
    ],
-   "note": "Flanders, from 2027: EU Blue Card at least EUR 65,362 a year, highly skilled at least EUR 50,278 a year. Wallonia sets its own figures. Check the region where you would work.",
+   "note": "From 2027, a year: Flanders EUR 65,362 (Blue Card) and EUR 50,278 (highly skilled); Wallonia EUR 70,741 (Blue Card) and EUR 54,709 (highly skilled). Check the region where you would work.",
    "fees": [
     {
      "text": "Federal contribution fee: EUR 152 (under-18s free). Other charges can apply.",
@@ -664,9 +669,14 @@
    "visa": "EU Blue Card",
    "currency": "EUR",
    "period": "year",
-   "source": "https://www.lavoro.gov.it/temi-e-priorita-immigrazione/normativa/circolare-congiunta-prot.-n.-2829-del-28-marzo-2024",
-   "levels": [],
-   "note": "",
+   "source": "https://www.regione.fvg.it/rafvg/cms/RAFVG/formazione-lavoro/servizi-lavoratori/FOGLIA99/FOGLIA14/",
+   "levels": [
+    {
+     "amount": 36278.51,
+     "label": "EU Blue Card, latest ISTAT-based figure"
+    }
+   ],
+   "note": "Pay must also reach the national collective agreement rate for the job.",
    "fees": [
     {
      "text": "National (type D) visa: EUR 116. Permit costs come on top.",
@@ -674,7 +684,7 @@
     }
    ],
    "payer": "",
-   "none": "There is no fixed figure here: pay must be at least the national collective agreement rate and the national average gross yearly pay."
+   "none": ""
   },
   "lu": {
    "name": "Luxembourg",
@@ -770,7 +780,7 @@
     }
    ],
    "payer": "",
-   "none": "The EU Blue Card needs at least 1.5 times the national average gross yearly salary (1.2 times in some cases). We have not confirmed the amount in euro."
+   "none": "The EU Blue Card needs at least 1.5 times the national average gross yearly salary (1.2 times in some cases). No official euro threshold was found. For reference, Statistics Portugal put average gross pay in 2025 at EUR 1,694 a month."
   }
  }
 }

@@ -5,7 +5,7 @@ Pending items only, one line each. Rules and details live in `CLAUDE.md` and `do
 
 ### Vidyut
 - Sign in to Bing Webmaster Tools in the built-in browser.
-- Say go (or drop numbers) on the 10 ideas below.
+- Say go on idea 11 (visa news alerts).
 
 ### Claude
 - 2.5.1: check Edge until Published. If still In review after 31 Dec, contact Edge Add-ons support.
@@ -21,6 +21,7 @@ Pending items only, one line each. Rules and details live in `CLAUDE.md` and `do
   8. Share a job check as a link (facts only, nothing stored).
   9. Public page of visa rule changes, dated and sourced.
   10. Company hiring pattern: time open and reposts (needs months of history).
+  11. Visa news alerts from official sources (proposed / decided / in force); start US, UK, Germany, Poland. Not yet approved.
 
 ## Future / Upcoming tasks
 

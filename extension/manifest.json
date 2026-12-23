@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Lanternhire: Ghost Job & Visa Sponsor Checker",
-  "version": "2.5.1",
+  "version": "2.6.0",
   "description": "Free ghost job checker and visa sponsor lookup. See if a job is real, how old it is and which documents you need. No sign-up.",
   "action": {
     "default_title": "Check this job",

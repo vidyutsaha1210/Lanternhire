@@ -1,5 +1,13 @@
 # Changelog
 
+## 2.6.0, not yet released (extension and site)
+- New on the site: Tools (visa salary check with government fees, start date planner, recruiter message check), What's new (newly listed sponsors and dated rule changes), and a share link on the sponsor check.
+- New in the extension: a visa salary line and link on the job page, and a button that copies a sponsor check link.
+- Fixed: a scam warning pattern now also catches "selected without an interview".
+- Removed an old unused copy of the country packs; the files under extension/packs are the only ones.
+- Email job alerts are built but switched off.
+- Permissions: unchanged.
+
 ## 2.5.1, 22 Dec 2026 (extension)
 
 - French screens no longer freeze (a fault in 2.5.0).

@@ -24,11 +24,12 @@ On a job posting, click Lanternhire to see:
 - Does the posting say it won't sponsor? Flags "no sponsorship" wording.
 - What documents will you need? Country checklists with links to official government pages.
 - Permit finder: pick a country and see work-permit routes, documents, processing times and official links.
+- Visa salary check: for supported countries, see whether the pay shown reaches the published visa figure, with government fees and the official link.
 - Resume clarity checklist (layout and wording habits, not a prediction of interviews) and a High, Some or Low keyword-overlap hint against each job.
 - Track your applications in one place, with follow-up drafts for quiet ones.
 - Screens in English, Spanish, German, French, Portuguese and Hindi, following your browser language. Country information stays in English.
 - Fill from my resume: save your resume once, check the profile Lanternhire reads from it, then one click fills the visible fields of an application form (contact details, city and country, work history, education) and attaches your resume file when you press the button. Work-authorisation, visa, diversity and salary questions, passwords and the submit button are never touched; they are listed for you. Everything stays on your device. The job is added to your tracker for you. Works on forms embedded from common hiring systems (you allow that one site when asked) and on searchable dropdowns.
-- Also on the web at getlanternhire.com: a company sponsor check against official lists, short guides, and work-permit pages for 32 countries, each fact with its official link.
+- Also on the web at getlanternhire.com: a company sponsor check against official lists, a visa salary and fee check, a start date planner, a recruiter message check, newly listed sponsors, short guides, and work-permit pages for 32 countries, each fact with its official link.
 - Privacy: Lanternhire is designed to run only when you click it, without always-on access to the sites you visit. See the privacy policy for what is stored and what is not.
 - Fill my details: one click fills your name, email, phone, links and your saved answers into an application form.
 - Saved answers library, weekly goals and key-word match in the tracker, CSV import and export of saved jobs.

@@ -134,7 +134,7 @@ export async function daily(env, deps) {
   for (const s of due) {
     const titles = JSON.parse(s.titles), countries = JSON.parse(s.countries), followed = JSON.parse(s.boards), found = [];
     const since = Math.max(s.sent_at, now - WEEK);
-    for (const b of followed) found.push(...(await readBoard(b, cache, deps)).filter((j) => j.at > since));
+    for (const b of followed) found.push(...(await readBoard(b, cache, deps)).filter((j) => j.at > since && (!titles.length || matches(j, titles, countries))));
     if (titles.length) for (const b of general) found.push(...(await readBoard(b, cache, deps)).filter((j) => j.at > since && matches(j, titles, countries)));
     const jobs = [...new Map(found.map((j) => [j.url, j])).values()].sort((a, b) => b.at - a.at).slice(0, MAX_JOBS);
     const news = s.news ? newsFor(newsItems || (newsItems = await readNews(env, deps)), countries, since) : [];

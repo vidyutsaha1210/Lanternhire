@@ -116,11 +116,11 @@ def news_body():
 
 
 def alerts_body():
-    return ('<h1>Job alerts by email</h1><p class="muted">A short email once a week with open jobs that match you, read from employers\' own job pages. Free for 30 days at a time.</p>'
+    return ('<h1>Job alerts by email</h1><p class="muted">A short email once a week with new jobs from the companies you follow, read from their own job pages, and visa rule news if you want it. Free for 30 days at a time.</p>'
             '<form id="al-form" class="card" novalidate>'
             + _field("al-resume", "Paste your resume to fill in job titles (optional)", '<textarea id="al-resume" maxlength="40000"></textarea>')
             + '<p class="src">Your resume is read on your device. It is never uploaded or saved.</p>'
-            + _field("al-titles", "Job titles, separated by commas", '<input id="al-titles" type="text" maxlength="200" placeholder="data analyst, business analyst">')
+            + _field("al-titles", "Only these job titles (optional), separated by commas", '<input id="al-titles" type="text" maxlength="200" placeholder="data analyst, business analyst">')
             + _field("al-countries", "Countries, separated by commas", '<input id="al-countries" type="text" maxlength="200" placeholder="Germany, United Kingdom">')
             + _field("al-company", "Companies to follow: paste up to 5 job page addresses", '<input id="al-company" type="text" maxlength="600" placeholder="https://jobs.lever.co/company">')
             + _field("al-email", "Your email", '<input id="al-email" type="email" maxlength="200" autocomplete="email">')

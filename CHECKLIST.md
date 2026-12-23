@@ -4,7 +4,6 @@ Pending items only, one line each. Rules and details live in `CLAUDE.md` and `do
 ## Immediate / Unfinished tasks
 
 ### Vidyut
-- Sign in to Bing Webmaster Tools in the built-in browser.
 - Discuss the 2.6.0 release, then say yes or no (nothing is pushed until then).
 - Email alerts: give access to set up the sending service (Resend and Cloudflare) when you want it switched on.
 

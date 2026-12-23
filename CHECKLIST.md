@@ -3,13 +3,18 @@ Pending items only, one line each. Rules and details live in `CLAUDE.md` and `do
 
 ## Immediate / Unfinished tasks
 
+### Vidyut
+- Sign in to Bing Webmaster Tools in the built-in browser.
+
 ### Claude
-- 2.5.1: Chrome published 22 Dec; check Edge (uploaded 22 Dec) until Published. If still In review after 31 Dec, contact Edge Add-ons support.
+- 2.5.1: check Edge until Published. If still In review after 31 Dec, contact Edge Add-ons support.
 
 ## Future / Upcoming tasks
 
-- 28 Dec 2026 (Claude): read the Search Console validation result for the sponsor check page (started 21 Dec); more company pages once Search Console shows enough clicks.
-- Every Mon, Wed, Fri from 23 Dec (Claude): discovery push.
+- Every Mon, Wed, Fri from 25 Dec (Claude): discovery push.
+- 28 Dec 2026 (Claude):
+  1. Read the Search Console validation result for the sponsor check page; more company pages once Search Console shows enough clicks.
+  2. Site release: country page titles about work visa sponsorship.
 - Every Mon from 28 Dec (Claude): weekly official-source scan of all countries and every site fact; log in `docs/WEEKLY-SCAN.md`. Renew `manual_check` dates (valid 14 days).
 - 2 Jan 2027, then monthly on the 2nd (Claude): GitHub allowance check, package audit and traction row in `docs/GROWTH.md`.
 - 3 Jan 2027 (Claude): check whether AI Scan still runs once Copilot Pro+ ends.

@@ -3,16 +3,12 @@ Pending items only, one line each. Rules and details live in `CLAUDE.md` and `do
 
 ## Immediate / Unfinished tasks
 
-### Vidyut
-- Discuss the 2.6.0 release, then say yes or no (nothing is pushed until then).
-- Email alerts, before the release: click Add on the prepared Resend key form, copy the key into the prepared GitHub secret `RESEND_API_KEY`, save.
-- Upload the 2.6.0 zip and new description to the Chrome and Edge stores.
-
 ### Claude
-- 2.5.1: check Edge until Published. If still In review after 31 Dec, contact Edge Add-ons support.
-- Release 2.6.0 (ideas 1 to 11 and the visa-fit bar, built and tested) after Vidyut says yes; send the zip for upload.
-- Email alerts: after the release test sign-up, confirm, send, renew and delete.
-- After the release: check the first daily visa-news refresh worked.
+- 2.6.0: check the Chrome and Edge reviews until Published. If Edge is still In review after 31 Dec, contact Edge Add-ons support.
+- Email alerts: check the first weekly email (from 24 Dec, about 07:30), then delete the test sign-up.
+- GitHub AI scan for 2.6.0 (once), after Vidyut's yes; fix findings in the next release.
+- Next release: clear the 3 CodeQL alerts in the test files.
+- Check the first daily visa-news refresh and the backup of 2.6.0.
 
 ## Future / Upcoming tasks
 

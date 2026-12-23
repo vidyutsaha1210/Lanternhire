@@ -37,16 +37,16 @@
   "de": {
    "degree": {
     "text": "The Blue Card needs a degree comparable to a German one. IT specialists can instead show 3 years of IT work in the past 7.",
-    "url": "https://www.make-it-in-germany.com/en/visa-residence/types/eu-blue-card",
+    "url": "https://www.make-it-in-germany.com/en/visa-recognition/visa-types/eu-blue-card",
     "required": true
    },
    "recent_graduate": {
     "text": "If your last degree is less than 3 years old, a lower Blue Card salary applies.",
-    "url": "https://www.make-it-in-germany.com/en/visa-residence/types/eu-blue-card"
+    "url": "https://www.make-it-in-germany.com/en/visa-recognition/visa-types/eu-blue-card"
    },
    "age": {
     "text": "For the skilled worker visa, first-time entrants over 45 need a higher salary or enough pension cover.",
-    "url": "https://www.make-it-in-germany.com/en/visa-residence/types/work-qualified-professionals"
+    "url": "https://www.make-it-in-germany.com/en/visa-recognition/visa-types/qualified-professionals"
    }
   },
   "ae": {
@@ -159,11 +159,11 @@
   "ch": {
    "degree": {
     "text": "Admission is limited to managers, specialists and other qualified workers.",
-    "url": "https://www.sem.admin.ch/sem/en/home/themen/arbeit/nicht-eu_efta-angehoerige/grundlagen_zur_arbeitsmarktzulassung.html"
+    "url": "https://www.sem.admin.ch/en/basis-for-admission-to-the-swiss-employment-market"
    },
    "local_degree": {
     "text": "Holders of a Swiss university degree can be exempt from the priority rule where the work is of significant academic or economic interest.",
-    "url": "https://www.sem.admin.ch/sem/en/home/themen/arbeit/nicht-eu_efta-angehoerige/grundlagen_zur_arbeitsmarktzulassung.html"
+    "url": "https://www.sem.admin.ch/en/basis-for-admission-to-the-swiss-employment-market"
    }
   },
   "jp": {

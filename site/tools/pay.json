@@ -42,7 +42,7 @@
    "currency": "EUR",
    "period": "year",
    "to": "2026-12-31",
-   "source": "https://www.make-it-in-germany.com/en/visa-residence/types/eu-blue-card",
+   "source": "https://www.make-it-in-germany.com/en/visa-recognition/visa-types/eu-blue-card",
    "levels": [
     {
      "amount": 50700,
@@ -529,7 +529,7 @@
    "visa": "work permit",
    "currency": "CHF",
    "period": "year",
-   "source": "https://www.sem.admin.ch/sem/en/home/themen/arbeit/nicht-eu_efta-angehoerige/grundlagen_zur_arbeitsmarktzulassung.html",
+   "source": "https://www.sem.admin.ch/en/basis-for-admission-to-the-swiss-employment-market",
    "levels": [],
    "note": "",
    "fees": [],
@@ -601,7 +601,7 @@
    "levels": [
     {
      "amount": 33085.09,
-     "label": "Reduced threshold (June 2026)"
+     "label": "Reduced threshold, EU Blue Card only, listed cases (June 2026)"
     },
     {
      "amount": 41356.36,
@@ -680,7 +680,7 @@
    "fees": [
     {
      "text": "National (type D) visa: EUR 116. Permit costs come on top.",
-     "url": "https://ambwashingtondc.esteri.it/en/servizi-consolari-e-visti/servizi-per-il-cittadino-straniero/visti/quanto-costa-un-visto-e-come-pagare/"
+     "url": "https://ambtokyo.esteri.it/it/servizi-consolari-e-visti/servizi-per-il-cittadino-straniero/visti/quanto-costa-un-visto-e-come-pagare/"
     }
    ],
    "payer": "",
@@ -775,7 +775,7 @@
    "note": "",
    "fees": [
     {
-     "text": "National visa processing fee: EUR 110. Permit fees come on top.",
+     "text": "National visa processing fee: EUR 110.",
      "url": "https://vistos.mne.gov.pt/en/national-visas/general-information/fees"
     }
    ],

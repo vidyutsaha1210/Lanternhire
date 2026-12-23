@@ -17,11 +17,11 @@
    "steps": [
     {
      "text": "Your employer searches for a suitable candidate in Switzerland and the EU/EFTA and includes proof of the search with the application. It registers the vacancy with the regional employment agency if required.",
-     "source_url": "https://www.sem.admin.ch/sem/en/home/themen/arbeit/nicht-eu_efta-angehoerige/grundlagen_zur_arbeitsmarktzulassung.html"
+     "source_url": "https://www.sem.admin.ch/en/basis-for-admission-to-the-swiss-employment-market"
     },
     {
-     "text": "Your employer confirms that pay and conditions match local and sector norms, and that housing is available.",
-     "source_url": "https://www.sem.admin.ch/sem/en/home/themen/arbeit/nicht-eu_efta-angehoerige/grundlagen_zur_arbeitsmarktzulassung.html"
+     "text": "Your employer confirms that pay and conditions match local and sector norms. Suitable accommodation must be available for you.",
+     "source_url": "https://www.sem.admin.ch/en/basis-for-admission-to-the-swiss-employment-market"
     },
     {
      "text": "Your employer submits the work permit application to the competent cantonal authority.",
@@ -35,23 +35,19 @@
    "documents": [
     {
      "text": "Written explanation, with evidence, of the overall economic interest.",
-     "source_url": "https://www.sem.admin.ch/sem/en/home/themen/arbeit/nicht-eu_efta-angehoerige/grundlagen_zur_arbeitsmarktzulassung.html"
+     "source_url": "https://www.sem.admin.ch/en/basis-for-admission-to-the-swiss-employment-market"
     },
     {
      "text": "Proof of the search for domestic and EU/EFTA candidates.",
-     "source_url": "https://www.sem.admin.ch/sem/en/home/themen/arbeit/nicht-eu_efta-angehoerige/grundlagen_zur_arbeitsmarktzulassung.html"
+     "source_url": "https://www.sem.admin.ch/en/basis-for-admission-to-the-swiss-employment-market"
     },
     {
      "text": "Employment contract signed by both parties, valid only if the authorities grant the permit.",
-     "source_url": "https://www.sem.admin.ch/sem/en/home/themen/arbeit/nicht-eu_efta-angehoerige/grundlagen_zur_arbeitsmarktzulassung.html"
+     "source_url": "https://www.sem.admin.ch/en/basis-for-admission-to-the-swiss-employment-market"
     },
     {
      "text": "CV, education certificates and employment references, with translations into a Swiss official language or English.",
-     "source_url": "https://www.sem.admin.ch/sem/en/home/themen/arbeit/nicht-eu_efta-angehoerige/grundlagen_zur_arbeitsmarktzulassung.html"
-    },
-    {
-     "text": "Evidence of suitable housing.",
-     "source_url": "https://www.sem.admin.ch/sem/en/home/themen/arbeit/nicht-eu_efta-angehoerige/grundlagen_zur_arbeitsmarktzulassung.html"
+     "source_url": "https://www.sem.admin.ch/en/basis-for-admission-to-the-swiss-employment-market"
     }
    ],
    "processing": {
@@ -110,7 +106,7 @@
  "manual_check": {
   "date": "2026-12-20",
   "urls": [
-   "https://www.sem.admin.ch/sem/en/home/themen/arbeit/nicht-eu_efta-angehoerige/grundlagen_zur_arbeitsmarktzulassung.html"
+   "https://www.sem.admin.ch/en/basis-for-admission-to-the-swiss-employment-market"
   ]
  }
 }

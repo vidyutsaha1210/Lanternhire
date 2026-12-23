@@ -136,35 +136,35 @@
   {
    "id": "at-eu-blue-card",
    "title": "EU Blue Card (Blaue Karte EU)",
-   "summary": "A permit for graduates with a job paying at least 1.5 times the average salary.",
-   "applies_when": "You finished a tertiary study of more than 3 years and your pay is at least 1.5 times the average gross annual income.",
+   "summary": "A permit for graduates with a job offer paying at least the average gross annual salary.",
+   "applies_when": "You have a degree of at least three years (or, for some IT and service manager roles, three years of comparable experience in the last seven) and a job offer paying at least EUR 55,678 a year (2026).",
    "steps": [
     {
      "text": "Apply in person at the Austrian representation in your country before you enter Austria.",
-     "source_url": "https://home-affairs.ec.europa.eu/policies/migration-and-asylum/eu-immigration-portal/highly-qualified-worker-austria_en"
+     "source_url": "https://www.migration.gv.at/en/types-of-immigration/permanent-immigration/eubluecard/"
     },
     {
      "text": "In some cases you can apply in Austria after a legal entry. Your employer may file with the residence authority.",
-     "source_url": "https://home-affairs.ec.europa.eu/policies/migration-and-asylum/eu-immigration-portal/highly-qualified-worker-austria_en"
+     "source_url": "https://www.migration.gv.at/en/types-of-immigration/permanent-immigration/eubluecard/"
     }
    ],
    "documents": [
     {
      "text": "Documents that prove you meet the specific and general conditions.",
-     "source_url": "https://home-affairs.ec.europa.eu/policies/migration-and-asylum/eu-immigration-portal/highly-qualified-worker-austria_en"
+     "source_url": "https://www.migration.gv.at/en/types-of-immigration/permanent-immigration/eubluecard/"
     },
     {
      "text": "Your professional qualifications recognised by the Austrian authority.",
-     "source_url": "https://home-affairs.ec.europa.eu/policies/migration-and-asylum/eu-immigration-portal/highly-qualified-worker-austria_en"
+     "source_url": "https://www.migration.gv.at/en/types-of-immigration/permanent-immigration/eubluecard/"
     },
     {
      "text": "Full medical insurance and adequate means of living.",
-     "source_url": "https://home-affairs.ec.europa.eu/policies/migration-and-asylum/eu-immigration-portal/highly-qualified-worker-austria_en"
+     "source_url": "https://www.migration.gv.at/en/types-of-immigration/permanent-immigration/eubluecard/"
     }
    ],
    "processing": {
     "text": "The official page does not publish a processing time for the Blue Card.",
-    "source_url": "https://home-affairs.ec.europa.eu/policies/migration-and-asylum/eu-immigration-portal/highly-qualified-worker-austria_en",
+    "source_url": "https://www.migration.gv.at/en/types-of-immigration/permanent-immigration/eubluecard/",
     "as_of": "2026-12-04",
     "kind": "not_published"
    },
@@ -174,7 +174,7 @@
     "as_of": "2026-11-14"
    },
    "work_permit": true,
-   "official_url": "https://home-affairs.ec.europa.eu/policies/migration-and-asylum/eu-immigration-portal/highly-qualified-worker-austria_en"
+   "official_url": "https://www.migration.gv.at/en/types-of-immigration/permanent-immigration/eubluecard/"
   }
  ],
  "general_documents": [
@@ -186,7 +186,6 @@
  "caveats": [
   "Always confirm on the official page; rules change.",
   "Processing time is published only for the shortage-occupation card. The other routes show none on the pages read.",
-  "The Blue Card salary threshold is 1.5 times the average salary; no euro figure was on the page read.",
   "The 45-day wait after changing employer is not a processing time."
  ],
  "checked": "2026-12-21"

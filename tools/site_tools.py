@@ -1,4 +1,5 @@
 """Tools, What's new and Email alerts pages. All facts come from extension/packs/pay.json, data/new_sponsors.json and data/rule_changes.json."""
+import datetime
 import html
 import json
 import os
@@ -76,6 +77,17 @@ def latest_news(news, today):
     return "".join(o)
 
 
+def news_feed():
+    """The file the weekly email reads."""
+    today = datetime.date.today().isoformat()
+    items = [{"country": c["country"], "title": c["title"], "url": c["source"], "date": c["date"], "seen": c["read"], "status": "In force" if c["date"] <= today else "Decided, not yet in force"}
+             for c in _load("data/rule_changes.json", [])]
+    for i in _load("data/news.json", {"items": []})["items"]:
+        kind = "coming" if i["kind"] == "rule" and i.get("effective", "") > today else i["kind"]
+        items.append({"country": NEWS_NAMES[i["c"]], "title": i["title"], "url": i["url"], "date": i["date"], "seen": i["seen"], "status": CALM[kind][0]})
+    return {"items": sorted(items, key=lambda x: x["date"], reverse=True)}
+
+
 def news_body():
     changes = sorted(_load("data/rule_changes.json", []), key=lambda x: x["date"], reverse=True)
     new = _load("data/new_sponsors.json", {"rows": [], "since": "", "updated": ""})
@@ -110,8 +122,9 @@ def alerts_body():
             + '<p class="src">Your resume is read on your device. It is never uploaded or saved.</p>'
             + _field("al-titles", "Job titles, separated by commas", '<input id="al-titles" type="text" maxlength="200" placeholder="data analyst, business analyst">')
             + _field("al-countries", "Countries, separated by commas", '<input id="al-countries" type="text" maxlength="200" placeholder="Germany, United Kingdom">')
-            + _field("al-company", "Follow a company: paste its job page address (optional)", '<input id="al-company" type="url" maxlength="200" placeholder="https://jobs.lever.co/company">')
+            + _field("al-company", "Companies to follow: paste up to 5 job page addresses", '<input id="al-company" type="text" maxlength="600" placeholder="https://jobs.lever.co/company">')
             + _field("al-email", "Your email", '<input id="al-email" type="email" maxlength="200" autocomplete="email">')
+            + '<p><label><input id="al-news" type="checkbox" style="width:auto"> Also tell me about visa rule news for my countries.</label></p>'
             + '<p><label><input id="al-consent" type="checkbox" style="width:auto"> Keep my email and choices for 30 days and email me. I can delete them from any email.</label></p>'
             '<p><button class="pill" type="submit">Send me a confirmation email</button></p></form><div id="al-out" role="status"></div>'
             '<div class="card"><h2>What we keep</h2><ul><li>Your email, job titles, countries and followed companies. No resume.</li>'

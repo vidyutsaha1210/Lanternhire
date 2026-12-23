@@ -40,3 +40,11 @@ function d1() {
   env.DAILY_CAP = "0"; assert.strictEqual((await post({ ...good, email: "c@d.co" })).status, 503);
   console.log("OK alerts worker");
 })().catch((e) => { console.log("FAIL", e.message); process.exit(1); });
+
+(async () => { // rule news: only new items for the chosen countries
+  const W = await import("../worker/index.js");
+  const at = Date.parse("2027-01-10");
+  const items = [{ country: "United Kingdom", url: "https://www.gov.uk/a", seen: "2027-01-09" }, { country: "Poland", url: "https://eli.gov.pl/a", seen: "2027-01-09" }, { country: "United Kingdom", url: "https://www.gov.uk/old", seen: "2026-12-01" }, { country: "United Kingdom", url: "javascript:x", seen: "2027-01-09" }];
+  assert.deepStrictEqual(W.newsFor(items, ["UK"], at - 7 * DAY).map((i) => i.url), ["https://www.gov.uk/a"]);
+  console.log("OK alerts news");
+})().catch((e) => { console.log("FAIL", e.message); process.exit(1); });

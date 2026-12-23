@@ -24,6 +24,7 @@ On a job posting, click Lanternhire to see:
 - Does the posting say it won't sponsor? Flags "no sponsorship" wording.
 - What documents will you need? Country checklists with links to official government pages.
 - Permit finder: pick a country and see work-permit routes, documents, processing times and official links.
+- Hiring pattern: how many roles the employer's public job page lists and how long they have been up.
 - Visa salary check: for supported countries, see whether the pay shown reaches the published visa figure, with government fees and the official link.
 - Resume clarity checklist (layout and wording habits, not a prediction of interviews) and a High, Some or Low keyword-overlap hint against each job.
 - Track your applications in one place, with follow-up drafts for quiet ones.

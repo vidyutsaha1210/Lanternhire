@@ -15,7 +15,7 @@
     ev.preventDefault();
     var out = $("al-out"); out.textContent = "Sending…";
     fetch("/api/subscribe", { method: "POST", headers: { "content-type": "application/json" },
-      body: JSON.stringify({ email: $("al-email").value, titles: list(titles.value), countries: list($("al-countries").value), company: $("al-company").value.trim(), consent: $("al-consent").checked }) })
+      body: JSON.stringify({ email: $("al-email").value, titles: list(titles.value), countries: list($("al-countries").value), company: $("al-company").value.trim(), news: $("al-news").checked, consent: $("al-consent").checked }) })
       .then(function (r) { return r.json(); }).then(function (d) { out.textContent = d.message || d.error; })
       .catch(function () { out.textContent = "Could not reach the server. Please try again."; });
   });

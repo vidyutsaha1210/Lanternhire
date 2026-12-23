@@ -5,7 +5,9 @@
 - New in the extension: a visa salary line and link on the job page, and a button that copies a sponsor check link.
 - Fixed: a scam warning pattern now also catches "selected without an interview".
 - Removed an old unused copy of the country packs; the files under extension/packs are the only ones.
-- Email job alerts are built but switched off.
+- What's new also lists recent official visa news for the US, UK and Canada, refreshed daily from government feeds.
+- Extension: a hiring pattern line (roles open, how long listed, repeated titles) when the employer's public job board is checked.
+- Email job alerts, with optional rule news, are built but switched off.
 - Permissions: unchanged.
 
 ## 2.5.1, 22 Dec 2026 (extension)

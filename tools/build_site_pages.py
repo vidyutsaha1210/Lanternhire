@@ -258,6 +258,8 @@ def main():
           "Check whether a salary reaches the visa minimum, see government fees, plan your start date and check a recruiter message. Free, no sign-up.",
           "/tools/", site_tools.tools_body(), scripts=("/js/scam.js", "/js/msgcheck.js", "/js/paycheck.js", "/js/planner.js", "/js/tools.js")))
     shutil.copyfile(os.path.join(ROOT, "extension", "packs", "pay.json"), os.path.join(SITE, "tools", "pay.json"))
+    with open(os.path.join(SITE, "news.json"), "w", encoding="utf-8") as f:
+        json.dump(site_tools.news_feed(), f, ensure_ascii=False)
     write("whats-new/index.html", page(tcss, "Visa rule changes and new visa sponsors | Lanternhire",
           "Recent and upcoming work visa rule changes with official links, and employers newly added to official sponsor lists.", "/whats-new/", site_tools.news_body()))
     alerts = os.environ.get("LANTERNHIRE_ALERTS") == "on"

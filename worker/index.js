@@ -47,11 +47,12 @@ const footer = (env, email, secret) => `<hr><p style="font-size:12px;color:#555"
 export async function subscribe(body, env, deps) {
   const email = String(body.email || "").trim().toLowerCase();
   const titles = clean(body.titles), countries = clean(body.countries);
-  const boards = [body.company].filter(Boolean).map(boardFrom);
+  const boards = String(body.company || "").split(/[\s,]+/).filter(Boolean).slice(0, 5).map(boardFrom);
+  const news = body.news === true, general = JSON.parse(env.BOARDS || "[]");
   if (!/^[^\s@<>]{1,64}@[a-z0-9.-]+\.[a-z]{2,}$/.test(email) || email.length > 200) return json(400, { error: "Please enter a valid email address." });
   if (body.consent !== true) return json(400, { error: "Please tick the box so we may email you." });
   if (boards.includes(null)) return json(400, { error: "We can follow job pages on Greenhouse, Lever, Ashby and Workable only." });
-  if (!titles.length && !boards.length) return json(400, { error: "Add a job title or a company to follow." });
+  if (!boards.length && !news && !(titles.length && general.length)) return json(400, { error: "Add a company to follow, or tick rule changes." });
   const now = deps.now(), old = await env.DB.prepare("SELECT asked_at, confirmed, secret FROM subs WHERE email = ?").bind(email).first();
   const ok = json(200, { message: "Check your email and press the confirm button." });
   if (old && now - old.asked_at < DAY) return ok; // one confirmation a day per address, and the same answer either way
@@ -62,9 +63,9 @@ export async function subscribe(body, env, deps) {
     return ok;
   }
   const secret = hex(crypto.getRandomValues(new Uint8Array(32)));
-  await env.DB.prepare("INSERT INTO subs (email,titles,countries,boards,secret,confirmed,asked_at,expires_at,sent_at,warned) VALUES (?,?,?,?,?,0,?,?,0,0) "
-    + "ON CONFLICT(email) DO UPDATE SET titles=excluded.titles, countries=excluded.countries, boards=excluded.boards, secret=excluded.secret, confirmed=0, asked_at=excluded.asked_at, expires_at=excluded.expires_at, warned=0")
-    .bind(email, JSON.stringify(titles), JSON.stringify(countries), JSON.stringify(boards), secret, now, now + DAY * 2).run();
+  await env.DB.prepare("INSERT INTO subs (email,titles,countries,boards,news,secret,confirmed,asked_at,expires_at,sent_at,warned) VALUES (?,?,?,?,?,?,0,?,?,0,0) "
+    + "ON CONFLICT(email) DO UPDATE SET titles=excluded.titles, countries=excluded.countries, boards=excluded.boards, news=excluded.news, secret=excluded.secret, confirmed=0, asked_at=excluded.asked_at, expires_at=excluded.expires_at, warned=0")
+    .bind(email, JSON.stringify(titles), JSON.stringify(countries), JSON.stringify(boards), news ? 1 : 0, secret, now, now + DAY * 2).run();
   const sent = await send(env, deps, email, "Confirm your Lanternhire job alerts",
     `<p>Press the button to start your weekly job alerts for 30 days.</p><p><a href="${linkFor(env, "confirm", email, secret)}">Confirm</a></p><p>If you did not ask for this, ignore this email. Your details are deleted after 2 days.</p>${footer(env, email, secret)}`);
   return sent ? ok : json(503, { error: "We cannot send email right now. Please try again tomorrow." });
@@ -106,6 +107,16 @@ async function readBoard(b, cache, deps) {
   return cache[key];
 }
 
+// Rule changes and official visa news from the website's own file: only items first seen since the last email, for the chosen countries.
+export function newsFor(items, countries, since) {
+  const ALIAS = { uk: "united kingdom", gb: "united kingdom", us: "united states", usa: "united states" };
+  const want = countries.map((c) => { const k = c.toLowerCase(); return ALIAS[k] || k; });
+  return (items || []).filter((i) => /^https:\/\//.test(i.url || "") && Date.parse(i.seen) + DAY > since && (!want.length || want.includes(String(i.country).toLowerCase()))).slice(0, 8);
+}
+async function readNews(env, deps) {
+  try { const r = await deps.fetch(env.SITE + "/news.json"); return r.ok ? (await r.json()).items || [] : []; } catch { return []; }
+}
+
 // Daily: delete what has ended, warn before the end, and send each person at most one email a week.
 export async function daily(env, deps) {
   const now = deps.now(), cache = {}, result = { sent: 0, warned: 0 };
@@ -119,16 +130,19 @@ export async function daily(env, deps) {
   }
   const due = (await env.DB.prepare("SELECT * FROM subs WHERE confirmed = 1 AND sent_at < ? ORDER BY sent_at LIMIT 30").bind(now - WEEK + DAY / 2).all()).results;
   const general = JSON.parse(env.BOARDS || "[]");
+  let newsItems = null;
   for (const s of due) {
     const titles = JSON.parse(s.titles), countries = JSON.parse(s.countries), followed = JSON.parse(s.boards), found = [];
     const since = Math.max(s.sent_at, now - WEEK);
     for (const b of followed) found.push(...(await readBoard(b, cache, deps)).filter((j) => j.at > since));
     if (titles.length) for (const b of general) found.push(...(await readBoard(b, cache, deps)).filter((j) => j.at > since && matches(j, titles, countries)));
     const jobs = [...new Map(found.map((j) => [j.url, j])).values()].sort((a, b) => b.at - a.at).slice(0, MAX_JOBS);
-    if (!jobs.length) continue; // nothing new: no email
+    const news = s.news ? newsFor(newsItems || (newsItems = await readNews(env, deps)), countries, since) : [];
+    if (!jobs.length && !news.length) continue; // nothing new: no email
     const list = jobs.map((j) => `<li><a href="${esc(j.url)}">${esc(j.title)}</a><br><span style="color:#555">${esc(j.company)} · ${esc(j.place || "place not stated")} · posted ${day(j.at)}</span></li>`).join("");
-    if (await send(env, deps, s.email, `${jobs.length} new ${jobs.length === 1 ? "job" : "jobs"} for you`,
-      `<p>Read from employers' own job pages. Open each one to see the details, and <a href="${env.SITE}/tools/">check the pay against the visa minimum</a>.</p><ul>${list}</ul><p style="color:#555">A listing is not a promise of a job or a visa.</p>${footer(env, s.email, s.secret)}`)) {
+    const told = news.length ? `<h2 style="font-size:17px">Visa rule news</h2><ul>${news.map((i) => `<li><a href="${esc(i.url)}">${esc(i.title)}</a><br><span style="color:#555">${esc(i.country)} · ${esc(i.status)} · ${esc(i.date)}</span></li>`).join("")}</ul><p style="color:#555">A change being announced does not always affect an application already made. Read the official page first.</p>` : "";
+    if (await send(env, deps, s.email, jobs.length ? `${jobs.length} new ${jobs.length === 1 ? "job" : "jobs"} for you` : "Visa rule news for you",
+      (!jobs.length ? told : `<p>Read from employers' own job pages. Open each one to see the details, and <a href="${env.SITE}/tools/">check the pay against the visa minimum</a>.</p><ul>${list}</ul><p style="color:#555">A listing is not a promise of a job or a visa.</p>${told}`) + footer(env, s.email, s.secret))) {
       await env.DB.prepare("UPDATE subs SET sent_at = ? WHERE email = ?").bind(now, s.email).run(); result.sent++;
     }
   }

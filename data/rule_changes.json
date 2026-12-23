@@ -11,7 +11,7 @@
   "country": "Poland",
   "date": "2027-01-01",
   "title": "National minimum wage rises",
-  "text": "PLN 4,950 a month from this date (PLN 4,806 before). Pay on a type A work permit cannot be below it.",
+  "text": "PLN 4,950 a month from this date. This is the general minimum wage.",
   "source": "https://eli.gov.pl/api/acts/DU/2026/1213/text/O/D20261213.pdf",
   "read": "2026-12-23"
  },
@@ -36,7 +36,7 @@
   "date": "2026-06-16",
   "title": "Work permit salary requirement updated",
   "text": "SEK 34,470 a month, which is 90% of the new median salary.",
-  "source": "https://www.migrationsverket.se/en/employers/you-want-to-employ/employing-someone-from-outside-the-eu-eea/employment/employment.html",
+  "source": "https://www.migrationsverket.se/en/employers/news-archive-for-employers/news/2026-06-16-new-median-salary-affects-the-salary-requirement-for-work-permits.html",
   "read": "2026-12-23"
  }
 ]

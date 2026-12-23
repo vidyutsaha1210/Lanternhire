@@ -198,7 +198,7 @@
    "fee_source": "https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/skills-in-demand-visa-subclass-482/core-skills-stream",
    "fees": [
     {
-     "text": "Visa charge: from AUD 4,015 for the main applicant and each dependant aged 18 or over; AUD 1,005 for each dependant under 18."
+     "text": "Visa application: from AUD 4,015. Extra charges apply for family members."
     }
    ],
    "payer": ""
@@ -213,8 +213,8 @@
    "note": "The way the prevailing wage is worked out changes on 9 February 2027.",
    "fees": [
     {
-     "text": "Some new petitions also need an extra US$100,000 payment under a presidential proclamation. Check whether it applies before counting on a job.",
-     "url": "https://www.dol.gov/agencies/whd/immigration/h1b"
+     "text": "A US$100,000 payment for some new petitions was ordered by presidential proclamation and extended in September 2026. A federal court struck down the steps to apply it (June 2026) and an appeals court refused to pause that ruling (July 2026). This can still change: check before relying on it.",
+     "url": "https://www.ca1.uscourts.gov/sites/ca1/files/opnfiles/26-1699O-01A.pdf"
     },
     {
      "text": "Petition: US$780, or US$460 for small employers and nonprofits.",
@@ -234,7 +234,8 @@
     }
    ],
    "payer": "You can never be made to pay the employer's training fee or fraud prevention fee.",
-   "none": "There is no single minimum. The employer must pay the higher of what it actually pays for the job or the prevailing wage for that occupation and area."
+   "none": "There is no single minimum. The employer must pay the higher of what it actually pays for the job or the prevailing wage for that occupation and area.",
+   "payer_url": "https://www.dol.gov/agencies/whd/fact-sheets/62h-h1b-pay-deductions"
   },
   "ca": {
    "name": "Canada",
@@ -267,7 +268,8 @@
    "note": "",
    "fees": [],
    "payer": "The employer may not charge you recruitment or employment fees or costs.",
-   "none": "The labour law sets no general minimum salary for private sector workers."
+   "none": "The labour law sets no general minimum salary for private sector workers.",
+   "payer_url": "https://uaelegislation.gov.ae/en/legislations/1541/download"
   },
   "sa": {
    "name": "Saudi Arabia",
@@ -311,7 +313,7 @@
    "visa": "Accredited Employer Work Visa",
    "currency": "NZD",
    "period": "year",
-   "source": "https://www.immigration.govt.nz/visas/accredited-employer-work-visa/",
+   "source": "https://www.employment.govt.nz/pay-and-hours/pay-and-wages/minimum-wage/minimum-wage-rates-and-types",
    "levels": [],
    "note": "",
    "fees": [
@@ -321,7 +323,8 @@
     }
    ],
    "payer": "The employer may not charge you for the job or make you pay its recruitment costs.",
-   "none": "No special visa threshold: pay must be at least the adult minimum wage (NZ$23.95 an hour from 1 April 2026) and in line with the market rate."
+   "none": "No special visa threshold: pay must be at least the adult minimum wage (NZ$23.95 an hour from 1 April 2026) and in line with the market rate (see immigration.govt.nz).",
+   "payer_url": "https://www.immigration.govt.nz/visas/accredited-employer-work-visa/"
   },
   "pl": {
    "name": "Poland",
@@ -349,7 +352,8 @@
      "url": "https://migrant.poznan.uw.gov.pl/en/legal-alert-1-december-2025-new-regulations-employment-foreigners"
     }
    ],
-   "payer": "The employer pays the fee for each work permit application."
+   "payer": "The employer pays the fee for each work permit application.",
+   "payer_url": "https://www.gov.pl/web/uw-podlaski/oplata-w-sprawie-uzyskania-zezwolenia-na-prace"
   },
   "jp": {
    "name": "Japan",
@@ -428,7 +432,8 @@
      "url": "https://esd.imi.gov.my/portal/pdf/payment-table-v13.pdf"
     }
    ],
-   "payer": "The employer bears the application charges."
+   "payer": "The employer bears the application charges.",
+   "payer_url": "https://esd.imi.gov.my/portal/faq/myxpats-centre-application-charges/"
   },
   "at": {
    "name": "Austria",
@@ -535,7 +540,7 @@
     }
    ],
    "payer": "",
-   "none": "Pay is linked to the average gross salary in Estonia, with a higher multiple for the EU Blue Card. Check the current amounts on the official page."
+   "none": "Pay is linked to the average gross salary in Estonia. Check the current amounts for your permit on the official page."
   },
   "es": {
    "name": "Spain",
@@ -635,11 +640,19 @@
    "levels": [
     {
      "amount": 2771.33,
-     "label": "Social minimum wage, unskilled (from June 2026)"
+     "label": "Social minimum wage, unskilled (from June 2026)",
+     "to": "2026-12-31"
     },
     {
      "amount": 3325.59,
-     "label": "Social minimum wage, skilled (from June 2026)"
+     "label": "Social minimum wage, skilled (from June 2026)",
+     "to": "2026-12-31"
+    },
+    {
+     "amount": 2876.6,
+     "label": "Social minimum wage, unskilled, from January 2027 (approved by government)",
+     "from": "2027-01-01",
+     "to": "2027-12-31"
     },
     {
      "amount": 5471,
@@ -660,7 +673,7 @@
    "visa": "single permit / EU Blue Card",
    "currency": "EUR",
    "period": "year",
-   "source": "https://legislation.mt/eli/sl/217.15/eng/pdf",
+   "source": "https://legislation.mt/eli/sl/217.27/eng/pdf",
    "levels": [],
    "note": "",
    "fees": [

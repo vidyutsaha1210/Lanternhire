@@ -36,7 +36,7 @@
     if (c.fees && c.fees.length) {
       var ul = el("ul"); c.fees.forEach(function (f) { var li = el("li", null, f.text + " "); if (f.url || c.fee_source) li.appendChild(link(f.url || c.fee_source, "Source")); ul.appendChild(li); }); card.appendChild(ul);
     } else card.appendChild(el("p", "muted", "No fee figure confirmed yet. Check the official page."));
-    if (c.payer) card.appendChild(el("p", null, c.payer));
+    if (c.payer) { var pp = el("p", null, c.payer + " "); if (c.payer_url) pp.appendChild(link(c.payer_url, "Source")); card.appendChild(pp); }
     card.appendChild(el("p", "src", "Free guidance, not legal advice."));
     out.appendChild(card);
   }

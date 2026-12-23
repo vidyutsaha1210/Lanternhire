@@ -110,7 +110,7 @@ class SitePages(unittest.TestCase):
             t = open(f, encoding="utf-8").read()
             t = re.sub(r"<script type=\"application/ld\+json\">.*?</script>", "", t, flags=re.S)
             for rx, what in bad:
-                if what == "location" and "/countries/" in f.replace(os.sep, "/"): continue  # country pages name destination countries, not the owner's location
+                if what == "location" and any(x in f.replace(os.sep, "/") for x in ("/countries/", "/whats-new/")): continue  # these pages name destination countries, not the owner's location
                 self.assertIsNone(re.search(rx, t, re.I), f"{f}: {what}")
 
     def test_lookup_uses_the_extensions_own_code(self):

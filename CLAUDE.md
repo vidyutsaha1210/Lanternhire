@@ -19,6 +19,9 @@ When the owner types just `status`, run the whole review without asking anything
 ## The `audit` keyword
 When the owner types `audit`, run the full package and entitlement audit in `docs/PACKAGE-AUDIT.md` (read-only, Lanternhire providers only) and report verified findings, data gaps and a prioritized action list. It also runs on the 2nd of every month from the checklist. Never change a subscription, plan, token or setting without his explicit yes.
 
+## New ideas
+- Brainstorm first: collect the ideas and decisions, put them on the checklist, and build only after that, in one release (owner's rule, 23 Dec 2026).
+
 ## Who does what
 - Everything is Claude's except what only the owner can give: logins and access, money, UI approvals, and major or legal decisions. Claude works out how to test from its own side.
 - Do a step yourself rather than leaving it to the owner. Automate anything he would otherwise repeat by hand.

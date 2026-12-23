@@ -38,6 +38,16 @@ function d1() {
   assert(W.matches({ title: "Senior Data Analyst", place: "London, United Kingdom" }, ["data analyst"], ["United Kingdom"]));
   assert(!W.matches({ title: "Data Engineer", place: "Berlin" }, ["data analyst"], []));
   env.DAILY_CAP = "0"; assert.strictEqual((await post({ ...good, email: "c@d.co" })).status, 503);
+  // limits hold when many sign up at once, and the form cannot use the places kept for subscribers
+  const env2 = { ...env, DB: d1(), DAILY_CAP: "5", FORM_CAP: "3" }, before = mails.length;
+  const signup = (n) => W.handle(new Request(env.SITE + "/api/subscribe", { method: "POST", headers: { origin: env.SITE }, body: JSON.stringify({ ...good, email: `u${n}@d.co` }) }), env2, deps);
+  const codes = (await Promise.all([...Array(10).keys()].map(signup))).map((r) => r.status);
+  assert.strictEqual(mails.length - before, 3, "sign-up emails stop at FORM_CAP");
+  assert.strictEqual(codes.filter((c) => c === 200).length, 3);
+  assert.strictEqual(env2.DB.raw.prepare("SELECT n FROM sent WHERE day NOT LIKE '%:form'").get().n, 3, "two places stay free for subscribers");
+  const failing = { ...deps, fetch: async () => { throw new Error("down"); } }, env3 = { ...env, DB: d1() };
+  await W.handle(new Request(env.SITE + "/api/subscribe", { method: "POST", headers: { origin: env.SITE }, body: JSON.stringify(good) }), env3, failing);
+  assert(env3.DB.raw.prepare("SELECT n FROM sent").all().every((r) => r.n === 0), "a failed send uses no place");
   console.log("OK alerts worker");
 })().catch((e) => { console.log("FAIL", e.message); process.exit(1); });
 

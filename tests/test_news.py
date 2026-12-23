@@ -1,6 +1,7 @@
 import os
 import sys
 import unittest
+from urllib.parse import urlsplit
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "tools"))
 import build_news as n  # noqa: E402
@@ -15,7 +16,7 @@ CA = {"feed": {"entry": [{"title": "New work permit rule", "publishedDate": "202
 
 
 def get(url):
-    return US if "federalregister" in url else UK if "gov.uk" in url else CA
+    return {"www.federalregister.gov": US, "www.gov.uk": UK}.get(urlsplit(url).hostname, CA)
 
 
 class T(unittest.TestCase):
@@ -28,7 +29,7 @@ class T(unittest.TestCase):
         first = n.build({}, get, "2026-12-23")
 
         def broken(url):
-            if "gov.uk" in url:
+            if urlsplit(url).hostname == "www.gov.uk":
                 raise OSError("down")
             return get(url)
 

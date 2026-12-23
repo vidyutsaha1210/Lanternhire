@@ -8,6 +8,7 @@ ALERTS = "on"
 SITE = "https://getlanternhire.com"
 MAIL_FROM = "Lanternhire <hello@getlanternhire.com>"
 DAILY_CAP = "60"
+FORM_CAP = "20"
 BOARDS = "[]"
 [[d1_databases]]
 binding = "DB"

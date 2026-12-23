@@ -105,3 +105,5 @@ Before any UI/UX build, show screenshots of the current screen and the proposed 
 The accounts and allowances behind this product are shared with the owner's other work. The rules (GitHub budget, shared pools, monthly cost review) are in `docs/SHARED-RESOURCES.md` and `docs/GOVERNANCE.md` section 28 of the private `Mainframe-Path` repository: add it with `add_repo` and follow them. This repository is public: never write amounts or account details here. Spend nothing without the owner's explicit yes.
 
 Metered services and GitHub minutes (all products, Vidyut 22 Dec 2026): follow `docs/SHARED-COST-RULE.md`.
+
+**Common `status` and budget rule (all products, Vidyut 23 Dec 2026):** follow `docs/SHARED-STATUS-RULE.md`; where an older line here gives a different budget limit, that file wins.

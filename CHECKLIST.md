@@ -5,16 +5,17 @@ Pending items only, one line each. Rules and details live in `CLAUDE.md` and `do
 
 ### Vidyut
 - Sign in to Bing Webmaster Tools in the built-in browser.
-- Look at the 2.6.0 screens PDF and say yes or no to the release.
+- Discuss the 2.6.0 release, then say yes or no (nothing is pushed until then).
+- Say whether Claude may run Australia's processing-time lookup form (figures removed until then).
+- Say whether to keep or remove the two Pakistan recruiter links (verification screen, not checked).
 - Email alerts: give access to set up the sending service (Resend and Cloudflare) when you want it switched on.
-- Say go on idea 11 (visa news alerts).
 
 ### Claude
 - 2.5.1: check Edge until Published. If still In review after 31 Dec, contact Edge Add-ons support.
 
-- Release 2.6.0 (ideas 1 to 9, built and tested) after Vidyut says yes; send the zip for upload.
-- Before email alerts go on: privacy and store wording, a checked list of company job boards and their reuse terms.
-- Ideas 10 (company hiring pattern, needs months of history) and 11 (visa news alerts, not approved).
+- Release 2.6.0 (ideas 1 to 11 and the visa-fit bar, built and tested) after Vidyut says yes; send the zip for upload.
+- Switching on email alerts: follow `docs/ALERTS-LAUNCH.md`.
+- After the release: check the first daily visa-news refresh worked.
 
 ## Future / Upcoming tasks
 

@@ -38,10 +38,10 @@ Limits: warn after 90 days, fail after 180 days (lists warn after 45). Level: A 
 
 | Sponsor list | Date | Rows | Status |
 |---|---|---|---|
-| sponsors_ca.json | 2026-12-22 | 6501 | ok |
+| sponsors_ca.json | 2026-12-23 | 6501 | ok |
 | sponsors_dk.json | 2026-12-18 | 991 | ok |
 | sponsors_fi.json | 2026-12-12 | 68 | ok |
-| sponsors_ie.json | 2026-12-22 | 9083 | ok |
-| sponsors_nl.json | 2026-12-22 | 13152 | ok |
-| sponsors_uk.json | 2026-12-22 | 126360 | ok |
+| sponsors_ie.json | 2026-12-23 | 9083 | ok |
+| sponsors_nl.json | 2026-12-23 | 13152 | ok |
+| sponsors_uk.json | 2026-12-23 | 126379 | ok |
 | sponsors_us.json | 2026-12-11 | 22452 | ok |

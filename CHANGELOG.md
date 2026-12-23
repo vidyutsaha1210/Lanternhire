@@ -6,6 +6,7 @@
 - Fixed: a scam warning pattern now also catches "selected without an interview".
 - Removed an old unused copy of the country packs; the files under extension/packs are the only ones.
 - What's new also lists recent official visa news for the US, UK and Canada, refreshed daily from government feeds.
+- What's new lists dated, officially confirmed rule changes for 12 countries (Netherlands, Denmark, Switzerland, Ireland, New Zealand, Malaysia and Japan added).
 - Extension: a visa-fit bar on the job page: the advertised pay, your degree and where you studied against published visa conditions, with a source for each. Flags pay that is too low for the visa.
 - Salary figures added for the Czech Blue Card, the Flanders 2027 figures and Qatar's work visa fee.
 - Extension: a hiring pattern line (roles open, how long listed, repeated titles) when the employer's public job board is checked.

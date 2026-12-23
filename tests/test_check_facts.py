@@ -22,7 +22,7 @@ class T(unittest.TestCase):
         self.assertEqual([p["code"] for p in packs if p["fail"]], [])
         packs, _ = cf.run(datetime.date(2027, 7, 1), write=False)  # ~200 days later: everything is stale
         self.assertTrue(all(p["fail"] for p in packs))
-        packs, _ = cf.run(datetime.date(2027, 3, 20), write=False)  # ~100 days: warn only
+        packs, _ = cf.run(datetime.date(2027, 4, 10), write=False)  # ~110-150 days: warn only
         self.assertTrue(all(p["warn"] and not p["fail"] for p in packs))
 
     def test_review_flag_and_missing_date_fail(self):

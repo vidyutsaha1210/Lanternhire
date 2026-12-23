@@ -20,8 +20,8 @@
      "source_url": "https://www.mos.cudzoziemcy.gov.pl/en/categories-information/doing-the-job/work-permit/"
     },
     {
-     "text": "For type A, the employer usually must show no suitable registered unemployed people are available locally.",
-     "source_url": "https://mos.cudzoziemcy.gov.pl/en/informacje/zezw-praca_EN/objasnienie_EN"
+     "text": "The old local labour market test has been abolished. A county may list occupations for which work permits are refused.",
+     "source_url": "https://psz.praca.gov.pl/dla-pracodawcow-i-przedsiebiorcow/zatrudnianie-cudzoziemcow/likwidacja"
     },
     {
      "text": "The permit covers one employer and one position. Work outside its terms is illegal.",
@@ -61,47 +61,47 @@
    "steps": [
     {
      "text": "Create a MOS account and log in through login.gov.pl.",
-     "source_url": "https://mos.cudzoziemcy.gov.pl/en/categories-information/possibilities-legalization/non-eu-continued-stay/permit-temporary/work/permit-uniform/"
+     "source_url": "https://mos.cudzoziemcy.gov.pl/en/categories-information/possibilities-legalization/non-eu-continued-stay/permit-temporary/work/single-permit/"
     },
     {
      "text": "Complete the form and enter your employer's email. Your employer completes and signs Annex No. 1.",
-     "source_url": "https://mos.cudzoziemcy.gov.pl/en/categories-information/possibilities-legalization/non-eu-continued-stay/permit-temporary/work/permit-uniform/"
+     "source_url": "https://mos.cudzoziemcy.gov.pl/en/categories-information/possibilities-legalization/non-eu-continued-stay/permit-temporary/work/single-permit/"
     },
     {
      "text": "Sign and submit the application, then keep the official acknowledgment of receipt.",
-     "source_url": "https://mos.cudzoziemcy.gov.pl/en/categories-information/possibilities-legalization/non-eu-continued-stay/permit-temporary/work/permit-uniform/"
+     "source_url": "https://mos.cudzoziemcy.gov.pl/en/categories-information/possibilities-legalization/non-eu-continued-stay/permit-temporary/work/single-permit/"
     },
     {
      "text": "Attend the summons at the voivodeship office to give fingerprints and show your passport.",
-     "source_url": "https://mos.cudzoziemcy.gov.pl/en/categories-information/possibilities-legalization/non-eu-continued-stay/permit-temporary/work/permit-uniform/"
+     "source_url": "https://mos.cudzoziemcy.gov.pl/en/categories-information/possibilities-legalization/non-eu-continued-stay/permit-temporary/work/single-permit/"
     }
    ],
    "documents": [
     {
      "text": "Electronic application form.",
-     "source_url": "https://mos.cudzoziemcy.gov.pl/en/categories-information/possibilities-legalization/non-eu-continued-stay/permit-temporary/work/permit-uniform/"
+     "source_url": "https://mos.cudzoziemcy.gov.pl/en/categories-information/possibilities-legalization/non-eu-continued-stay/permit-temporary/work/single-permit/"
     },
     {
      "text": "Annex No. 1 completed and signed by your employer.",
-     "source_url": "https://mos.cudzoziemcy.gov.pl/en/categories-information/possibilities-legalization/non-eu-continued-stay/permit-temporary/work/permit-uniform/"
+     "source_url": "https://mos.cudzoziemcy.gov.pl/en/categories-information/possibilities-legalization/non-eu-continued-stay/permit-temporary/work/single-permit/"
     },
     {
      "text": "PDF scan of all pages of a valid travel document.",
-     "source_url": "https://mos.cudzoziemcy.gov.pl/en/categories-information/possibilities-legalization/non-eu-continued-stay/permit-temporary/work/permit-uniform/"
+     "source_url": "https://mos.cudzoziemcy.gov.pl/en/categories-information/possibilities-legalization/non-eu-continued-stay/permit-temporary/work/single-permit/"
     },
     {
      "text": "Digital photo (JPG).",
-     "source_url": "https://mos.cudzoziemcy.gov.pl/en/categories-information/possibilities-legalization/non-eu-continued-stay/permit-temporary/work/permit-uniform/"
+     "source_url": "https://mos.cudzoziemcy.gov.pl/en/categories-information/possibilities-legalization/non-eu-continued-stay/permit-temporary/work/single-permit/"
     },
     {
      "text": "Proof of paying the stamp duty and the PLN 100 residence card fee.",
-     "source_url": "https://mos.cudzoziemcy.gov.pl/en/categories-information/possibilities-legalization/non-eu-continued-stay/permit-temporary/work/permit-uniform/"
+     "source_url": "https://mos.cudzoziemcy.gov.pl/en/categories-information/possibilities-legalization/non-eu-continued-stay/permit-temporary/work/single-permit/"
     }
    ],
-   "official_url": "https://mos.cudzoziemcy.gov.pl/en/categories-information/possibilities-legalization/non-eu-continued-stay/permit-temporary/work/permit-uniform/",
+   "official_url": "https://mos.cudzoziemcy.gov.pl/en/categories-information/possibilities-legalization/non-eu-continued-stay/permit-temporary/work/single-permit/",
    "processing": {
     "text": "The voivode aims to decide within 60 days of receiving a complete application. The page warns it may take longer when many applications arrive.",
-    "source_url": "https://mos.cudzoziemcy.gov.pl/en/categories-information/possibilities-legalization/non-eu-continued-stay/permit-temporary/work/permit-uniform/",
+    "source_url": "https://mos.cudzoziemcy.gov.pl/en/categories-information/possibilities-legalization/non-eu-continued-stay/permit-temporary/work/single-permit/",
     "as_of": "2026-12-04",
     "kind": "published_standard"
    },
@@ -109,7 +109,7 @@
    "fees": [
     {
      "text": "Stamp duty PLN 440 for employees, plus a PLN 100 card fee.",
-     "source_url": "https://mos.cudzoziemcy.gov.pl/en/categories-information/possibilities-legalization/non-eu-continued-stay/permit-temporary/work/permit-uniform/"
+     "source_url": "https://mos.cudzoziemcy.gov.pl/en/categories-information/possibilities-legalization/non-eu-continued-stay/permit-temporary/work/single-permit/"
     }
    ]
   },
@@ -195,7 +195,7 @@
  "manual_check": {
   "date": "2026-12-20",
   "urls": [
-   "https://mos.cudzoziemcy.gov.pl/en/informacje/zezw-praca_EN/objasnienie_EN"
+   "https://mos.cudzoziemcy.gov.pl/en/categories-information/doing-the-job/work-permit/"
   ]
  }
 }

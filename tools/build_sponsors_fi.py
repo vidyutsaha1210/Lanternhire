@@ -1,6 +1,6 @@
 """Finland Migri list of certified employers -> data/sponsors_fi.json.
 Official page (checked via WebFetch 2026-12-10; Migri says it updates the list weekly):
-  https://migri.fi/en/certified-employers
+  https://migri.fi/en/employers/certified-employers
 Documented as an HTML table with columns: Employer, Business ID, Date of issue, Date of expiry. No download file.
 UNVERIFIED from the dev sandbox (migri.fi not fetched here): the real run is on GitHub Actions. The parser follows the
 documented format, tolerates extra columns/whitespace, and drops rows whose expiry date is in the past.
@@ -15,7 +15,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from common import http_get, normalize_company
 from build_sponsors_nl import _Tables, _canon
 
-URL = "https://migri.fi/en/certified-employers"
+URL = "https://migri.fi/en/employers/certified-employers"
 OUT = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "data", "sponsors_fi.json")
 ROUTE = "Certified employer"
 

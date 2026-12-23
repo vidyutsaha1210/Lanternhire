@@ -95,7 +95,7 @@
      "label": "Minimum amount"
     }
    ],
-   "note": "The pay must also match Danish standards for the job, and only some parts of pay count. From 2027 a new collective agreement scheme allows DKK 333,000 a year for citizens of 16 listed countries.",
+   "note": "The pay must also match Danish standards for the job, and only some parts of pay count. From 2027 (Danish Immigration Service news, December 2026) a new collective agreement scheme allows DKK 333,000 a year for citizens of 16 listed countries.",
    "fee_source": "https://www.nyidanmark.dk/en-GB/You-want-to-apply/Work/Pay-limit-scheme",
    "fees": [
     {
@@ -633,7 +633,7 @@
    "note": "Fringe benefits and daily allowances do not count.",
    "fees": [
     {
-     "text": "EU Blue Card first permit: EUR 410 online, EUR 610 on paper.",
+     "text": "EU Blue Card first permit: EUR 530 online, EUR 630 on paper.",
      "url": "https://migri.fi/en/eu-blue-card"
     }
    ],

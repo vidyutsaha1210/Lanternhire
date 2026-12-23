@@ -23,6 +23,7 @@ jobs:
       - run: python3 -I -m unittest discover -s tests -p "test_*.py"
         # PLACEHOLDER: add working-directory if repo root differs
       - run: python3 tools/build_all.py
+      - run: python3 tools/build_new_sponsors.py
       - name: Commit changed data
         run: |
           git config user.name "data-bot"

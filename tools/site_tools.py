@@ -47,6 +47,35 @@ def tools_body():
     return "".join(o)
 
 
+NEWS_NAMES = {"US": "United States", "UK": "United Kingdom", "CA": "Canada"}
+CALM = {"proposed": ("Proposed only", "Nothing changes from a proposal. It can be altered or dropped."),
+        "coming": ("Decided, not yet in force", "Not in force yet. Courts or later notices can still change it."),
+        "rule": ("Final rule", "Read the official page for who it applies to before worrying about an application already filed."),
+        "statement": ("Rule changes published", "Start dates differ between changes. The official page lists them."),
+        "announcement": ("Announcement", "An announcement is not always a rule. Check what has actually been decided.")}
+
+
+def latest_news(news, today):
+    if not news.get("items"):
+        return ""
+    o = ['<h2 id="latest">Latest from official sources</h2><p class="muted">Titles as governments published them, checked daily. Not legal advice.</p>']
+    for code, name in NEWS_NAMES.items():
+        mine = [i for i in news["items"] if i["c"] == code]
+        if not mine:
+            continue
+        rows = []
+        for i in mine[:5]:
+            kind, when = i["kind"], ""
+            if kind == "rule" and i.get("effective"):
+                if i["effective"] > today:
+                    kind = "coming"
+                when = f' · starts {E(i["effective"])}'
+            label, calm = CALM[kind]
+            rows.append(f'<div class="lr"><p><span class="stage">{label}</span>{E(i["date"])}{when}</p><p><a href="{E(i["url"])}" rel="noopener">{E(i["title"])}</a></p><p class="src">{calm}</p></div>')
+        o.append(f'<details class="card" {"open" if code == "US" else ""}><summary><b>{name}</b>: {len(rows)}</summary>{"".join(rows)}</details>')
+    return "".join(o)
+
+
 def news_body():
     changes = sorted(_load("data/rule_changes.json", []), key=lambda x: x["date"], reverse=True)
     new = _load("data/new_sponsors.json", {"rows": [], "since": "", "updated": ""})
@@ -56,7 +85,9 @@ def news_body():
         live = c["date"] <= today
         o.append(f'<div class="card"><p><span class="stage{" in" if live else ""}">{"In force" if live else "Decided, not yet in force"}</span><b>{E(c["country"])}</b> · from {E(c["date"])}</p>'
                  f'<h3>{E(c["title"])}</h3><p>{E(c["text"])}</p><p class="src">Read {E(c["read"])}. <a href="{E(c["source"])}" rel="noopener">Official page</a></p></div>')
-    o.append(f'<p class="muted">This is not every change. It lists only those we confirmed on an official page.</p><h2 id="sponsors">New on sponsor lists</h2>')
+    o.append('<p class="muted">This is not every change. It lists only those we confirmed on an official page.</p>')
+    o.append(latest_news(_load("data/news.json", {"items": []}), today or ""))
+    o.append('<h2 id="sponsors">New on sponsor lists</h2>')
     rows = new.get("rows", [])
     if not rows:
         o.append("<p>No new names in the last two weeks.</p>")

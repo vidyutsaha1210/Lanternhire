@@ -1,0 +1,58 @@
+{
+ "checked": {
+  "US": "2026-12-23",
+  "UK": "2026-12-23",
+  "CA": "2026-12-23"
+ },
+ "items": [
+  {
+   "c": "UK",
+   "title": "Statement of changes to the Immigration Rules: HC 791, 10 December 2026",
+   "date": "2026-12-15",
+   "url": "https://www.gov.uk/government/publications/statement-of-changes-to-the-immigration-rules-hc-791-10-december-2026",
+   "kind": "statement",
+   "seen": "2026-12-23"
+  },
+  {
+   "c": "US",
+   "title": "Improving Wage Protections for the Temporary and Permanent Employment of Certain Foreign Nationals in the United States",
+   "date": "2026-12-11",
+   "url": "https://www.federalregister.gov/documents/2026/12/11/2026-25225",
+   "kind": "rule",
+   "effective": "2027-02-09",
+   "seen": "2026-12-23"
+  },
+  {
+   "c": "CA",
+   "title": "Building a stronger Canada through a well-managed, predictable immigration system",
+   "date": "2026-11-05",
+   "url": "https://www.canada.ca/en/immigration-refugees-citizenship/news/2026/11/building-a-stronger-canada-through-a-well-managed-predictable-immigration-system.html",
+   "kind": "announcement",
+   "seen": "2026-12-23"
+  },
+  {
+   "c": "CA",
+   "title": "Canada refocusing Express Entry on top talent that drives economic growth",
+   "date": "2026-10-16",
+   "url": "https://www.canada.ca/en/immigration-refugees-citizenship/news/2026/10/canada-refocusing-express-entry-on-top-talent-that-drives-economic-growth.html",
+   "kind": "announcement",
+   "seen": "2026-12-23"
+  },
+  {
+   "c": "UK",
+   "title": "Statement of changes to the Immigration Rules: HC 584, 3 September 2026",
+   "date": "2026-09-03",
+   "url": "https://www.gov.uk/government/publications/statement-of-changes-to-the-immigration-rules-hc-584-3-september-2026",
+   "kind": "statement",
+   "seen": "2026-12-23"
+  },
+  {
+   "c": "UK",
+   "title": "Statement of changes to the Immigration Rules: HC 259, 9 July 2026",
+   "date": "2026-07-09",
+   "url": "https://www.gov.uk/government/publications/statement-of-changes-to-the-immigration-rules-hc-259-9-july-2026",
+   "kind": "statement",
+   "seen": "2026-12-23"
+  }
+ ]
+}

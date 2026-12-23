@@ -6,7 +6,7 @@ Pending items only, one line each. Rules and details live in `CLAUDE.md` and `do
 ### Claude
 - 2.6.0: check the Chrome and Edge reviews until Published. If Edge is still In review after 31 Dec, contact Edge Add-ons support.
 - Email alerts: check the first weekly email (from 24 Dec, about 07:30), then delete the test sign-up.
-- Claude: 2.6.1 is prepared and tested, not pushed (AI scan alerts #59 to #61 and 3 test alerts). Release only after both stores approve 2.6.0 and Vidyut says yes.
+- 2.6.1 is ready and tested: release after both stores approve 2.6.0 and Vidyut says yes.
 - Check the first daily visa-news refresh and the backup of 2.6.0.
 
 ## Future / Upcoming tasks

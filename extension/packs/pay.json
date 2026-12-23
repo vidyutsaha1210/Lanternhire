@@ -202,6 +202,233 @@
     }
    ],
    "payer": ""
+  },
+  "us": {
+   "name": "United States",
+   "visa": "H-1B",
+   "currency": "USD",
+   "period": "year",
+   "source": "https://www.dol.gov/agencies/whd/immigration/h1b",
+   "levels": [],
+   "note": "The way the prevailing wage is worked out changes on 9 February 2027.",
+   "fees": [
+    {
+     "text": "Some new petitions also need an extra US$100,000 payment under a presidential proclamation. Check whether it applies before counting on a job.",
+     "url": "https://www.dol.gov/agencies/whd/immigration/h1b"
+    },
+    {
+     "text": "Petition: US$780, or US$460 for small employers and nonprofits.",
+     "url": "https://www.ecfr.gov/current/title-8/chapter-I/subchapter-B/part-106/section-106.2"
+    },
+    {
+     "text": "Cap registration: US$215.",
+     "url": "https://www.ecfr.gov/current/title-8/chapter-I/subchapter-B/part-106/section-106.2"
+    },
+    {
+     "text": "Visa application at the consulate: US$205.",
+     "url": "https://travel.state.gov/content/travel/en/us-visas/visa-information-resources/fees/fees-visa-services.html"
+    },
+    {
+     "text": "Other employer fees can apply.",
+     "url": "https://www.ecfr.gov/current/title-8/chapter-I/subchapter-B/part-106/section-106.2"
+    }
+   ],
+   "payer": "You can never be made to pay the employer's training fee or fraud prevention fee.",
+   "none": "There is no single minimum. The employer must pay the higher of what it actually pays for the job or the prevailing wage for that occupation and area."
+  },
+  "ca": {
+   "name": "Canada",
+   "visa": "LMIA-based work permit",
+   "currency": "CAD",
+   "period": "year",
+   "source": "https://www.canada.ca/en/employment-social-development/services/foreign-workers/median-wage/high/requirements.html",
+   "levels": [],
+   "note": "",
+   "fees": [
+    {
+     "text": "Labour market assessment (LMIA): CA$1,000 for each position.",
+     "url": "https://www.canada.ca/en/employment-social-development/services/foreign-workers/median-wage/high/requirements.html"
+    },
+    {
+     "text": "Work permit: CA$155 per person.",
+     "url": "https://ircc.canada.ca/english/information/fees/fees.asp"
+    }
+   ],
+   "payer": "The employer pays the LMIA fee and may not recover it from you.",
+   "none": "There is no single minimum. The employer must pay the prevailing wage: the higher of the Job Bank median or what comparable employees there get."
+  },
+  "ae": {
+   "name": "United Arab Emirates",
+   "visa": "work permit",
+   "currency": "AED",
+   "period": "year",
+   "source": "https://u.ae/en/information-and-services/jobs/Sector-of-employment/employment-in-the-private-sector/payment-of-wages",
+   "levels": [],
+   "note": "",
+   "fees": [],
+   "payer": "The employer may not charge you recruitment or employment fees or costs.",
+   "none": "The labour law sets no general minimum salary for private sector workers."
+  },
+  "sa": {
+   "name": "Saudi Arabia",
+   "visa": "work visa and work permit",
+   "currency": "SAR",
+   "period": "year",
+   "source": "https://www.hrsd.gov.sa/en/knowledge-centre/articles/64434",
+   "levels": [],
+   "note": "",
+   "fees": [],
+   "payer": "The employer bears the recruitment, residence and work permit fees and their renewal.",
+   "none": "We have no confirmed minimum salary for foreign workers."
+  },
+  "qa": {
+   "name": "Qatar",
+   "visa": "work and residence permit",
+   "currency": "QAR",
+   "period": "month",
+   "source": "https://www.gco.gov.qa/en/media-centre/top-news/adlsa-statement-minimum-wage-noc/",
+   "levels": [
+    {
+     "amount": 1000,
+     "label": "Minimum basic wage"
+    }
+   ],
+   "note": "If the employer does not provide them, at least QAR 500 a month for housing and QAR 300 for food come on top.",
+   "fees": [
+    {
+     "text": "Work permit: QAR 100 a year.",
+     "url": "https://portal.moi.gov.qa/wps/wcm/connect/wcmlib-internet-en/sa-departmentcommittee/generaladministrationofnationalitybordersandexpatriateaffairs/services/residence+visas/egama1"
+    },
+    {
+     "text": "Residence permit: QAR 300 a year, plus QAR 100 for the ID card.",
+     "url": "https://portal.moi.gov.qa/wps/wcm/connect/wcmlib-internet-en/sa-departmentcommittee/generaladministrationofnationalitybordersandexpatriateaffairs/services/residence+visas/egama1"
+    }
+   ],
+   "payer": ""
+  },
+  "nz": {
+   "name": "New Zealand",
+   "visa": "Accredited Employer Work Visa",
+   "currency": "NZD",
+   "period": "year",
+   "source": "https://www.immigration.govt.nz/visas/accredited-employer-work-visa/",
+   "levels": [],
+   "note": "",
+   "fees": [
+    {
+     "text": "Visa application: from NZ$1,540.",
+     "url": "https://www.immigration.govt.nz/visas/accredited-employer-work-visa/"
+    }
+   ],
+   "payer": "The employer may not charge you for the job or make you pay its recruitment costs.",
+   "none": "No special visa threshold: pay must be at least the adult minimum wage (NZ$23.95 an hour from 1 April 2026) and in line with the market rate."
+  },
+  "pl": {
+   "name": "Poland",
+   "visa": "work permit type A",
+   "currency": "PLN",
+   "period": "month",
+   "source": "https://www.gov.pl/web/family/minimum-wage",
+   "levels": [
+    {
+     "amount": 4806,
+     "label": "National minimum wage for 2026",
+     "to": "2026-12-31"
+    },
+    {
+     "amount": 4950,
+     "label": "National minimum wage from 1 January 2027",
+     "from": "2027-01-01",
+     "to": "2027-12-31"
+    }
+   ],
+   "note": "Pay also must not be lower than that of colleagues doing comparable work.",
+   "fees": [
+    {
+     "text": "Permit fee: PLN 400 for work over 3 months, PLN 200 for up to 3 months.",
+     "url": "https://migrant.poznan.uw.gov.pl/en/legal-alert-1-december-2025-new-regulations-employment-foreigners"
+    }
+   ],
+   "payer": "The employer pays the fee for each work permit application."
+  },
+  "jp": {
+   "name": "Japan",
+   "visa": "work status of residence",
+   "currency": "JPY",
+   "period": "year",
+   "source": "https://www.moj.go.jp/isa/content/001465649.pdf",
+   "levels": [],
+   "note": "",
+   "fees": [
+    {
+     "text": "From 1 October 2026, changing or extending your status costs JPY 10,000 to 75,000, by length of stay (1 year: JPY 33,000 at the counter, 27,000 online).",
+     "url": "https://www.moj.go.jp/isa/content/001465649.pdf"
+    }
+   ],
+   "payer": "",
+   "none": "We have no confirmed salary figure for this status."
+  },
+  "kr": {
+   "name": "South Korea",
+   "visa": "E-7 visa",
+   "currency": "KRW",
+   "period": "year",
+   "source": "https://www.immigration.go.kr/bbs/immigration/211/488810/download.do",
+   "levels": [],
+   "note": "",
+   "fees": [],
+   "payer": "",
+   "none": "The published E-7 minimum salaries ran to 31 December 2026. We have not yet confirmed the 2027 figures."
+  },
+  "hk": {
+   "name": "Hong Kong",
+   "visa": "General Employment Policy",
+   "currency": "HKD",
+   "period": "year",
+   "source": "https://www.immd.gov.hk/eng/services/visas/GEP.html",
+   "levels": [],
+   "note": "",
+   "fees": [
+    {
+     "text": "Application fee: HK$600, not refunded.",
+     "url": "https://www.info.gov.hk/gia/general/202502/26/P2025022600221.htm"
+    },
+    {
+     "text": "Visa issue fee: HK$1,300 for over 180 days, HK$600 otherwise.",
+     "url": "https://www.immd.gov.hk/eng/services/fee-tables/"
+    }
+   ],
+   "payer": "The applicant pays both fees, for each person applying.",
+   "none": "There is no fixed figure: pay must be broadly in line with the market level for professionals there."
+  },
+  "my": {
+   "name": "Malaysia",
+   "visa": "Employment Pass",
+   "currency": "MYR",
+   "period": "month",
+   "source": "https://www.mida.gov.my/media-release/announcement-implementation-of-new-expatriate-employment-policy/",
+   "levels": [
+    {
+     "amount": 5000,
+     "label": "Category III"
+    },
+    {
+     "amount": 10000,
+     "label": "Category II"
+    },
+    {
+     "amount": 20000,
+     "label": "Category I"
+    }
+   ],
+   "note": "These are basic salary figures from 1 June 2026. Some manufacturing roles need at least RM7,000 for Category III.",
+   "fees": [
+    {
+     "text": "Application fee: RM2,000 plus tax. Immigration processing and pass fees come on top.",
+     "url": "https://esd.imi.gov.my/portal/pdf/payment-table-v13.pdf"
+    }
+   ],
+   "payer": "The employer bears the application charges."
   }
  }
 }

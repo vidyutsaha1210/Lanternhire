@@ -2,7 +2,7 @@
 // A figure past its end date, or not re-read for MAX_AGE_DAYS, is never used: the answer is then "check the official page".
 (function (root) {
   const MAX_AGE_DAYS = 120, DAY = 86400000;
-  const COUNTRY = { "united kingdom": "uk", uk: "uk", gb: "uk", germany: "de", de: "de", netherlands: "nl", nl: "nl", denmark: "dk", dk: "dk", ireland: "ie", ie: "ie", singapore: "sg", sg: "sg", sweden: "se", se: "se", australia: "au", au: "au" };
+  const COUNTRY = { "united kingdom": "uk", uk: "uk", gb: "uk", germany: "de", de: "de", netherlands: "nl", nl: "nl", denmark: "dk", dk: "dk", ireland: "ie", ie: "ie", singapore: "sg", sg: "sg", sweden: "se", se: "se", australia: "au", au: "au", "united states": "us", us: "us", usa: "us", canada: "ca", ca: "ca", "united arab emirates": "ae", uae: "ae", ae: "ae", "saudi arabia": "sa", sa: "sa", qatar: "qa", qa: "qa", "new zealand": "nz", nz: "nz", poland: "pl", pl: "pl", japan: "jp", jp: "jp", "south korea": "kr", kr: "kr", "hong kong": "hk", hk: "hk", malaysia: "my", my: "my" };
   const codeFor = (name) => COUNTRY[String(name || "").trim().toLowerCase()] || "";
   const fmt = (n, cur) => cur + " " + Number(n).toLocaleString("en-US", { maximumFractionDigits: 2 });
   const stale = (data, today) => !data || !(Date.parse(today) - Date.parse(data.read) <= MAX_AGE_DAYS * DAY);
@@ -29,7 +29,10 @@
       out.lines.push("Financial services has higher figures.");
       return out;
     }
-    const levels = c.levels.filter((l) => { const n = Number(age); if (!(n > 0)) return true; return !(l.min_age && n < l.min_age) && !(l.max_age && n > l.max_age); });
+    if (!c.sets && !c.levels.length) { out.lines.push(c.none || "We have no confirmed salary figure for this country yet."); return out; }
+    const current = c.levels.filter((l) => (!l.from || today >= l.from) && !expired(l.to));
+    if (!set && !current.length) { out.state = "stale"; out.lines.push("Our figure for " + c.name + " is out of date. Please read the official page."); return out; }
+    const levels = current.filter((l) => { const n = Number(age); if (!(n > 0)) return true; return !(l.min_age && n < l.min_age) && !(l.max_age && n > l.max_age); });
     levels.forEach((l) => out.lines.push(l.label + ": " + fmt(l.amount, c.currency) + per + " — " + (value >= l.amount ? "this pay reaches it" : "this pay is below it")));
     const met = levels.filter((l) => value >= l.amount).length;
     out.state = met === levels.length ? "meets" : met === 0 ? "below" : "depends";

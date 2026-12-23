@@ -10,7 +10,8 @@ Pending items only, one line each. Rules and details live in `CLAUDE.md` and `do
 ### Claude
 - 2.5.1: check Edge until Published. If still In review after 31 Dec, contact Edge Add-ons support.
 - Release 2.6.0 (ideas 1 to 11 and the visa-fit bar, built and tested) after Vidyut says yes; send the zip for upload.
-- Email alerts: check Resend shows getlanternhire.com as Verified; after the release test sign-up, confirm, send, renew and delete; add alerts to the shared cost notes.
+- Email alerts: after the release test sign-up, confirm, send, renew and delete.
+- Email alerts: add them to the shared cost notes before the release.
 - After the release: check the first daily visa-news refresh worked.
 
 ## Future / Upcoming tasks

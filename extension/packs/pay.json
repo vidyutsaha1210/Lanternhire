@@ -515,10 +515,10 @@
      "to": "2027-12-31"
     }
    ],
-   "note": "From 2027, a year: Flanders EUR 65,362 (Blue Card) and EUR 50,278 (highly skilled); Wallonia EUR 70,741 (Blue Card) and EUR 54,709 (highly skilled). Check the region where you would work.",
+   "note": "From 2027, a year: Flanders EUR 65,362 (Blue Card) and EUR 50,278 (highly skilled). Check the region where you would work.",
    "fees": [
     {
-     "text": "Federal contribution fee: EUR 152 (under-18s free). Other charges can apply.",
+     "text": "Federal contribution fee: EUR 152. Other charges can apply.",
      "url": "https://dofi.ibz.be/en/themes/faq/contribution-fee"
     }
    ],
@@ -691,7 +691,7 @@
    "visa": "EU Blue Card / salaried worker",
    "currency": "EUR",
    "period": "month",
-   "source": "https://guichet.public.lu/en/citoyens/immigration/plus-3-mois/ressortissant-tiers/hautement-qualifie/salarie-hautement-qualifie.html",
+   "source": "https://guichet.public.lu/fr/citoyens/immigration/vivre/non-luxembourg/immigration/pays-tiers/hautement-qualifie/salarie-hautement-qualifie.html",
    "levels": [
     {
      "amount": 2771.33,
@@ -718,7 +718,7 @@
    "fees": [
     {
      "text": "EU Blue Card residence permit: EUR 80.",
-     "url": "https://guichet.public.lu/en/citoyens/immigration/plus-3-mois/ressortissant-tiers/hautement-qualifie/salarie-hautement-qualifie.html"
+     "url": "https://guichet.public.lu/fr/citoyens/immigration/vivre/non-luxembourg/immigration/pays-tiers/hautement-qualifie/salarie-hautement-qualifie.html"
     }
    ],
    "payer": ""

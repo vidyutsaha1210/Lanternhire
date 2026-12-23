@@ -55,10 +55,10 @@
     }
    ],
    "processing": {
-    "text": "The official page does not publish a processing time. It only says an approved visa D is valid for 6 months.",
-    "source_url": "https://guichet.public.lu/fr/citoyens/immigration/vivre/non-luxembourg/immigration/pays-tiers/hautement-qualifie/salarie-hautement-qualifie.html",
-    "as_of": "2026-12-04",
-    "kind": "not_published"
+    "text": "A guichet.lu list of processing times gives 90 days for the EU Blue Card authorisation. The list is undated.",
+    "source_url": "https://guichet.public.lu/dam-assets/catalogue-formulaires/immigration/document/docs-communs/delais-traitements/delais-traitements-fr.pdf",
+    "as_of": "2026-12-23",
+    "kind": "published_standard"
    },
    "job_loss": {
     "text": "Under the EU Blue Card rules, if you lose your job you have three months to find a new one if you have held the card for less than 2 years, and six months if you have held it for more than 2 years. If you are still without a job after that, the card can be withdrawn and you may have to leave the country. Your country's own page may add detail.",
@@ -133,7 +133,7 @@
    "applies_when": "You have worked for the group abroad for at least 3 uninterrupted months immediately before the transfer and have a transfer agreement.",
    "steps": [
     {
-     "text": "Apply for the authorisation to stay as an intra-corporate transferee before you enter Luxembourg. An application made after entry is not admissible.",
+     "text": "The Luxembourg host company applies for your authorisation to stay as an intra-corporate transferee before you enter. An application made after entry is not admissible.",
      "source_url": "https://guichet.public.lu/dam-assets/catalogue-formulaires/immigration/document/tiers/transfere/autorisation-sejour-note-ICT/autorisation-sejour-transfere-ict-note-en.pdf"
     },
     {
@@ -180,10 +180,10 @@
     }
    ],
    "processing": {
-    "text": "The official note does not state a processing time or a fee.",
-    "source_url": "https://guichet.public.lu/dam-assets/catalogue-formulaires/immigration/document/tiers/transfere/autorisation-sejour-note-ICT/autorisation-sejour-transfere-ict-note-en.pdf",
-    "as_of": "2026-12-04",
-    "kind": "not_published"
+    "text": "A guichet.lu list of processing times gives 3 months for a transferred worker. The list is undated.",
+    "source_url": "https://guichet.public.lu/dam-assets/catalogue-formulaires/immigration/document/docs-communs/delais-traitements/delais-traitements-fr.pdf",
+    "as_of": "2026-12-23",
+    "kind": "published_standard"
    },
    "work_permit": true,
    "official_url": "https://guichet.public.lu/dam-assets/catalogue-formulaires/immigration/document/tiers/transfere/autorisation-sejour-note-ICT/autorisation-sejour-transfere-ict-note-en.pdf"
@@ -197,7 +197,6 @@
  ],
  "caveats": [
   "Always confirm on the official page; rules change.",
-  "No processing time is published on the pages read for any Luxembourg route.",
   "The Blue Card page shows two different salary figures (65,562 and 65,652 euro). Check the current amount with the authorities.",
   "Fees are not stated on the pages read."
  ],

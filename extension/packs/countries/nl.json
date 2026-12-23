@@ -57,7 +57,7 @@
    "processing": {
     "text": "The legal decision period is 90 days. For recognised sponsors the IND usually needs less time, and its target for a complete application is 2 weeks.",
     "source_url": "https://ind.nl/en/after-your-application/decision-periods",
-    "as_of": "2026-12-04",
+    "as_of": "2026-12-23",
     "kind": "published_standard"
    },
    "work_permit": true,
@@ -67,7 +67,7 @@
    "id": "nl-eu-blue-card",
    "title": "European Blue Card",
    "summary": "A permit for highly educated workers with a contract of at least 6 months.",
-   "applies_when": "You have a higher education diploma (3+ years) or 5 years of experience, and a contract of at least 6 months that meets the income rules.",
+   "applies_when": "You have a higher education diploma (3+ years) or 5 years of experience (3 for IT managers and professionals), and a contract of at least 6 months that meets the income rules.",
    "steps": [
     {
      "text": "Check the requirements, including the income requirement.",
@@ -109,9 +109,9 @@
     }
    ],
    "processing": {
-    "text": "The decision period is 30 days for recognised-sponsor applications and 90 days for all other applications.",
+    "text": "30 days with a recognised sponsor, 45 days if you already hold certain Dutch work or research permits, otherwise 90 days.",
     "source_url": "https://ind.nl/en/after-your-application/decision-periods",
-    "as_of": "2026-12-04",
+    "as_of": "2026-12-23",
     "kind": "published_standard"
    },
    "job_loss": {
@@ -152,10 +152,10 @@
     }
    ],
    "processing": {
-    "text": "The official page does not publish a base processing time. The IND may extend the decision period by 30 days for first applications.",
+    "text": "The legal decision period is 90 days. For first applications the IND may extend it by 30 days.",
     "source_url": "https://ind.nl/en/after-your-application/decision-periods",
-    "as_of": "2026-12-04",
-    "kind": "not_published"
+    "as_of": "2026-12-23",
+    "kind": "published_standard"
    },
    "work_permit": true,
    "official_url": "https://ind.nl/en/residence-permits/work/residence-permit-for-orientation-year"

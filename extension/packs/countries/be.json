@@ -6,7 +6,7 @@
   "available": false,
   "what": "No public sponsor list found on the official site. Employers apply through the one-stop counter and the file goes to the competent region (Flanders, Wallonia or Brussels).",
   "source_name": "Working in Belgium: single permit",
-  "source_url": "https://www.workinginbelgium.fgov.be/en/single-permit.html"
+  "source_url": "https://dofi.ibz.be/en/themas/onderdanen-van-derde-landen/werk/single-permit"
  },
  "routes": [
   {
@@ -20,7 +20,7 @@
      "source_url": "https://home-affairs.ec.europa.eu/policies/migration-and-asylum/eu-immigration-portal/highly-qualified-worker-belgium_en"
     },
     {
-     "text": "Get the decision (annex 46) or a certificate pending decision (annex 47).",
+     "text": "You get annex 46 (the permit decision), or annex 47 if the authorities did not decide in time.",
      "source_url": "https://home-affairs.ec.europa.eu/policies/migration-and-asylum/eu-immigration-portal/highly-qualified-worker-belgium_en"
     },
     {
@@ -87,7 +87,7 @@
     },
     {
      "text": "You may start work only after both the work and residence parts are approved.",
-     "source_url": "https://www.workinginbelgium.fgov.be/en/single-permit.html"
+     "source_url": "https://dofi.ibz.be/en/themas/onderdanen-van-derde-landen/werk/single-permit"
     }
    ],
    "documents": [
@@ -117,13 +117,13 @@
     }
    ],
    "processing": {
-    "text": "The official pages read do not publish a processing time for the general single permit.",
-    "source_url": "https://taipei.diplomatie.belgium.be/en/travel-belgium/visa-belgium/long-stays-over-90-days/employee-single-permit",
-    "as_of": "2026-12-04",
-    "kind": "not_published"
+    "text": "The Immigration Office states a 4-month decision period, counted from the date the region finds the file admissible. It can be extended in exceptional cases.",
+    "source_url": "https://dofi.ibz.be/en/themas/onderdanen-van-derde-landen/werk/single-permit",
+    "as_of": "2026-12-23",
+    "kind": "published_standard"
    },
    "work_permit": true,
-   "official_url": "https://www.workinginbelgium.fgov.be/en/single-permit.html"
+   "official_url": "https://dofi.ibz.be/en/themas/onderdanen-van-derde-landen/werk/single-permit"
   }
  ],
  "general_documents": [
@@ -144,7 +144,7 @@
  "manual_check": {
   "date": "2026-12-20",
   "urls": [
-   "https://www.workinginbelgium.fgov.be/en/single-permit.html"
+   "https://dofi.ibz.be/en/themas/onderdanen-van-derde-landen/werk/single-permit"
   ]
  }
 }

@@ -20,11 +20,11 @@
   },
   "uk": {
    "degree": {
-    "text": "The test is the skill level of the job, not your own degree.",
+    "text": "The visa classes the job by its skill level.",
     "url": "https://www.gov.uk/skilled-worker-visa/your-job"
    },
    "recent_graduate": {
-    "text": "A lower salary can apply if you are under 26 or on, or recently on, a Student or Graduate visa. A UK degree alone is not enough.",
+    "text": "A lower salary can apply if you are under 26 or on, or recently on, a Student or Graduate visa.",
     "url": "https://www.gov.uk/skilled-worker-visa/when-you-can-be-paid-less"
    }
   },
@@ -152,7 +152,7 @@
   },
   "be": {
    "degree": {
-    "text": "In Flanders, the highly skilled route needs a higher education diploma of at least 3 years.",
+    "text": "In Flanders, the highly skilled route needs a higher education diploma from a course of at least 3 years, or at qualification level 5.",
     "url": "https://www.vlaanderen.be/en/working-enterprise-and-investment/working/employing-a-foreigner-in-flanders/categories/highly-skilled"
    }
   },

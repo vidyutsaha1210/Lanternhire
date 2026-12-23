@@ -139,7 +139,7 @@ class CheckOfferPage(unittest.TestCase):
     def test_every_fact_has_an_official_source_and_both_languages(self):
         t = open(os.path.join(SITE, "check-offer", "index.html"), encoding="utf-8").read()
         self.assertEqual(t.count('class="l-en"'), t.count('class="l-hi" hidden'))
-        for host in ("mea.gov.in", "u.ae", "slbfe.lk"):
+        for host in ("mea.gov.in", "u.ae", "hrsd.gov.sa"):
             self.assertIn(host, t)
         self.assertNotIn("<form", t)
         self.assertIn("/js/offer-check.js", t)

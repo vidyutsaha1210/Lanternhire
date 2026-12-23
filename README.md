@@ -6,7 +6,7 @@ Free job-seeker browser extension (Chrome, Manifest V3). Everything runs on the 
 - Pay, scam and ATS cards: pay range, scam warning signs, which hiring system hosts the page.
 - Resume: on-device rating, match against the job, and rule-based tailoring tips. Nothing is uploaded.
 - Advice: one plain verdict (apply / tailor / think / skip) with the reasons.
-- Visa: sponsor history from official lists (US, UK, Canada, Netherlands), "no sponsorship" wording, permit finder, 32 country visa packs with official sources.
+- Visa: sponsor history from official lists (US, UK, Canada, Netherlands), "no sponsorship" wording, permit finder, 29 country visa packs with official sources.
 - Tracker: saved jobs, statuses, follow-up nudges, saved searches with one-click job-board links.
 - Application helpers: Quick copy of your details, Fill my details (contact fields only, never submits), Cover letter draft (plain template, no AI), Find people (search links for recruiters and hiring managers; nothing collected).
 

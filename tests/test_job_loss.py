@@ -26,7 +26,7 @@ class T(unittest.TestCase):
                         self.assertIn("three months", jl.get("text", ""), f)
                         self.assertIn("six months", jl.get("text", ""), f)
                         self.assertRegex(jl.get("as_of", ""), r"^\d{4}-\d{2}-\d{2}$", f)
-        self.assertEqual(found, 11)  # 11 countries
+        self.assertEqual(found, 10)  # 10 countries
 
     def test_there_is_only_one_pack_folder(self):
         # A second, stale copy once lived in packs/ and the pre-release sync would have overwritten the corrected files with it.

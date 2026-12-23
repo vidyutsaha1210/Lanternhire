@@ -19,13 +19,10 @@ Limits: warn after 90 days, fail after 180 days (lists warn after 45). Level: A 
 | Spain | C | 2 | 2026-12-04 | 2026-12-21 | ok |
 | Finland | A | 3 | 2026-11-14 | 2026-12-21 | ok |
 | France | C | 4 | 2026-11-14 | 2026-12-21 | ok |
-| Hong Kong | C | 2 | 2026-12-04 | 2026-12-21 | ok |
 | Ireland | B | 3 | 2026-12-04 | 2026-12-21 | ok |
 | Italy | C | 3 | 2026-11-14 | 2026-12-21 | ok |
 | Japan | C | 2 | 2026-12-04 | 2026-12-21 | ok |
-| South Korea | C | 2 | 2026-12-04 | 2026-12-21 | ok |
 | Luxembourg | C | 3 | 2026-11-14 | 2026-12-21 | ok |
-| Malta | C | 3 | 2026-11-14 | 2026-12-21 | ok |
 | Malaysia | C | 1 | 2026-12-04 | 2026-12-21 | ok |
 | Netherlands | A | 3 | 2026-11-14 | 2026-12-21 | ok |
 | Norway | C | 1 | 2026-12-04 | 2026-12-21 | ok |

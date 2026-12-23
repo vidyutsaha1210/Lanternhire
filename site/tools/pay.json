@@ -381,58 +381,6 @@
    "payer": "",
    "none": "There is no fixed yen minimum: pay must be no less than a Japanese national would receive for comparable work."
   },
-  "kr": {
-   "name": "South Korea",
-   "visa": "E-7 visa",
-   "currency": "KRW",
-   "period": "year",
-   "source": "https://www.moj.go.kr/bbs/moj/184/601893/artclView.do",
-   "levels": [
-    {
-     "amount": 31120000,
-     "label": "E-7-1 (professional), 2026",
-     "from": "2026-02-01",
-     "to": "2026-12-31"
-    },
-    {
-     "amount": 25890000,
-     "label": "E-7-2 and E-7-3, 2026",
-     "from": "2026-02-01",
-     "to": "2026-12-31"
-    },
-    {
-     "amount": 26000000,
-     "label": "E-7-4, 2026",
-     "from": "2026-02-01",
-     "to": "2026-12-31"
-    }
-   ],
-   "note": "The published figures run to 31 December 2026.",
-   "fees": [],
-   "payer": "",
-   "none": ""
-  },
-  "hk": {
-   "name": "Hong Kong",
-   "visa": "General Employment Policy",
-   "currency": "HKD",
-   "period": "year",
-   "source": "https://www.immd.gov.hk/eng/services/visas/GEP.html",
-   "levels": [],
-   "note": "",
-   "fees": [
-    {
-     "text": "Application fee: HK$600, not refunded.",
-     "url": "https://www.info.gov.hk/gia/general/202502/26/P2025022600221.htm"
-    },
-    {
-     "text": "Visa issue fee: HK$1,300 for over 180 days, HK$600 otherwise.",
-     "url": "https://www.immd.gov.hk/eng/services/fee-tables/"
-    }
-   ],
-   "payer": "The applicant pays both fees, for each person applying.",
-   "none": "There is no fixed figure: pay must be broadly in line with the market level for professionals there."
-  },
   "my": {
    "name": "Malaysia",
    "visa": "Employment Pass",
@@ -722,23 +670,6 @@
     }
    ],
    "payer": ""
-  },
-  "mt": {
-   "name": "Malta",
-   "visa": "single permit / EU Blue Card",
-   "currency": "EUR",
-   "period": "year",
-   "source": "https://legislation.mt/eli/sl/217.27/eng/pdf",
-   "levels": [],
-   "note": "",
-   "fees": [
-    {
-     "text": "First application: EUR 600. Renewal: EUR 150 a year.",
-     "url": "https://identita.gov.mt/expatriates-unit-main-page/noneu-nationals/employment-related-permits/single-permit/single-permit-application/"
-    }
-   ],
-   "payer": "The employer or the worker can make the single permit payment.",
-   "none": "The EU Blue Card needs at least 1.5 times Malta's average gross yearly salary (1.2 times for some occupations). The Key Employee Initiative needs at least EUR 45,000 a year."
   },
   "no": {
    "name": "Norway",

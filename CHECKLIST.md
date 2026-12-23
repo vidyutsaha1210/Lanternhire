@@ -6,7 +6,6 @@ Pending items only, one line each. Rules and details live in `CLAUDE.md` and `do
 ### Vidyut
 - Sign in to Bing Webmaster Tools in the built-in browser.
 - Discuss the 2.6.0 release, then say yes or no (nothing is pushed until then).
-- Say whether to drop the other home-country routes (Sri Lanka, Nepal, Indonesia, Philippines, Kenya, Mexico).
 - Email alerts: give access to set up the sending service (Resend and Cloudflare) when you want it switched on.
 
 ### Claude
@@ -23,7 +22,7 @@ Pending items only, one line each. Rules and details live in `CLAUDE.md` and `do
   1. Read the Search Console validation result for the sponsor check page; more company pages once Search Console shows enough clicks.
   2. Ask Vidyut before the site release: country page titles about work visa sponsorship.
 - Every Mon from 28 Dec (Claude): weekly official-source scan of all countries and every site fact; log in `docs/WEEKLY-SCAN.md`. Renew `manual_check` dates (valid 14 days).
-- 2 Jan 2027 (Claude): update 2027 salary figures for Denmark, Finland, Austria, Belgium, Singapore and Korea.
+- 2 Jan 2027 (Claude): update 2027 salary figures for Denmark, Finland, Austria, Belgium and Singapore.
 - 2 Jan 2027, then monthly on the 2nd (Claude): GitHub allowance check, package audit and traction row in `docs/GROWTH.md`.
 - 3 Jan 2027 (Claude): check whether AI Scan still runs once Copilot Pro+ ends.
 - 4 Jan 2027 (Claude): permit salary check and Ontario pay transparency note.

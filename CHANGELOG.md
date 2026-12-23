@@ -12,7 +12,8 @@
 - Email job alerts, with optional rule news, are built but switched off.
 - Facts re-checked against official pages for all countries and corrected, among them Finland (EU Blue Card terms, fee, times, certified employer list), Austria EU Blue Card, Poland (labour market test abolished), US (Form WH-4 step removed, premium processing in business days, DS-160), Canada and New Zealand document rules, Belgium, Luxembourg, Netherlands and Malta processing times, Korea and Sweden waiting times. Figures that could not be confirmed were removed (among them Wallonia 2027 pay, Qatar residence permit fee).
 - Australia processing times added from the Home Affairs lookup tool (read 23 Dec 2026).
-- Check this offer: the Pakistan and Bangladesh routes are removed.
+- Check this offer: routes are now India, United Arab Emirates and Saudi Arabia; the other home-country routes are removed.
+- Country guides: Malta, Hong Kong and South Korea are removed (29 countries); their old web addresses go to the country list.
 - Permissions: unchanged.
 
 ## 2.5.1, 22 Dec 2026 (extension)

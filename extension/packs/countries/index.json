@@ -4,7 +4,7 @@
    "code": "au",
    "name": "Australia",
    "routes": 4,
-   "updated": "2026-12-08",
+   "updated": "2026-12-23",
    "checked": "2026-12-21",
    "review": false
   },
@@ -68,23 +68,15 @@
    "code": "fr",
    "name": "France",
    "routes": 4,
-   "updated": "2026-12-20",
+   "updated": "2026-12-21",
    "checked": "2026-12-21",
-   "review": true
+   "review": false
   },
   {
    "code": "de",
    "name": "Germany",
    "routes": 4,
    "updated": "2026-12-20",
-   "checked": "2026-12-21",
-   "review": false
-  },
-  {
-   "code": "hk",
-   "name": "Hong Kong",
-   "routes": 2,
-   "updated": "2026-12-04",
    "checked": "2026-12-21",
    "review": false
   },
@@ -129,28 +121,20 @@
    "review": false
   },
   {
-   "code": "mt",
-   "name": "Malta",
-   "routes": 3,
-   "updated": "2026-12-20",
-   "checked": "2026-12-21",
-   "review": false
-  },
-  {
    "code": "nl",
    "name": "Netherlands",
    "routes": 3,
-   "updated": "2026-12-20",
+   "updated": "2026-12-21",
    "checked": "2026-12-21",
-   "review": true
+   "review": false
   },
   {
    "code": "nz",
    "name": "New Zealand",
    "routes": 4,
-   "updated": "2026-12-04",
+   "updated": "2026-12-21",
    "checked": "2026-12-21",
-   "review": true
+   "review": false
   },
   {
    "code": "no",
@@ -188,23 +172,15 @@
    "code": "sa",
    "name": "Saudi Arabia",
    "routes": 2,
-   "updated": "2026-12-20",
+   "updated": "2026-12-21",
    "checked": "2026-12-21",
-   "review": true
+   "review": false
   },
   {
    "code": "sg",
    "name": "Singapore",
    "routes": 3,
    "updated": "2026-12-04",
-   "checked": "2026-12-21",
-   "review": false
-  },
-  {
-   "code": "kr",
-   "name": "South Korea",
-   "routes": 2,
-   "updated": "2026-12-08",
    "checked": "2026-12-21",
    "review": false
   },
@@ -228,9 +204,9 @@
    "code": "ch",
    "name": "Switzerland",
    "routes": 2,
-   "updated": "2026-12-20",
+   "updated": "2026-12-21",
    "checked": "2026-12-21",
-   "review": true
+   "review": false
   },
   {
    "code": "ae",
@@ -252,9 +228,9 @@
    "code": "us",
    "name": "United States",
    "routes": 5,
-   "updated": "2026-12-20",
+   "updated": "2026-12-21",
    "checked": "2026-12-21",
-   "review": true
+   "review": false
   }
  ]
 }

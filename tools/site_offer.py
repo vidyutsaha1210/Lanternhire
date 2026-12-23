@@ -35,43 +35,6 @@ ROUTES = [
          "यूएई श्रम कानून के तहत भर्ती का खर्च देना नियोक्ता की ज़िम्मेदारी है।",
          "UAE government portal, tips to avoid labour and visa fraud", "https://u.ae/en/information-and-services/visa-and-emirates-id/visa-information/tips-to-avoid-labour-and-visa-fraud"),
     ], []),
-    ("srilanka", "Recruited from Sri Lanka", "श्रीलंका से भर्ती", [
-        ("The Sri Lanka Bureau of Foreign Employment (SLBFE) licenses recruitment agencies for one year at a time, renewable. Its site has a Valid Licensed Agencies section.",
-         "श्रीलंका ब्यूरो ऑफ़ फ़ॉरेन एम्प्लॉयमेंट (SLBFE) भर्ती एजेंसियों को एक बार में एक वर्ष का लाइसेंस देता है, जिसका नवीनीकरण हो सकता है। उसकी साइट पर 'Valid Licensed Agencies' अनुभाग है।",
-         "SLBFE, licensed recruitment agencies", "https://www.slbfe.lk/licensed-recruitment-agencies-in-sri-lanka"),
-        ("SLBFE hotline: 1989 or +94 11 2 880 500.",
-         "SLBFE हॉटलाइन: 1989 या +94 11 2 880 500।",
-         "SLBFE, licensed recruitment agencies", "https://www.slbfe.lk/licensed-recruitment-agencies-in-sri-lanka"),
-    ], []),
-    ("nepal", "Recruited from Nepal", "नेपाल से भर्ती", [
-        ("The Department of Foreign Employment lists licensed recruitment institutions on its foreign-job site.",
-         "विदेश रोजगार विभाग अपनी विदेशी रोज़गार साइट पर लाइसेंस प्राप्त भर्ती संस्थाओं की सूची देता है।",
-         "Department of Foreign Employment, Nepal", "https://dofe.gov.np/"),
-        ("The Department runs an online complaint and case system, and a toll-free number: 1140.",
-         "विभाग की ऑनलाइन शिकायत और मामला प्रणाली है, और टोल-फ़्री नंबर है: 1140।",
-         "Department of Foreign Employment, Nepal", "https://dofe.gov.np/"),
-    ], [("Licensed agencies list", "https://foreignjob.dofe.gov.np/Home/RecruitmentAgency"), ("Complaints", "https://ujuri.dofe.gov.np/")]),
-    ("indonesia", "Recruited from Indonesia", "इंडोनेशिया से भर्ती", [
-        ("The Indonesian Migrant Worker Protection Agency (KP2MI) runs a directory of placement companies (P3MI) with each company's status, such as Active or suspended. Check the company name there before you pay or sign.",
-         "इंडोनेशियाई प्रवासी श्रमिक संरक्षण एजेंसी (KP2MI) प्लेसमेंट कंपनियों (P3MI) की निर्देशिका चलाती है, जिसमें हर कंपनी की स्थिति दी जाती है, जैसे Active या निलंबित। पैसे देने या हस्ताक्षर करने से पहले कंपनी का नाम वहाँ जाँचें।",
-         "KP2MI, P3MI directory (SISKOP2MI)", "https://siskop2mi.bp2mi.go.id//profil/lembaga/list_lembaga/p3mi"),
-        ("KP2MI complaint lines: 08001000 inside Indonesia, +62 21 29244800 from abroad, and WhatsApp 0811-8080-141.",
-         "KP2MI की शिकायत लाइनें: इंडोनेशिया के अंदर 08001000, विदेश से +62 21 29244800, और WhatsApp 0811-8080-141।",
-         "KP2MI, Indonesia", "https://kp2mi.go.id/", "19 Dec 2026"),
-    ], [("Placement companies (P3MI)", "https://siskop2mi.bp2mi.go.id//profil/lembaga/list_lembaga/p3mi"), ("Complaints: call centre and WhatsApp", "https://kp2mi.go.id/")]),
-    ("philippines", "Recruited from the Philippines", "फ़िलीपींस से भर्ती", [
-        ("The Department of Migrant Workers (DMW) lists approved job orders, which come from licensed recruitment agencies. Always ask the agency whether a job order is still active before you apply.",
-         "प्रवासी श्रमिक विभाग (DMW) स्वीकृत जॉब ऑर्डर की सूची देता है, जो लाइसेंस प्राप्त भर्ती एजेंसियों से आते हैं। आवेदन से पहले एजेंसी से पूछें कि जॉब ऑर्डर अभी चालू है या नहीं।",
-         "DMW, Approved Job Orders", "https://dmw.gov.ph/inquiry/approved-job-orders"),
-    ], [("Approved job orders", "https://dmw.gov.ph/inquiry/approved-job-orders")]),
-    ("kenya", "Recruited from Kenya", "केन्या से भर्ती", [
-        ("The National Employment Authority (NEA) warns the public to do due diligence on any recruitment agency, and says an agency's registration status can be checked on the NEA website.",
-         "राष्ट्रीय रोज़गार प्राधिकरण (NEA) जनता को किसी भी भर्ती एजेंसी की पूरी जाँच-पड़ताल करने की चेतावनी देता है, और कहता है कि एजेंसी की पंजीकरण स्थिति NEA की वेबसाइट पर जाँची जा सकती है।",
-         "NEA, caution to the public", "https://nea.go.ke/news/caution-to-members-of-the-public"),
-        ("NEA publishes a list of accredited recruitment agencies on its accreditation page.",
-         "NEA अपने मान्यता पेज पर मान्यता प्राप्त भर्ती एजेंसियों की सूची प्रकाशित करता है।",
-         "NEA, accreditation for recruitment agencies", "https://nea.go.ke/web/accreditation-for-recruitment-agencies/"),
-    ], [("Accredited agencies", "https://nea.go.ke/web/accreditation-for-recruitment-agencies/")]),
     ("saudi", "Job in Saudi Arabia", "सऊदी अरब में नौकरी", [
         ("Private-sector employment contracts are documented on the Qiwa platform. The worker can approve, reject or ask for changes in their own Qiwa account, and the contract counts as certified by the Ministry when both sides agree.",
          "निजी क्षेत्र के रोज़गार अनुबंध Qiwa प्लेटफ़ॉर्म पर दर्ज होते हैं। कर्मचारी अपने Qiwa खाते में उसे मंज़ूर, अस्वीकार या बदलाव के लिए कह सकता है, और दोनों पक्षों के सहमत होने पर अनुबंध मंत्रालय द्वारा प्रमाणित माना जाता है।",
@@ -80,21 +43,10 @@ ROUTES = [
          "घरेलू कामगारों के लिए मंत्रालय का कहना है कि भर्ती के लेन-देन Musaned प्लेटफ़ॉर्म से होने चाहिए, और वह बिना लाइसेंस वाले भर्ती कार्यालयों का निरीक्षण करता है।",
          "HRSD, Musaned and contractual rights", "https://www.hrsd.gov.sa/en/media-center/news/%D8%AD%D9%81%D8%B8-%D8%A7%D9%84%D8%AD%D9%82%D9%88%D9%82-%D8%A7%D9%84%D8%AA%D8%B9%D8%A7%D9%82%D8%AF%D9%8A%D8%A9-%D8%A8%D9%8A%D9%86-%D8%A3%D8%B5%D8%AD%D8%A7%D8%A8-%D8%A7%D9%84%D8%B9%D9%85%D9%84-%D9%88%D8%A7%D9%84%D8%B9%D9%85%D8%A7%D9%84%D8%A9"),
     ], []),
-    ("mexico", "Mexico to the United States", "मेक्सिको से अमेरिका", [
-        ("In the US H-2A programme, workers may not pay any recruitment fee to get the job or the visa, and the employer must forbid its recruiters from taking payments from workers.",
-         "अमेरिका के H-2A कार्यक्रम में कामगार को नौकरी या वीज़ा पाने के लिए कोई भर्ती शुल्क नहीं देना होता, और नियोक्ता को अपने भर्तीकर्ताओं को कामगारों से पैसे लेने से रोकना होता है।",
-         "US Department of Labor, H-2A compliance review", "https://www.dol.gov/agencies/whd/h2a-compliance-review"),
-        ("The US Department of Labor publishes a Foreign Labor Recruiter List so workers can check whether a recruiter is recruiting for a real H-2B job. The case number on the list leads to the job order in the Electronic Job Registry.",
-         "अमेरिकी श्रम विभाग Foreign Labor Recruiter List प्रकाशित करता है, ताकि कामगार जाँच सकें कि कोई भर्तीकर्ता असली H-2B नौकरी के लिए भर्ती कर रहा है या नहीं। सूची में दिया केस नंबर Electronic Job Registry में उस जॉब ऑर्डर तक ले जाता है।",
-         "US Department of Labor, Foreign Labor Recruiter List", "https://www.dol.gov/agencies/eta/foreign-labor/recruiter-list"),
-        ("Mexico's National Employment Service (SNE) and the US and Canadian authorities offer personal help to check that a job vacancy abroad is real.",
-         "मेक्सिको की राष्ट्रीय रोज़गार सेवा (SNE) और अमेरिका व कनाडा के अधिकारी विदेश में किसी नौकरी की रिक्ति असली है या नहीं, यह जाँचने में व्यक्तिगत सहायता देते हैं।",
-         "Government of Mexico, joint SRE and STPS statement (2023)", "https://www.gob.mx/sre/prensa/acuerdan-autoridades-laborales-y-embajadas-verificar-ofertas-de-empleo-en-el-extranjero-para-evitar-fraudes-327086?idiom=es"),
-    ], [("Recruiter list (US)", "https://www.dol.gov/agencies/eta/foreign-labor/recruiter-list"), ("Empleo portal (Mexico)", "https://www.empleo.gob.mx/")]),
 ]
 
 # Routes where the official pages are not yet verified here: the page says so and lets people ask for them.
-PENDING = [("Qatar", "क़तर"), ("Kuwait", "कुवैत"), ("Oman", "ओमान"), ("Bahrain", "बहरीन"), ("Malaysia", "मलेशिया"), ("Vietnam", "वियतनाम"), ("Nigeria", "नाइजीरिया"), ("Ghana", "घाना"), ("Uganda", "युगांडा"), ("Ethiopia", "इथियोपिया")]
+PENDING = [("Qatar", "क़तर"), ("Kuwait", "कुवैत"), ("Oman", "ओमान"), ("Bahrain", "बहरीन")]
 
 FAQ = [
     ("Is this a list of good and bad agents?",

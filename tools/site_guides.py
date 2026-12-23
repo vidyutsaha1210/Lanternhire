@@ -49,7 +49,7 @@ def cta(store):
 REAL_FAQ = [
     ("Is an old job posting always fake?", "No. A job can be real and old, or fake and new. Age alone does not show that a job is closed, so Lanternhire does not count it against a posting by itself."),
     ("Can a tool prove a job is real?", "No. Lanternhire gives a judgement from public clues and says why. Treat it as a hint, then check the company's own hiring page."),
-    ("What should I do if a posting asks me to pay?", "Do not pay. Real employers do not ask you to buy equipment, pay for training or pay for your own background check. You can report a job scam to your national fraud service."),
+    ("What should I do if a posting asks me to pay?", "Do not pay. Employers normally cover equipment, training and background checks. You can report a job scam to your national fraud service."),
     ("Does Lanternhire send my details anywhere?", "It runs only when you click it. Your resume, answers and saved jobs stay on your device. To check a job it looks up the company name on public hiring pages and official lists."),
 ]
 
@@ -76,10 +76,10 @@ def guide_real(store):
          "<li>mentions wire transfers, gift cards, or receiving and forwarding money or packages</li>"
          "<li>gives a free web email address as the company contact</li>"
          "<li>promises high pay for no experience</li>"
-         "<li>pushes you to act fast, or says there is no interview</li>"
+         "<li>offers the job without any interview</li>"
          "<li>describes completing tasks for commission, recruiting others, or depositing money to unlock pay</li></ul>"
          '<p>To report a job scam: <a href="https://reportfraud.ftc.gov/" rel="noopener">United States</a>, '
-         '<a href="https://reportcyberandfraud.canada.ca" rel="noopener">Canada</a>, <a href="https://www.reportfraud.police.uk/" rel="noopener">United Kingdom</a>.</p></div>',
+         '<a href="https://reportcyberandfraud.canada.ca" rel="noopener">Canada</a>, <a href="https://www.reportfraud.police.uk/" rel="noopener">United Kingdom</a> (England, Wales and Northern Ireland; in Scotland call 101).</p></div>',
          '<div class="card"><h2>A quick routine before you apply</h2><ol>'
          "<li>Find the job on the company's own careers page.</li><li>Look at the posted date and any end date.</li>"
          "<li>Read the text for the warning signs above.</li><li>Never pay to get a job.</li></ol>"

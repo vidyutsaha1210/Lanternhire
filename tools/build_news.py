@@ -41,8 +41,14 @@ def parse_us(d):
     return out
 
 
+def title_date(title):
+    """The publication date written in the title (GOV.UK's public_updated_at is the last edit, not publication)."""
+    m = re.search(r"(\d{1,2}) (January|February|March|April|May|June|July|August|September|October|November|December) (\d{4})", title)
+    return datetime.datetime.strptime(" ".join(m.groups()), "%d %B %Y").date().isoformat() if m else None
+
+
 def parse_uk(d):
-    return [{"c": "UK", "title": x["title"], "date": x["public_updated_at"][:10], "url": "https://www.gov.uk" + x["base_path"], "kind": "statement"}
+    return [{"c": "UK", "title": x["title"], "date": title_date(x["title"]) or x["public_updated_at"][:10], "url": "https://www.gov.uk" + x["base_path"], "kind": "statement"}
             for x in d["links"]["documents"]]
 
 

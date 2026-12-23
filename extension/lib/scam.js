@@ -18,13 +18,13 @@
     ["wire", /\b(by|via|through|using|send (us )?(a )?|make (a )?)\s*wire transfer\b|\bwire (the |us )?(money|funds)\b|\b(western union|moneygram)\b|\bgift cards?\b[^.]{0,40}\b(buy|purchase|send)\b|\b(buy|purchase)\b[^.]{0,30}\bgift cards?\b|\b(receive|forward|reship|repackage)\b[^.]{0,30}\b(packages?|parcels?|payments?|funds)\b[^.]{0,30}\b(forward|ship|send|on behalf)/i, "The text mentions wire transfers, gift cards, or receiving and forwarding money or packages. Official pages list these as scam patterns."],
     ["free_email", new RegExp("\\b(apply|send|email|e-mail|contact|resume|cv|hr|recruit\\w*|interview|hiring)\\b[^\\n]{0,80}[\\w.+-]{1,64}@(?:" + FREE + ")\\.(com|net|org|co\\.uk|ca)\\b", "i"), "The contact address in the text is a free web email address, not a company one. Official pages say to check this when someone claims to be a company."],
     ["easy_money", /\b(earn|make)\s+(up to\s+)?(\$|£|€|usd\s?|cad\s?)?\s?\d[\d,]{2,}(\s?[-–to]+\s?\d[\d,]*)?\s*(usd|dollars|pounds|euros)?\s*(per|a|\/|each)\s*(day|week|hour)\b.{0,120}\bno (prior )?(experience|skills|qualifications)\b|\bno (prior )?(experience|skills|qualifications)\b.{0,120}\b(earn|make)\s+(up to\s+)?(\$|£|€)\s?\d[\d,]{2,}\s*(per|a|\/)\s*(day|week)\b|\bget paid (daily|every day)\b[^.]{0,40}\bno experience\b/i, "The text promises high pay for no experience. Official pages say pay far above the norm for little work is a warning sign."],
-    ["pressure", /\b(act now|apply (right )?now or|limited (spots|positions) (left|available)|offer expires (today|in \d+ hours?)|respond (within|in) \d+ hours? or|immediate start (required|guaranteed)|(hired|selected) (on the spot |immediately )?without (an |any )?interview|no interview (needed|required|necessary))\b/i, "The text pressures you to act fast or says there is no interview. Official pages list an offer with no interview as a warning sign."],
+    ["pressure", /\b(act now|apply (right )?now or|limited (spots|positions) (left|available)|offer expires (today|in \d+ hours?)|respond (within|in) \d+ hours? or|immediate start (required|guaranteed)|(hired|selected) (on the spot |immediately )?without (an |any )?interview|no interview (needed|required|necessary))\b/i, "The text rushes you or says there is no interview. Official pages list an offer with no interview as a warning sign; the rushing is our own caution."],
     ["crypto_task", /\b(recruit|refer) (other|more) (people|members)\b[^.]{0,40}\b(earn|commission|bonus)\b|\bcomplete (simple )?tasks?\b[^.]{0,40}\b(earn|commission|deposit)\b|\bdeposit\b[^.]{0,30}\bunlock\b/i, "The text describes completing tasks for commission, recruiting others, or depositing money to unlock pay. Canadian officials list these as scam signs."]
   ];
   const REPORT = {
     US: ["United States", "https://reportfraud.ftc.gov/"],
     CA: ["Canada", "https://reportcyberandfraud.canada.ca"],
-    GB: ["the UK", "https://www.reportfraud.police.uk/"]
+    GB: ["England, Wales and Northern Ireland; in Scotland call 101", "https://www.reportfraud.police.uk/"]
   };
   function countryKey(c) {
     const s = String(c || "").trim().toUpperCase();

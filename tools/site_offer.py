@@ -58,7 +58,7 @@ ROUTES = [
         ("KP2MI complaint lines: 08001000 inside Indonesia, +62 21 29244800 from abroad, and WhatsApp 0811-8080-141.",
          "KP2MI की शिकायत लाइनें: इंडोनेशिया के अंदर 08001000, विदेश से +62 21 29244800, और WhatsApp 0811-8080-141।",
          "KP2MI, Indonesia", "https://kp2mi.go.id/", "19 Dec 2026"),
-    ], [("Placement companies (P3MI)", "https://siskop2mi.bp2mi.go.id//profil/lembaga/list_lembaga/p3mi"), ("Complaints", "https://kp2mi.go.id/pengaduan/indeks")]),
+    ], [("Placement companies (P3MI)", "https://siskop2mi.bp2mi.go.id//profil/lembaga/list_lembaga/p3mi"), ("Complaints: call centre and WhatsApp", "https://kp2mi.go.id/")]),
     ("philippines", "Recruited from the Philippines", "फ़िलीपींस से भर्ती", [
         ("The Department of Migrant Workers (DMW) lists approved job orders, which come from licensed recruitment agencies. Always ask the agency whether a job order is still active before you apply.",
          "प्रवासी श्रमिक विभाग (DMW) स्वीकृत जॉब ऑर्डर की सूची देता है, जो लाइसेंस प्राप्त भर्ती एजेंसियों से आते हैं। आवेदन से पहले एजेंसी से पूछें कि जॉब ऑर्डर अभी चालू है या नहीं।",

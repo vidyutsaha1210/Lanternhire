@@ -5,13 +5,13 @@ Pending items only, one line each. Rules and details live in `CLAUDE.md` and `do
 
 ### Vidyut
 - Discuss the 2.6.0 release, then say yes or no (nothing is pushed until then).
-- Email alerts, before the release: create a Resend sending key and save it as the repo secret `RESEND_API_KEY`; add Workers, D1 and Worker routes edit rights to the Cloudflare token.
+- Email alerts, before the release: click Add on the prepared Resend key form, copy the key into the prepared GitHub secret `RESEND_API_KEY`, save.
+- Upload the 2.6.0 zip and new description to the Chrome and Edge stores.
 
 ### Claude
 - 2.5.1: check Edge until Published. If still In review after 31 Dec, contact Edge Add-ons support.
 - Release 2.6.0 (ideas 1 to 11 and the visa-fit bar, built and tested) after Vidyut says yes; send the zip for upload.
 - Email alerts: after the release test sign-up, confirm, send, renew and delete.
-- Email alerts: add them to the shared cost notes before the release.
 - After the release: check the first daily visa-news refresh worked.
 
 ## Future / Upcoming tasks

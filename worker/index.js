@@ -3,13 +3,31 @@
 // (mail scanners open links on their own). Jobs are read from public job-board feeds only, at fixed hosts.
 const DAY = 86400000, TERM = 30 * DAY, WEEK = 7 * DAY, MAX_LIST = 8, MAX_JOBS = 12;
 
+// The most a posting says it pays; null when the feed gives no usable figure (most do not).
+function payOf(currency, interval, max) {
+  const per = /year|annual/i.test(interval || "") ? "year" : /month/i.test(interval || "") ? "month" : "";
+  return per && currency && Number(max) > 0 ? { currency: String(currency), per, max: Number(max) } : null;
+}
+
+// Compares the advertised pay with the lowest published visa salary for the country named in the job's place (SITE/visa-floor.json).
+export function payNote(job, floors) {
+  for (const f of floors || []) {
+    const place = " " + words(job.place).join(" ") + " ";
+    if (!f.names.some((n) => place.includes(" " + words(n).join(" ") + " "))) continue;
+    if (!job.pay || job.pay.currency !== f.currency) return "";
+    const v = job.pay.max * (job.pay.per === f.period ? 1 : f.period === "year" ? 12 : 1 / 12);
+    return v >= f.floor ? `Pay shown reaches the lowest published ${f.visa} salary; other conditions apply.` : `Pay shown is below the lowest published ${f.visa} salary, so a visa is unlikely to be possible at this pay.`;
+  }
+  return "";
+}
+
 export const FEEDS = {
   greenhouse: { host: ["boards.greenhouse.io", "job-boards.greenhouse.io"], url: (s) => `https://boards-api.greenhouse.io/v1/boards/${s}/jobs`,
     rows: (d) => (d.jobs || []).map((j) => ({ title: j.title, place: j.location?.name, url: j.absolute_url, date: j.first_published })) },
   lever: { host: ["jobs.lever.co"], url: (s) => `https://api.lever.co/v0/postings/${s}?mode=json`,
-    rows: (d) => (Array.isArray(d) ? d : []).map((j) => ({ title: j.text, place: j.categories?.location, url: j.hostedUrl, date: j.createdAt })) },
-  ashby: { host: ["jobs.ashbyhq.com"], url: (s) => `https://api.ashbyhq.com/posting-api/job-board/${s}`,
-    rows: (d) => (d.jobs || []).map((j) => ({ title: j.title, place: j.location, url: j.jobUrl, date: j.publishedAt })) },
+    rows: (d) => (Array.isArray(d) ? d : []).map((j) => ({ title: j.text, place: j.categories?.location, url: j.hostedUrl, date: j.createdAt, pay: payOf(j.salaryRange?.currency, j.salaryRange?.interval, j.salaryRange?.max) })) },
+  ashby: { host: ["jobs.ashbyhq.com"], url: (s) => `https://api.ashbyhq.com/posting-api/job-board/${s}?includeCompensation=true`,
+    rows: (d) => (d.jobs || []).map((j) => { const c = (j.compensation?.summaryComponents || []).find((x) => x.compensationType === "Salary"); return { title: j.title, place: j.location, url: j.jobUrl, date: j.publishedAt, pay: payOf(c?.currencyCode, c?.interval, c?.maxValue) }; }) },
   workable: { host: ["apply.workable.com"], url: (s) => `https://apply.workable.com/api/v1/widget/accounts/${s}`,
     rows: (d) => (d.jobs || []).map((j) => ({ title: j.title, place: [j.city, j.country].filter(Boolean).join(", "), url: j.url, date: j.published_on })) },
 };
@@ -130,7 +148,8 @@ export async function daily(env, deps) {
   }
   const due = (await env.DB.prepare("SELECT * FROM subs WHERE confirmed = 1 AND sent_at < ? ORDER BY sent_at LIMIT 30").bind(now - WEEK + DAY / 2).all()).results;
   const general = JSON.parse(env.BOARDS || "[]");
-  let newsItems = null;
+  let newsItems = null, floors = null;
+  try { const r = await deps.fetch(env.SITE + "/visa-floor.json"); floors = r.ok ? (await r.json()).countries : []; } catch { floors = []; }
   for (const s of due) {
     const titles = JSON.parse(s.titles), countries = JSON.parse(s.countries), followed = JSON.parse(s.boards), found = [];
     const since = Math.max(s.sent_at, now - WEEK);
@@ -139,7 +158,7 @@ export async function daily(env, deps) {
     const jobs = [...new Map(found.map((j) => [j.url, j])).values()].sort((a, b) => b.at - a.at).slice(0, MAX_JOBS);
     const news = s.news ? newsFor(newsItems || (newsItems = await readNews(env, deps)), countries, since) : [];
     if (!jobs.length && !news.length) continue; // nothing new: no email
-    const list = jobs.map((j) => `<li><a href="${esc(j.url)}">${esc(j.title)}</a><br><span style="color:#555">${esc(j.company)} · ${esc(j.place || "place not stated")} · posted ${day(j.at)}</span></li>`).join("");
+    const list = jobs.map((j) => `<li><a href="${esc(j.url)}">${esc(j.title)}</a><br><span style="color:#555">${esc(j.company)} · ${esc(j.place || "place not stated")} · posted ${day(j.at)}</span>${payNote(j, floors) ? `<br><span style="color:#8a4b00">${esc(payNote(j, floors))}</span>` : ""}</li>`).join("");
     const told = news.length ? `<h2 style="font-size:17px">Visa rule news</h2><ul>${news.map((i) => `<li><a href="${esc(i.url)}">${esc(i.title)}</a><br><span style="color:#555">${esc(i.country)} · ${esc(i.status)} · ${esc(i.date)}</span></li>`).join("")}</ul><p style="color:#555">A change being announced does not always affect an application already made. Read the official page first.</p>` : "";
     if (await send(env, deps, s.email, jobs.length ? `${jobs.length} new ${jobs.length === 1 ? "job" : "jobs"} for you` : "Visa rule news for you",
       (!jobs.length ? told : `<p>Read from employers' own job pages. Open each one to see the details, and <a href="${env.SITE}/tools/">check the pay against the visa minimum</a>.</p><ul>${list}</ul><p style="color:#555">A listing is not a promise of a job or a visa.</p>${told}`) + footer(env, s.email, s.secret))) {

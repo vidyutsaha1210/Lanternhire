@@ -85,6 +85,14 @@
 
   // ---- fill from my resume (1.8) ----
   const PF = () => store.get(JC_profile.KEY).then((o) => (o[JC_profile.KEY] ? JC_profile.clean(o[JC_profile.KEY]) : null));
+  // Highest degree named in the profile read from the resume; "" when it cannot tell (never guesses "none").
+  function degreeFrom(p) {
+    const t = ((p && p.schools) || []).map((x) => String(x.degree || "")).join(" | ");
+    if (/ph\.?\s?d|doctor/i.test(t)) return "phd";
+    if (/master|m\.?tech|m\.?sc|\bmba\b|\bmca\b/i.test(t)) return "master";
+    if (/bachelor|b\.?tech|b\.?sc|b\.?e\b|b\.?com|\bbca\b|\bbba\b/i.test(t)) return "bachelor";
+    return "";
+  }
   async function profileView() {
     const { resume } = await store.get("resume"); drawNav(!!resume); if (!resume) { view = "resume"; return resumeView(); }
     let P = (await PF()) || JC_profile.parse(resume.text);
@@ -236,13 +244,29 @@
     const infoCard = h("div", { class: "card" }, h("p", { class: "small", id: "pay" }, h("b", {}, "Pay: "), pay || JC_salary.note(job)), JC_salary.rangeFlag(job) ? h("p", { class: "small caution", id: "pay-range" }, JC_salary.rangeFlag(job)) : "", ats ? h("p", { class: "small", id: "atsname" }, h("b", {}, "Hiring system: "), ats.name) : "");
     // Pay against the visa minimum (packs/pay.json, official figures). The number is worked out here; the link only fills in the country.
     const payCode = JC_paycheck.codeFor(job.country);
-    if (payCode) getJson("packs/pay.json").then((d) => {
-      const c = d && d.countries[payCode]; if (!c) return; const s = job.salary;
-      if (s && s.currency === c.currency && (s.period === "YEAR" || s.period === "MONTH") && s.min > 0 && (c.sets || c.levels.length)) {
-        const r = JC_paycheck.check(d, payCode, s.min, s.period.toLowerCase(), new Date().toISOString().slice(0, 10));
-        infoCard.append(h("p", { class: "small", id: "pay-visa" }, h("b", {}, c.visa + ": "), "lowest pay shown: " + JC_paycheck.HEAD[r.state].toLowerCase() + "."));
-      }
-      infoCard.append(h("p", { class: "small" }, h("a", { id: "pay-tool", href: "https://getlanternhire.com/tools/#pay&c=" + payCode, target: "_blank", rel: "noopener" }, "Visa salary and fees for " + c.name)));
+    if (payCode) Promise.all([getJson("packs/pay.json"), getJson("packs/eligibility.json"), store.get(["fitMe", JC_profile.KEY])]).then(([d, rules, kept]) => {
+      const c = d && d.countries[payCode]; if (!c) return;
+      const me = kept.fitMe || {}, prof = kept[JC_profile.KEY] ? JC_profile.clean(kept[JC_profile.KEY]) : null;
+      const degree = me.degree || degreeFrom(prof);
+      const listed = sp && sp.results && sp.results.some((r) => r.status === "listed") ? true : sp && sp.countryKnown && job.company ? false : null;
+      const box = h("div", { id: "visa-fit" });
+      const draw = (who) => {
+        const f = JC_visafit.assess(d, rules, { code: payCode, salary: job.salary, sponsorListed: listed }, who, new Date().toISOString().slice(0, 10));
+        box.replaceChildren(h("p", { class: "small", id: "fit-state" }, h("b", {}, f.visa + ": "), f.label + "."),
+          h("div", { class: "fitbar fit-" + f.state, role: "img", "aria-label": "Visa conditions: " + f.label }, [1, 2, 3].map((n) => h("span", { class: n <= f.bars ? "on" : "" }))),
+          h("ul", { class: "small" }, f.lines.map((t) => h("li", {}, t)), f.notes.map((n) => h("li", { class: n.kind === "gap" ? "caution" : "" }, n.text + " ", /^https:\/\//.test(n.url || "") ? h("a", { href: n.url, target: "_blank", rel: "noopener" }, "source") : ""))),
+          h("p", { class: "small muted" }, "These are published conditions, not your chance of getting a visa."));
+      };
+      const sel = h("select", { id: "fit-degree", "aria-label": "Your highest degree" }, [["", "Your highest degree"], ["none", "No university degree"], ["bachelor", "Bachelor's"], ["master", "Master's"], ["phd", "PhD"]].map(([v, t]) => h("option", { value: v }, t)));
+      sel.value = degree;
+      const there = h("input", { type: "checkbox", id: "fit-there" }); there.checked = !!(me.there && me.there[payCode]);
+      const recent = h("input", { type: "checkbox", id: "fit-recent" }); recent.checked = !!me.recent;
+      const who = () => ({ degree: sel.value, studiedThere: there.checked, recentGraduate: recent.checked });
+      const change = () => { const next = { degree: sel.value, recent: recent.checked, there: Object.assign({}, me.there, { [payCode]: there.checked }) }; Object.assign(me, next); store.set({ fitMe: next }); draw(who()); };
+      sel.onchange = change; there.onchange = change; recent.onchange = change;
+      draw(who());
+      infoCard.append(box, sel, h("label", { class: "small", style: "display:block" }, there, " I studied in " + c.name), h("label", { class: "small", style: "display:block" }, recent, " I graduated in the last 3 years"),
+        h("p", { class: "small" }, h("a", { id: "pay-tool", href: "https://getlanternhire.com/tools/#pay&c=" + payCode, target: "_blank", rel: "noopener" }, "Visa salary and fees for " + c.name)));
     });
     if (job.company) { const share = h("button", { class: "btn", id: "share-sponsor" }, "Copy sponsor check link to share"), lc = { us: "us", uk: "uk", gb: "uk", ca: "ca", nl: "nl", dk: "dk", fi: "fi", ie: "ie" }[String(guess || "").toLowerCase()] || payCode;
       if (["us", "uk", "ca", "nl", "dk", "fi", "ie"].includes(lc)) { share.onclick = async () => { try { await navigator.clipboard.writeText("https://getlanternhire.com/sponsor-check/#c=" + lc + "&q=" + encodeURIComponent(job.company)); share.textContent = "Link copied"; } catch (e) { share.textContent = "Copy not allowed here"; } }; spBox.append(share); } }

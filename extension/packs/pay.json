@@ -298,6 +298,10 @@
    "note": "If the employer does not provide them, at least QAR 500 a month for housing and QAR 300 for food come on top.",
    "fees": [
     {
+     "text": "Work visa: QAR 300.",
+     "url": "https://hukoomi.gov.qa/en/categories/citizenship-and-residency/query-and-pay-sponsors-visas-fee"
+    },
+    {
      "text": "Work permit: QAR 100 a year.",
      "url": "https://portal.moi.gov.qa/wps/wcm/connect/wcmlib-internet-en/sa-departmentcommittee/generaladministrationofnationalitybordersandexpatriateaffairs/services/residence+visas/egama1"
     },
@@ -377,12 +381,31 @@
    "visa": "E-7 visa",
    "currency": "KRW",
    "period": "year",
-   "source": "https://www.immigration.go.kr/bbs/immigration/211/488810/download.do",
-   "levels": [],
-   "note": "",
+   "source": "https://www.moj.go.kr/bbs/moj/184/601893/artclView.do",
+   "levels": [
+    {
+     "amount": 31120000,
+     "label": "E-7-1 (professional), 2026",
+     "from": "2026-02-01",
+     "to": "2026-12-31"
+    },
+    {
+     "amount": 25890000,
+     "label": "E-7-2 and E-7-3, 2026",
+     "from": "2026-02-01",
+     "to": "2026-12-31"
+    },
+    {
+     "amount": 26000000,
+     "label": "E-7-4, 2026",
+     "from": "2026-02-01",
+     "to": "2026-12-31"
+    }
+   ],
+   "note": "The published figures run to 31 December 2026.",
    "fees": [],
    "payer": "",
-   "none": "The published E-7 minimum salaries ran to 31 December 2026. We have not yet confirmed the 2027 figures."
+   "none": ""
   },
   "hk": {
    "name": "Hong Kong",
@@ -487,7 +510,7 @@
      "to": "2027-12-31"
     }
    ],
-   "note": "Flanders and Wallonia set their own figures. Check the region where you would work.",
+   "note": "Flanders, from 2027: EU Blue Card at least EUR 65,362 a year, highly skilled at least EUR 50,278 a year. Wallonia sets its own figures. Check the region where you would work.",
    "fees": [
     {
      "text": "Federal contribution fee: EUR 152 (under-18s free). Other charges can apply.",
@@ -513,8 +536,15 @@
    "visa": "EU Blue Card",
    "currency": "CZK",
    "period": "year",
-   "source": "https://ipc.gov.cz/en/visa-and-residence-permit-types/third-country-nationals/long-term-residence-permits/blue-card/",
-   "levels": [],
+   "source": "https://mpsv.gov.cz/casto-kladene-dotazy-7",
+   "levels": [
+    {
+     "amount": 885870,
+     "label": "EU Blue Card, 1.5 times the official 2025 average of CZK 590,580",
+     "from": "2026-05-01",
+     "to": "2027-04-30"
+    }
+   ],
    "note": "",
    "fees": [
     {
@@ -523,7 +553,7 @@
     }
    ],
    "payer": "",
-   "none": "Pay must be at least 1.5 times the average gross yearly salary in Czechia. We have not confirmed the current amount in koruna."
+   "none": ""
   },
   "ee": {
    "name": "Estonia",

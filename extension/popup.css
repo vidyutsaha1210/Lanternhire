@@ -65,3 +65,5 @@ button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible,te
 .row .btn:is(#save-job,#open-tracker,#open-permit,#open-compare,#quick-copy,#fill-details,#find-people,#cover-letter):hover{transform:translateY(-2px);box-shadow:0 1px 2px rgba(20,20,60,.12),0 16px 30px -10px color-mix(in srgb,var(--c) 70%,transparent),inset 0 1px 0 var(--hl)}
 .row .btn:is(#save-job,#open-tracker,#open-permit,#open-compare,#quick-copy,#fill-details,#find-people,#cover-letter)::before{width:22px;height:22px;background:linear-gradient(135deg,color-mix(in srgb,var(--c) 70%,#fff),var(--c) 55%,color-mix(in srgb,var(--c) 70%,#000));filter:drop-shadow(0 2px 5px color-mix(in srgb,var(--c) 45%,transparent))}
 #foot{margin:14px 0 4px;text-align:center}#foot a{color:var(--mut)}
+.fitbar{display:flex;gap:4px;margin:4px 0 6px}.fitbar span{flex:1;height:8px;border-radius:4px;background:#d5d8dc}.fitbar.fit-meets span.on{background:#1e7d46}.fitbar.fit-depends span.on{background:#b7791f}.fitbar.fit-close span.on,.fitbar.fit-below span.on{background:#b3261e}
+#fit-degree{width:100%;margin:4px 0}

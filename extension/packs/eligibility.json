@@ -1,0 +1,180 @@
+{
+ "read": "2026-12-23",
+ "countries": {
+  "us": {
+   "degree": {
+    "text": "H-1B needs a job that requires at least a bachelor's degree in the specific field, or the equivalent.",
+    "url": "https://www.govinfo.gov/content/pkg/USCODE-2020-title8/pdf/USCODE-2020-title8-chap12-subchapII-partII-sec1184.pdf",
+    "required": true
+   },
+   "local_degree": {
+    "text": "A US master's degree or higher can fall outside the yearly H-1B limit (for the first 20,000 such cases). The required wage is not lower.",
+    "url": "https://www.govinfo.gov/content/pkg/USCODE-2020-title8/pdf/USCODE-2020-title8-chap12-subchapII-partII-sec1184.pdf"
+   }
+  },
+  "ca": {
+   "degree": {
+    "text": "The employer's job advertisement sets the education and experience needed.",
+    "url": "https://www.canada.ca/en/employment-social-development/services/foreign-workers/median-wage/high/requirements.html"
+   }
+  },
+  "uk": {
+   "degree": {
+    "text": "The test is the skill level of the job, not your own degree.",
+    "url": "https://www.gov.uk/skilled-worker-visa/your-job"
+   },
+   "recent_graduate": {
+    "text": "A lower salary can apply if you are under 26 or on, or recently on, a Student or Graduate visa. A UK degree alone is not enough.",
+    "url": "https://www.gov.uk/skilled-worker-visa/when-you-can-be-paid-less"
+   }
+  },
+  "au": {
+   "degree": {
+    "text": "The Core Skills stream needs at least 1 year of relevant experience, and a skills assessment for some occupations.",
+    "url": "https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/skills-in-demand-visa-subclass-482/core-skills-stream"
+   }
+  },
+  "de": {
+   "degree": {
+    "text": "The Blue Card needs a degree comparable to a German one. IT specialists can instead show 3 years of IT work in the past 7.",
+    "url": "https://www.make-it-in-germany.com/en/visa-residence/types/eu-blue-card",
+    "required": true
+   },
+   "recent_graduate": {
+    "text": "If your last degree is less than 3 years old, a lower Blue Card salary applies.",
+    "url": "https://www.make-it-in-germany.com/en/visa-residence/types/eu-blue-card"
+   },
+   "age": {
+    "text": "For the skilled worker visa, first-time entrants over 45 need a higher salary or enough pension cover.",
+    "url": "https://www.make-it-in-germany.com/en/visa-residence/types/work-qualified-professionals"
+   }
+  },
+  "ae": {
+   "degree": {
+    "text": "Workers without a degree or diploma, or earning under AED 4,000 a month, are not counted as skilled.",
+    "url": "https://www.mohre.gov.ae/en/services/recruiting-a-worker-from-overseas-2022"
+   }
+  },
+  "sa": {
+   "degree": {
+    "text": "Work permits are graded by occupation, pay, accreditation, education and experience.",
+    "url": "https://www.hrsd.gov.sa/sites/default/files/2025-07/guidelines-for-classification-of-work-permits-by-skill-categories---updated-version---28-may-2025.pdf"
+   }
+  },
+  "sg": {
+   "degree": {
+    "text": "A degree is not compulsory for the Employment Pass; qualifications earn points in the points test.",
+    "url": "https://www.mom.gov.sg/passes-and-permits/employment-pass/eligibility"
+   },
+   "age": {
+    "text": "The minimum salary rises with age from 23 to 45.",
+    "url": "https://www.mom.gov.sg/passes-and-permits/employment-pass/eligibility"
+   }
+  },
+  "nz": {
+   "degree": {
+    "text": "You need 2 years of relevant experience or a qualification at level 4 or higher (some exemptions).",
+    "url": "https://www.immigration.govt.nz/visas/accredited-employer-work-visa/"
+   }
+  },
+  "ie": {
+   "degree": {
+    "text": "The lower salary tier needs a relevant degree; other eligible jobs need a higher salary.",
+    "url": "https://enterprise.gov.ie/en/what-we-do/workplace-and-skills/employment-permits/permit-types/critical-skills-employment-permit/"
+   },
+   "recent_graduate": {
+    "text": "A lower salary (EUR 36,848) applies if you got the qualification within 12 months before applying.",
+    "url": "https://enterprise.gov.ie/en/what-we-do/workplace-and-skills/employment-permits/permit-types/critical-skills-employment-permit/"
+   }
+  },
+  "nl": {
+   "recent_graduate": {
+    "text": "A lower salary can apply within 3 years of a Dutch degree, or of a master's or PhD from a top-ranked foreign university, or after the orientation year.",
+    "url": "https://ind.nl/en/required-amounts-income-requirements"
+   }
+  },
+  "pl": {
+   "degree": {
+    "text": "The Blue Card needs higher education of at least 3 years, or qualifying professional experience.",
+    "url": "https://www.mos.cudzoziemcy.gov.pl/en/categories-information/possibilities-legalization/non-eu-continued-stay/permit-temporary/work/blue-card/",
+    "required": true
+   }
+  },
+  "se": {
+   "local_degree": {
+    "text": "A lower salary floor can apply to a first work permit if you hold a Swedish student or researcher permit.",
+    "url": "https://www.migrationsverket.se/en/word-explanations/salary-requirements-for-a-work-permit.html"
+   }
+  },
+  "dk": {
+   "degree": {
+    "text": "The Pay Limit Scheme does not require a particular education.",
+    "url": "https://www.nyidanmark.dk/en-GB/You-want-to-apply/Work/Pay-limit-scheme"
+   }
+  },
+  "no": {
+   "degree": {
+    "text": "Skilled workers need at least 3 years of vocational training, a university degree, or special qualifications.",
+    "url": "https://www.udi.no/en/want-to-apply/work-immigration/skilled-workers/",
+    "required": true
+   },
+   "indian": {
+    "text": "For some trades, including chefs and car mechanics, the immigration office warns of fraudulent qualification documents from India and other countries, so checks can be harder and slower.",
+    "url": "https://www.udi.no/en/want-to-apply/work-immigration/skilled-workers/"
+   }
+  },
+  "fi": {
+   "degree": {
+    "text": "A specialist permit needs a higher education degree as a rule.",
+    "url": "https://migri.fi/en/specialist",
+    "required": true
+   }
+  },
+  "fr": {
+   "degree": {
+    "text": "The EU Blue Card needs 3 years of higher education or 5 years of professional experience.",
+    "url": "https://www.service-public.gouv.fr/particuliers/vosdroits/F16922?lang=en"
+   },
+   "local_degree": {
+    "text": "A lower salary route exists if you hold a French degree at master's level or higher.",
+    "url": "https://www.service-public.gouv.fr/particuliers/vosdroits/F16922?lang=en"
+   }
+  },
+  "at": {
+   "degree": {
+    "text": "The EU Blue Card needs a degree of at least 3 years (some IT roles may use experience).",
+    "url": "https://www.migration.gv.at/en/types-of-immigration/permanent-immigration/eubluecard/"
+   },
+   "local_degree": {
+    "text": "Graduates of Austrian universities have their own route without points or a labour market test.",
+    "url": "https://www.migration.gv.at/en/types-of-immigration/permanent-immigration/graduates/"
+   }
+  },
+  "be": {
+   "degree": {
+    "text": "In Flanders, the highly skilled route needs a higher education diploma of at least 3 years.",
+    "url": "https://www.vlaanderen.be/en/working-enterprise-and-investment/working/employing-a-foreigner-in-flanders/categories/highly-skilled"
+   }
+  },
+  "ch": {
+   "degree": {
+    "text": "Admission is limited to managers, specialists and other qualified workers.",
+    "url": "https://www.sem.admin.ch/sem/en/home/themen/arbeit/nicht-eu_efta-angehoerige/grundlagen_zur_arbeitsmarktzulassung.html"
+   },
+   "local_degree": {
+    "text": "Holders of a Swiss university degree can be exempt from the priority rule where the work is of significant academic or economic interest.",
+    "url": "https://www.sem.admin.ch/sem/en/home/themen/arbeit/nicht-eu_efta-angehoerige/grundlagen_zur_arbeitsmarktzulassung.html"
+   }
+  },
+  "jp": {
+   "degree": {
+    "text": "Applicants show a degree or relevant work experience (or, for IT, a listed exam or qualification).",
+    "url": "https://www.moj.go.jp/isa/applications/status/gijinkoku.html"
+   },
+   "indian": {
+    "text": "Indian DOEACC level A, B or C certificates are accepted as proof of education.",
+    "url": "https://www.moj.go.jp/isa/applications/status/gijinkoku.html"
+   }
+  }
+ }
+}

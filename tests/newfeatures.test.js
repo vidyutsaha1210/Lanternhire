@@ -28,3 +28,25 @@ assert(M.check("Hello", "hr@acme-careers.com", "acme.com").signs[0].includes("ac
 assert.strictEqual(M.check("Please see our role", "hr@jobs.acme.com", "https://www.acme.com/x").signs.length, 0);
 assert(M.check("You are hired without interview. Pay the training fee.", "", "").signs.length >= 2);
 console.log("OK new features");
+
+{ // visa fit: salary first, never a probability
+  const F = require("../extension/lib/visafit.js"), pay = require("../extension/packs/pay.json"), a = require("assert");
+  const rules = { countries: { uk: { degree: { required: true, text: "Degree rule", url: "https://www.gov.uk/x" }, local_degree: { text: "Local", url: "https://www.gov.uk/y" } } } };
+  const job = (min, max) => ({ code: "uk", salary: { min, max, currency: "GBP", period: "YEAR" }, sponsorListed: true });
+  const f = (min, max, me) => F.assess(pay, rules, job(min, max), me, "2026-12-23");
+  a.strictEqual(f(45000, 50000).state, "meets");
+  a.strictEqual(f(30000, 45000).state, "depends");
+  a.strictEqual(f(31000, 32000).state, "close");
+  a.strictEqual(f(20000, 25000).state, "below");
+  a.strictEqual(F.assess(pay, rules, { code: "uk", salary: null }, {}, "2026-12-23").state, "unknown");
+  a.strictEqual(f(45000, 50000, { degree: "none" }).notes[0].kind, "gap");
+  a.strictEqual(f(45000, 50000, { studiedThere: true }).notes[1].text, "Local");
+  a.strictEqual(F.assess(pay, rules, { code: "zz" }, {}, "2026-12-23"), null);
+}
+
+import("../worker/index.js").then(({ payNote }) => { const a = require("assert"), F = [{ names: ["Germany"], visa: "EU Blue Card", currency: "EUR", period: "year", floor: 45000 }];
+  a.match(payNote({ place: "Berlin, Germany", pay: { currency: "EUR", per: "year", max: 40000 } }, F), /below/);
+  a.match(payNote({ place: "Germany", pay: { currency: "EUR", per: "month", max: 5000 } }, F), /reaches/);
+  a.strictEqual(payNote({ place: "Germany", pay: null }, F), "");
+  a.strictEqual(payNote({ place: "Paris", pay: { currency: "EUR", per: "year", max: 1 } }, F), "");
+  console.log("OK alert pay note"); }).catch((e) => { console.error(e); process.exit(1); });

@@ -3,6 +3,7 @@ Run: python3 tools/build_site_pages.py   (writes into site/countries, site/suppo
 Every fact on a country page is copied from extension/packs/countries/<code>.json with its official source link and date; nothing is added by hand.
 The contact address is read from the existing published privacy policy page (or from LANTERNHIRE_CONTACT), so it is never typed into code.
 """
+import datetime
 import glob
 import html
 import json
@@ -258,6 +259,18 @@ def main():
           "Check whether a salary reaches the visa minimum, see government fees, plan your start date and check a recruiter message. Free, no sign-up.",
           "/tools/", site_tools.tools_body(), scripts=("/js/scam.js", "/js/msgcheck.js", "/js/paycheck.js", "/js/planner.js", "/js/tools.js")))
     shutil.copyfile(os.path.join(ROOT, "extension", "packs", "pay.json"), os.path.join(SITE, "tools", "pay.json"))
+    # Lowest published visa salary per country, read by the email alerts service.
+    with open(os.path.join(ROOT, "extension", "packs", "pay.json"), encoding="utf-8") as f:
+        pay = json.load(f)
+    today_iso = datetime.date.today().isoformat()
+    alias = {"us": ["USA", "US"], "uk": ["UK", "England", "Scotland"], "ae": ["UAE"], "nl": ["Holland"]}
+    floors = []
+    for code, c in pay["countries"].items():
+        amounts = [l["amount"] for l in c.get("levels") or [] if l.get("from", "") <= today_iso <= l.get("to", "9999")]
+        if amounts:
+            floors.append({"code": code, "names": [c["name"]] + alias.get(code, []), "visa": c["visa"], "currency": c["currency"], "period": c["period"], "floor": min(amounts)})
+    with open(os.path.join(SITE, "visa-floor.json"), "w", encoding="utf-8") as f:
+        json.dump({"read": pay["read"], "countries": floors}, f, ensure_ascii=False)
     with open(os.path.join(SITE, "news.json"), "w", encoding="utf-8") as f:
         json.dump(site_tools.news_feed(), f, ensure_ascii=False)
     write("whats-new/index.html", page(tcss, "Visa rule changes and new visa sponsors | Lanternhire",

@@ -429,6 +429,290 @@
     }
    ],
    "payer": "The employer bears the application charges."
+  },
+  "at": {
+   "name": "Austria",
+   "visa": "EU Blue Card",
+   "currency": "EUR",
+   "period": "year",
+   "source": "https://www.migration.gv.at/en/types-of-immigration/permanent-immigration/eubluecard/",
+   "levels": [
+    {
+     "amount": 55678,
+     "label": "EU Blue Card, 2026, including special payments",
+     "to": "2026-12-31"
+    }
+   ],
+   "note": "Other skilled worker routes follow the statutory or collective agreement pay.",
+   "fees": [
+    {
+     "text": "Application fee: EUR 218.",
+     "url": "https://www.migration.gv.at/en/types-of-immigration/permanent-immigration/eubluecard/"
+    }
+   ],
+   "payer": ""
+  },
+  "be": {
+   "name": "Belgium",
+   "visa": "single permit (Brussels figures)",
+   "currency": "EUR",
+   "period": "month",
+   "source": "https://economie-emploi.brussels/permis-unique-remuneration-minimum",
+   "levels": [
+    {
+     "amount": 3703.44,
+     "label": "Brussels, highly qualified",
+     "to": "2026-12-31"
+    },
+    {
+     "amount": 4748,
+     "label": "Brussels, EU Blue Card",
+     "to": "2026-12-31"
+    },
+    {
+     "amount": 4015.44,
+     "label": "Brussels, highly qualified, from 2027 (subject to government approval)",
+     "from": "2027-01-01",
+     "to": "2027-12-31"
+    },
+    {
+     "amount": 5148,
+     "label": "Brussels, EU Blue Card, from 2027 (subject to government approval)",
+     "from": "2027-01-01",
+     "to": "2027-12-31"
+    }
+   ],
+   "note": "Flanders and Wallonia set their own figures. Check the region where you would work.",
+   "fees": [
+    {
+     "text": "Federal contribution fee: EUR 152 (under-18s free). Other charges can apply.",
+     "url": "https://dofi.ibz.be/en/themes/faq/contribution-fee"
+    }
+   ],
+   "payer": ""
+  },
+  "ch": {
+   "name": "Switzerland",
+   "visa": "work permit",
+   "currency": "CHF",
+   "period": "year",
+   "source": "https://www.sem.admin.ch/sem/en/home/themen/arbeit/nicht-eu_efta-angehoerige/grundlagen_zur_arbeitsmarktzulassung.html",
+   "levels": [],
+   "note": "",
+   "fees": [],
+   "payer": "",
+   "none": "There is no single figure: pay and terms must match what is usual for the place, the profession and the sector. Fees differ by canton."
+  },
+  "cz": {
+   "name": "Czech Republic",
+   "visa": "EU Blue Card",
+   "currency": "CZK",
+   "period": "year",
+   "source": "https://ipc.gov.cz/en/visa-and-residence-permit-types/third-country-nationals/long-term-residence-permits/blue-card/",
+   "levels": [],
+   "note": "",
+   "fees": [
+    {
+     "text": "Application fee in Czechia: CZK 2,500. From abroad the consular fee is CZK 5,000.",
+     "url": "https://ipc.gov.cz/en/visa-and-residence-permit-types/third-country-nationals/long-term-residence-permits/blue-card/"
+    }
+   ],
+   "payer": "",
+   "none": "Pay must be at least 1.5 times the average gross yearly salary in Czechia. We have not confirmed the current amount in koruna."
+  },
+  "ee": {
+   "name": "Estonia",
+   "visa": "residence permit for employment",
+   "currency": "EUR",
+   "period": "year",
+   "source": "https://www.politsei.ee/en/instructions/residence-permit-for-employment",
+   "levels": [],
+   "note": "",
+   "fees": [
+    {
+     "text": "Employment residence permit: EUR 250 in Estonia, EUR 280 at a representation abroad.",
+     "url": "https://www.politsei.ee/en/instructions/state-fee-amounts/residence-permit-and-rights-of-residence"
+    }
+   ],
+   "payer": "",
+   "none": "Pay is linked to the average gross salary in Estonia, with a higher multiple for the EU Blue Card. Check the current amounts on the official page."
+  },
+  "es": {
+   "name": "Spain",
+   "visa": "EU Blue Card / highly qualified",
+   "currency": "EUR",
+   "period": "year",
+   "source": "https://www.inclusion.gob.es/documents/d/unidadgrandesempresas/umbral-salarial.pdf",
+   "levels": [
+    {
+     "amount": 33085.09,
+     "label": "Reduced threshold (June 2026)"
+    },
+    {
+     "amount": 41356.36,
+     "label": "EU Blue Card general threshold (June 2026)"
+    }
+   ],
+   "note": "The threshold changes when new national salary statistics are published.",
+   "fees": [],
+   "payer": ""
+  },
+  "fi": {
+   "name": "Finland",
+   "visa": "EU Blue Card / specialist",
+   "currency": "EUR",
+   "period": "month",
+   "source": "https://migri.fi/working-in-finland/income-requirement",
+   "levels": [
+    {
+     "amount": 1600,
+     "label": "Ordinary employed person permit, 2026",
+     "to": "2026-12-31"
+    },
+    {
+     "amount": 3937,
+     "label": "EU Blue Card and specialist, 2026",
+     "to": "2026-12-31"
+    }
+   ],
+   "note": "Fringe benefits and daily allowances do not count.",
+   "fees": [
+    {
+     "text": "EU Blue Card first permit: EUR 410 online, EUR 610 on paper.",
+     "url": "https://migri.fi/en/eu-blue-card"
+    }
+   ],
+   "payer": ""
+  },
+  "fr": {
+   "name": "France",
+   "visa": "talent permit",
+   "currency": "EUR",
+   "period": "year",
+   "source": "https://www.service-public.gouv.fr/particuliers/vosdroits/F16922",
+   "levels": [
+    {
+     "amount": 39582,
+     "label": "Talent permit, qualified employee"
+    },
+    {
+     "amount": 59373,
+     "label": "Talent permit, EU Blue Card"
+    }
+   ],
+   "note": "",
+   "fees": [
+    {
+     "text": "First issue: EUR 350 in tax stamps.",
+     "url": "https://www.service-public.gouv.fr/particuliers/vosdroits/F16922?lang=en"
+    }
+   ],
+   "payer": ""
+  },
+  "it": {
+   "name": "Italy",
+   "visa": "EU Blue Card",
+   "currency": "EUR",
+   "period": "year",
+   "source": "https://www.lavoro.gov.it/temi-e-priorita-immigrazione/normativa/circolare-congiunta-prot.-n.-2829-del-28-marzo-2024",
+   "levels": [],
+   "note": "",
+   "fees": [
+    {
+     "text": "National (type D) visa: EUR 116. Permit costs come on top.",
+     "url": "https://ambwashingtondc.esteri.it/en/servizi-consolari-e-visti/servizi-per-il-cittadino-straniero/visti/quanto-costa-un-visto-e-come-pagare/"
+    }
+   ],
+   "payer": "",
+   "none": "There is no fixed figure here: pay must be at least the national collective agreement rate and the national average gross yearly pay."
+  },
+  "lu": {
+   "name": "Luxembourg",
+   "visa": "EU Blue Card / salaried worker",
+   "currency": "EUR",
+   "period": "month",
+   "source": "https://guichet.public.lu/en/citoyens/immigration/plus-3-mois/ressortissant-tiers/hautement-qualifie/salarie-hautement-qualifie.html",
+   "levels": [
+    {
+     "amount": 2771.33,
+     "label": "Social minimum wage, unskilled (from June 2026)"
+    },
+    {
+     "amount": 3325.59,
+     "label": "Social minimum wage, skilled (from June 2026)"
+    },
+    {
+     "amount": 5471,
+     "label": "EU Blue Card (EUR 65,652 a year)"
+    }
+   ],
+   "note": "The minimum wage figures are for the salaried worker permit.",
+   "fees": [
+    {
+     "text": "EU Blue Card residence permit: EUR 80.",
+     "url": "https://guichet.public.lu/en/citoyens/immigration/plus-3-mois/ressortissant-tiers/hautement-qualifie/salarie-hautement-qualifie.html"
+    }
+   ],
+   "payer": ""
+  },
+  "mt": {
+   "name": "Malta",
+   "visa": "single permit / EU Blue Card",
+   "currency": "EUR",
+   "period": "year",
+   "source": "https://legislation.mt/eli/sl/217.15/eng/pdf",
+   "levels": [],
+   "note": "",
+   "fees": [
+    {
+     "text": "First application: EUR 600. Renewal: EUR 150 a year.",
+     "url": "https://identita.gov.mt/expatriates-unit-main-page/noneu-nationals/employment-related-permits/single-permit/single-permit-application/"
+    }
+   ],
+   "payer": "The employer or the worker can make the single permit payment.",
+   "none": "The EU Blue Card needs at least 1.5 times Malta's average gross yearly salary (1.2 times for some occupations). The Key Employee Initiative needs at least EUR 45,000 a year."
+  },
+  "no": {
+   "name": "Norway",
+   "visa": "skilled worker permit",
+   "currency": "NOK",
+   "period": "year",
+   "source": "https://www.udi.no/en/word-definitions/pay-and-working-conditions-in-norway/",
+   "levels": [
+    {
+     "amount": 545400,
+     "label": "Job needing a bachelor's degree"
+    },
+    {
+     "amount": 624700,
+     "label": "Job needing a master's degree"
+    }
+   ],
+   "note": "These apply where no collective agreement does. A lower salary may be accepted if shown to be normal locally.",
+   "fees": [
+    {
+     "text": "Work permit fee for adults: NOK 6,300.",
+     "url": "https://www.udi.no/en/word-definitions/fees/"
+    }
+   ],
+   "payer": ""
+  },
+  "pt": {
+   "name": "Portugal",
+   "visa": "work visa / EU Blue Card",
+   "currency": "EUR",
+   "period": "year",
+   "source": "https://aima.gov.pt/pt/viver/concessao-de-cartao-azul-ue-e-autorizacao-de-residencia-para-titulares-de-cartao-azul-ue-noutro-estado-membro-art-121-o-a-e-segu",
+   "levels": [],
+   "note": "",
+   "fees": [
+    {
+     "text": "National visa processing fee: EUR 110. Permit fees come on top.",
+     "url": "https://vistos.mne.gov.pt/en/national-visas/general-information/fees"
+    }
+   ],
+   "payer": "",
+   "none": "The EU Blue Card needs at least 1.5 times the national average gross yearly salary (1.2 times in some cases). We have not confirmed the amount in euro."
   }
  }
 }

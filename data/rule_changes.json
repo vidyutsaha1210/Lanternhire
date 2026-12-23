@@ -1,5 +1,34 @@
 [
- {"country":"Singapore","date":"2027-01-01","title":"Employment Pass minimum salary rises","text":"For new applications from this date the minimum starts at S$6,000 a month (S$6,600 in financial services).","source":"https://www.mom.gov.sg/passes-and-permits/employment-pass/eligibility","read":"2026-12-23"},
- {"country":"Australia","date":"2026-07-01","title":"Core Skills Income Threshold raised","text":"AUD 79,423 for nominations lodged from 1 July 2026 to 30 June 2027.","source":"https://immi.homeaffairs.gov.au/visas/employing-and-sponsoring-someone/sponsoring-workers/nominating-a-position/salary-requirements","read":"2026-12-23"},
- {"country":"Sweden","date":"2026-06-16","title":"Work permit salary requirement updated","text":"SEK 34,470 a month, which is 90% of the new median salary.","source":"https://www.migrationsverket.se/en/employers/you-want-to-employ/employing-someone-from-outside-the-eu-eea/employment/employment.html","read":"2026-12-23"}
+ {
+  "country": "Poland",
+  "date": "2027-01-01",
+  "title": "National minimum wage rises",
+  "text": "PLN 4,950 a month from this date (PLN 4,806 before). Pay on a type A work permit cannot be below it.",
+  "source": "https://eli.gov.pl/api/acts/DU/2026/1213/text/O/D20261213.pdf",
+  "read": "2026-12-23"
+ },
+ {
+  "country": "Singapore",
+  "date": "2027-01-01",
+  "title": "Employment Pass minimum salary rises",
+  "text": "For new applications from this date the minimum starts at S$6,000 a month (S$6,600 in financial services).",
+  "source": "https://www.mom.gov.sg/passes-and-permits/employment-pass/eligibility",
+  "read": "2026-12-23"
+ },
+ {
+  "country": "Australia",
+  "date": "2026-07-01",
+  "title": "Core Skills Income Threshold raised",
+  "text": "AUD 79,423 for nominations lodged from 1 July 2026 to 30 June 2027.",
+  "source": "https://immi.homeaffairs.gov.au/visas/employing-and-sponsoring-someone/sponsoring-workers/nominating-a-position/salary-requirements",
+  "read": "2026-12-23"
+ },
+ {
+  "country": "Sweden",
+  "date": "2026-06-16",
+  "title": "Work permit salary requirement updated",
+  "text": "SEK 34,470 a month, which is 90% of the new median salary.",
+  "source": "https://www.migrationsverket.se/en/employers/you-want-to-employ/employing-someone-from-outside-the-eu-eea/employment/employment.html",
+  "read": "2026-12-23"
+ }
 ]

@@ -14,7 +14,7 @@ Pending items only, one line each. Rules and details live in `CLAUDE.md` and `do
 - Every Mon, Wed, Fri from 25 Dec (Claude): discovery push.
 - 28 Dec 2026 (Claude):
   1. Read the Search Console validation result for the sponsor check page; more company pages once Search Console shows enough clicks.
-  2. Site release: country page titles about work visa sponsorship.
+  2. Ask Vidyut before the site release: country page titles about work visa sponsorship.
 - Every Mon from 28 Dec (Claude): weekly official-source scan of all countries and every site fact; log in `docs/WEEKLY-SCAN.md`. Renew `manual_check` dates (valid 14 days).
 - 2 Jan 2027, then monthly on the 2nd (Claude): GitHub allowance check, package audit and traction row in `docs/GROWTH.md`.
 - 3 Jan 2027 (Claude): check whether AI Scan still runs once Copilot Pro+ ends.

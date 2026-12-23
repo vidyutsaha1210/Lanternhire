@@ -44,6 +44,7 @@ GitHub's free allowances (Actions minutes, AI credits) must never run out becaus
 - Do not dispatch deploy-site or other workflows more than needed. One release means one deploy.
 
 ## Releases (hard rule)
+- Ask the owner before every release (extension or site) and wait for his yes, so he controls GitHub usage (owner's rule, 23 Dec 2026). This overrides any line here that allows releasing without asking.
 - Build every feature, enhancement, fix and scan finding in the background, consolidate into one release, test once (end-to-end, regression, security, data integrity), and release only when all acceptance criteria pass. No partial releases. No release with open critical or high defects or failed tests. Rollback ready. Record scope, tests and outcome. Emergency exceptions need a written justification and the owner's explicit authorisation.
 - Every extension release gets a version number, changelog entry and tag (the release workflow tags it). A site-only release gets a changelog entry that lists its commits and no tag (decided 18 Dec 2026: this workspace cannot push tags). Do not make the owner upload zips or tag by hand; keep a copy of each release as a backup instead.
 - After every feature release run one deep scan of the live site and extension (all devices and resolutions). Find every defect at once and fix in one batch.

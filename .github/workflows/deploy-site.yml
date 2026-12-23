@@ -2,7 +2,7 @@ name: deploy-site
 on:
   push:
     branches: [main]
-    paths: ["site/**", "data/**", "extension/packs/**"]
+    paths: ["site/**", "data/**", "extension/packs/**", "worker/**"]
   schedule:
     - cron: "41 3 * * 1" # weekly re-sign and re-publish, so the signed data in the extension always has a fresh date
   workflow_dispatch:
@@ -39,6 +39,8 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - name: Publish reference data for live updates
+        env:
+          LANTERNHIRE_ALERTS: "on"
         run: |
           cp data/sponsors_*.json extension/data/
           [ -f data/manifest.json ] && cp data/manifest.json extension/data/list-dates.json || true
@@ -61,3 +63,13 @@ jobs:
         run: |
           if [ -z "$CLOUDFLARE_API_TOKEN" ]; then echo "No CLOUDFLARE_API_TOKEN secret yet: skipping deploy."; exit 0; fi
           npx --yes wrangler@3 pages deploy site --project-name=lanternhire --branch=main --commit-dirty=true
+      - name: Deploy the email alerts worker
+        working-directory: worker
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: 72c8a2dac963bb59090a65caa6e3b12d
+          RESEND_API_KEY: ${{ secrets.RESEND_API_KEY }}
+        run: |
+          if [ -z "$CLOUDFLARE_API_TOKEN" ] || [ -z "$RESEND_API_KEY" ]; then echo "Alert secrets missing: skipping the worker."; exit 0; fi
+          npx --yes wrangler@4 deploy
+          printf '%s' "$RESEND_API_KEY" | npx --yes wrangler@4 secret put RESEND_API_KEY

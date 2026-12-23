@@ -1,10 +1,10 @@
-# Not deployed. To switch on: create the D1 database, run schema.sql, set the RESEND_API_KEY secret, set ALERTS="on".
+# Deployed by .github/workflows/deploy-site.yml. The RESEND_API_KEY secret comes from the repo secret of the same name.
 name = "lanternhire-alerts"
 main = "index.js"
 compatibility_date = "2026-12-01"
 routes = [{ pattern = "getlanternhire.com/api/*", zone_name = "getlanternhire.com" }]
 [vars]
-ALERTS = "off"
+ALERTS = "on"
 SITE = "https://getlanternhire.com"
 MAIL_FROM = "Lanternhire <hello@getlanternhire.com>"
 DAILY_CAP = "60"
@@ -12,7 +12,7 @@ BOARDS = "[]"
 [[d1_databases]]
 binding = "DB"
 database_name = "lanternhire-alerts"
-database_id = "set-at-launch"
+database_id = "daebe567-db1c-44ef-89a3-3156b40fb03a"
 [[ratelimits]]
 name = "LIMIT"
 namespace_id = "1001"

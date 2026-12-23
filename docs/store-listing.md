@@ -13,7 +13,7 @@ Productivity (alternative: Workflow & Planning)
 Lanternhire helps job seekers evaluate a job posting they are viewing (legitimacy, age, visa sponsorship history, required documents) and track the jobs they apply to.
 
 ## Long description
-Lanternhire is free, needs no sign-up and asks for no email address. It helps you review a job posting before you apply. It shows possible scam and ghost-job warning signs, the posting age where the job board publishes it, whether the company appears on public visa sponsor lists, and which documents official pages list. It runs on your device.
+Lanternhire is free, needs no sign-up. An email address is asked only if you choose the optional job alerts on the website. It helps you review a job posting before you apply. It shows possible scam and ghost-job warning signs, the posting age where the job board publishes it, whether the company appears on public visa sponsor lists, and which documents official pages list. It runs on your device.
 
 It also includes work-permit guides with links to official government pages, an application tracker and a form filler.
 
@@ -30,7 +30,7 @@ On a job posting, click Lanternhire to see:
 - Track your applications in one place, with follow-up drafts for quiet ones.
 - Screens in English, Spanish, German, French, Portuguese and Hindi, following your browser language. Country information stays in English.
 - Fill from my resume: save your resume once, check the profile Lanternhire reads from it, then one click fills the visible fields of an application form (contact details, city and country, work history, education) and attaches your resume file when you press the button. Work-authorisation, visa, diversity and salary questions, passwords and the submit button are never touched; they are listed for you. Everything stays on your device. The job is added to your tracker for you. Works on forms embedded from common hiring systems (you allow that one site when asked) and on searchable dropdowns.
-- Also on the web at getlanternhire.com: a company sponsor check against official lists, a visa salary and fee check, a start date planner, a recruiter message check, newly listed sponsors, short guides, and work-permit pages for 29 countries, each fact with its official link.
+- Also on the web at getlanternhire.com: a company sponsor check against official lists, a visa salary and fee check, a start date planner, a recruiter message check, newly listed sponsors, optional weekly job alerts by email, short guides, and work-permit pages for 29 countries, each fact with its official link.
 - Privacy: Lanternhire is designed to run only when you click it, without always-on access to the sites you visit. See the privacy policy for what is stored and what is not.
 - Fill my details: one click fills your name, email, phone, links and your saved answers into an application form.
 - Saved answers library, weekly goals and key-word match in the tracker, CSV import and export of saved jobs.

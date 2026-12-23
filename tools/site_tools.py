@@ -98,6 +98,8 @@ def news_body():
         o.append(f'<div class="card"><p><span class="stage{" in" if live else ""}">{"In force" if live else "Decided, not yet in force"}</span><b>{E(c["country"])}</b> · from {E(c["date"])}</p>'
                  f'<h3>{E(c["title"])}</h3><p>{E(c["text"])}</p><p class="src">Read {E(c["read"])}. <a href="{E(c["source"])}" rel="noopener">Official page</a></p></div>')
     o.append('<p class="muted">This is not every change. It lists only those we confirmed on an official page.</p>')
+    if os.environ.get("LANTERNHIRE_ALERTS") == "on":
+        o.append('<p><a href="/alerts/">Get new jobs and rule changes by email</a></p>')
     o.append(latest_news(_load("data/news.json", {"items": []}), today or ""))
     o.append('<h2 id="sponsors">New on sponsor lists</h2>')
     rows = new.get("rows", [])

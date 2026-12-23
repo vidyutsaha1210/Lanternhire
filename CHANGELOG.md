@@ -10,7 +10,7 @@
 - Extension: a visa-fit bar on the job page: the advertised pay, your degree and where you studied against published visa conditions, with a source for each. Flags pay that is too low for the visa.
 - Salary figures added for the Czech Blue Card, the Flanders 2027 figures and Qatar's work visa fee.
 - Extension: a hiring pattern line (roles open, how long listed, repeated titles) when the employer's public job board is checked.
-- Email job alerts, with optional rule news, are built but switched off.
+- Optional weekly job alerts by email, with rule news if wanted, on the website. Privacy policy updated.
 - Facts re-checked against official pages for all countries and corrected, among them Finland (EU Blue Card terms, fee, times, certified employer list), Austria EU Blue Card, Poland (labour market test abolished), US (Form WH-4 step removed, premium processing in business days, DS-160), Canada and New Zealand document rules, Belgium, Luxembourg and Netherlands processing times, Sweden waiting times. Figures that could not be confirmed were removed (among them Wallonia 2027 pay, Qatar residence permit fee).
 - Australia processing times added from the Home Affairs lookup tool (read 23 Dec 2026).
 - Check this offer: routes are now India, United Arab Emirates and Saudi Arabia; the other home-country routes are removed.

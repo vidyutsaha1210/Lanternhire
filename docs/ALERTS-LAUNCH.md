@@ -1,6 +1,6 @@
 # Switching on email alerts
 
-Built and tested, not deployed. `ALERTS` is "off" in `worker/wrangler.toml` and the site page is built only with `LANTERNHIRE_ALERTS=on`.
+Ships with the 2.6.0 site release: the database exists, the sending domain is added, and `deploy-site.yml` builds the page and deploys the worker. Needs the repo secret `RESEND_API_KEY` and a Cloudflare token allowed to edit Workers, D1 and Worker routes. Test one real sign-up, confirm, send, renew and delete after the release, before announcing.
 
 ## Needed first
 1. Owner: a sending account (Resend) with the getlanternhire.com domain verified, and access to create the Cloudflare D1 database and worker.

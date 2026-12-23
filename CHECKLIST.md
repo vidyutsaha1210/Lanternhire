@@ -5,9 +5,16 @@ Pending items only, one line each. Rules and details live in `CLAUDE.md` and `do
 
 ### Vidyut
 - Sign in to Bing Webmaster Tools in the built-in browser.
+- Pick which ideas below go into the next big release.
 
 ### Claude
 - 2.5.1: check Edge until Published. If still In review after 31 Dec, contact Edge Add-ons support.
+
+- Next big release (brainstorm only; build when Vidyut says go):
+  - Agreed: weekly email of checked jobs; resume never stored; 30 days; one-click renewal; then sample email and screen mock-ups.
+  - Idea A: weekly public page of newly listed visa sponsors.
+  - Idea B: follow a company and get told when it posts a job.
+  - Idea C: "still open?" alert for saved jobs (closed or reposted).
 
 ## Future / Upcoming tasks
 

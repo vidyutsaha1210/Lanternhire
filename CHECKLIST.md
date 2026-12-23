@@ -3,10 +3,13 @@ Pending items only, one line each. Rules and details live in `CLAUDE.md` and `do
 
 ## Immediate / Unfinished tasks
 
+### Vidyut
+- After Chrome and Edge show 2.6.0 as Published: upload the 2.6.1 zip to both stores.
+
 ### Claude
 - 2.6.0: check the Chrome and Edge reviews until Published. If Edge is still In review after 31 Dec, contact Edge Add-ons support.
 - Email alerts: check the first weekly email (from 24 Dec, about 07:30), then delete the test sign-up.
-- 2.6.1 is ready and tested: release after both stores approve 2.6.0 and Vidyut says yes.
+- Email alerts and autofill 2.6.1: released 23 Dec; confirm the GitHub scan alerts are closed (next status with laptop on).
 - Check the first daily visa-news refresh and the backup of 2.6.0.
 
 ## Future / Upcoming tasks

@@ -17,51 +17,51 @@
    "steps": [
     {
      "text": "Receive a job offer, job description, employment agreement and a unique application link from your employer.",
-     "source_url": "https://www.immigration.govt.nz/new-zealand-visas/apply-for-a-visa/visa-factsheet/accredited-employer-work-visa"
+     "source_url": "https://www.immigration.govt.nz/visas/accredited-employer-work-visa/"
     },
     {
      "text": "Gather your documents.",
-     "source_url": "https://www.immigration.govt.nz/new-zealand-visas/apply-for-a-visa/visa-factsheet/accredited-employer-work-visa"
+     "source_url": "https://www.immigration.govt.nz/visas/accredited-employer-work-visa/"
     },
     {
      "text": "Submit the online application using the link and pay the fee.",
-     "source_url": "https://www.immigration.govt.nz/new-zealand-visas/apply-for-a-visa/visa-factsheet/accredited-employer-work-visa"
+     "source_url": "https://www.immigration.govt.nz/visas/accredited-employer-work-visa/"
     },
     {
      "text": "Wait for a decision and check your status online. If approved, you get an eVisa.",
-     "source_url": "https://www.immigration.govt.nz/new-zealand-visas/apply-for-a-visa/visa-factsheet/accredited-employer-work-visa"
+     "source_url": "https://www.immigration.govt.nz/visas/accredited-employer-work-visa/"
     }
    ],
    "documents": [
     {
      "text": "Signed job offer, employment agreement and job description.",
-     "source_url": "https://www.immigration.govt.nz/new-zealand-visas/apply-for-a-visa/visa-factsheet/accredited-employer-work-visa"
+     "source_url": "https://www.immigration.govt.nz/visas/accredited-employer-work-visa/"
     },
     {
      "text": "Passport scan, valid for at least 3 months after you plan to leave New Zealand, and one acceptable photo.",
-     "source_url": "https://www.immigration.govt.nz/new-zealand-visas/apply-for-a-visa/visa-factsheet/accredited-employer-work-visa"
+     "source_url": "https://www.immigration.govt.nz/visas/accredited-employer-work-visa/"
     },
     {
      "text": "Evidence of your job experience, skills and qualifications.",
-     "source_url": "https://www.immigration.govt.nz/new-zealand-visas/apply-for-a-visa/visa-factsheet/accredited-employer-work-visa"
+     "source_url": "https://www.immigration.govt.nz/visas/accredited-employer-work-visa/"
     },
     {
      "text": "Occupational registration and English evidence, if they apply.",
-     "source_url": "https://www.immigration.govt.nz/new-zealand-visas/apply-for-a-visa/visa-factsheet/accredited-employer-work-visa"
+     "source_url": "https://www.immigration.govt.nz/visas/accredited-employer-work-visa/"
     },
     {
      "text": "Police certificates, chest X-ray and medical certificates, if required.",
-     "source_url": "https://www.immigration.govt.nz/new-zealand-visas/apply-for-a-visa/visa-factsheet/accredited-employer-work-visa"
+     "source_url": "https://www.immigration.govt.nz/visas/accredited-employer-work-visa/"
     },
     {
      "text": "Certified English translations of non-English documents.",
-     "source_url": "https://www.immigration.govt.nz/new-zealand-visas/apply-for-a-visa/visa-factsheet/accredited-employer-work-visa"
+     "source_url": "https://www.immigration.govt.nz/visas/accredited-employer-work-visa/"
     }
    ],
-   "official_url": "https://www.immigration.govt.nz/new-zealand-visas/apply-for-a-visa/visa-factsheet/accredited-employer-work-visa",
+   "official_url": "https://www.immigration.govt.nz/visas/accredited-employer-work-visa/",
    "processing": {
-    "text": "80% of applications are decided within 5 weeks.",
-    "source_url": "https://www.immigration.govt.nz/new-zealand-visas/apply-for-a-visa/visa-factsheet/accredited-employer-work-visa",
+    "text": "80% of applications are decided within 5.5 weeks.",
+    "source_url": "https://www.immigration.govt.nz/visas/accredited-employer-work-visa/",
     "as_of": "2026-12-04",
     "kind": "published_standard"
    },
@@ -69,7 +69,7 @@
    "fees": [
     {
      "text": "From NZD 1,540.",
-     "source_url": "https://www.immigration.govt.nz/new-zealand-visas/apply-for-a-visa/visa-factsheet/accredited-employer-work-visa"
+     "source_url": "https://www.immigration.govt.nz/visas/accredited-employer-work-visa/"
     }
    ]
   },
@@ -133,7 +133,7 @@
    "id": "nz-work-to-residence",
    "title": "Work to Residence Visa",
    "summary": "A residence visa for people already working in New Zealand in a Green List Tier 2 job.",
-   "applies_when": "You are 55 or under, have 24 months on a work visa and 24 months in a Green List Tier 2 job in the last 30 months, and your accredited employer still employs you.",
+   "applies_when": "You are 55 or under, have 24 months on a work visa and 24 months in a Green List Tier 2 job in the last 30 months, and you have a job or a job offer with an accredited employer.",
    "steps": [
     {
      "text": "Check you meet the work history, age and English rules.",
@@ -188,7 +188,7 @@
    "applies_when": "You recently finished an eligible New Zealand qualification, usually of at least 30 weeks of full-time study.",
    "steps": [
     {
-     "text": "Apply within 3 months after your student visa expires (6 months for doctoral graduates).",
+     "text": "Apply within 3 months after your student visa expires (6 months for doctoral graduates, 12 months in some follow-on study cases).",
      "source_url": "https://www.immigration.govt.nz/visas/post-study-work-visa"
     },
     {
@@ -210,7 +210,7 @@
      "source_url": "https://www.immigration.govt.nz/visas/post-study-work-visa"
     },
     {
-     "text": "Police certificates and medical evidence, if requested.",
+     "text": "Police certificates if you are 17 or older and will spend 24 months or more in New Zealand in total. A medical exam or X-ray if asked.",
      "source_url": "https://www.immigration.govt.nz/visas/post-study-work-visa"
     }
    ],

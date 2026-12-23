@@ -32,6 +32,10 @@
      "source_url": "https://travel.state.gov/content/travel/en/us-visas/employment/temporary-worker-visas.html"
     },
     {
+     "text": "Complete Form DS-160 online and print the confirmation page.",
+     "source_url": "https://travel.state.gov/content/travel/en/us-visas/employment/temporary-worker-visas.html"
+    },
+    {
      "text": "Book a visa appointment at a US embassy or consulate where you live, using the receipt number.",
      "source_url": "https://travel.state.gov/content/travel/en/us-visas/employment/temporary-worker-visas.html"
     },
@@ -52,15 +56,11 @@
     {
      "text": "Other documents listed on the website of the embassy or consulate you apply at.",
      "source_url": "https://travel.state.gov/content/travel/en/us-visas/employment/temporary-worker-visas.html"
-    },
-    {
-     "text": "Your employer completes Form WH-4, the H-1B Nonimmigrant Information Form, as part of its Labor Department duties.",
-     "source_url": "https://www.dol.gov/agencies/whd/immigration/h1b"
     }
    ],
    "official_url": "https://travel.state.gov/content/travel/en/us-visas/employment/temporary-worker-visas.html",
    "processing": {
-    "text": "Regular USCIS time is shown only in its live Processing Times tool, which could not be read. The optional paid premium service has a stated time of 15 calendar days for most classifications.",
+    "text": "Regular USCIS time is shown only in its live Processing Times tool, which could not be read. The optional paid premium service has a stated time of 15 business days for most classifications.",
     "source_url": "https://www.uscis.gov/forms/all-forms/how-do-i-request-premium-processing",
     "as_of": "2026-12-04",
     "kind": "published_standard"
@@ -79,6 +79,10 @@
     },
     {
      "text": "If USCIS approves, you get a Form I-797 notice. Its receipt number is needed to book a visa interview.",
+     "source_url": "https://travel.state.gov/content/travel/en/us-visas/employment/temporary-worker-visas.html"
+    },
+    {
+     "text": "Complete Form DS-160 online and print the confirmation page.",
      "source_url": "https://travel.state.gov/content/travel/en/us-visas/employment/temporary-worker-visas.html"
     },
     {
@@ -110,7 +114,7 @@
    ],
    "official_url": "https://travel.state.gov/content/travel/en/us-visas/employment/temporary-worker-visas.html",
    "processing": {
-    "text": "Regular USCIS time is shown only in its live Processing Times tool, which could not be read. The optional paid premium service has a stated time of 15 calendar days for most classifications.",
+    "text": "Regular USCIS time is shown only in its live Processing Times tool, which could not be read. The optional paid premium service has a stated time of 15 business days for most classifications.",
     "source_url": "https://www.uscis.gov/forms/all-forms/how-do-i-request-premium-processing",
     "as_of": "2026-12-04",
     "kind": "published_standard"
@@ -129,6 +133,10 @@
     },
     {
      "text": "If USCIS approves, you get a Form I-797 notice. Its receipt number is needed to book a visa interview.",
+     "source_url": "https://travel.state.gov/content/travel/en/us-visas/employment/temporary-worker-visas.html"
+    },
+    {
+     "text": "Complete Form DS-160 online and print the confirmation page.",
      "source_url": "https://travel.state.gov/content/travel/en/us-visas/employment/temporary-worker-visas.html"
     },
     {
@@ -156,7 +164,7 @@
    ],
    "official_url": "https://travel.state.gov/content/travel/en/us-visas/employment/temporary-worker-visas.html",
    "processing": {
-    "text": "Regular USCIS time is shown only in its live Processing Times tool, which could not be read. The optional paid premium service has a stated time of 15 calendar days for most classifications.",
+    "text": "Regular USCIS time is shown only in its live Processing Times tool, which could not be read. The optional paid premium service has a stated time of 15 business days for most classifications.",
     "source_url": "https://www.uscis.gov/forms/all-forms/how-do-i-request-premium-processing",
     "as_of": "2026-12-04",
     "kind": "published_standard"
@@ -170,7 +178,7 @@
    "applies_when": "You hold F-1 student status and your school's designated official recommends OPT.",
    "steps": [
     {
-     "text": "Ask your school's designated school official to recommend OPT. They enter it in SEVIS and note it on your Form I-20.",
+     "text": "Ask your school's designated school official to recommend OPT. They enter it in SEVIS and note it on your Form I-20. File no more than 30 days after they enter the recommendation (60 days for the STEM extension).",
      "source_url": "https://www.uscis.gov/policy-manual/volume-2-part-f-chapter-5"
     },
     {
@@ -240,7 +248,7 @@
    ],
    "official_url": "https://www.dol.gov/agencies/eta/foreign-labor/programs/permanent",
    "processing": {
-    "text": "The Department of Labor's PERM analyst review was 300 calendar days (last 30 days), as of 12 December 2026. USCIS premium processing for Form I-140 has a stated time of 15 calendar days for most classifications and 45 for multinational managers and national interest waivers. Regular I-140 time is not shown on pages that could be read.",
+    "text": "The Department of Labor's PERM analyst review was 300 calendar days (last 30 days), as of 30 November 2026. USCIS premium processing for Form I-140 has a stated time of 15 business days for most classifications and 45 business days for multinational managers and national interest waivers. Regular I-140 time is not shown on pages that could be read.",
     "source_url": "https://flag.dol.gov/processingtimes",
     "as_of": "2026-12-04",
     "kind": "current_average"

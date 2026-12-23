@@ -1,0 +1,42 @@
+// The email-alert service: consent, double opt-in, expiry, deletion, weekly send, limits. Uses an in-memory database and a fake network.
+const assert = require("assert"), fs = require("fs"), path = require("path");
+const { DatabaseSync } = require("node:sqlite");
+const DAY = 86400000;
+function d1() {
+  const db = new DatabaseSync(":memory:"); db.exec(fs.readFileSync(path.join(__dirname, "../worker/schema.sql"), "utf8"));
+  return { raw: db, prepare: (sql) => { const s = db.prepare(sql); let a = []; const o = { bind: (...x) => { a = x; return o; }, run: async () => s.run(...a), first: async () => s.get(...a) || null, all: async () => ({ results: s.all(...a) }) }; return o; } };
+}
+(async () => {
+  const W = await import("../worker/index.js");
+  let now = Date.parse("2027-01-10T00:00:00Z"); const mails = []; let jobs = [];
+  const deps = { now: () => now, fetch: async (url, o) => url.includes("resend") ? (mails.push(JSON.parse(o.body)), { ok: true }) : { ok: true, json: async () => jobs } };
+  const env = { DB: d1(), ALERTS: "on", SITE: "https://getlanternhire.com", MAIL_FROM: "x@y.z", RESEND_API_KEY: "k", DAILY_CAP: "50" };
+  const post = async (body, origin = env.SITE) => W.handle(new Request(env.SITE + "/api/subscribe", { method: "POST", headers: { origin }, body: JSON.stringify(body) }), env, deps);
+  const good = { email: "A@b.co", company: "https://jobs.lever.co/acme", titles: [], countries: [], consent: true };
+  assert.strictEqual((await post(good, "https://evil.example")).status, 403);
+  assert.strictEqual((await post({ ...good, consent: false })).status, 400);
+  assert.strictEqual((await post({ ...good, company: "https://169.254.169.254/x" })).status, 400);
+  assert.strictEqual((await post({ ...good, email: "nope" })).status, 400);
+  assert.strictEqual((await W.handle(new Request(env.SITE + "/api/subscribe", { method: "POST" }), { ...env, ALERTS: "off" }, deps)).status, 503);
+  assert.strictEqual((await post(good)).status, 200); assert.strictEqual(mails.length, 1);
+  await post(good); assert.strictEqual(mails.length, 1, "only one confirmation a day per address");
+  const link = new URL(mails[0].html.match(/href="([^"]*\/api\/confirm[^"]*)"/)[1]);
+  const row = () => env.DB.raw.prepare("SELECT * FROM subs").get();
+  await W.handle(new Request(link), env, deps); assert.strictEqual(row().confirmed, 0, "opening the link alone does nothing");
+  await W.handle(new Request(new URL(link.href.replace(/t=.*/, "t=wrong")), { method: "POST" }), env, deps); assert.strictEqual(row().confirmed, 0);
+  await W.handle(new Request(link, { method: "POST" }), env, deps); assert.strictEqual(row().confirmed, 1);
+  now += 2 * DAY; await post({ ...good, company: "https://jobs.lever.co/other" });
+  assert(row().confirmed === 1 && row().boards.includes("acme"), "the form cannot change a running subscription"); now -= 2 * DAY;
+  jobs = [{ text: "Data <Analyst>", categories: { location: "Berlin" }, hostedUrl: "https://jobs.lever.co/acme/1", createdAt: now - DAY }, { text: "Old role", hostedUrl: "https://jobs.lever.co/acme/2", createdAt: now - 30 * DAY }, { text: "Bad", hostedUrl: "javascript:alert(1)", createdAt: now }];
+  assert.strictEqual((await W.daily(env, deps)).sent, 1);
+  const mail = mails[mails.length - 1];
+  assert(mail.html.includes("Data &lt;Analyst&gt;") && !mail.html.includes("Old role") && !mail.html.includes("javascript:"));
+  assert(mail.html.includes("/api/delete"), "every email has a delete link");
+  now += DAY; assert.strictEqual((await W.daily(env, deps)).sent, 0, "at most one a week");
+  now += 27 * DAY; assert.strictEqual((await W.daily(env, deps)).warned, 1);
+  now += 5 * DAY; await W.daily(env, deps); assert.strictEqual(row(), undefined, "deleted when the 30 days end");
+  assert(W.matches({ title: "Senior Data Analyst", place: "London, United Kingdom" }, ["data analyst"], ["United Kingdom"]));
+  assert(!W.matches({ title: "Data Engineer", place: "Berlin" }, ["data analyst"], []));
+  env.DAILY_CAP = "0"; assert.strictEqual((await post({ ...good, email: "c@d.co" })).status, 503);
+  console.log("OK alerts worker");
+})().catch((e) => { console.log("FAIL", e.message); process.exit(1); });

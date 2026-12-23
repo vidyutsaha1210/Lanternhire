@@ -35,6 +35,7 @@ import site_guides  # noqa: E402
 import site_companies  # noqa: E402
 import site_offer  # noqa: E402
 import site_phone  # noqa: E402
+import site_tools  # noqa: E402
 
 EMAIL = contact()
 
@@ -71,10 +72,10 @@ def template_parts():
 def page(css, title, desc, path, body, ld=None, scripts=(), wide=False):
     canon = BASE + path
     nav = ('<nav><a class="brand" href="/"><img src="/favicon.svg" width="30" height="30" alt="">Lanternhire</a>'
-           '<div class="links"><a href="/#features">Features</a><a href="/guides/">Guides</a><a href="/sponsor-check/">Sponsor check</a><a href="/check-offer/">Check an offer</a><a href="/phone/">On your phone</a><a href="/countries/">Countries</a><a href="/privacy-policy">Privacy policy</a>'
+           '<div class="links"><a href="/tools/">Tools</a><a href="/sponsor-check/">Sponsor check</a><a href="/check-offer/">Check an offer</a><a href="/countries/">Countries</a><a href="/whats-new/">What\'s new</a><a href="/guides/">Guides</a>'
            f'<a class="pill" href="{STORE}" rel="noopener">Get it on Chrome</a></div></nav>')
     foot = ('<footer><span>Free guidance, not legal advice. Always confirm on the official source.</span>'
-            f'<span>Contact: <a href="mailto:{EMAIL}">{EMAIL}</a> &middot; <a href="/sponsors/">Company pages</a> &middot; <a href="/support/">Support</a> &middot; <a href="/terms/">Terms</a> &middot; <a href="/data-sources/">Data sources</a></span></footer>')
+            f'<span>Contact: <a href="mailto:{EMAIL}">{EMAIL}</a> &middot; <a href="/sponsors/">Company pages</a> &middot; <a href="/support/">Support</a> &middot; <a href="/privacy-policy">Privacy</a> &middot; <a href="/phone/">On your phone</a> &middot; <a href="/terms/">Terms</a> &middot; <a href="/data-sources/">Data sources</a></span></footer>')
     return ('<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
             f'<title>{E(title)}</title><meta name="description" content="{E(desc)}"><link rel="canonical" href="{canon}">'
             f'<meta property="og:type" content="website"><meta property="og:site_name" content="Lanternhire"><meta property="og:title" content="{E(title)}">'
@@ -251,6 +252,20 @@ def main():
     write("my-jobs/index.html", page(css, "My jobs: save jobs and follow-ups on your phone | Lanternhire",
           "Save jobs, note where you applied and set follow-up dates in your browser. Join your list with the Lanternhire extension using an encrypted code. Nothing is uploaded.",
           "/my-jobs/", site_phone.body(), scripts=("/js/normalize.js", "/js/tracker.js", "/js/sync.js", "/js/my-jobs.js")))
+    # --- tools, what's new, email alerts (alerts stay off until the sending service exists: set LANTERNHIRE_ALERTS=on)
+    tcss = css.replace("</style>", site_tools.CSS + "</style>")
+    write("tools/index.html", page(tcss, "Visa salary check, start-date planner and scam message check | Lanternhire",
+          "Check whether a salary reaches the visa minimum, see government fees, plan your start date and check a recruiter message. Free, no sign-up.",
+          "/tools/", site_tools.tools_body(), scripts=("/js/scam.js", "/js/msgcheck.js", "/js/paycheck.js", "/js/planner.js", "/js/tools.js")))
+    shutil.copyfile(os.path.join(ROOT, "extension", "packs", "pay.json"), os.path.join(SITE, "tools", "pay.json"))
+    write("whats-new/index.html", page(tcss, "Visa rule changes and new visa sponsors | Lanternhire",
+          "Recent and upcoming work visa rule changes with official links, and employers newly added to official sponsor lists.", "/whats-new/", site_tools.news_body()))
+    alerts = os.environ.get("LANTERNHIRE_ALERTS") == "on"
+    if alerts:
+        write("alerts/index.html", page(tcss, "Weekly job alerts by email | Lanternhire", "Open jobs from employers' own job pages, once a week. Your resume is never uploaded.",
+              "/alerts/", site_tools.alerts_body(), scripts=("/js/alerts-page.js",)))
+    else:
+        shutil.rmtree(os.path.join(SITE, "alerts"), ignore_errors=True)
     # --- company sponsor pages (pilot): one page per company, one hub
     cdata = site_companies.load()
     cdates = site_guides.list_dates()
@@ -268,10 +283,10 @@ def main():
           site_companies.hub_body(citems), ld=[site_companies.breadcrumb(None, "/sponsors/", BASE)]))
     # the lookup runs the extension's own matching code, so the website and the extension can never disagree
     os.makedirs(os.path.join(SITE, "js"), exist_ok=True)
-    for f in ("normalize.js", "sponsor.js", "tracker.js", "sync.js"):
+    for f in ("normalize.js", "sponsor.js", "tracker.js", "sync.js", "scam.js", "msgcheck.js", "paycheck.js", "planner.js"):
         shutil.copyfile(os.path.join(ROOT, "extension", "lib", f), os.path.join(SITE, "js", f))
 
-    urls = ["/", "/privacy-policy", "/guides/", "/sponsor-check/", "/check-offer/", "/phone/", "/my-jobs/"] + gl + cl + ["/countries/", "/support/", "/terms/", "/data-sources/"] + [f"/countries/{c}/" for _, c in countries]
+    urls = ["/", "/privacy-policy", "/guides/", "/sponsor-check/", "/tools/", "/whats-new/", "/check-offer/", "/phone/", "/my-jobs/"] + gl + cl + ["/countries/", "/support/", "/terms/", "/data-sources/"] + [f"/countries/{c}/" for _, c in countries] + (["/alerts/"] if alerts else [])
     write("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join(f"<url><loc>{BASE}{u}</loc></url>\n" for u in urls) + "</urlset>\n")
     write("robots.txt", f"User-agent: *\nAllow: /\nSitemap: {BASE}/sitemap.xml\n")
     apply_email_off()

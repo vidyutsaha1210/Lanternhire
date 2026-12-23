@@ -56,7 +56,20 @@
       card.appendChild(s);
     }
     card.appendChild(el("p", "src", "A match is a signal, not a promise. Free guidance, not legal advice."));
+    card.appendChild(shareRow(company, c));
     out.appendChild(card);
+  }
+
+  // A shared link carries only the company and country; the result is always worked out again here from the official list.
+  function shareRow(company, c) {
+    var url = "https://getlanternhire.com/sponsor-check/#c=" + c + "&q=" + encodeURIComponent(company);
+    var p = el("p"), b = el("button", "pill", "Copy link to share"); b.type = "button";
+    b.addEventListener("click", function () {
+      var done = function () { b.textContent = "Link copied"; };
+      if (navigator.share) navigator.share({ title: "Sponsor check: " + company, url: url }).catch(function () {});
+      else navigator.clipboard.writeText(url).then(done, function () { p.appendChild(el("span", "src", " " + url)); });
+    });
+    p.appendChild(b); return p;
   }
 
   form.addEventListener("submit", function (ev) {
@@ -72,4 +85,6 @@
       out.textContent = ""; out.appendChild(el("p", "caution", "The list could not be loaded. Please check your connection and try again."));
     });
   });
+  var h = new URLSearchParams(location.hash.slice(1));
+  if (h.get("q") && NAMES[h.get("c")]) { inp.value = h.get("q").slice(0, 120); sel.value = h.get("c"); form.requestSubmit(); }
 })();

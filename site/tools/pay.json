@@ -1,0 +1,207 @@
+{
+ "read": "2026-12-23",
+ "countries": {
+  "uk": {
+   "name": "United Kingdom",
+   "visa": "Skilled Worker visa",
+   "currency": "GBP",
+   "period": "year",
+   "source": "https://www.gov.uk/skilled-worker-visa/your-job",
+   "to": null,
+   "levels": [
+    {
+     "amount": 41700,
+     "label": "Standard minimum"
+    },
+    {
+     "amount": 33400,
+     "label": "Lower minimum, only in some cases"
+    }
+   ],
+   "note": "You need the higher of this figure and the going rate for your occupation, so meeting it is not enough on its own.",
+   "fee_source": "https://www.gov.uk/skilled-worker-visa/how-much-it-costs",
+   "fees": [
+    {
+     "text": "Application from outside the UK: £819 for up to 3 years, £1,618 for more than 3 years."
+    },
+    {
+     "text": "Application from inside the UK: £943 for up to 3 years, £1,865 for more than 3 years."
+    },
+    {
+     "text": "Healthcare surcharge: usually £1,035 for each year."
+    },
+    {
+     "text": "Savings of £1,270 held for 28 days, unless an exception applies or your employer covers it on the certificate of sponsorship."
+    }
+   ],
+   "payer": "The fee page does not say the employer must pay the application fee or the surcharge."
+  },
+  "de": {
+   "name": "Germany",
+   "visa": "EU Blue Card",
+   "currency": "EUR",
+   "period": "year",
+   "to": "2026-12-31",
+   "source": "https://www.make-it-in-germany.com/en/visa-residence/types/eu-blue-card",
+   "levels": [
+    {
+     "amount": 50700,
+     "label": "General minimum"
+    },
+    {
+     "amount": 45934.2,
+     "label": "Shortage occupations and new entrants"
+    }
+   ],
+   "note": "The lower figure has extra conditions.",
+   "fees": []
+  },
+  "nl": {
+   "name": "Netherlands",
+   "visa": "Highly skilled migrant",
+   "currency": "EUR",
+   "period": "month",
+   "to": "2026-12-31",
+   "source": "https://ind.nl/en/required-amounts-income-requirements",
+   "levels": [
+    {
+     "amount": 5942,
+     "label": "Age 30 or older",
+     "min_age": 30
+    },
+    {
+     "amount": 4357,
+     "label": "Under 30",
+     "max_age": 29
+    },
+    {
+     "amount": 3122,
+     "label": "Reduced criterion, only in some cases"
+    }
+   ],
+   "note": "Monthly gross pay without holiday allowance.",
+   "fees": []
+  },
+  "dk": {
+   "name": "Denmark",
+   "visa": "Pay Limit Scheme",
+   "currency": "DKK",
+   "period": "year",
+   "to": "2026-12-31",
+   "source": "https://www.nyidanmark.dk/en-GB/You-want-to-apply/Work/Pay-limit-scheme",
+   "levels": [
+    {
+     "amount": 552000,
+     "label": "Minimum amount"
+    }
+   ],
+   "note": "The pay must also match Danish standards for the job, and only some parts of pay count.",
+   "fee_source": "https://www.nyidanmark.dk/en-GB/You-want-to-apply/Work/Pay-limit-scheme",
+   "fees": [
+    {
+     "text": "Processing fee: DKK 6,810."
+    }
+   ],
+   "payer": ""
+  },
+  "ie": {
+   "name": "Ireland",
+   "visa": "Critical Skills Employment Permit",
+   "currency": "EUR",
+   "period": "year",
+   "to": null,
+   "source": "https://enterprise.gov.ie/en/what-we-do/workplace-and-skills/employment-permits/permit-types/critical-skills-employment-permit/",
+   "levels": [
+    {
+     "amount": 68911,
+     "label": "Other eligible occupations"
+    },
+    {
+     "amount": 40904,
+     "label": "Listed critical skills occupations, with a relevant degree"
+    },
+    {
+     "amount": 36848,
+     "label": "Qualification received in the last 12 months, conditions apply"
+    }
+   ],
+   "note": "Which figure applies depends on your occupation and qualification.",
+   "fee_source": "https://enterprise.gov.ie/en/what-we-do/workplace-and-skills/employment-permits/permit-types/critical-skills-employment-permit/",
+   "fees": [
+    {
+     "text": "Permit fee: €1,000, with 90% refunded if the application is refused."
+    }
+   ],
+   "payer": "If the employer applies, it may not take the fee from your pay or recover it from you."
+  },
+  "sg": {
+   "name": "Singapore",
+   "visa": "Employment Pass",
+   "currency": "SGD",
+   "period": "month",
+   "source": "https://www.mom.gov.sg/passes-and-permits/employment-pass/eligibility",
+   "sets": [
+    {
+     "to": "2026-12-31",
+     "floor": 5600,
+     "ceiling": 10700
+    },
+    {
+     "from": "2027-01-01",
+     "floor": 6000,
+     "ceiling": 11500
+    }
+   ],
+   "levels": [],
+   "note": "The minimum rises with age from about 23 to 45 and is higher in financial services. Passing the salary test is only one condition.",
+   "fee_source": "https://www.mom.gov.sg/passes-and-permits/employment-pass/apply-for-a-pass",
+   "fees": [
+    {
+     "text": "Application fee: S$105."
+    },
+    {
+     "text": "Issuance fee: S$225 for each pass, plus S$30 for a multiple journey visa if needed."
+    }
+   ],
+   "payer": "The employer or employment agent pays these fees."
+  },
+  "se": {
+   "name": "Sweden",
+   "visa": "Work permit",
+   "currency": "SEK",
+   "period": "month",
+   "to": null,
+   "source": "https://www.migrationsverket.se/en/employers/you-want-to-employ/employing-someone-from-outside-the-eu-eea/employment/employment.html",
+   "levels": [
+    {
+     "amount": 34470,
+     "label": "Minimum (90% of the median salary)"
+    }
+   ],
+   "note": "A lower share applies to some groups.",
+   "fees": []
+  },
+  "au": {
+   "name": "Australia",
+   "visa": "Skills in Demand (subclass 482), Core Skills",
+   "currency": "AUD",
+   "period": "year",
+   "to": "2027-06-30",
+   "source": "https://immi.homeaffairs.gov.au/visas/employing-and-sponsoring-someone/sponsoring-workers/nominating-a-position/salary-requirements",
+   "levels": [
+    {
+     "amount": 79423,
+     "label": "Core Skills Income Threshold"
+    }
+   ],
+   "note": "You must also be paid at least the market rate for the job. It applies to nominations lodged 1 July 2026 to 30 June 2027.",
+   "fee_source": "https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/skills-in-demand-visa-subclass-482/core-skills-stream",
+   "fees": [
+    {
+     "text": "Visa charge: from AUD 4,015 for the main applicant and each dependant aged 18 or over; AUD 1,005 for each dependant under 18."
+    }
+   ],
+   "payer": ""
+  }
+ }
+}

@@ -5,16 +5,22 @@ Pending items only, one line each. Rules and details live in `CLAUDE.md` and `do
 
 ### Vidyut
 - Sign in to Bing Webmaster Tools in the built-in browser.
-- Pick which ideas below go into the next big release.
+- Say go (or drop numbers) on the 10 ideas below.
 
 ### Claude
 - 2.5.1: check Edge until Published. If still In review after 31 Dec, contact Edge Add-ons support.
 
-- Next big release (brainstorm only; build when Vidyut says go):
-  - Agreed: weekly email of checked jobs; resume never stored; 30 days; one-click renewal; then sample email and screen mock-ups.
-  - Idea A: weekly public page of newly listed visa sponsors.
-  - Idea B: follow a company and get told when it posts a job.
-  - Idea C: "still open?" alert for saved jobs (closed or reposted).
+- Next big release (brainstorm; screen mock-ups first, build only when Vidyut says go):
+  1. Weekly email of checked jobs (resume never stored, 30 days, one-click renewal).
+  2. Public page of newly listed visa sponsors, weekly.
+  3. Follow a company: email when it posts a job.
+  4. Salary check against the official visa minimum.
+  5. Start-date planner with calendar file (extends the document checklist).
+  6. Visa fees and who pays, official figures only.
+  7. Paste a recruiter message and check it (nothing uploaded).
+  8. Share a job check as a link (facts only, nothing stored).
+  9. Public page of visa rule changes, dated and sourced.
+  10. Company hiring pattern: time open and reposts (needs months of history).
 
 ## Future / Upcoming tasks
 

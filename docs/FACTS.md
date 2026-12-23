@@ -8,7 +8,7 @@ Limits: warn after 90 days, fail after 180 days (lists warn after 45). Level: A 
 |---|---|---|---|---|---|
 | United Arab Emirates | C | 2 | 2026-12-04 | 2026-12-21 | ok |
 | Austria | C | 3 | 2026-11-14 | 2026-12-21 | ok |
-| Australia | C | 4 | 2026-12-08 | 2026-12-21 | ok |
+| Australia | C | 4 | 2026-12-23 | 2026-12-21 | ok |
 | Belgium | C | 2 | 2026-12-04 | 2026-12-21 | ok |
 | Canada | A | 4 | 2026-12-04 | 2026-12-21 | ok |
 | Switzerland | C | 2 | 2026-12-04 | 2026-12-21 | ok |

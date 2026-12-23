@@ -1,7 +1,7 @@
 {
  "country": "AU",
  "name": "Australia",
- "updated": "2026-12-08",
+ "updated": "2026-12-23",
  "sponsorship": {
   "available": false,
   "what": "Some sponsored visas, such as the 482, require the employer to be an approved sponsor. No current public list of approved sponsors was found on an official page; ask the employer.",
@@ -40,7 +40,7 @@
    ],
    "official_url": "https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/skills-in-demand-visa-subclass-482",
    "processing": {
-    "text": "Home Affairs shows processing times in its lookup tool. Choose your visa and stream there.",
+    "text": "Core Skills stream: half of applications decided in 3 months, 90% in 9 months. Specialist Skills stream: half in 59 days, 90% in 3 months.",
     "source_url": "https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-processing-times/global-visa-processing-times",
     "as_of": "2026-12-23",
     "kind": "varies"
@@ -74,7 +74,7 @@
    ],
    "official_url": "https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/employer-nomination-scheme-186",
    "processing": {
-    "text": "Home Affairs shows processing times in its lookup tool. Choose your visa and stream there.",
+    "text": "Home Affairs gives no figure in its lookup tool for now: it reports a high volume of applications in this group.",
     "source_url": "https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-processing-times/global-visa-processing-times",
     "as_of": "2026-12-23",
     "kind": "varies"
@@ -112,7 +112,7 @@
    ],
    "official_url": "https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/skilled-independent-189",
    "processing": {
-    "text": "Home Affairs shows processing times in its lookup tool. Choose your visa and stream there.",
+    "text": "Points-tested stream: half of applications decided in 3 months, 90% in 10 months.",
     "source_url": "https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-processing-times/global-visa-processing-times",
     "as_of": "2026-12-23",
     "kind": "varies"
@@ -142,7 +142,7 @@
    ],
    "official_url": "https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/temporary-graduate-485",
    "processing": {
-    "text": "Home Affairs shows processing times in its lookup tool. Choose your visa and stream there.",
+    "text": "Post-Higher Education Work stream: half of applications decided in 20 days, 90% in 3 months.",
     "source_url": "https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-processing-times/global-visa-processing-times",
     "as_of": "2026-12-23",
     "kind": "varies"
@@ -159,7 +159,6 @@
  "caveats": [
   "Always confirm on the official page; rules change.",
   "Most Home Affairs visa pages load their main text with scripts and could not be read, so document lists are short. Check each visa page.",
-  "Fees and processing times could not be read for any Australian route.",
   "Home Affairs sets processing priority by ministerial direction; no time figures are given on the priorities page.",
   "Intra-company transfer is not a separate route in this pack."
  ],

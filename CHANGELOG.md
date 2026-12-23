@@ -10,7 +10,9 @@
 - Salary figures added for the Czech Blue Card and South Korea E-7, the Flanders 2027 figures and Qatar's work visa fee.
 - Extension: a hiring pattern line (roles open, how long listed, repeated titles) when the employer's public job board is checked.
 - Email job alerts, with optional rule news, are built but switched off.
-- Facts re-checked against official pages for all countries and corrected, among them Finland (EU Blue Card terms, fee, times, certified employer list), Austria EU Blue Card, Poland (labour market test abolished), US (Form WH-4 step removed, premium processing in business days, DS-160), Canada and New Zealand document rules, Belgium, Luxembourg, Netherlands and Malta processing times, Korea and Sweden waiting times. Figures that could not be confirmed were removed (among them Wallonia 2027 pay, Qatar residence permit fee, Australian processing times).
+- Facts re-checked against official pages for all countries and corrected, among them Finland (EU Blue Card terms, fee, times, certified employer list), Austria EU Blue Card, Poland (labour market test abolished), US (Form WH-4 step removed, premium processing in business days, DS-160), Canada and New Zealand document rules, Belgium, Luxembourg, Netherlands and Malta processing times, Korea and Sweden waiting times. Figures that could not be confirmed were removed (among them Wallonia 2027 pay, Qatar residence permit fee).
+- Australia processing times added from the Home Affairs lookup tool (read 23 Dec 2026).
+- Check this offer: the Pakistan and Bangladesh routes are removed.
 - Permissions: unchanged.
 
 ## 2.5.1, 22 Dec 2026 (extension)
@@ -24,7 +26,7 @@
 - New: the company hiring-page check also reads Workable's public jobs feed. No new permission.
 - New: on My jobs, "Write follow-up" gives an editable draft for an application with no update for 14 days, and a line counts replies so far. Nothing is sent by the extension.
 - New: the extension's screens follow the browser language: Spanish, German, French, Portuguese and Hindi. Country information from official pages, job text, letter and follow-up drafts and the downloaded record stay in English. Translations are not reviewed by native speakers.
-- Facts re-checked against official pages for all countries and corrected, among them Finland (EU Blue Card terms, fee, times, certified employer list), Austria EU Blue Card, Poland (labour market test abolished), US (Form WH-4 step removed, premium processing in business days, DS-160), Canada and New Zealand document rules, Belgium, Luxembourg, Netherlands and Malta processing times, Korea and Sweden waiting times. Figures that could not be confirmed were removed (among them Wallonia 2027 pay, Qatar residence permit fee, Australian processing times).
+- Facts re-checked against official pages for all countries and corrected, among them Finland (EU Blue Card terms, fee, times, certified employer list), Austria EU Blue Card, Poland (labour market test abolished), US (Form WH-4 step removed, premium processing in business days, DS-160), Canada and New Zealand document rules, Belgium, Luxembourg, Netherlands and Malta processing times, Korea and Sweden waiting times. Figures that could not be confirmed were removed (among them Wallonia 2027 pay, Qatar residence permit fee).
 - Permissions: unchanged. No new data is stored or sent apart from the company name lookup on Workable.
 - Tests: JavaScript and Python unit tests, country-pack and fact checks, browser suites, new translation tests.
 

@@ -64,14 +64,6 @@ ROUTES = [
          "प्रवासी श्रमिक विभाग (DMW) स्वीकृत जॉब ऑर्डर की सूची देता है, जो लाइसेंस प्राप्त भर्ती एजेंसियों से आते हैं। आवेदन से पहले एजेंसी से पूछें कि जॉब ऑर्डर अभी चालू है या नहीं।",
          "DMW, Approved Job Orders", "https://dmw.gov.ph/inquiry/approved-job-orders"),
     ], [("Approved job orders", "https://dmw.gov.ph/inquiry/approved-job-orders")]),
-    ("pakistan", "Recruited from Pakistan", "पाकिस्तान से भर्ती", [
-        ("The Bureau of Emigration and Overseas Employment (BEOE) lists Overseas Employment Promoters with their licence number, status and expiry date. Ask the promoter for the licence number and check it there.",
-         "ब्यूरो ऑफ़ एमिग्रेशन एंड ओवरसीज़ एम्प्लॉयमेंट (BEOE) ओवरसीज़ एम्प्लॉयमेंट प्रमोटरों की सूची उनके लाइसेंस नंबर, स्थिति और समाप्ति तिथि के साथ देता है। प्रमोटर से लाइसेंस नंबर माँगें और उसे वहाँ जाँचें।",
-         "BEOE, List of Overseas Employment Promoters", "https://beoe.gov.pk/list-of-oeps?show=active"),
-        ("BEOE also publishes a public complaints list. Complaints against a promoter show its licence number and title.",
-         "BEOE एक सार्वजनिक शिकायत सूची भी प्रकाशित करता है। किसी प्रमोटर के खिलाफ़ शिकायतों में उसका लाइसेंस नंबर और नाम दिखता है।",
-         "BEOE, Complaints", "https://beoe.gov.pk/complaints"),
-    ], [("Licensed promoters", "https://beoe.gov.pk/list-of-oeps?show=active"), ("Complaints", "https://beoe.gov.pk/complaints")]),
     ("kenya", "Recruited from Kenya", "केन्या से भर्ती", [
         ("The National Employment Authority (NEA) warns the public to do due diligence on any recruitment agency, and says an agency's registration status can be checked on the NEA website.",
          "राष्ट्रीय रोज़गार प्राधिकरण (NEA) जनता को किसी भी भर्ती एजेंसी की पूरी जाँच-पड़ताल करने की चेतावनी देता है, और कहता है कि एजेंसी की पंजीकरण स्थिति NEA की वेबसाइट पर जाँची जा सकती है।",
@@ -88,11 +80,6 @@ ROUTES = [
          "घरेलू कामगारों के लिए मंत्रालय का कहना है कि भर्ती के लेन-देन Musaned प्लेटफ़ॉर्म से होने चाहिए, और वह बिना लाइसेंस वाले भर्ती कार्यालयों का निरीक्षण करता है।",
          "HRSD, Musaned and contractual rights", "https://www.hrsd.gov.sa/en/media-center/news/%D8%AD%D9%81%D8%B8-%D8%A7%D9%84%D8%AD%D9%82%D9%88%D9%82-%D8%A7%D9%84%D8%AA%D8%B9%D8%A7%D9%82%D8%AF%D9%8A%D8%A9-%D8%A8%D9%8A%D9%86-%D8%A3%D8%B5%D8%AD%D8%A7%D8%A8-%D8%A7%D9%84%D8%B9%D9%85%D9%84-%D9%88%D8%A7%D9%84%D8%B9%D9%85%D8%A7%D9%84%D8%A9"),
     ], []),
-    ("bangladesh", "Recruited from Bangladesh", "बांग्लादेश से भर्ती", [
-        ("The Bureau of Manpower, Employment and Training (BMET) runs a recruiting agents' directory (RAIMS) that lists each agent's RL licence number, name, address, office phone, licence status (such as Active, Expired, Cancelled or Suspended) and validity date. Ask the agent for the RL number and check it there.",
-         "जनशक्ति, रोज़गार और प्रशिक्षण ब्यूरो (BMET) भर्ती एजेंटों की निर्देशिका (RAIMS) चलाता है, जिसमें हर एजेंट का RL लाइसेंस नंबर, नाम, पता, कार्यालय फ़ोन, लाइसेंस की स्थिति (जैसे Active, Expired, Cancelled या Suspended) और वैधता तिथि दी जाती है। एजेंट से RL नंबर माँगें और उसे वहाँ जाँचें।",
-         "BMET, OEP RAIMS agents directory", "https://raims.oep.gov.bd/agencies", "19 Dec 2026"),
-    ], [("Licensed agents (RAIMS)", "https://raims.oep.gov.bd/agencies")]),
     ("mexico", "Mexico to the United States", "मेक्सिको से अमेरिका", [
         ("In the US H-2A programme, workers may not pay any recruitment fee to get the job or the visa, and the employer must forbid its recruiters from taking payments from workers.",
          "अमेरिका के H-2A कार्यक्रम में कामगार को नौकरी या वीज़ा पाने के लिए कोई भर्ती शुल्क नहीं देना होता, और नियोक्ता को अपने भर्तीकर्ताओं को कामगारों से पैसे लेने से रोकना होता है।",

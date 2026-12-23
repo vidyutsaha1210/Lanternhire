@@ -12,6 +12,7 @@ Pending items only, one line each. Rules and details live in `CLAUDE.md` and `do
 - 2.5.1: check Edge until Published. If still In review after 31 Dec, contact Edge Add-ons support.
 
 - Release 2.6.0 (ideas 1 to 11 and the visa-fit bar, built and tested) after Vidyut says yes; send the zip for upload.
+- Next release: add official visa news for more countries (now US, UK and Canada only).
 - Switching on email alerts: follow `docs/ALERTS-LAUNCH.md`.
 - After the release: check the first daily visa-news refresh worked.
 

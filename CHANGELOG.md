@@ -1,5 +1,10 @@
 # Changelog
 
+## 2.6.1, 2026-12-23 (extension and site)
+- Fixed (autofill): opening a country or degree dropdown can no longer send the form when the site built it from a button that submits.
+- Fixed (email alerts): the daily limit holds when many requests arrive together, and sign-up emails have their own smaller limit so they cannot use up the places kept for subscribers.
+- Tests: cleared three code scan warnings.
+
 ## 2.6.0, 2026-12-23 (extension and site)
 - New on the site: Tools (visa salary check with government fees, start date planner, recruiter message check), What's new (newly listed sponsors and dated rule changes), and a share link on the sponsor check.
 - New in the extension: a visa salary line and link on the job page, and a button that copies a sponsor check link.

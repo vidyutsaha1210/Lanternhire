@@ -47,16 +47,23 @@ const hex = (buf) => [...new Uint8Array(buf)].map((b) => b.toString(16).padStart
 const json = (status, body) => new Response(JSON.stringify(body), { status, headers: { "content-type": "application/json", "cache-control": "no-store" } });
 const day = (now) => new Date(now).toISOString().slice(0, 10);
 
-// Sends one email unless the day's limit (shared mail plan) is used up.
-async function send(env, deps, to, subject, html) {
-  const cap = Number(env.DAILY_CAP || 60), d = day(deps.now());
-  const used = (await env.DB.prepare("SELECT n FROM sent WHERE day = ?").bind(d).first())?.n || 0;
-  if (used >= cap) return false;
-  const r = await deps.fetch("https://api.resend.com/emails", { method: "POST", headers: { authorization: "Bearer " + env.RESEND_API_KEY, "content-type": "application/json" },
-    body: JSON.stringify({ from: env.MAIL_FROM, to: [to], subject, html }) });
-  if (!r.ok) return false;
-  await env.DB.prepare("INSERT INTO sent (day, n) VALUES (?, 1) ON CONFLICT(day) DO UPDATE SET n = n + 1").bind(d).run();
-  return true;
+// Takes one place under a limit in a single statement, so requests arriving together cannot all pass the same check.
+const take = async (env, key, cap) => cap > 0 && !!(await env.DB.prepare("INSERT INTO sent (day, n) VALUES (?, 1) ON CONFLICT(day) DO UPDATE SET n = n + 1 WHERE n < ? RETURNING n").bind(key, cap).first());
+const giveBack = (env, key) => env.DB.prepare("UPDATE sent SET n = n - 1 WHERE day = ?").bind(key).run();
+
+// Sends one email unless the day's limit (shared mail plan) is used up. Emails that the public form can trigger have their own
+// smaller limit, so made-up sign-ups can never use up the places kept for people already subscribed.
+async function send(env, deps, to, subject, html, fromForm = false) {
+  const d = day(deps.now()), places = [[d, Number(env.DAILY_CAP || 60)]];
+  if (fromForm) places.unshift([d + ":form", Number(env.FORM_CAP || 20)]);
+  const held = [];
+  const release = async () => { for (const k of held) await giveBack(env, k); return false; };
+  for (const [key, cap] of places) { if (!(await take(env, key, cap))) return release(); held.push(key); }
+  try {
+    const r = await deps.fetch("https://api.resend.com/emails", { method: "POST", headers: { authorization: "Bearer " + env.RESEND_API_KEY, "content-type": "application/json" },
+      body: JSON.stringify({ from: env.MAIL_FROM, to: [to], subject, html }) });
+    return r.ok || release();
+  } catch { return release(); }
 }
 
 const linkFor = (env, action, email, secret) => `${env.SITE}/api/${action}?e=${encodeURIComponent(email)}&t=${secret}`;
@@ -77,7 +84,7 @@ export async function subscribe(body, env, deps) {
   // Someone else could type this address, so a running subscription is never changed by the form: its owner gets an email instead.
   if (old && old.confirmed) {
     await env.DB.prepare("UPDATE subs SET asked_at = ? WHERE email = ?").bind(now, email).run();
-    await send(env, deps, email, "You already have job alerts", `<p>Someone, perhaps you, asked for alerts again. Nothing has changed. To choose new titles or companies, delete your details with the link below and sign up again.</p>${footer(env, email, old.secret)}`);
+    await send(env, deps, email, "You already have job alerts", `<p>Someone, perhaps you, asked for alerts again. Nothing has changed. To choose new titles or companies, delete your details with the link below and sign up again.</p>${footer(env, email, old.secret)}`, true);
     return ok;
   }
   const secret = hex(crypto.getRandomValues(new Uint8Array(32)));
@@ -85,7 +92,7 @@ export async function subscribe(body, env, deps) {
     + "ON CONFLICT(email) DO UPDATE SET titles=excluded.titles, countries=excluded.countries, boards=excluded.boards, news=excluded.news, secret=excluded.secret, confirmed=0, asked_at=excluded.asked_at, expires_at=excluded.expires_at, warned=0")
     .bind(email, JSON.stringify(titles), JSON.stringify(countries), JSON.stringify(boards), news ? 1 : 0, secret, now, now + DAY * 2).run();
   const sent = await send(env, deps, email, "Confirm your Lanternhire job alerts",
-    `<p>Press the button to start your weekly job alerts for 30 days.</p><p><a href="${linkFor(env, "confirm", email, secret)}">Confirm</a></p><p>If you did not ask for this, ignore this email. Your details are deleted after 2 days.</p>${footer(env, email, secret)}`);
+    `<p>Press the button to start your weekly job alerts for 30 days.</p><p><a href="${linkFor(env, "confirm", email, secret)}">Confirm</a></p><p>If you did not ask for this, ignore this email. Your details are deleted after 2 days.</p>${footer(env, email, secret)}`, true);
   return sent ? ok : json(503, { error: "We cannot send email right now. Please try again tomorrow." });
 }
 

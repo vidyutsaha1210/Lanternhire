@@ -24,7 +24,7 @@ assert.strictEqual(PL.plan("2027-01-01", 8, 2, t).late, true);
 assert.strictEqual(PL.plan("2027-02-30", 8, 2, t), null); assert.strictEqual(PL.plan("2027-06-01", 0, 2, t), null);
 assert(PL.ics(p.steps, "a;b").includes("SUMMARY:Start collecting your documents (a\\;b)"));
 assert(M.check("Hello", "x@gmail.com", "acme.com").signs.length === 1);
-assert(M.check("Hello", "hr@acme-careers.com", "acme.com").signs[0].includes("acme-careers.com"));
+assert.match(M.check("Hello", "hr@acme-careers.com", "acme.com").signs[0], /acme-careers\.com/);
 assert.strictEqual(M.check("Please see our role", "hr@jobs.acme.com", "https://www.acme.com/x").signs.length, 0);
 assert(M.check("You are hired without interview. Pay the training fee.", "", "").signs.length >= 2);
 console.log("OK new features");

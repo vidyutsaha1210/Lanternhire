@@ -23,6 +23,8 @@ WORKDAY2 = """<form onsubmit="window.__s=1;return false"><h2>My Experience</h2><
 <label id=cl for=cb>Country*</label><button type=button id=cb aria-haspopup=listbox aria-labelledby=cl>Select One</button><ul id=lst role=listbox hidden></ul>
 <script>const b=document.getElementById('cb'),l=document.getElementById('lst');b.onclick=()=>{l.innerHTML='';l.hidden=false;['Germany','Georgia','India'].forEach(x=>{const li=document.createElement('li');li.setAttribute('role','option');li.textContent=x;li.style.cssText='padding:3px;height:18px;width:150px';li.onclick=()=>{b.textContent=x;l.hidden=true;window.pick=x};l.appendChild(li)})};
 let blurs=0;document.addEventListener('focusout',()=>blurs++);window.blurCount=()=>blurs;</script></form>"""
+# a form whose dropdown button and options have no type, so a plain click on them would send it
+UNTYPED = WORKDAY2.replace("<button type=button id=cb", "<button id=cb").replace("document.createElement('li')", "document.createElement('button')")
 R = []
 def check(n, ok, d=""): R.append(bool(ok)); print(("PASS " if ok else "FAIL ") + n + (" - " + str(d)[:300] if d and not ok else ""))
 with sync_playwright() as p:
@@ -45,6 +47,8 @@ with sync_playwright() as p:
     check("Workday-style: month and year boxes under From / To are filled", v("fm") == "03" and v("fy") == "2022" and v("ef") == "2017" and v("tm") == "" and v("ty") == "", [v("fm"), v("fy"), v("tm"), v("ty"), v("ef")])
     check("Workday-style: the current job's To boxes stay empty", v("ty") == "" and v("tm") == "")
     check("Workday-style: dropdown button picks Germany", pg.evaluate("window.pick") == "Germany" and pg.inner_text("#cb") == "Germany", [pg.evaluate("window.pick"), r])
+    pg.goto("about:blank"); r = go(UNTYPED)
+    check("untyped dropdown button: Germany picked, form not sent, buttons unchanged", pg.evaluate("window.pick") == "Germany" and pg.evaluate("window.__s||0") == 0 and pg.get_attribute("#cb", "type") is None, [pg.evaluate("window.pick"), pg.evaluate("window.__s||0"), r])
     check("fields are left (blur) after writing, the way typing does", pg.evaluate("window.blurCount()") >= 3)
     b.close()
 print(sum(R), "of", len(R)); sys.exit(0 if all(R) else 1)

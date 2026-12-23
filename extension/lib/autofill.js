@@ -294,13 +294,16 @@
       if (!root) { let p = el.parentElement; for (let i = 0; i < 4 && p && !root; i++, p = p.parentElement) if (p.querySelector("[role=option]")) root = p; }
       if (!root && el.tagName === "BUTTON") root = document.body;
       return root ? [...root.querySelectorAll("[role=option]")].filter((o) => { const r = o.getBoundingClientRect(); return r.width > 1 && r.height > 1; }) : []; };
+    // A button with no type, or type submit, sends its form when clicked. Press it as a plain button, then put it back.
+    const asPlain = (node, press) => { const b = node.closest("button, input[type=submit], input[type=image]"); if (!b) return press(); const type = b.getAttribute("type");
+      try { b.setAttribute("type", "button"); press(); } finally { if (type === null) b.removeAttribute("type"); else b.setAttribute("type", type); } };
     const comboFill = async (it) => { // types a short search into a searchable dropdown and clicks the option only when exactly one option matches; otherwise puts everything back
       const el = it.el, sp = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, "value").set;
       const undo = () => { try { if (it.combo.btn) { el.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape", bubbles: true })); return; } sp.call(el, ""); el.dispatchEvent(new Event("input", { bubbles: true })); el.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape", bubbles: true })); } catch (e) {} };
-      try { el.focus(); el.dispatchEvent(new MouseEvent("mousedown", { bubbles: true, cancelable: true })); if (it.combo.btn) el.click(); else { sp.call(el, it.combo.q); el.dispatchEvent(new Event("input", { bubbles: true })); }
+      try { el.focus(); el.dispatchEvent(new MouseEvent("mousedown", { bubbles: true, cancelable: true })); if (it.combo.btn) asPlain(el, () => el.click()); else { sp.call(el, it.combo.q); el.dispatchEvent(new Event("input", { bubbles: true })); }
         let opts = []; for (let i = 0; i < 10 && !opts.length; i++) { await sleep(150); opts = listOpts(el); }
         const hit = it.combo.pick(opts.map((o) => String(o.textContent || ""))); if (hit.length !== 1) { undo(); return false; }
-        const o = opts[hit[0]]; ["mousedown", "mouseup", "click"].forEach((t) => o.dispatchEvent(new MouseEvent(t, { bubbles: true, cancelable: true }))); await sleep(80); return true;
+        const o = opts[hit[0]]; asPlain(o, () => ["mousedown", "mouseup", "click"].forEach((t) => o.dispatchEvent(new MouseEvent(t, { bubbles: true, cancelable: true })))); await sleep(80); return true;
       } catch (e) { undo(); return false; } };
     for (const it of plan) {
       try {

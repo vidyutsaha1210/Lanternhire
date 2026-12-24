@@ -104,16 +104,10 @@
  ],
  "checked": "2026-12-24",
  "manual_check": {
-  "date": "2026-12-20",
+  "date": "2026-12-24",
   "urls": [
-   "https://www.sem.admin.ch/en/basis-for-admission-to-the-swiss-employment-market"
-  ]
- },
- "review": {
-  "since": "2026-12-24",
-  "changed_urls": [
+   "https://www.sem.admin.ch/en/basis-for-admission-to-the-swiss-employment-market",
    "https://www.sem.admin.ch/en/faq-working"
-  ],
-  "unreadable_urls": []
+  ]
  }
 }

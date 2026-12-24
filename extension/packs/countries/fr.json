@@ -237,16 +237,10 @@
  ],
  "checked": "2026-12-24",
  "manual_check": {
-  "date": "2026-12-20",
+  "date": "2026-12-24",
   "urls": [
-   "https://france-visas.gouv.fr/en/activite-salariee"
-  ]
- },
- "review": {
-  "since": "2026-12-24",
-  "changed_urls": [
+   "https://france-visas.gouv.fr/en/activite-salariee",
    "https://www.service-public.gouv.fr/particuliers/vosdroits/F16922?lang=en"
-  ],
-  "unreadable_urls": []
+  ]
  }
 }

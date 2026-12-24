@@ -61,22 +61,44 @@
    "visa": "Highly skilled migrant",
    "currency": "EUR",
    "period": "month",
-   "to": "2026-12-31",
    "source": "https://ind.nl/en/required-amounts-income-requirements",
    "levels": [
     {
      "amount": 5942,
      "label": "Age 30 or older",
-     "min_age": 30
+     "min_age": 30,
+     "to": "2026-12-31"
     },
     {
      "amount": 4357,
      "label": "Under 30",
-     "max_age": 29
+     "max_age": 29,
+     "to": "2026-12-31"
     },
     {
      "amount": 3122,
-     "label": "Reduced criterion, only in some cases"
+     "label": "Reduced criterion, only in some cases",
+     "to": "2026-12-31"
+    },
+    {
+     "amount": 6168,
+     "label": "Age 30 or older, from 2027",
+     "min_age": 30,
+     "from": "2027-01-01",
+     "to": "2027-12-31"
+    },
+    {
+     "amount": 4523,
+     "label": "Under 30, from 2027",
+     "max_age": 29,
+     "from": "2027-01-01",
+     "to": "2027-12-31"
+    },
+    {
+     "amount": 3241,
+     "label": "Reduced criterion, only in some cases, from 2027",
+     "from": "2027-01-01",
+     "to": "2027-12-31"
     }
    ],
    "note": "Monthly gross pay without holiday allowance.",
@@ -244,7 +266,7 @@
    "period": "year",
    "source": "https://www.canada.ca/en/employment-social-development/services/foreign-workers/median-wage/high/requirements.html",
    "levels": [],
-   "note": "",
+   "note": "Ontario: employers with 25 or more employees must show the expected pay or a pay range in publicly advertised job postings. A range may span at most CA$50,000 a year; postings above CA$200,000 a year are exempt (ontario.ca).",
    "fees": [
     {
      "text": "Labour market assessment (LMIA): CA$1,000 for each position.",

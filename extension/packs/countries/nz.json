@@ -243,11 +243,10 @@
   "New Zealand has no separate intra-company transfer route in this pack."
  ],
  "checked": "2026-12-24",
- "review": {
-  "since": "2026-12-24",
-  "changed_urls": [
+ "manual_check": {
+  "date": "2026-12-24",
+  "urls": [
    "https://www.immigration.govt.nz/visas/post-study-work-visa"
-  ],
-  "unreadable_urls": []
+  ]
  }
 }

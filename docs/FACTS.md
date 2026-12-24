@@ -11,30 +11,30 @@ Limits: warn after 90 days, fail after 180 days (lists warn after 45). Level: A 
 | Australia | C | 4 | 2026-12-23 | 2026-12-24 | ok |
 | Belgium | C | 2 | 2026-12-04 | 2026-12-24 | ok |
 | Canada | A | 4 | 2026-12-04 | 2026-12-24 | ok |
-| Switzerland | C | 2 | 2026-12-04 | 2026-12-24 | warn: weekly check flagged this pack for review |
+| Switzerland | C | 2 | 2026-12-04 | 2026-12-24 | ok |
 | Czechia | C | 2 | 2026-11-14 | 2026-12-24 | ok |
 | Germany | C | 4 | 2026-11-14 | 2026-12-24 | ok |
-| Denmark | A | 2 | 2026-12-04 | 2026-12-24 | warn: weekly check flagged this pack for review |
+| Denmark | A | 2 | 2026-12-04 | 2026-12-24 | ok |
 | Estonia | C | 2 | 2026-12-04 | 2026-12-24 | ok |
 | Spain | C | 2 | 2026-12-04 | 2026-12-24 | ok |
 | Finland | A | 3 | 2026-11-14 | 2026-12-24 | ok |
-| France | C | 4 | 2026-11-14 | 2026-12-24 | warn: weekly check flagged this pack for review |
+| France | C | 4 | 2026-11-14 | 2026-12-24 | ok |
 | Ireland | B | 3 | 2026-12-04 | 2026-12-24 | ok |
 | Italy | C | 3 | 2026-11-14 | 2026-12-24 | ok |
 | Japan | C | 2 | 2026-12-04 | 2026-12-24 | ok |
-| Luxembourg | C | 3 | 2026-11-14 | 2026-12-24 | warn: weekly check flagged this pack for review |
+| Luxembourg | C | 3 | 2026-11-14 | 2026-12-24 | ok |
 | Malaysia | C | 1 | 2026-12-04 | 2026-12-24 | ok |
-| Netherlands | A | 3 | 2026-11-14 | 2026-12-24 | warn: weekly check flagged this pack for review |
+| Netherlands | A | 3 | 2026-11-14 | 2026-12-24 | ok |
 | Norway | C | 1 | 2026-12-04 | 2026-12-24 | ok |
-| New Zealand | C | 4 | 2026-12-04 | 2026-12-24 | warn: weekly check flagged this pack for review |
+| New Zealand | C | 4 | 2026-12-04 | 2026-12-24 | ok |
 | Poland | C | 3 | 2026-11-14 | 2026-12-24 | ok |
 | Portugal | C | 2 | 2026-12-04 | 2026-12-24 | ok |
 | Qatar | C | 1 | 2026-12-08 | 2026-12-24 | ok |
-| Saudi Arabia | C | 2 | 2026-12-04 | 2026-12-24 | warn: weekly check flagged this pack for review |
+| Saudi Arabia | C | 2 | 2026-12-04 | 2026-12-24 | ok |
 | Sweden | C | 3 | 2026-11-14 | 2026-12-24 | ok |
 | Singapore | C | 3 | 2026-12-04 | 2026-12-24 | ok |
-| United Kingdom | A | 3 | 2026-12-04 | 2026-12-24 | warn: weekly check flagged this pack for review |
-| United States | A | 5 | 2026-12-04 | 2026-12-24 | warn: weekly check flagged this pack for review |
+| United Kingdom | A | 3 | 2026-12-04 | 2026-12-24 | ok |
+| United States | A | 5 | 2026-12-04 | 2026-12-24 | ok |
 
 | Sponsor list | Date | Rows | Status |
 |---|---|---|---|

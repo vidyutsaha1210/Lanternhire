@@ -98,17 +98,11 @@
  ],
  "checked": "2026-12-24",
  "manual_check": {
-  "date": "2026-12-23",
+  "date": "2026-12-24",
   "urls": [
-   "https://pr.gov.sa/pr/en?id=pr_product_details_apply_special_talent"
-  ]
- },
- "review": {
-  "since": "2026-12-24",
-  "changed_urls": [
+   "https://pr.gov.sa/pr/en?id=pr_product_details_apply_special_talent",
    "https://www.hrsd.gov.sa/en/ministry-services/services/%D8%A5%D8%B5%D8%AF%D8%A7%D8%B1-%D9%88-%D8%AA%D8%AC%D8%AF%D9%8A%D8%AF-%D8%B1%D8%AE%D8%B5-%D8%A7%D9%84%D8%B9%D9%85%D9%84",
    "https://www.hrsd.gov.sa/en/ministry-services/services/%D8%B7%D9%84%D8%A8-%D8%A5%D8%B5%D8%AF%D8%A7%D8%B1-%D8%A7%D9%84%D8%AA%D8%A3%D8%B4%D9%8A%D8%B1%D8%A7%D8%AA"
-  ],
-  "unreadable_urls": []
+  ]
  }
 }

@@ -275,7 +275,7 @@
  ],
  "checked": "2026-12-24",
  "manual_check": {
-  "date": "2026-12-20",
+  "date": "2026-12-24",
   "urls": [
    "https://egov.uscis.gov/processing-times/more-info",
    "https://flag.dol.gov/processingtimes",
@@ -283,16 +283,9 @@
    "https://travel.state.gov/content/travel/en/us-visas/visa-information-resources/wait-times.html",
    "https://www.dol.gov/agencies/eta/foreign-labor/programs/h-1b",
    "https://www.dol.gov/agencies/eta/foreign-labor/programs/permanent",
-   "https://www.dol.gov/agencies/whd/immigration/h1b"
-  ]
- },
- "review": {
-  "since": "2026-12-24",
-  "changed_urls": [
-   "https://flag.dol.gov/processingtimes",
+   "https://www.dol.gov/agencies/whd/immigration/h1b",
    "https://www.uscis.gov/policy-manual/volume-2-part-f-chapter-5",
    "https://www.uscis.gov/policy-manual/volume-2-part-l-chapter-1"
-  ],
-  "unreadable_urls": []
+  ]
  }
 }

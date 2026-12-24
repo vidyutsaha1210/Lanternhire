@@ -4,7 +4,8 @@ Pending items only, one line each. Rules and details live in `CLAUDE.md` and `do
 ## Immediate / Unfinished tasks
 
 ### Vidyut
-- Say yes before the 2.6.2 GitHub release (includes a new privacy policy sentence); the zip is ready.
+- Upload 2.6.2 to the Chrome Web Store.
+- Later: say yes to the 2.6.2 GitHub release (on hold; includes a new privacy policy sentence).
 - Approve or change the 3.0 screen mock-ups.
 - Say whether you deleted the Lanternhire alert emails: Resend shows them delivered, Gmail does not have them.
 

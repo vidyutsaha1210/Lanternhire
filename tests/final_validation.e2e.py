@@ -39,7 +39,7 @@ with sync_playwright() as p:
         job = ctx.new_page(); job.goto(url)
         tid = sw.evaluate("async () => { const t = await chrome.tabs.query({}); return Math.max(...t.map(x => x.id)); }")
         pop = ctx.new_page(); pop.on("pageerror", lambda e: errs.append(str(e)))
-        pop.goto(f"chrome-extension://{ext_id}/popup.html?tabId={tid}"); pop.wait_for_selector(selector, timeout=20000); pop.wait_for_timeout(1500); return pop, job
+        pop.goto(f"chrome-extension://{ext_id}/popup.html?tabId={tid}"); pop.wait_for_selector(selector, timeout=20000, state="attached"); pop.wait_for_timeout(1500); pop.evaluate("() => document.querySelectorAll('details.sec').forEach(d => d.open = true)"); return pop, job
     # 1. install the zip as an unpacked extension
     mv = sw.evaluate("chrome.runtime.getManifest().version")
     check("1. the zip installs as an unpacked extension and is version " + want, mv == want, mv)
@@ -61,7 +61,7 @@ with sync_playwright() as p:
     pop.click("#resume-delete"); pop.wait_for_selector("#resume-text")
     # 5. visa sponsorship and permit guidance
     pop, _ = popup(f"http://127.0.0.1:{port}/plain.html"); t = pop.inner_text("#app")
-    check("5. sponsorship card and documents list are shown", "Visa sponsorship" in t and "Documents usually needed" in t)
+    check("5. sponsorship card and documents list are shown", "Visa sponsorship" in t and "Documents needed" in t)
     pg = ctx.new_page(); pg.goto(f"chrome-extension://{ext_id}/permit.html"); pg.wait_for_timeout(1500)
     check("5. permit guidance page opens with content", len(pg.inner_text("body")) > 300, pg.inner_text("body")[:100])
     # 6. saved jobs and reminders

@@ -43,14 +43,14 @@ with sync_playwright() as p:
         pop = ctx.new_page(); pop.on("pageerror", lambda e: errs.append(str(e)))
         if init: pop.add_init_script(init)
         pop.goto(f"chrome-extension://{ext_id}/popup.html?tabId={tid}")
-        pop.wait_for_selector(".verdict, #app h1", timeout=20000); pop.wait_for_timeout(600); return pop
-    pop = open_popup("us.html"); pop.check("#needs-sponsor"); pop.wait_for_selector(".verdict"); pop.wait_for_timeout(1200); t = pop.inner_text("#app")
+        pop.wait_for_selector(".verdict, #app h1", timeout=20000); pop.evaluate("() => document.querySelectorAll(\'details.sec\').forEach(d => d.open = true)"); pop.wait_for_timeout(600); return pop
+    pop = open_popup("us.html"); pop.check("#needs-sponsor"); pop.wait_for_selector(".verdict"); pop.evaluate("() => document.querySelectorAll(\'details.sec\').forEach(d => d.open = true)"); pop.wait_for_timeout(1200); t = pop.inner_text("#app")
     check("US job: company found in the US sponsor list", "appears in an official sponsor list" in t, t[:600])
     check("sponsor card shows when each list was last updated", "Lists last updated" in t and __import__("re").search(r"United Kingdom 20\d\d-\d\d-\d\d", t), t[-600:])
     check("US job: not told the company is missing", "was not found in the official sponsor list" not in t, t[:400])
-    pop = open_popup("uk.html"); pop.check("#needs-sponsor"); pop.wait_for_selector(".verdict"); pop.wait_for_timeout(1200); t = pop.inner_text("#app")
+    pop = open_popup("uk.html"); pop.check("#needs-sponsor"); pop.wait_for_selector(".verdict"); pop.evaluate("() => document.querySelectorAll(\'details.sec\').forEach(d => d.open = true)"); pop.wait_for_timeout(1200); t = pop.inner_text("#app")
     check("UK job: company found in the UK list (suffix Ltd ignored)", "appears in an official sponsor list" in t, t[:500])
-    pop = open_popup("uk2.html"); pop.check("#needs-sponsor"); pop.wait_for_selector(".verdict"); pop.wait_for_timeout(1200); t = pop.inner_text("#app")
+    pop = open_popup("uk2.html"); pop.check("#needs-sponsor"); pop.wait_for_selector(".verdict"); pop.evaluate("() => document.querySelectorAll(\'details.sec\').forEach(d => d.open = true)"); pop.wait_for_timeout(1200); t = pop.inner_text("#app")
     check("UK job: unknown company is flagged as not found", "not found under this name in the loaded official sponsor lists" in t, t[:500])
     check("public suffix list is loaded in the real popup and rejects look-alike hosts", pop.evaluate("typeof JC_psl === 'object' && JC_ats.hostLooksLikeCompany('careers.acme.com','Acme') === true && JC_ats.hostLooksLikeCompany('acme.com.evil','Acme') === false && JC_ats.hostLooksLikeCompany('acme.co.uk','Acme') === true && JC_ats.hostLooksLikeCompany('acme.co.uk.evil','Acme') === false"))
     # 1.7.0 wording and controls
@@ -63,7 +63,7 @@ with sync_playwright() as p:
     pop.click("#save-job"); pop.wait_for_timeout(300)
     with ctx.expect_page() as np: pop.click("#open-tracker")
     tr = np.value; tr.wait_for_load_state(); tr.wait_for_timeout(800); tt = tr.inner_text("body")
-    pop = open_popup("ie.html"); pop.wait_for_selector(".verdict"); pop.wait_for_timeout(1200); t = pop.inner_text("#app")
+    pop = open_popup("ie.html"); pop.wait_for_selector(".verdict"); pop.evaluate("() => document.querySelectorAll(\'details.sec\').forEach(d => d.open = true)"); pop.wait_for_timeout(1200); t = pop.inner_text("#app")
     check("Irish job: found in the permit statistics, worded as statistics not a sponsor register", "Ireland:" in t and "not a sponsor register" in t, t[-700:])
     check("My saved jobs shows the saved job", "Data Engineer" in tt and "Unknown Startup" in tt, tt[:300])
     # Permit finder
@@ -114,6 +114,11 @@ with sync_playwright() as p:
     for _ in range(40):  # poll in Python: wait_for_function evaluates a string, which the extension page's CSP forbids
         if fp.inner_text('#fill-out').startswith('Filled'): break
         fp.wait_for_timeout(250)
+    for _ in range(40):
+        if fp.inner_text('#fill-out') != "Working…": break
+        fp.wait_for_timeout(250)
+    msg = fp.inner_text('#fill-out')
+    check("the popup reports what was filled, not a failure", msg.startswith("Filled ") and "Nothing was submitted" in msg, msg)
     v = formpg.evaluate("() => Object.fromEntries([...document.querySelectorAll('input,textarea')].map(e => [e.id, e.value]))")
     check("first, last, email, phone, linkedin filled", v["f"] == "Jane" and v["l"] == "Example" and v["e"] == "jane@example.com" and v["p"] == "+48 600 100 200" and v["li"].startswith("https://linkedin.com/in/jane"), v)
     check("company, password, file, textarea and hidden are left alone", v["co"] == "" and v["pw"] == "" and v["why"] == "" and v["hid"] == "", v)
@@ -121,4 +126,20 @@ with sync_playwright() as p:
     check("an already-filled field is not overwritten", v["pre"] == "https://keep.example", v)
     check("nothing was submitted", formpg.evaluate("window.__submitted") == 0)
     check("no page errors", not errs, errs)
+    # a warning sign in the job text must cap the advice shown on screen
+    s = page("Data Engineer", "Acme Robotics Ltd", "GB", "London").replace("3 years of Python.", "3 years of Python. A training fee of 200 USD applies.")
+    open(f"{tmp}/scam.html", "w").write(s)
+    pop = open_popup("scam.html"); adv = pop.locator("#advice"); at = adv.inner_text()
+    check("scam warning caps the advice on screen", at in ("Think before you apply", "Probably not worth your time"), at)
+    # Replace keeps the saved resume until a new one is read
+    sw.evaluate("() => chrome.storage.local.set({ resume: { text: 'Python SQL', name: 'old.txt', addedAt: 1, analysis: { score: 50, label: 'ok', note: '', stats: { years: 3 }, checks: [], tips: [], strengths: [], issues: [] } } })")
+    pop = open_popup("uk.html"); pop.click("#nav-resume"); pop.wait_for_timeout(600)
+    check("resume screen offers Replace", pop.locator("#resume-replace").count() == 1, pop.inner_text("#app")[:300])
+    pop.click("#resume-replace"); pop.wait_for_selector("#resume-file")
+    check("Replace keeps the old resume until a new one is read", sw.evaluate("async () => (await chrome.storage.local.get('resume')).resume.name") == "old.txt")
+    # Erase all also gives back the all-sites permission
+    pop = open_popup("uk.html", "chrome.permissions.remove = async (q) => { await chrome.storage.session.set({}); localStorage.setItem('removed', JSON.stringify(q.origins)); return true; };")
+    pop.on("dialog", lambda d: d.accept()); pop.click("#erase-all"); pop.wait_for_timeout(1200)
+    check("Erase all removes the all-sites permission", pop.evaluate("localStorage.getItem('removed')") == '["https://*/*"]')
+    check("Erase all empties saved data", sw.evaluate("async () => !(await chrome.storage.local.get('resume')).resume"))
 bad = [n for n, ok, d in R if not ok]; print("FAILED:", bad or "none"); sys.exit(1 if bad else 0)

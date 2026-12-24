@@ -1,5 +1,23 @@
 # Changelog
 
+## 3.0.0, 2026-12-24 (extension)
+- New layout with five tabs: This job, Resume, My jobs, Sponsors, Settings.
+- This job: the advice first, then one line per check that opens to show the evidence and its source.
+- Resume: the skills a posting names, sorted into required, preferred and also mentioned, from the posting's own wording.
+- Sponsors: look up any company in an official list without opening a job page.
+- Permissions: unchanged.
+
+## 2.6.2, 2026-12-24 (extension and site)
+- Fixed: "Fill my details" reported a failure after filling the form.
+- Changed: the advice never reads better than the job checks; an unconfirmed listing or a scam warning sign limits it.
+- Changed: sponsor wording is more careful when the country or company name is uncertain, and more "no sponsorship" sentences are recognised.
+- Fixed (autofill): contact details are no longer put into questions that only mention a contact word.
+- Fixed: Replace keeps your old resume until the new one is read.
+- Changed: Erase all, and turning the daily check off, also give back the all-sites permission.
+- Email alerts: one network can send only a few sign-ups a day; a sign-up whose email could not be sent can be tried again. Privacy policy updated.
+- Tests: popup and autofill browser tests run on pull requests.
+- Permissions: unchanged.
+
 ## 2.6.1, 2026-12-23 (extension and site)
 - Fixed (autofill): opening a country or degree dropdown can no longer send the form when the site built it from a button that submits.
 - Fixed (email alerts): the daily limit holds when many requests arrive together, and sign-up emails have their own smaller limit so they cannot use up the places kept for subscribers.

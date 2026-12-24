@@ -45,7 +45,8 @@
       }
       const prof = JC_quickcopy.cleanProfile((await JC_quickcopy.createStore(JC_quickcopy.chromeStorage()).load()) || {}); const answers = await JC_answers.createStore(JC_quickcopy.chromeStorage()).load();
       if (!prof.name && !prof.email && !prof.phone) { out.textContent = "Add your details first: open Quick copy on a job page and use Edit my details."; return; }
-      const r = await runFill(tabId, [prof, answers, startOrigin || "about:blank"]); // the page itself refuses if the tab moved to another site while the details were loading const n = r.count || 0, m = r.fromAnswers || 0;
+      const r = await runFill(tabId, [prof, answers, startOrigin || "about:blank"]); // the page itself refuses if the tab moved to another site while the details were loading
+      const n = r.count || 0, m = r.fromAnswers || 0;
       const lead = out.textContent.indexOf("Permission") === 0 ? out.textContent : "";
       out.textContent = lead + (n ? "Filled " + n + " field" + (n === 1 ? "" : "s") + (m ? " (" + m + " from your saved answers)" : "") + ". Check every field before you submit. Nothing was submitted." : (r.frameDeclined ? "The form is inside a frame from " + r.frameDeclined.map((o) => o.replace("https://", "")).join(", ") + ". Permission for it was not given, so nothing was filled. Press Fill again and allow it, or use Quick copy." : "No empty contact fields found on this page. Some sites hide forms in frames; use Quick copy there."));
       if (origin) { const ok = await chrome.runtime.sendMessage({ type: "fillSession", tabId, origin }); out.textContent += ok && ok.ok ? " I will fill empty fields on the next pages of this site too." : " Could not keep filling on next pages."; }
@@ -54,12 +55,15 @@
   }
   function eraseLink() {
     const a = h("a", { href: "#", class: "small", id: "erase-all" }, "Erase all my saved data");
-    a.onclick = async (e) => { e.preventDefault(); if (!confirm("Erase everything Lanternhire saved on this device (resume, tracker, answers, history, settings)? This cannot be undone.")) return; await chrome.storage.local.clear(); try { await chrome.storage.session.clear(); } catch (x) {} view = "job"; main(); };
+    a.onclick = async (e) => { e.preventDefault(); if (!confirm("Erase everything Lanternhire saved on this device (resume, tracker, answers, history, settings)? This cannot be undone.")) return; await chrome.storage.local.clear(); try { await chrome.permissions.remove({ origins: ["https://*/*"] }); } catch (x) {} try { await chrome.storage.session.clear(); } catch (x) {} view = "job"; main(); };
     return h("p", {}, a);
   }
   function show() { app.replaceChildren(...arguments); }
-  function drawNav(hasResume) { nav.replaceChildren(h("button", { class: view === "job" ? "on" : "", id: "nav-job" }, "This job"), h("button", { class: view === "resume" || view === "profile" ? "on" : "", id: "nav-resume" }, hasResume ? "My resume" : "Add resume"));
-    document.getElementById("nav-job").onclick = () => { view = "job"; main(); }; document.getElementById("nav-resume").onclick = () => { view = "resume"; main(); }; }
+  const TABS = [["job", "nav-job", "This job"], ["resume", "nav-resume", "Resume"], ["jobs", "nav-jobs", "My jobs"], ["sponsors", "nav-sponsors", "Sponsors"], ["settings", "nav-settings", "Settings"]];
+  function drawNav() { nav.replaceChildren(...TABS.map(([v, id, label]) => { const on = view === v || (v === "resume" && view === "profile"); const t = h("button", { class: on ? "on" : "", id }, label); if (on) t.setAttribute("aria-current", "page"); t.onclick = () => { view = v; main(); }; return t; })); }
+  // One summary line that opens to show the evidence behind it.
+  const openSecs = new Set(); // what you opened stays open when the screen redraws
+  const section = (id, label, state, tone, ...kids) => { const d = h("details", { class: "sec", id: "sec-" + id }, h("summary", {}, h("span", {}, label), h("b", { class: tone }, state)), h("div", { class: "body" }, ...kids)); d.open = openSecs.has(id); d.addEventListener("toggle", () => { if (d.open) openSecs.add(id); else openSecs.delete(id); }); return d; };
 
   // ---- resume screens ----
   function resumeForm(msg) {
@@ -71,17 +75,65 @@
     return [h("h1", {}, "Start with your resume"), h("p", { class: "muted" }, "Add it once. We rate it, then compare it with every job you check. It is read on this device and never uploaded."), h("div", { class: "card" }, file, h("p", { class: "small muted" }, "PDF, DOCX or TXT, up to 5 MB."), ta, h("p", {}, go), err)];
   }
   async function resumeView() {
-    const { resume } = await store.get("resume"); drawNav(!!resume);
+    const { resume } = await store.get("resume"); drawNav();
     if (!resume) return show(...resumeForm());
     const a = resume.analysis;
     const del = h("button", { class: "btn", id: "resume-delete" }, "Delete my resume"); del.onclick = async () => { await chrome.storage.local.remove(["resume", JC_profile.KEY, "resumeFile"]); main(); };
-    const rep = h("button", { class: "btn", id: "resume-replace" }, "Replace"); rep.onclick = async () => { await chrome.storage.local.remove(["resume", JC_profile.KEY, "resumeFile"]); view = "resume"; main(); };
+    const rep = h("button", { class: "btn", id: "resume-replace" }, "Replace"); rep.onclick = () => show(...resumeForm()); // the old resume stays until a new one is read
     const revBtn = h("button", { class: "btn", id: "resume-review-profile" }, "Review my profile"); revBtn.onclick = () => { view = "profile"; main(); };
-    show(h("h1", {}, "Resume clarity checklist"), h("div", { class: "card" }, h("div", { class: "score", id: "resume-score" }, a.score + " / 100"), h("div", { class: "small muted" }, "heuristic checklist points, not a prediction"), h("div", { class: "muted" }, a.label + " · " + resume.name), h("p", { class: "small muted" }, a.note), h("p", { class: "small muted" }, "This checks layout and wording. It does not predict whether you get the job.")),
+    show(await requirementsBox(resume), h("h1", {}, "Resume clarity checklist"), h("div", { class: "card" }, h("div", { class: "score", id: "resume-score" }, a.score + " / 100"), h("div", { class: "small muted" }, "heuristic checklist points, not a prediction"), h("div", { class: "muted" }, a.label + " · " + resume.name), h("p", { class: "small muted" }, a.note), h("p", { class: "small muted" }, "This checks layout and wording. It does not predict whether you get the job.")),
       h("h2", {}, "Ideas to consider"), h("p", { class: "small muted" }, "These are common habits, not rules. Skip any that do not fit your field, country or career stage, and never add skills or numbers that are not true."), h("div", { class: "card" }, h("ul", {}, a.checks.map((c) => h("li", { class: c.status === "good" ? "good" : c.status === "partial" ? "caution" : "bad" }, h("b", {}, c.label + ": "), c.status === "good" ? "Covered." : c.tip)))),
       h("p", {}, revBtn, " ", rep, " ", del), h("p", { class: "small muted" }, "Stored only in this browser. Delete it any time."), eraseLink());
   }
 
+
+  async function requirementsBox(resume) {
+    const got = await readJob(), job = got && got.job, box = h("div", { id: "req-box" });
+    if (!job || !job.title || !job.description) return box;
+    const rows = JC_requirements.sort(resume.text, job);
+    const NAMES = [["required", "Required by the job"], ["preferred", "Preferred"], ["mentioned", "Also mentioned"]];
+    box.append(h("h1", {}, "Resume for this job"), h("p", { class: "small muted" }, job.title));
+    NAMES.forEach(([k, label]) => { if (!rows[k].length) return; box.append(h("div", { class: "card", "data-req": k }, h("b", {}, label), ...rows[k].map((r) => h("div", { class: "kv" }, h("span", {}, r.term), h("b", { class: r.found ? "t-good" : "t-caut" }, r.found ? "On your resume" : "Not found"))))); });
+    if (!NAMES.some(([k]) => rows[k].length)) box.append(h("p", { class: "small" }, "No known skill names were found in this posting."));
+    box.append(h("p", { class: "small muted" }, "Sorted by the posting's own wording. Word overlap only; it does not predict whether you get the job."));
+    return box;
+  }
+
+  // ---- saved jobs, sponsor search and settings tabs ----
+  const COUNTRY_NAMES = { us: "United States", uk: "United Kingdom", ca: "Canada", nl: "Netherlands", fi: "Finland", dk: "Denmark", ie: "Ireland" };
+  const openPage = (p) => chrome.tabs.create({ url: chrome.runtime.getURL(p) });
+  async function jobsView() {
+    drawNav(); const { tracker } = await store.get("tracker"), list = ((tracker && tracker.jobs) || []).slice().sort((a, b) => b.savedAt - a.savedAt);
+    const open = h("button", { class: "btn primary", id: "jobs-open" }, "Open full list"); open.onclick = () => openPage("tracker.html");
+    const LABEL = { saved: "Saved", applied: "Applied", interview: "Interview", offer: "Offer", rejected: "Rejected", closed: "Closed" };
+    show(h("h1", {}, "My jobs"), list.length ? h("div", { class: "card" }, ...list.slice(0, 8).map((j) => h("div", { class: "kv" }, h("span", {}, /^https?:/i.test(j.url) ? h("a", { href: j.url, target: "_blank", rel: "noopener noreferrer" }, j.title) : j.title, h("span", { class: "small muted" }, " · " + j.company)), h("b", { class: "small" }, LABEL[j.status] || "Saved")))) : h("p", { class: "muted" }, "No saved jobs yet. Open a job and press Save this job."), h("p", {}, open), h("p", { class: "small muted" }, "Notes, follow-up dates and the daily check are on the full list. Stored only in this browser."));
+  }
+  async function sponsorsView() {
+    drawNav(); const out = h("div", { id: "sp-out" });
+    const name = h("input", { type: "text", id: "sp-name", placeholder: "Company name", "aria-label": "Company name", maxlength: "120" });
+    const sel = h("select", { id: "sp-country", "aria-label": "Country of the job" }, Object.keys(COUNTRY_NAMES).map((k) => h("option", { value: k }, COUNTRY_NAMES[k])));
+    sel.value = "uk";
+    const go = h("button", { class: "btn primary", id: "sp-go" }, "Check the official list");
+    go.onclick = async () => {
+      const company = name.value.trim(); if (company.length < 2) { out.replaceChildren(h("p", { class: "small" }, "Type a company name.")); return; }
+      const code = sel.value, list = await getJson("data/sponsors_" + code + ".json"), man = (await getJson("data/list-dates.json")) || {};
+      const r = JC_sponsor.lookup(company, code, { [code]: list }).results.find((x) => x.country === code) || { status: "no_data" };
+      const text = r.status === "listed" ? (code === "ie" ? "Appears in the published permit statistics. This is not a sponsor register." : "Appears in the official list. This shows past sponsorship or certification, not a promise for any job.") : r.status === "not_listed" ? "Not found under this exact name. The company may use another name, or may not sponsor." : "Official list not loaded yet.";
+      const date = (man["sponsors_" + code + ".json"] || {}).date;
+      out.replaceChildren(h("div", { class: "card", id: "sp-result" }, h("b", {}, COUNTRY_NAMES[code] + ": "), h("span", {}, text), r.status === "listed" && r.matchType === "variant" ? h("p", { class: "small caution" }, "Matched on a similar company name, so check it is the same company.") : "", r.related && r.related.length ? h("p", { class: "small" }, "Similar listed names (check if it is the same company): " + r.related.join(", ")) : "", h("p", { class: "small muted" }, "Official government list shipped with the extension" + (date ? ", updated " + date : "") + ". ", h("a", { href: "https://getlanternhire.com/data-sources/", target: "_blank", rel: "noopener" }, "Details"))));
+    };
+    name.onkeydown = (e) => { if (e.key === "Enter") go.onclick(); };
+    const permit = h("button", { class: "btn", id: "sp-permit" }, "Permit finder"); permit.onclick = () => openPage("permit.html");
+    const cmp = h("button", { class: "btn", id: "sp-compare" }, "Compare countries"); cmp.onclick = () => openPage("compare.html");
+    show(h("h1", {}, "Visa sponsors"), h("div", { class: "card" }, name, sel, h("p", {}, go)), out, h("p", {}, permit, " ", cmp), h("p", { class: "small muted" }, "A list in one country says nothing about another."));
+  }
+  async function settingsView() {
+    drawNav(); const settings = (await store.get("settings")).settings || {};
+    const toggle = (id, label, key, on) => { const c = h("input", { type: "checkbox", id }); c.checked = on; c.onchange = async () => { const cur = (await store.get("settings")).settings || {}; await store.set({ settings: Object.assign({}, cur, { [key]: c.checked }) }); }; return h("p", {}, h("label", {}, c, " " + label)); };
+    const full = h("button", { class: "btn", id: "set-tracker" }, "Daily check of saved jobs"); full.onclick = () => openPage("tracker.html");
+    show(h("h1", {}, "Settings"), h("div", { class: "card" }, toggle("set-sponsor", "I need visa sponsorship", "needsSponsorship", !!settings.needsSponsorship), toggle("set-auto", "Download newer sponsor lists and country information", "autoData", settings.autoData !== false), h("p", {}, full)),
+      h("div", { class: "card" }, h("b", {}, "Your data"), h("p", { class: "small muted" }, "Your resume and saved details stay in this browser."), h("p", { class: "small" }, h("a", { href: "https://getlanternhire.com/privacy-policy", target: "_blank", rel: "noopener" }, "Privacy policy")), eraseLink()));
+  }
 
   // ---- fill from my resume (1.8) ----
   const PF = () => store.get(JC_profile.KEY).then((o) => (o[JC_profile.KEY] ? JC_profile.clean(o[JC_profile.KEY]) : null));
@@ -94,7 +146,7 @@
     return "";
   }
   async function profileView() {
-    const { resume } = await store.get("resume"); drawNav(!!resume); if (!resume) { view = "resume"; return resumeView(); }
+    const { resume } = await store.get("resume"); drawNav(); if (!resume) { view = "resume"; return resumeView(); }
     let P = (await PF()) || JC_profile.parse(resume.text);
     const inp = (id, v, label, ph) => h("label", { class: "pf-l" }, label, h("input", { type: "text", id, value: v || "", placeholder: ph || "", maxlength: "200", autocomplete: "off" }));
     const val = (id) => { const e = document.getElementById(id); return e ? e.value : ""; };
@@ -158,12 +210,12 @@
     try { const r = await chrome.scripting.executeScript({ target: { tabId }, files: ["lib/extract.js"] }); return (jobCache = { job: r && r[0] && r[0].result }); } catch (e) { return (jobCache = { error: true }); }
   }
   async function jobView() {
-    const { resume, settings } = await store.get(["resume", "settings"]); drawNav(!!resume);
+    const { resume, settings } = await store.get(["resume", "settings"]); drawNav();
     const got = await readJob();
     if (got.error) return show(h("p", {}, "This page can't be read by the extension (browser pages and some stores are blocked)."));
     const job = got.job;
     if (job && job.source === "page" && !job.datePosted) { const d = await withTimeout(JC_ats.publishedDate(job, FETCH), 6000, ""); if (d) job.datePosted = d; }
-    if (!job || (job.source !== "jsonld" && job.source !== "page") || !job.title) return show(h("h1", {}, "No job found on this page"), h("p", { class: "muted" }, "Open a single job posting and click the button again. Some sites don't publish the details this check needs."), h("p", { class: "small muted" }, "Your resume rating is under 'My resume'."), h("h2", {}, "Application form?"), ...fillControls());
+    if (!job || (job.source !== "jsonld" && job.source !== "page") || !job.title) return show(h("h1", {}, "No job found on this page"), h("p", { class: "muted" }, "Open a single job posting and click the button again. Some sites don't publish the details this check needs."), h("p", { class: "small muted" }, "Your resume rating is under 'Resume'."), h("h2", {}, "Application form?"), ...fillControls());
     if (!job.country) { const g = JC_countries.fromLocation([job.city, job.region].filter(Boolean).join(", ")); if (g) job.country = g; } // pages like Lever and Greenhouse give only a place text
     const needs = !!(settings && settings.needsSponsorship);
     const [onSite, hist] = await Promise.all([withTimeout(JC_ats.checkOnSite(job, FETCH), 9000, { status: "unknown", reason: "timed out" }), store.get("history")]);
@@ -173,9 +225,9 @@
     (await Promise.all(need.map((k) => getJson("data/sponsors_" + k + ".json")))).forEach((d, i) => { lists[need[i]] = d; });
     const sp = JC_sponsor.lookup(job.company, job.country, lists); const man = (await getJson("data/list-dates.json")) || {};
     const pindex = (await getJson("packs/countries/index.json")) || { countries: [] }; const packs = { index: pindex };
-    const fit = resume ? JC_fit.fit(resume.text, job, resume.analysis.stats.years) : { level: "unknown", reason: "Add your resume (tab \"Add resume\") to see how you match this job." }; const internal = JC_internal.clues(job, { repost: rec.repost });
-    const nosp = JC_nosponsor.check(job); const adv = JC_advice.decide({ job: res, fit, internal, needsSponsorship: needs, sponsor: sp, hasResume: !!resume, nosponsor: nosp });
-    const scam = JC_scam.flags(job); const { tracker } = await store.get("tracker");
+    const fit = resume ? JC_fit.fit(resume.text, job, resume.analysis.stats.years) : { level: "unknown", reason: "Add your resume (tab \"Resume\") to see how you match this job." }; const internal = JC_internal.clues(job, { repost: rec.repost });
+    const nosp = JC_nosponsor.check(job); const scam = JC_scam.flags(job);
+    const adv = JC_advice.decide({ job: res, fit, internal, needsSponsorship: needs, sponsor: sp, hasResume: !!resume, nosponsor: nosp, scam }); const { tracker } = await store.get("tracker");
     render(job, res, sp, packs, fit, internal, adv, needs, { sp, lists, man, resumeText: resume ? resume.text : "", years: resume ? resume.analysis.stats.years : 0, nosp, scam, tracker: tracker || { jobs: [] }, res });
   }
   const REPORT_MAIL = "mailto:hello@getlanternhire.com?subject=" + encodeURIComponent("Lanternhire: mistake report") + "&body=" + encodeURIComponent("What looks wrong, and what is right (please do not include personal details):\n\n");
@@ -312,9 +364,20 @@
     const cmpBtn = h("button", { class: "btn", id: "open-compare" }, "Compare countries"); cmpBtn.onclick = () => chrome.tabs.create({ url: chrome.runtime.getURL("compare.html" + (guess ? "?c=" + encodeURIComponent(guess) : "")) });
     const listBtn = h("button", { class: "btn", id: "open-tracker" }, "My saved jobs"); listBtn.onclick = () => chrome.tabs.create({ url: chrome.runtime.getURL("tracker.html") });
     if (fit.level !== "unknown" && fit.missing && fit.missing.length) { const cp = h("button", { class: "btn", id: "copy-missing" }, "Copy missing words"); cp.onclick = async () => { try { await navigator.clipboard.writeText(fit.missing.join(", ")); cp.textContent = "Copied"; } catch (e) { cp.textContent = "Copy not allowed here"; } }; fitCard.append(cp); }
-    show(h("h1", {}, job.title), h("p", { class: "muted small" }, [job.company, where].filter(Boolean).join(" · ")), nextStep(res, fit, !!x.resumeText), advCard, h("div", { class: "row" }, saveBtn, listBtn, permitBtn, cmpBtn, qcBtn), qcBox, h("div", { class: "row" }, contactsBtn, letterBtn, fillBtn), fillOut, resumeFillCard(), toolBox,
-      h("h2", {}, "Is the job real?"), jobCard, infoCard, h("h2", {}, "Scam warning signs"), scamCard, h("h2", {}, "How you match"), fitCard, h("h2", {}, "Tips to tailor your resume"), tailorCard, h("h2", {}, "Could it be filled from inside?"), intCard,
-      h("h2", {}, "Visa sponsorship"), spBox, h("h2", {}, "Documents usually needed"), sel, docs, h("p", { class: "small muted" }, "Overlap of words only. It is not a hiring prediction. Your resume and saved details stay on your device; the job-board check looks up the company name on public hiring pages."), eraseLink());
+    const listedHits = sp.results.filter((r) => r.status === "listed");
+    const visa = x.nosp.status === "no" ? ["Posting says no", "t-bad"] : !sp.countryKnown ? [job.country ? "No list for this country" : "Country not clear", "t-caut"] : listedHits.some((r) => r.matchType !== "variant") ? ["On official list", "t-good"] : listedHits.length ? ["Similar name listed", "t-caut"] : sp.results.some((r) => r.status === "not_listed") ? ["Not found", "t-caut"] : ["List not loaded", "t-caut"];
+    const match = fit.level === "unknown" ? [x.resumeText ? "Not available" : "Add your resume", "t-caut"] : { strong: ["High", "t-good"], possible: ["Partial", "t-caut"], weak: ["Low", "t-bad"] }[fit.level];
+    const scamN = x.scam.flags.length, tone = { active: "t-good", listed: "t-good", stale: "t-bad" }[res.verdict] || "t-caut";
+    show(h("h1", {}, job.title), h("p", { class: "muted small" }, [job.company, where].filter(Boolean).join(" · ")), advCard,
+      section("real", "Is the job real?", res.label, tone, jobCard, infoCard),
+      section("scam", "Scam warning signs", scamN ? scamN + " found" : "None found", scamN ? "t-caut" : "t-good", scamCard),
+      section("match", "Resume match", match[0], match[1], nextStep(res, fit, !!x.resumeText), fitCard, h("h2", {}, "Tips to tailor your resume"), tailorCard),
+      section("visa", "Visa sponsorship", visa[0], visa[1], spBox),
+      section("inside", "Filled from inside?", internal.clues.length ? "Some clues" : "No clues", internal.clues.length ? "t-caut" : "t-good", intCard),
+      section("docs", "Documents needed", "See list", "", sel, docs),
+      h("div", { class: "actions" }, fillBtn, saveBtn), fillOut, resumeFillCard(),
+      h("details", { class: "sec", id: "sec-tools" }, h("summary", {}, h("span", {}, "More tools")), h("div", { class: "body" }, h("div", { class: "row" }, listBtn, permitBtn, cmpBtn, qcBtn, contactsBtn, letterBtn), qcBox, toolBox)),
+      h("p", { class: "small muted" }, "Overlap of words only. It is not a hiring prediction. Your resume and saved details stay on your device; the job-board check looks up the company name on public hiring pages."), eraseLink());
   }
   async function welcomeCard() {
     try {
@@ -348,6 +411,6 @@
       app.append(card);
     } catch (e) {}
   }
-  async function main() { try { await (view === "profile" ? profileView() : view === "resume" ? resumeView() : jobView()); await welcomeCard(); await growthCard(); } catch (e) { show(h("p", {}, "Something went wrong reading this page. Please try again.")); } }
+  async function main() { try { await ({ profile: profileView, resume: resumeView, jobs: jobsView, sponsors: sponsorsView, settings: settingsView }[view] || jobView)(); await welcomeCard(); await growthCard(); } catch (e) { show(h("p", {}, "Something went wrong reading this page. Please try again.")); } }
   main();
 })();

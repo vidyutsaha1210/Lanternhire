@@ -48,6 +48,18 @@ function d1() {
   const failing = { ...deps, fetch: async () => { throw new Error("down"); } }, env3 = { ...env, DB: d1() };
   await W.handle(new Request(env.SITE + "/api/subscribe", { method: "POST", headers: { origin: env.SITE }, body: JSON.stringify(good) }), env3, failing);
   assert(env3.DB.raw.prepare("SELECT n FROM sent").all().every((r) => r.n === 0), "a failed send uses no place");
+  // one network gets only a few sign-up emails a day; its address is never stored; the codes go the next day
+  const env4 = { ...env, DB: d1(), DAILY_CAP: "60", FORM_CAP: "20" }, start = mails.length;
+  const from = (ip, n) => W.handle(new Request(env.SITE + "/api/subscribe", { method: "POST", headers: { origin: env.SITE, "cf-connecting-ip": ip }, body: JSON.stringify({ ...good, email: `n${n}@d.co` }) }), env4, deps);
+  const one = [];
+  for (let n = 0; n < 6; n++) one.push((await from("203.0.113.7", n)).status);
+  assert.deepStrictEqual(one, [200, 200, 200, 503, 503, 503]);
+  assert.strictEqual(mails.length - start, 3);
+  assert.strictEqual((await from("198.51.100.9", 50)).status, 200, "another network still gets through");
+  assert(!JSON.stringify(env4.DB.raw.prepare("SELECT * FROM sent").all()).includes("203.0.113.7"));
+  assert.strictEqual(env4.DB.raw.prepare("SELECT COUNT(*) c FROM subs").get().c, 4, "a sign-up that got no email is not kept");
+  now += 2 * DAY; await W.daily(env4, deps);
+  assert.strictEqual(env4.DB.raw.prepare("SELECT COUNT(*) c FROM sent WHERE day LIKE '%:net:%'").get().c, 0);
   console.log("OK alerts worker");
 })().catch((e) => { console.log("FAIL", e.message); process.exit(1); });
 

@@ -26,8 +26,8 @@
     const P = profile || {}; const parts = String(P.name || "").trim().split(/\s+/).filter(Boolean);
     const first = parts[0] || "", last = parts.slice(1).join(" ");
     const rules = [
-      { id: "email", ac: ["email"], types: ["email"], re: /e-?mail/i, val: P.email },
-      { id: "phone", ac: ["tel", "tel-national"], types: ["tel"], re: /phone|mobile|telephone|cell/i, val: P.phone },
+      { id: "email", ac: ["email"], types: ["email"], re: /\be-?mail/i, val: P.email },
+      { id: "phone", ac: ["tel", "tel-national"], types: ["tel"], re: /\b(?:phone|mobile|telephone|cell|cellphone|mobilephone)(?:\b|number|no\b)/i, val: P.phone },
       { id: "first", ac: ["given-name"], re: /first.?name|given.?name|forename/i, val: first },
       { id: "last", ac: ["family-name"], re: /last.?name|family.?name|surname/i, val: last },
       { id: "name", ac: ["name"], re: /^(your |full |legal |candidate )*name$/i, val: P.name },
@@ -35,6 +35,9 @@
       { id: "github", re: /github/i, val: P.github },
       { id: "portfolio", re: /portfolio|personal.?(web)?site|website/i, val: P.portfolio }
     ].filter((r) => r.val);
+    // A yes/no or open question that happens to mention a word such as "mobile" is not a request for contact details.
+    const asks = (t) => (/\?/.test(t) || /^\s*(are|is|do|does|did|how|have|has|had|may|can|could|will|would|why|where|when|which|who)\b/i.test(t)) && !/\b(what(?:'s| is)?|enter|provide|share|add)\b[^?]*\byour\b/i.test(t);
+    const words = (t) => String(t || "").replace(/([a-z])([A-Z])/g, "$1 $2").replace(/_+/g, " ");
     const skipType = /^(hidden|password|file|checkbox|radio|submit|button|image|reset|range|color|date|datetime-local|month|week|time|number)$/i;
     const bad = /company|employer|school|university|reference|referr|manager|supervisor|emergency|current.?title|job.?title/i;
     // Only fill fields the person can actually see: a page can hide inputs (transparent, clipped, off-screen) to collect what gets filled.
@@ -149,7 +152,7 @@
         const ac = String(el.getAttribute("autocomplete") || "").toLowerCase().split(/\s+/).pop();
         const blocked = bad.test(key) && !rules.some((x) => x.ac && x.ac.includes(ac)); // contact rules skip employer/school/etc. fields; saved answers use their own keywords
         let hit = blocked ? null : rules.find((x) => x.ac && x.ac.includes(ac)) || rules.find((x) => x.types && x.types.includes(type));
-        if (!hit && !blocked) hit = rules.find((x) => x.id !== "name" && x.re.test(key)) || rules.find((x) => x.id === "name" && ([el.getAttribute("aria-label"), el.getAttribute("placeholder"), lab].some((t) => x.re.test(String(t || "").replace(/[*\u2731\u2217\s]+$/g, "").replace(/\s+/g, " ").trim())) || /^(_systemfield_)?(full_?)?name$/i.test(String(el.name || el.id || ""))));
+        if (!hit && !blocked && !asks(hint)) hit = rules.find((x) => x.id !== "name" && (x.re.test(key) || x.re.test(words(key)))) || rules.find((x) => x.id === "name" && ([el.getAttribute("aria-label"), el.getAttribute("placeholder"), lab].some((t) => x.re.test(String(t || "").replace(/[*\u2731\u2217\s]+$/g, "").replace(/\s+/g, " ").trim())) || /^(_systemfield_)?(full_?)?name$/i.test(String(el.name || el.id || ""))));
         if (hit && (hit.id === "email" || hit.id === "phone")) { // the question the person reads must not contradict what the field is set up to take
           const seen = String(lab || el.getAttribute("placeholder") || "").replace(/\s+/g, " ").trim(), other = hit.id === "email" ? "phone" : "email", ro = rules.find((x) => x.id === other);
           if (seen && ro && ro.re.test(seen) && !hit.re.test(seen)) return;

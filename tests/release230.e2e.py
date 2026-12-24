@@ -21,7 +21,7 @@ with sync_playwright() as p:
         job = ctx.new_page(); job.goto(f"http://127.0.0.1:{port}/j.html")
         tid = sw.evaluate("async () => { const t = await chrome.tabs.query({}); return Math.max(...t.map(x => x.id)); }")
         pop = ctx.new_page(); pop.on("pageerror", lambda e: errs.append(str(e))); pop.goto(f"chrome-extension://{ext_id}/popup.html?tabId={tid}")
-        pop.wait_for_selector(".verdict, #app h1", timeout=20000); pop.wait_for_timeout(1500)
+        pop.wait_for_selector(".verdict, #app h1", timeout=20000); pop.evaluate("() => document.querySelectorAll(\'details.sec\').forEach(d => d.open = true)"); pop.wait_for_timeout(1500)
         pb = pop.locator("button.btn.primary").first
         check(f"{scheme}: main button is a pill with gradient", pb.count() and pb.evaluate("e => getComputedStyle(e).borderRadius") != "0px" and "gradient" in pb.evaluate("e => getComputedStyle(e).backgroundImage"))
         cols = {}

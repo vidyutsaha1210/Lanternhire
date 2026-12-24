@@ -26,7 +26,7 @@ with sync_playwright() as p:
         tid = sw.evaluate("async () => { const t = await chrome.tabs.query({}); return Math.max(...t.map(x => x.id)); }")
         pop = ctx.new_page(); pop.on("pageerror", lambda e: errs.append(str(e)))
         pop.goto(f"chrome-extension://{ext_id}/popup.html?tabId={tid}")
-        pop.wait_for_selector(".verdict, #app h1", timeout=20000); pop.wait_for_timeout(1500); return pop
+        pop.wait_for_selector(".verdict, #app h1", timeout=20000); pop.evaluate("() => document.querySelectorAll(\'details.sec\').forEach(d => d.open = true)"); pop.wait_for_timeout(1500); return pop
     pop = open_popup("wide.html"); t = pop.inner_text("#app")
     check("wide pay range shows the heads-up", pop.locator("#pay-range").count() == 1 and "very wide" in pop.inner_text("#pay-range"), t[:500])
     check("wide range wording makes no claim of fraud or law", not any(w in pop.inner_text("#pay-range").lower() for w in ("scam", "fake", "illegal", "law")))

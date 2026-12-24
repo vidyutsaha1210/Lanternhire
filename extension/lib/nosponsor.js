@@ -2,16 +2,29 @@
 (function (root) {
   const NO = [/\b(?:no|not)\s+(?:visa\s+)?sponsorship\b/i, /\bwill\s+not\s+(?:provide\s+|offer\s+)?(?:visa\s+)?sponsor/i, /\bunable\s+to\s+(?:provide\s+|offer\s+)?(?:visa\s+)?sponsor/i,
     /\b(?:cannot|can't|can not|do not|don't|does not)\s+(?:provide\s+|offer\s+)?(?:visa\s+)?sponsor/i, /\bwithout\s+(?:the\s+need\s+for\s+)?(?:visa\s+)?sponsorship\b/i,
-    /\bsponsorship\s+(?:is\s+)?(?:not\s+(?:available|offered|provided)|unavailable)/i];
+    /\bsponsorship\s+(?:is\s+|will\s+)?(?:not\s+(?:(?:currently|be|being)\s+){0,2}(?:available|offered|provided|possible)|(?:currently\s+)?unavailable)/i,
+    /\b(?:not|unable|cannot|can't|won't|don't|doesn't|aren't|isn't)\s+(?:(?:currently|be able to|able to|in a position to|eligible for)\s+){0,3}(?:(?:provide|offer|support|consider)\s+)?(?:(?:a|an|any|new|the|for|of|and|work|employment|immigration|relocation)\s+){0,4}(?:visa|sponsor)/i,
+    /\bmust\s+not\s+(?:now\s+or\s+in\s+the\s+future\s+)?(?:require|need)\b[^.]{0,40}\bsponsor/i, /\bsponsorship\s*[:\u2013-]\s*(?:no\b|none\b|not\b)/i];
+  const NEG = /\b(?:no|not|cannot|unable|unfortunately)\b|n't\b/i;
   const AUTH = [/\b(?:must|need to|required to|should)\s+(?:be\s+)?(?:legally\s+)?(?:authori[sz]ed|eligible|entitled)\s+to\s+work\b/i, /\bright\s+to\s+work\s+in\s+the\b/i, /\bwork\s+authori[sz]ation\s+(?:is\s+)?required\b/i];
   const YES = [/\bvisa\s+sponsorship\s+(?:is\s+)?(?:available|offered|provided|possible)/i, /\b(?:we|company)\s+(?:will\s+)?(?:can\s+)?sponsor\s+(?:visas?|work\s+(?:permits?|visas?))/i, /\brelocation\s+and\s+visa\b/i, /\bsponsorship\s+(?:is\s+)?available\b/i];
   function sentence(t, re) { const m = re.exec(t); if (!m) return ""; const s = Math.max(0, m.index - 60), e = Math.min(t.length, m.index + m[0].length + 60); return t.slice(s, e).replace(/\s+/g, " ").trim(); }
   function check(job) {
     const t = String((job && job.description) || ""); if (!t) return { status: "none", text: "", note: "" };
     const note = "Wording found in the job text. Confirm with the employer; this is not legal advice.";
-    for (const re of NO) if (re.test(t)) return { status: "no", text: "The job text says sponsorship is not offered: “…" + sentence(t, re) + "…”", note };
-    for (const re of YES) if (re.test(t)) return { status: "yes", text: "The job text mentions visa sponsorship being available: “…" + sentence(t, re) + "…”", note };
-    for (const re of AUTH) if (re.test(t)) return { status: "auth", text: "The job asks for existing permission to work: “…" + sentence(t, re) + "…”", note };
+    const parts = t.replace(/[\u2018\u2019]/g, "'").match(/[^.!?]+[.!?]*/g) || [];
+    const said = (s) => "\u201c\u2026" + s.replace(/\s+/g, " ").trim().slice(0, 200) + "\u2026\u201d";
+    const no = parts.find((s) => NO.some((re) => re.test(s)));
+    if (no) return { status: "no", text: "The job text says sponsorship is not offered: " + said(no), note };
+    let unclear = "";
+    for (let i = 0; i < parts.length; i++) {
+      const s = parts[i]; if (!YES.some((re) => re.test(s))) continue;
+      // A question, or a sentence with a "no" in it, is not an offer.
+      if (/\?\s*$/.test(s) || NEG.test(s)) { unclear = unclear || (s + (parts[i + 1] || "")); continue; }
+      return { status: "yes", text: "The job text mentions visa sponsorship being available: " + said(s), note };
+    }
+    if (unclear) return { status: "unclear", text: "The job text mentions visa sponsorship, but it is not clear that it is offered: " + said(unclear), note };
+    for (const s of parts) if (AUTH.some((re) => re.test(s))) return { status: "auth", text: "The job asks for existing permission to work: " + said(s), note };
     return { status: "none", text: "", note: "" };
   }
   const api = { check };

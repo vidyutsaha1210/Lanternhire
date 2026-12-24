@@ -1,0 +1,28 @@
+"""The five tabs: summary lines, what stays open, resume requirements, saved jobs, sponsor search and settings. Dummy data only."""
+src = open("tests/popup_extra.e2e.py").read()
+import re
+head = re.sub(r"; pop\.evaluate\(.*?details\.sec.*?forEach[^\n]*?true\)\"\)", "", src[:src.index("    pop = open_popup(\"us.html\")")])
+body = '''    sw.evaluate("() => chrome.storage.local.set({ settings: { welcomed: true }, resume: { text: 'Python developer', name: 'cv.txt', addedAt: 1, analysis: { score: 50, label: 'ok', note: '', stats: { years: 3 }, checks: [] } } })")
+    pop = open_popup("uk.html")
+    check("five tabs", pop.locator("#nav button").all_inner_texts() == ["This job", "Resume", "My jobs", "Sponsors", "Settings"])
+    check("summary lines start closed", pop.locator("details.sec").count() == 7 and pop.locator("details.sec[open]").count() == 0)
+    check("visa line shows the list result", "On official list" in pop.inner_text("#sec-visa summary"))
+    pop.click("#sec-visa summary"); pop.check("#needs-sponsor"); pop.wait_for_timeout(1500)
+    check("an open section stays open after the screen redraws", pop.locator("#sec-visa[open]").count() == 1)
+    pop.click("#save-job"); pop.click("#nav-resume"); pop.wait_for_selector("#resume-score")
+    t = pop.inner_text("#req-box"); check("resume tab lists skills from the posting", "python" in t.lower() and "On your resume" in t, t)
+    pop.click("#nav-jobs"); pop.wait_for_selector("#jobs-open"); check("my jobs lists the saved job", "Data Engineer" in pop.inner_text("#app"))
+    pop.click("#nav-sponsors"); pop.fill("#sp-name", "Acme Robotics Ltd"); pop.click("#sp-go"); pop.wait_for_selector("#sp-result")
+    check("sponsor search finds a listed company", "Appears in the official list" in pop.inner_text("#sp-result"))
+    pop.fill("#sp-name", "Nobody Here Ltd"); pop.click("#sp-go"); pop.wait_for_timeout(500)
+    check("sponsor search words a miss carefully", "may use another name" in pop.inner_text("#sp-result"))
+    pop.click("#nav-settings"); pop.wait_for_selector("#set-auto"); check("settings show the sponsorship choice", pop.is_checked("#set-sponsor"))
+    pop.uncheck("#set-auto"); pop.wait_for_timeout(400); check("settings are saved", sw.evaluate("async () => (await chrome.storage.local.get('settings')).settings.autoData") is False)
+    pop.set_viewport_size({"width": 400, "height": 700})
+    for tab in ["job", "resume", "jobs", "sponsors", "settings"]:
+        pop.click("#nav-" + tab); pop.wait_for_timeout(1200); pop.screenshot(path=os.environ.get("SHOTS", tempfile.gettempdir()) + f"/tab-{tab}.png")
+        check("no sideways scroll on " + tab, pop.evaluate("document.body.scrollWidth <= 400"))
+    check("no page errors", not errs, errs)
+bad = [n for n, ok, d in R if not ok]; print("FAILED:", bad or "none"); sys.exit(1 if bad else 0)
+'''
+exec(compile("import os\n" + head + body, "tabs", "exec"))

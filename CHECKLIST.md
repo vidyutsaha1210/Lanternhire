@@ -4,10 +4,11 @@ Pending items only, one line each. Rules and details live in `CLAUDE.md` and `do
 ## Immediate / Unfinished tasks
 
 ### Vidyut
-- Upload the 2.6.1 zip to the Chrome Web Store now, and to Edge once 2.6.0 there is Published.
+- Hold the 2.6.1 store upload; approve or refuse a 2.6.2 release after the audit (fill message fix), then upload that.
 - Say whether you deleted the Lanternhire alert emails: Resend shows them delivered, Gmail does not have them.
 
 ### Claude
+- Version 3.0: finish the discovery audit, then prepare 2.6.2 for approval (fix on branch `fix/fill-my-details`).
 - Edge 2.6.0: check until Published. If still In review after 31 Dec, contact Edge Add-ons support.
 - Email alerts: once that is explained, delete the test sign-up.
 

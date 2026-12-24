@@ -4,15 +4,12 @@ Pending items only, one line each. Rules and details live in `CLAUDE.md` and `do
 ## Immediate / Unfinished tasks
 
 ### Vidyut
-- Chrome Web Store: open the developer dashboard and confirm 3.0.0 shows "Pending review"; if it is a draft, submit it (the public page still shows 2.6.2).
-- Edge: say yes or no to cancelling the 2.3.2 review and submitting the 3.0.0 draft instead.
-- Say whether you deleted the Lanternhire alert emails: Resend shows them delivered, Gmail does not have them.
+- Edge: Partner Center still shows 3.0.0 as a draft and 2.3.2 in review: cancel 2.3.2 and publish the draft, or tell Claude to.
 
 ### Claude
 - Chrome 3.0.0: check until Published.
 - Edge: check until Published. If still In review after 31 Dec, contact Edge Add-ons support.
 - Backups: confirm the 3.0.0 zip is in the backup folder.
-- Email alerts: once the missing emails are explained, delete the test sign-up.
 
 ## Future / Upcoming tasks
 

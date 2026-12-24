@@ -222,7 +222,7 @@ def main():
              f'<h2>Contact</h2><p><a href="mailto:{EMAIL}">{EMAIL}</a></p>')
     write("terms/index.html", page(css, "Terms of use | Lanternhire", "Terms of use for Lanternhire.", "/terms/", terms))
 
-    srcs = ('<h1>Data sources and credits</h1><p class="muted">Last updated: 2026-12-13</p>'
+    srcs = ('<h1>Data sources and credits</h1><p class="muted">Last updated: 2026-12-24</p>'
             "<p>Lanternhire reads published government information. It is not affiliated with or endorsed by any of these bodies.</p>"
             "<h2>Sponsor lists</h2><ul>"
             '<li><b>United Kingdom:</b> Home Office, Register of licensed sponsors: workers. Contains public sector information licensed under the Open Government Licence v3.0.</li>'
@@ -230,6 +230,7 @@ def main():
             '<li><b>Netherlands:</b> Source: Immigratie- en Naturalisatiedienst (IND), public register of recognised sponsors.</li>'
             '<li><b>United States:</b> Source: U.S. Department of Labor, Office of Foreign Labor Certification, LCA disclosure data. Certified labor applications are not approved visas.</li>'
             '<li><b>Denmark:</b> Source: Danish Immigration Service (SIRI), certified companies list.</li>'
+            '<li><b>Finland:</b> Source: Finnish Immigration Service (Migri), list of certified employers. Certification is not a job offer or a promise of a permit.</li>'
             '<li><b>Ireland:</b> Source: Department of Enterprise, Trade and Employment, employment permit statistics. Re-used under the Irish Public Sector Information licence.</li>'
             "</ul><h2>Country information</h2><p>Each route, document and fee line links to the official government page it comes from. The wording is Lanternhire's own.</p>"
             "<h2>Report a mistake</h2>"

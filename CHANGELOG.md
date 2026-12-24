@@ -1,5 +1,8 @@
 # Changelog
 
+## Site, 2026-12-24 (second)
+- Data sources page: added the missing credit for Finland's certified employer list (Migri).
+
 ## Site, 2026-12-24
 - Country page titles now lead with "Work visa sponsorship", the words people search for. Page content unchanged.
 - Email alerts: very large requests are refused; the answer and the sign-up limits are the same whether or not an address is signed up; subscribers with nothing new no longer hold up the weekly queue, and are next checked a week later (AI Scan 62 to 64).

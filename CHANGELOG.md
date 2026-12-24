@@ -1,5 +1,12 @@
 # Changelog
 
+## 3.0.0, 2026-12-24 (extension)
+- New layout with five tabs: This job, Resume, My jobs, Sponsors, Settings.
+- This job: the advice first, then one line per check that opens to show the evidence and its source.
+- Resume: the skills a posting names, sorted into required, preferred and also mentioned, from the posting's own wording.
+- Sponsors: look up any company in an official list without opening a job page.
+- Permissions: unchanged.
+
 ## 2.6.2, 2026-12-24 (extension and site)
 - Fixed: "Fill my details" reported a failure after filling the form.
 - Changed: the advice never reads better than the job checks; an unconfirmed listing or a scam warning sign limits it.

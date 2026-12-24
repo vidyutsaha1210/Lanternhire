@@ -70,7 +70,7 @@ with sync_playwright() as p:
     job = ctx.new_page(); job.goto(f"http://127.0.0.1:{port}/apply.html")
     tid = sw.evaluate("async () => { const t = await chrome.tabs.query({}); return Math.max(...t.map(x => x.id)); }")
     pop = ctx.new_page(); pop.on("pageerror", lambda e: errs.append(str(e))); pop.goto(f"chrome-extension://{ext_id}/popup.html?tabId={tid}")
-    pop.wait_for_selector(".verdict, #app h1", timeout=20000); pop.wait_for_timeout(800)
+    pop.wait_for_selector(".verdict, #app h1", timeout=20000); pop.evaluate("() => document.querySelectorAll(\'details.sec\').forEach(d => d.open = true)"); pop.wait_for_timeout(800)
     check("no resume yet: no fill card content", pop.locator("#resume-fill").count() == 0)
     pop.click("#nav-resume"); pop.wait_for_selector("#resume-file"); pop.set_input_files("#resume-file", tmp + "/Asha-Rao-Resume.txt"); pop.wait_for_selector("#resume-score", timeout=15000)
     st = sw.evaluate("async () => await chrome.storage.local.get(['jc_resume_profile','resumeFile'])")

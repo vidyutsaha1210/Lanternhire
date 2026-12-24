@@ -25,7 +25,7 @@ with sync_playwright() as p:
         tid = sw.evaluate("async () => { const t = await chrome.tabs.query({}); return Math.max(...t.map(x => x.id)); }")
         pop = ctx.new_page(); pop.on("pageerror", lambda e: errs.append(str(e)))
         pop.goto(f"chrome-extension://{ext_id}/popup.html?tabId={tid}")
-        pop.wait_for_selector(".verdict, #app h1", timeout=20000); pop.wait_for_timeout(700); return pop
+        pop.wait_for_selector(".verdict, #app h1", timeout=20000); pop.evaluate("() => document.querySelectorAll(\'details.sec\').forEach(d => d.open = true)"); pop.wait_for_timeout(700); return pop
     settings = lambda pop: pop.evaluate("async () => (await chrome.storage.local.get('settings')).settings || {}")
     # first open: the welcome card is showing, so no ask
     pop = open_popup("job.html"); check("welcome card is shown first", pop.locator("#welcome").count() == 1); check("no ask card on the first visit", pop.locator("#ask-card").count() == 0)

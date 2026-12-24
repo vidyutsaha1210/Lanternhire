@@ -43,14 +43,14 @@ with sync_playwright() as p:
         pop = ctx.new_page(); pop.on("pageerror", lambda e: errs.append(str(e)))
         if init: pop.add_init_script(init)
         pop.goto(f"chrome-extension://{ext_id}/popup.html?tabId={tid}")
-        pop.wait_for_selector(".verdict, #app h1", timeout=20000); pop.wait_for_timeout(600); return pop
-    pop = open_popup("us.html"); pop.check("#needs-sponsor"); pop.wait_for_selector(".verdict"); pop.wait_for_timeout(1200); t = pop.inner_text("#app")
+        pop.wait_for_selector(".verdict, #app h1", timeout=20000); pop.evaluate("() => document.querySelectorAll(\'details.sec\').forEach(d => d.open = true)"); pop.wait_for_timeout(600); return pop
+    pop = open_popup("us.html"); pop.check("#needs-sponsor"); pop.wait_for_selector(".verdict"); pop.evaluate("() => document.querySelectorAll(\'details.sec\').forEach(d => d.open = true)"); pop.wait_for_timeout(1200); t = pop.inner_text("#app")
     check("US job: company found in the US sponsor list", "appears in an official sponsor list" in t, t[:600])
     check("sponsor card shows when each list was last updated", "Lists last updated" in t and __import__("re").search(r"United Kingdom 20\d\d-\d\d-\d\d", t), t[-600:])
     check("US job: not told the company is missing", "was not found in the official sponsor list" not in t, t[:400])
-    pop = open_popup("uk.html"); pop.check("#needs-sponsor"); pop.wait_for_selector(".verdict"); pop.wait_for_timeout(1200); t = pop.inner_text("#app")
+    pop = open_popup("uk.html"); pop.check("#needs-sponsor"); pop.wait_for_selector(".verdict"); pop.evaluate("() => document.querySelectorAll(\'details.sec\').forEach(d => d.open = true)"); pop.wait_for_timeout(1200); t = pop.inner_text("#app")
     check("UK job: company found in the UK list (suffix Ltd ignored)", "appears in an official sponsor list" in t, t[:500])
-    pop = open_popup("uk2.html"); pop.check("#needs-sponsor"); pop.wait_for_selector(".verdict"); pop.wait_for_timeout(1200); t = pop.inner_text("#app")
+    pop = open_popup("uk2.html"); pop.check("#needs-sponsor"); pop.wait_for_selector(".verdict"); pop.evaluate("() => document.querySelectorAll(\'details.sec\').forEach(d => d.open = true)"); pop.wait_for_timeout(1200); t = pop.inner_text("#app")
     check("UK job: unknown company is flagged as not found", "not found under this name in the loaded official sponsor lists" in t, t[:500])
     check("public suffix list is loaded in the real popup and rejects look-alike hosts", pop.evaluate("typeof JC_psl === 'object' && JC_ats.hostLooksLikeCompany('careers.acme.com','Acme') === true && JC_ats.hostLooksLikeCompany('acme.com.evil','Acme') === false && JC_ats.hostLooksLikeCompany('acme.co.uk','Acme') === true && JC_ats.hostLooksLikeCompany('acme.co.uk.evil','Acme') === false"))
     # 1.7.0 wording and controls
@@ -63,7 +63,7 @@ with sync_playwright() as p:
     pop.click("#save-job"); pop.wait_for_timeout(300)
     with ctx.expect_page() as np: pop.click("#open-tracker")
     tr = np.value; tr.wait_for_load_state(); tr.wait_for_timeout(800); tt = tr.inner_text("body")
-    pop = open_popup("ie.html"); pop.wait_for_selector(".verdict"); pop.wait_for_timeout(1200); t = pop.inner_text("#app")
+    pop = open_popup("ie.html"); pop.wait_for_selector(".verdict"); pop.evaluate("() => document.querySelectorAll(\'details.sec\').forEach(d => d.open = true)"); pop.wait_for_timeout(1200); t = pop.inner_text("#app")
     check("Irish job: found in the permit statistics, worded as statistics not a sponsor register", "Ireland:" in t and "not a sponsor register" in t, t[-700:])
     check("My saved jobs shows the saved job", "Data Engineer" in tt and "Unknown Startup" in tt, tt[:300])
     # Permit finder

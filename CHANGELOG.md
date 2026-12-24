@@ -1,6 +1,6 @@
 # Changelog
 
-## Site and data, 2026-12-24 (third, not released yet)
+## Site and data, 2026-12-24 (third)
 - Netherlands: 2027 salary figures for highly skilled migrants (from 1 January 2027).
 - Netherlands: the highly skilled migrant steps no longer say who pays the application fee (the official page does not say).
 - Canada: note on Ontario pay transparency; salary notes now also show for countries with no single minimum (Canada, United States).

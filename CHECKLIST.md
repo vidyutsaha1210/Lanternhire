@@ -3,12 +3,9 @@ Pending items only, one line each. Rules and details live in `CLAUDE.md` and `do
 
 ## Immediate / Unfinished tasks
 
-### Vidyut
-- Edge: Partner Center still shows 3.0.0 as a draft and 2.3.2 in review: cancel 2.3.2 and publish the draft, or tell Claude to.
-
 ### Claude
 - Chrome 3.0.0: check until Published.
-- Edge: check until Published. If still In review after 31 Dec, contact Edge Add-ons support.
+- Edge 3.0.0: check until Published.
 - Backups: confirm the 3.0.0 zip is in the backup folder.
 
 ## Future / Upcoming tasks
@@ -23,6 +20,7 @@ Pending items only, one line each. Rules and details live in `CLAUDE.md` and `do
 - 2 Jan 2027, then monthly on the 2nd (Claude): GitHub allowance check, package audit and traction row in `docs/GROWTH.md`.
 - 3 Jan 2027 (Claude): check whether AI Scan still runs once Copilot Pro+ ends.
 - 4 Jan 2027 (Claude): permit salary check and Ontario pay transparency note.
+- 8 Jan 2027 (Claude): if Edge 3.0.0 is still In review, contact Edge Add-ons support.
 - 4 Mar 2027, then every 3 months (Claude): re-read every country pack against official pages.
 - 13 Jun 2027, then every 6 months (Claude): rebuild the Public Suffix List.
 - Each new US H-1B quarterly file (Claude, needs Vidyut's yes): refresh the US sponsor list.

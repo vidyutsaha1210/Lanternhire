@@ -4,14 +4,14 @@ Pending items only, one line each. Rules and details live in `CLAUDE.md` and `do
 ## Immediate / Unfinished tasks
 
 ### Vidyut
-- After Chrome and Edge show 2.6.0 as Published: upload the 2.6.1 zip to both stores (ask Claude for the zip; same store description).
+- Upload the 2.6.1 zip to the Chrome Web Store now, and to Edge once 2.6.0 there is Published.
+- Say yes or no to dismissing the 3 fixed AI Scan alerts (#59, #60, #61).
+- Look for the weekly alert email (sent 24 Dec, about 07:23) in Gmail and say whether it arrived.
 - Delete the expired "Cloudflare Agent" token in Cloudflare, if not already done.
 
 ### Claude
-- 2.6.0: check the Chrome and Edge reviews until Published. If Edge is still In review after 31 Dec, contact Edge Add-ons support.
-- Email alerts: check the first weekly email (from 24 Dec, about 07:30, in the owner's Gmail), then delete the test sign-up with the link in it.
-- Email alerts and autofill 2.6.1: released 23 Dec; confirm the GitHub scan alerts are closed (next status with laptop on).
-- Check the first daily visa-news refresh and the backup of 2.6.1.
+- Edge 2.6.0: check until Published. If still In review after 31 Dec, contact Edge Add-ons support.
+- Email alerts: confirm the first weekly email is delivered, then delete the test sign-up.
 
 ## Future / Upcoming tasks
 

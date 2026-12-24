@@ -5,7 +5,7 @@ Pending items only, one line each. Rules and details live in `CLAUDE.md` and `do
 
 ### Vidyut
 
-- Say yes or no to releasing the early check results (branch `weekly-scan-24dec`).
+- Say yes or no to releasing the early check results (branch `weekly-scan-24dec`); it also repairs the failed site publish.
 
 ### Claude
 - Chrome 3.0.0: check until Published.

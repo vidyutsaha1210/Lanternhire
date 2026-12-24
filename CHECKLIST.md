@@ -3,8 +3,12 @@ Pending items only, one line each. Rules and details live in `CLAUDE.md` and `do
 
 ## Immediate / Unfinished tasks
 
+### Vidyut
+- Say yes or no to the new country page titles and to releasing the site.
+
 ### Claude
 - Chrome 3.0.0: check until Published.
+- Site release: security fixes (#62 to #64) are ready on branch `fix/scan-62-64`; release after Vidyut's yes.
 - Edge 3.0.0: check until Published.
 
 ## Future / Upcoming tasks
@@ -12,8 +16,6 @@ Pending items only, one line each. Rules and details live in `CLAUDE.md` and `do
 - Every Mon, Wed, Fri from 25 Dec (Claude): discovery push.
 - 28 Dec 2026 (Claude):
   1. Read the Search Console validation result for the sponsor check page; more company pages once Search Console shows enough clicks.
-  2. Ask Vidyut before the site release: country page titles about work visa sponsorship.
-  3. Fix AI Scan findings #62 to #64 and put them in the same site release.
 - Every Mon from 28 Dec (Claude): weekly official-source scan of all countries and every site fact; log in `docs/WEEKLY-SCAN.md`. Renew `manual_check` dates (valid 14 days).
 - 2 Jan 2027 (Claude): update 2027 salary figures for Denmark, Finland, Austria, Belgium and Singapore.
 - 2 Jan 2027, then monthly on the 2nd (Claude): GitHub allowance check, package audit and traction row in `docs/GROWTH.md`.

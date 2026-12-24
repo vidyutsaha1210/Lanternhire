@@ -4,7 +4,7 @@ Pending items only, one line each. Rules and details live in `CLAUDE.md` and `do
 ## Immediate / Unfinished tasks
 
 ### Vidyut
-- Check the 3.0.0 screens; upload 3.0.0 after 2.6.2 is published.
+- Upload 3.0.0 after 2.6.2 is published.
 - Say yes to one GitHub release of 3.0.0 (includes 2.6.2 and a new privacy policy sentence).
 - Say whether you deleted the Lanternhire alert emails: Resend shows them delivered, Gmail does not have them.
 

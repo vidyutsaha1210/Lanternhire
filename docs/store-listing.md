@@ -17,7 +17,9 @@ Lanternhire is free, needs no sign-up. An email address is asked only if you cho
 
 It also includes work-permit guides with links to official government pages, an application tracker and a form filler.
 
-On a job posting, click Lanternhire to see:
+The extension has five tabs: This job, Resume, My jobs, Sponsors and Settings.
+
+On a job posting, click Lanternhire to see the advice first, then one line per check that opens to show the evidence:
 - Does it look real? Scam and ghost-job warning signs in plain words, and whether the job is listed on a hiring board. It is a hint, not proof, and the result shows how sure it is.
 - How old is it? Posted date and age where the job board publishes it.
 - Has this company sponsored work visas before? Checked against public government sponsor lists.
@@ -27,6 +29,8 @@ On a job posting, click Lanternhire to see:
 - Hiring pattern: how many roles the employer's public job page lists and how long they have been up.
 - Visa salary check: for supported countries, see whether the pay shown reaches the published visa figure, with government fees and the official link.
 - Resume clarity checklist (layout and wording habits, not a prediction of interviews) and a High, Some or Low keyword-overlap hint against each job.
+- Resume tab: the skills it recognises in a posting, sorted into required, preferred and also mentioned, from the posting's own wording.
+- Sponsors tab: look up any company in an official sponsor list without opening a job page.
 - Track your applications in one place, with follow-up drafts for quiet ones.
 - Screens in English, Spanish, German, French, Portuguese and Hindi, following your browser language. Country information stays in English.
 - Fill from my resume: save your resume once, check the profile Lanternhire reads from it, then one click fills the visible fields of an application form (contact details, city and country, work history, education) and attaches your resume file when you press the button. Work-authorisation, visa, diversity and salary questions, passwords and the submit button are never touched; they are listed for you. Everything stays on your device. The job is added to your tracker for you. Works on forms embedded from common hiring systems (you allow that one site when asked) and on searchable dropdowns.
@@ -62,6 +66,7 @@ Guidance only, not legal advice. Always confirm on the official source.
 - Privacy policy URL: https://getlanternhire.com/privacy-policy (hosted free on Cloudflare Pages from the site/ folder)
 
 ## Screenshots checklist (1280x800 or 640x400, up to 5)
+- [x] 3.0 layout: `store-job-1280x800.png` and `store-resume-1280x800.png` remade 24 Dec 2026
 - [x] Popup on a job page (1.7.3 wording) and Resume clarity checklist: drafted 13 Dec 2026 as `store-job-1280x800.png` and `store-resume-1280x800.png`, sent to the owner to upload
 - [ ] Sponsorship history result
 - [ ] Document checklist for a country

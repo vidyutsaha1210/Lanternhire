@@ -126,4 +126,20 @@ with sync_playwright() as p:
     check("an already-filled field is not overwritten", v["pre"] == "https://keep.example", v)
     check("nothing was submitted", formpg.evaluate("window.__submitted") == 0)
     check("no page errors", not errs, errs)
+    # a warning sign in the job text must cap the advice shown on screen
+    s = page("Data Engineer", "Acme Robotics Ltd", "GB", "London").replace("3 years of Python.", "3 years of Python. A training fee of 200 USD applies.")
+    open(f"{tmp}/scam.html", "w").write(s)
+    pop = open_popup("scam.html"); adv = pop.locator("#advice"); at = adv.inner_text()
+    check("scam warning caps the advice on screen", at in ("Think before you apply", "Probably not worth your time"), at)
+    # Replace keeps the saved resume until a new one is read
+    sw.evaluate("() => chrome.storage.local.set({ resume: { text: 'Python SQL', name: 'old.txt', addedAt: 1, analysis: { score: 50, label: 'ok', note: '', stats: { years: 3 }, checks: [], tips: [], strengths: [], issues: [] } } })")
+    pop = open_popup("uk.html"); pop.click("#nav-resume"); pop.wait_for_timeout(600)
+    check("resume screen offers Replace", pop.locator("#resume-replace").count() == 1, pop.inner_text("#app")[:300])
+    pop.click("#resume-replace"); pop.wait_for_selector("#resume-file")
+    check("Replace keeps the old resume until a new one is read", sw.evaluate("async () => (await chrome.storage.local.get('resume')).resume.name") == "old.txt")
+    # Erase all also gives back the all-sites permission
+    pop = open_popup("uk.html", "chrome.permissions.remove = async (q) => { await chrome.storage.session.set({}); localStorage.setItem('removed', JSON.stringify(q.origins)); return true; };")
+    pop.on("dialog", lambda d: d.accept()); pop.click("#erase-all"); pop.wait_for_timeout(1200)
+    check("Erase all removes the all-sites permission", pop.evaluate("localStorage.getItem('removed')") == '["https://*/*"]')
+    check("Erase all empties saved data", sw.evaluate("async () => !(await chrome.storage.local.get('resume')).resume"))
 bad = [n for n, ok, d in R if not ok]; print("FAILED:", bad or "none"); sys.exit(1 if bad else 0)

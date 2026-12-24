@@ -53,9 +53,10 @@ const giveBack = (env, key) => env.DB.prepare("UPDATE sent SET n = n - 1 WHERE d
 
 // Sends one email unless the day's limit (shared mail plan) is used up. Emails that the public form can trigger have their own
 // smaller limit, so made-up sign-ups can never use up the places kept for people already subscribed.
-async function send(env, deps, to, subject, html, fromForm = false) {
+async function send(env, deps, to, subject, html, fromForm = false, network = "") {
   const d = day(deps.now()), places = [[d, Number(env.DAILY_CAP || 60)]];
   if (fromForm) places.unshift([d + ":form", Number(env.FORM_CAP || 20)]);
+  if (network) places.unshift([d + ":net:" + network, Number(env.NET_CAP || 3)]);
   const held = [];
   const release = async () => { for (const k of held) await giveBack(env, k); return false; };
   for (const [key, cap] of places) { if (!(await take(env, key, cap))) return release(); held.push(key); }
@@ -66,10 +67,13 @@ async function send(env, deps, to, subject, html, fromForm = false) {
   } catch { return release(); }
 }
 
+// A scrambled, one-day code for the sender's network, so one sender cannot use up the sign-up emails. The address itself is never stored.
+const networkCode = async (env, ip, now) => (ip ? hex(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(day(now) + "|" + ip + "|" + env.RESEND_API_KEY))).slice(0, 24) : "");
+
 const linkFor = (env, action, email, secret) => `${env.SITE}/api/${action}?e=${encodeURIComponent(email)}&t=${secret}`;
 const footer = (env, email, secret) => `<hr><p style="font-size:12px;color:#555">You asked for these emails on ${esc(env.SITE)}. <a href="${linkFor(env, "delete", email, secret)}">Stop and delete my details</a>. <a href="${env.SITE}/privacy-policy">Privacy policy</a>.</p>`;
 
-export async function subscribe(body, env, deps) {
+export async function subscribe(body, env, deps, ip = "") {
   const email = String(body.email || "").trim().toLowerCase();
   const titles = clean(body.titles), countries = clean(body.countries);
   const boards = String(body.company || "").split(/[\s,]+/).filter(Boolean).slice(0, 5).map(boardFrom);
@@ -79,12 +83,13 @@ export async function subscribe(body, env, deps) {
   if (boards.includes(null)) return json(400, { error: "We can follow job pages on Greenhouse, Lever, Ashby and Workable only." });
   if (!boards.length && !news && !(titles.length && general.length)) return json(400, { error: "Add a company to follow, or tick rule changes." });
   const now = deps.now(), old = await env.DB.prepare("SELECT asked_at, confirmed, secret FROM subs WHERE email = ?").bind(email).first();
+  const network = await networkCode(env, ip, now);
   const ok = json(200, { message: "Check your email and press the confirm button." });
   if (old && now - old.asked_at < DAY) return ok; // one confirmation a day per address, and the same answer either way
   // Someone else could type this address, so a running subscription is never changed by the form: its owner gets an email instead.
   if (old && old.confirmed) {
     await env.DB.prepare("UPDATE subs SET asked_at = ? WHERE email = ?").bind(now, email).run();
-    await send(env, deps, email, "You already have job alerts", `<p>Someone, perhaps you, asked for alerts again. Nothing has changed. To choose new titles or companies, delete your details with the link below and sign up again.</p>${footer(env, email, old.secret)}`, true);
+    await send(env, deps, email, "You already have job alerts", `<p>Someone, perhaps you, asked for alerts again. Nothing has changed. To choose new titles or companies, delete your details with the link below and sign up again.</p>${footer(env, email, old.secret)}`, true, network);
     return ok;
   }
   const secret = hex(crypto.getRandomValues(new Uint8Array(32)));
@@ -92,7 +97,9 @@ export async function subscribe(body, env, deps) {
     + "ON CONFLICT(email) DO UPDATE SET titles=excluded.titles, countries=excluded.countries, boards=excluded.boards, news=excluded.news, secret=excluded.secret, confirmed=0, asked_at=excluded.asked_at, expires_at=excluded.expires_at, warned=0")
     .bind(email, JSON.stringify(titles), JSON.stringify(countries), JSON.stringify(boards), news ? 1 : 0, secret, now, now + DAY * 2).run();
   const sent = await send(env, deps, email, "Confirm your Lanternhire job alerts",
-    `<p>Press the button to start your weekly job alerts for 30 days.</p><p><a href="${linkFor(env, "confirm", email, secret)}">Confirm</a></p><p>If you did not ask for this, ignore this email. Your details are deleted after 2 days.</p>${footer(env, email, secret)}`, true);
+    `<p>Press the button to start your weekly job alerts for 30 days.</p><p><a href="${linkFor(env, "confirm", email, secret)}">Confirm</a></p><p>If you did not ask for this, ignore this email. Your details are deleted after 2 days.</p>${footer(env, email, secret)}`, true, network);
+  // Nothing went out: forget the sign-up, so trying again later really sends an email.
+  if (!sent) await env.DB.prepare("DELETE FROM subs WHERE email = ? AND confirmed = 0").bind(email).run();
   return sent ? ok : json(503, { error: "We cannot send email right now. Please try again tomorrow." });
 }
 
@@ -147,6 +154,7 @@ export async function daily(env, deps) {
   const now = deps.now(), cache = {}, result = { sent: 0, warned: 0 };
   await env.DB.prepare("DELETE FROM subs WHERE expires_at < ?").bind(now).run();
   await env.DB.prepare("DELETE FROM sent WHERE day < ?").bind(day(now - 60 * DAY)).run();
+  await env.DB.prepare("DELETE FROM sent WHERE day LIKE '%:net:%' AND day < ?").bind(day(now)).run();
   const soon = (await env.DB.prepare("SELECT * FROM subs WHERE confirmed = 1 AND warned = 0 AND expires_at < ? LIMIT 30").bind(now + 3 * DAY).all()).results;
   for (const s of soon) {
     if (await send(env, deps, s.email, "Still looking? Your job alerts end soon", `<p>Your alerts end on ${day(s.expires_at)}. Your details are deleted then.</p><p><a href="${linkFor(env, "renew", s.email, s.secret)}">Keep them for 30 more days</a></p>${footer(env, s.email, s.secret)}`)) {
@@ -183,7 +191,7 @@ export async function handle(request, env, deps = real) {
     if (request.headers.get("origin") !== env.SITE) return json(403, { error: "Not allowed." });
     if (env.LIMIT && !(await env.LIMIT.limit({ key: request.headers.get("cf-connecting-ip") || "x" })).success) return json(429, { error: "Too many tries. Please wait a minute." });
     let body; try { body = JSON.parse((await request.text()).slice(0, 4000)); } catch { return json(400, { error: "Bad request." }); }
-    return subscribe(body || {}, env, deps);
+    return subscribe(body || {}, env, deps, request.headers.get("cf-connecting-ip") || "");
   }
   if (ACTIONS[action] && (request.method === "GET" || request.method === "POST")) return act(action, url, request.method, env, deps);
   return json(404, { error: "Not found." });

@@ -202,18 +202,10 @@
  ],
  "checked": "2026-12-24",
  "manual_check": {
-  "date": "2026-12-20",
+  "date": "2026-12-24",
   "urls": [
    "https://guichet.public.lu/en/citoyens/immigration/vivre/non-luxembourg/immigration/pays-tiers/salarie/salarie-pays-tiers.html",
    "https://guichet.public.lu/fr/citoyens/immigration/vivre/non-luxembourg/immigration/pays-tiers/hautement-qualifie/salarie-hautement-qualifie.html"
   ]
- },
- "review": {
-  "since": "2026-12-24",
-  "changed_urls": [
-   "https://guichet.public.lu/en/citoyens/immigration/vivre/non-luxembourg/immigration/pays-tiers/salarie/salarie-pays-tiers.html",
-   "https://guichet.public.lu/fr/citoyens/immigration/vivre/non-luxembourg/immigration/pays-tiers/hautement-qualifie/salarie-hautement-qualifie.html"
-  ],
-  "unreadable_urls": []
  }
 }

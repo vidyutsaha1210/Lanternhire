@@ -109,6 +109,7 @@ class SitePages(unittest.TestCase):
         for f in pages() + [os.path.join(SITE, "js", "sponsor-check.js")]:
             t = open(f, encoding="utf-8").read()
             t = re.sub(r"<script type=\"application/ld\+json\">.*?</script>", "", t, flags=re.S)
+            t = re.sub(r'<a href="/sponsor-check/#c=[^"]*">[^<]*</a>', "", t)  # company names copied from official registers
             for rx, what in bad:
                 if what == "location" and any(x in f.replace(os.sep, "/") for x in ("/countries/", "/whats-new/")): continue  # these pages name destination countries, not the owner's location
                 self.assertIsNone(re.search(rx, t, re.I), f"{f}: {what}")

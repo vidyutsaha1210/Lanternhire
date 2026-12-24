@@ -24,7 +24,7 @@
      "source_url": "https://ind.nl/en/residence-permits/work/highly-skilled-migrant"
     },
     {
-     "text": "Your employer pays for the application. Then wait for the decision.",
+     "text": "The application fee is paid when the application is filed. Then wait for the decision.",
      "source_url": "https://ind.nl/en/residence-permits/work/highly-skilled-migrant"
     },
     {
@@ -175,18 +175,11 @@
  ],
  "checked": "2026-12-24",
  "manual_check": {
-  "date": "2026-12-20",
+  "date": "2026-12-24",
   "urls": [
-   "https://ind.nl/en/residence-permits/work/residence-permit-for-orientation-year"
-  ]
- },
- "review": {
-  "since": "2026-12-24",
-  "changed_urls": [
    "https://ind.nl/en/residence-permits/work/european-blue-card-residence-permit",
    "https://ind.nl/en/residence-permits/work/highly-skilled-migrant",
    "https://ind.nl/en/residence-permits/work/residence-permit-for-orientation-year"
-  ],
-  "unreadable_urls": []
+  ]
  }
 }

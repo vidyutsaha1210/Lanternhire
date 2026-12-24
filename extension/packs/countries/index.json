@@ -46,7 +46,7 @@
    "routes": 2,
    "updated": "2026-12-20",
    "checked": "2026-12-24",
-   "review": true
+   "review": false
   },
   {
    "code": "ee",
@@ -70,7 +70,7 @@
    "routes": 4,
    "updated": "2026-12-21",
    "checked": "2026-12-24",
-   "review": true
+   "review": false
   },
   {
    "code": "de",
@@ -110,7 +110,7 @@
    "routes": 3,
    "updated": "2026-12-20",
    "checked": "2026-12-24",
-   "review": true
+   "review": false
   },
   {
    "code": "my",
@@ -126,7 +126,7 @@
    "routes": 3,
    "updated": "2026-12-21",
    "checked": "2026-12-24",
-   "review": true
+   "review": false
   },
   {
    "code": "nz",
@@ -134,7 +134,7 @@
    "routes": 4,
    "updated": "2026-12-21",
    "checked": "2026-12-24",
-   "review": true
+   "review": false
   },
   {
    "code": "no",
@@ -174,7 +174,7 @@
    "routes": 2,
    "updated": "2026-12-21",
    "checked": "2026-12-24",
-   "review": true
+   "review": false
   },
   {
    "code": "sg",
@@ -206,7 +206,7 @@
    "routes": 2,
    "updated": "2026-12-21",
    "checked": "2026-12-24",
-   "review": true
+   "review": false
   },
   {
    "code": "ae",
@@ -222,7 +222,7 @@
    "routes": 3,
    "updated": "2026-12-20",
    "checked": "2026-12-24",
-   "review": true
+   "review": false
   },
   {
    "code": "us",
@@ -230,7 +230,7 @@
    "routes": 5,
    "updated": "2026-12-21",
    "checked": "2026-12-24",
-   "review": true
+   "review": false
   }
  ]
 }

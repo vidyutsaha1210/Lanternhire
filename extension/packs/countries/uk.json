@@ -189,16 +189,9 @@
  ],
  "checked": "2026-12-24",
  "manual_check": {
-  "date": "2026-12-20",
+  "date": "2026-12-24",
   "urls": [
    "https://www.gov.uk/government/publications/register-of-licensed-sponsors-workers"
   ]
- },
- "review": {
-  "since": "2026-12-24",
-  "changed_urls": [
-   "https://www.gov.uk/government/publications/register-of-licensed-sponsors-workers"
-  ],
-  "unreadable_urls": []
  }
 }

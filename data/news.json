@@ -1,10 +1,28 @@
 {
  "checked": {
-  "US": "2026-12-23",
-  "UK": "2026-12-23",
-  "CA": "2026-12-23"
+  "US": "2026-12-24",
+  "UK": "2026-12-24",
+  "CA": "2026-12-24"
  },
  "items": [
+  {
+   "c": "US",
+   "title": "Exercise of Time-Limited Authority To Increase the Fiscal Year 2027 Numerical Limitation for the H-2B Temporary Nonagricultural Worker Program",
+   "date": "2026-12-11",
+   "url": "https://www.federalregister.gov/documents/2026/12/11/2026-25257/exercise-of-time-limited-authority-to-increase-the-fiscal-year-2027-numerical-limitation-for-the",
+   "kind": "rule",
+   "effective": "2026-12-10",
+   "seen": "2026-12-24"
+  },
+  {
+   "c": "US",
+   "title": "Improving Wage Protections for the Temporary and Permanent Employment of Certain Foreign Nationals in the United States",
+   "date": "2026-12-11",
+   "url": "https://www.federalregister.gov/documents/2026/12/11/2026-25225/improving-wage-protections-for-the-temporary-and-permanent-employment-of-certain-foreign-nationals",
+   "kind": "rule",
+   "effective": "2027-02-09",
+   "seen": "2026-12-23"
+  },
   {
    "c": "UK",
    "title": "Statement of changes to the Immigration Rules: HC 791, 10 December 2026",
@@ -15,12 +33,11 @@
   },
   {
    "c": "US",
-   "title": "Improving Wage Protections for the Temporary and Permanent Employment of Certain Foreign Nationals in the United States",
-   "date": "2026-12-11",
-   "url": "https://www.federalregister.gov/documents/2026/12/11/2026-25225/improving-wage-protections-for-the-temporary-and-permanent-employment-of-certain-foreign-nationals",
-   "kind": "rule",
-   "effective": "2027-02-09",
-   "seen": "2026-12-23"
+   "title": "Modernizing the Labor Market Test and Improving Protections for U.S. Workers in the PERM Immigrant Visa Program",
+   "date": "2026-11-17",
+   "url": "https://www.federalregister.gov/documents/2026/11/17/2026-23370/modernizing-the-labor-market-test-and-improving-protections-for-us-workers-in-the-perm-immigrant",
+   "kind": "proposed",
+   "seen": "2026-12-24"
   },
   {
    "c": "CA",
@@ -39,6 +56,22 @@
    "seen": "2026-12-23"
   },
   {
+   "c": "CA",
+   "title": "Changes to Express Entry for high-wage occupations",
+   "date": "2026-10-16",
+   "url": "https://www.canada.ca/en/immigration-refugees-citizenship/news/2026/10/changes-to-express-entry-for-high-wage-occupations.html",
+   "kind": "announcement",
+   "seen": "2026-12-24"
+  },
+  {
+   "c": "CA",
+   "title": "Projects aimed at supporting Francophone minority communities",
+   "date": "2026-09-29",
+   "url": "https://www.canada.ca/en/immigration-refugees-citizenship/news/2026/09/projects-aimed-at-supporting-francophone-minority-communities.html",
+   "kind": "announcement",
+   "seen": "2026-12-24"
+  },
+  {
    "c": "UK",
    "title": "Statement of changes to the Immigration Rules: HC 584, 3 September 2026",
    "date": "2026-09-03",
@@ -53,6 +86,63 @@
    "url": "https://www.gov.uk/government/publications/statement-of-changes-to-the-immigration-rules-hc-259-9-july-2026",
    "kind": "statement",
    "seen": "2026-12-23"
+  },
+  {
+   "c": "CA",
+   "title": "Projects aimed at supporting Francophone minority communities",
+   "date": "2026-07-08",
+   "url": "https://www.canada.ca/en/immigration-refugees-citizenship/news/2026/07/projects-aimed-at-supporting-francophone-minority-communities0.html",
+   "kind": "announcement",
+   "seen": "2026-12-24"
+  },
+  {
+   "c": "CA",
+   "title": "Projects aimed at supporting Francophone minority communities",
+   "date": "2026-07-06",
+   "url": "https://www.canada.ca/en/immigration-refugees-citizenship/news/2026/07/projects-aimed-at-supporting-francophone-minority-communities.html",
+   "kind": "announcement",
+   "seen": "2026-12-24"
+  },
+  {
+   "c": "CA",
+   "title": "Federal–Provincial–Territorial Immigration Ministers meet to discuss sustainable immigration",
+   "date": "2026-06-23",
+   "url": "https://www.canada.ca/en/immigration-refugees-citizenship/news/2026/06/federalprovincialterritorial-immigration-ministers-meet-to-discuss-sustainable-immigration.html",
+   "kind": "announcement",
+   "seen": "2026-12-24"
+  },
+  {
+   "c": "CA",
+   "title": "Canada strengthens borders while supporting economic and tourism ties with Saint-Pierre-et-Miquelon",
+   "date": "2026-06-04",
+   "url": "https://www.canada.ca/en/immigration-refugees-citizenship/news/2026/06/canada-strengthens-borders-while-supporting-economic-and-tourism-ties-with-saint-pierre-et-miquelon.html",
+   "kind": "announcement",
+   "seen": "2026-12-24"
+  },
+  {
+   "c": "US",
+   "title": "Improving Wage Protections for the Temporary and Permanent Employment of Certain Foreign Nationals in the United States",
+   "date": "2026-03-27",
+   "url": "https://www.federalregister.gov/documents/2026/03/27/2026-06017/improving-wage-protections-for-the-temporary-and-permanent-employment-of-certain-foreign-nationals",
+   "kind": "proposed",
+   "seen": "2026-12-24"
+  },
+  {
+   "c": "UK",
+   "title": "Statement of changes to the Immigration Rules: HC 1691, 5 March 2026",
+   "date": "2026-03-05",
+   "url": "https://www.gov.uk/government/publications/statement-of-changes-to-the-immigration-rules-hc-1619-5-march-2026",
+   "kind": "statement",
+   "seen": "2026-12-24"
+  },
+  {
+   "c": "US",
+   "title": "Exercise of Time-Limited Authority To Increase the Fiscal Year 2026 Numerical Limitation for the H-2B Temporary Nonagricultural Worker Program",
+   "date": "2026-02-03",
+   "url": "https://www.federalregister.gov/documents/2026/02/03/2026-02131/exercise-of-time-limited-authority-to-increase-the-fiscal-year-2026-numerical-limitation-for-the",
+   "kind": "rule",
+   "effective": "2026-01-30",
+   "seen": "2026-12-24"
   }
  ]
 }

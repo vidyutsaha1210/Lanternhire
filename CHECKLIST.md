@@ -4,7 +4,8 @@ Pending items only, one line each. Rules and details live in `CLAUDE.md` and `do
 ## Immediate / Unfinished tasks
 
 ### Vidyut
-- Say yes or no to adding the missing Finland credit to the Data sources page.
+
+- Nothing pending.
 
 ### Claude
 - Chrome 3.0.0: check until Published.

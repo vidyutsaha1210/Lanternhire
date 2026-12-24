@@ -4,11 +4,10 @@ Pending items only, one line each. Rules and details live in `CLAUDE.md` and `do
 ## Immediate / Unfinished tasks
 
 ### Vidyut
-- Say yes or no to the new country page titles and to releasing the site.
+- Say yes or no to dismissing AI Scan alerts #62 to #64 as fixed.
 
 ### Claude
 - Chrome 3.0.0: check until Published.
-- Site release: security fixes (#62 to #64) are prepared in the 24 Dec chat, not pushed yet (redo from the alerts if that chat is gone); release after Vidyut's yes.
 - Edge 3.0.0: check until Published.
 
 ## Future / Upcoming tasks
@@ -21,6 +20,7 @@ Pending items only, one line each. Rules and details live in `CLAUDE.md` and `do
 - 2 Jan 2027, then monthly on the 2nd (Claude): GitHub allowance check, package audit and traction row in `docs/GROWTH.md`.
 - 3 Jan 2027 (Claude): check whether AI Scan still runs once Copilot Pro+ ends.
 - 4 Jan 2027 (Claude): permit salary check and Ontario pay transparency note.
+- 7 Jan 2027 (Claude): check impressions and clicks for the NZ and NL country pages after the title change.
 - 8 Jan 2027 (Claude): if Edge 3.0.0 is still In review, contact Edge Add-ons support.
 - 4 Mar 2027, then every 3 months (Claude): re-read every country pack against official pages.
 - 13 Jun 2027, then every 6 months (Claude): rebuild the Public Suffix List.

@@ -173,11 +173,20 @@
   "Income thresholds and fees are on separate IND pages.",
   "The ICT and regular work (TWV) pages could not be read, so those routes are not included."
  ],
- "checked": "2026-12-21",
+ "checked": "2026-12-24",
  "manual_check": {
   "date": "2026-12-20",
   "urls": [
    "https://ind.nl/en/residence-permits/work/residence-permit-for-orientation-year"
   ]
+ },
+ "review": {
+  "since": "2026-12-24",
+  "changed_urls": [
+   "https://ind.nl/en/residence-permits/work/european-blue-card-residence-permit",
+   "https://ind.nl/en/residence-permits/work/highly-skilled-migrant",
+   "https://ind.nl/en/residence-permits/work/residence-permit-for-orientation-year"
+  ],
+  "unreadable_urls": []
  }
 }

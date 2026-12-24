@@ -187,11 +187,18 @@
   "Salary figures and fees change often: check the official pages.",
   "The Skilled Worker and Senior or Specialist pages give decision times only for applications made outside the UK; a faster paid service may exist."
  ],
- "checked": "2026-12-21",
+ "checked": "2026-12-24",
  "manual_check": {
   "date": "2026-12-20",
   "urls": [
    "https://www.gov.uk/government/publications/register-of-licensed-sponsors-workers"
   ]
+ },
+ "review": {
+  "since": "2026-12-24",
+  "changed_urls": [
+   "https://www.gov.uk/government/publications/register-of-licensed-sponsors-workers"
+  ],
+  "unreadable_urls": []
  }
 }

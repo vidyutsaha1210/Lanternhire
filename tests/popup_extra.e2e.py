@@ -114,6 +114,11 @@ with sync_playwright() as p:
     for _ in range(40):  # poll in Python: wait_for_function evaluates a string, which the extension page's CSP forbids
         if fp.inner_text('#fill-out').startswith('Filled'): break
         fp.wait_for_timeout(250)
+    for _ in range(40):
+        if fp.inner_text('#fill-out') != "Working…": break
+        fp.wait_for_timeout(250)
+    msg = fp.inner_text('#fill-out')
+    check("the popup reports what was filled, not a failure", msg.startswith("Filled ") and "Nothing was submitted" in msg, msg)
     v = formpg.evaluate("() => Object.fromEntries([...document.querySelectorAll('input,textarea')].map(e => [e.id, e.value]))")
     check("first, last, email, phone, linkedin filled", v["f"] == "Jane" and v["l"] == "Example" and v["e"] == "jane@example.com" and v["p"] == "+48 600 100 200" and v["li"].startswith("https://linkedin.com/in/jane"), v)
     check("company, password, file, textarea and hidden are left alone", v["co"] == "" and v["pw"] == "" and v["why"] == "" and v["hid"] == "", v)

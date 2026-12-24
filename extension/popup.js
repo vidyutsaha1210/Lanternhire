@@ -45,7 +45,8 @@
       }
       const prof = JC_quickcopy.cleanProfile((await JC_quickcopy.createStore(JC_quickcopy.chromeStorage()).load()) || {}); const answers = await JC_answers.createStore(JC_quickcopy.chromeStorage()).load();
       if (!prof.name && !prof.email && !prof.phone) { out.textContent = "Add your details first: open Quick copy on a job page and use Edit my details."; return; }
-      const r = await runFill(tabId, [prof, answers, startOrigin || "about:blank"]); // the page itself refuses if the tab moved to another site while the details were loading const n = r.count || 0, m = r.fromAnswers || 0;
+      const r = await runFill(tabId, [prof, answers, startOrigin || "about:blank"]); // the page itself refuses if the tab moved to another site while the details were loading
+      const n = r.count || 0, m = r.fromAnswers || 0;
       const lead = out.textContent.indexOf("Permission") === 0 ? out.textContent : "";
       out.textContent = lead + (n ? "Filled " + n + " field" + (n === 1 ? "" : "s") + (m ? " (" + m + " from your saved answers)" : "") + ". Check every field before you submit. Nothing was submitted." : (r.frameDeclined ? "The form is inside a frame from " + r.frameDeclined.map((o) => o.replace("https://", "")).join(", ") + ". Permission for it was not given, so nothing was filled. Press Fill again and allow it, or use Quick copy." : "No empty contact fields found on this page. Some sites hide forms in frames; use Quick copy there."));
       if (origin) { const ok = await chrome.runtime.sendMessage({ type: "fillSession", tabId, origin }); out.textContent += ok && ok.ok ? " I will fill empty fields on the next pages of this site too." : " Could not keep filling on next pages."; }

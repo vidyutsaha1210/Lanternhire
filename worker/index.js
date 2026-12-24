@@ -51,20 +51,31 @@ const day = (now) => new Date(now).toISOString().slice(0, 10);
 const take = async (env, key, cap) => cap > 0 && !!(await env.DB.prepare("INSERT INTO sent (day, n) VALUES (?, 1) ON CONFLICT(day) DO UPDATE SET n = n + 1 WHERE n < ? RETURNING n").bind(key, cap).first());
 const giveBack = (env, key) => env.DB.prepare("UPDATE sent SET n = n - 1 WHERE day = ?").bind(key).run();
 
-// Sends one email unless the day's limit (shared mail plan) is used up. Emails that the public form can trigger have their own
-// smaller limit, so made-up sign-ups can never use up the places kept for people already subscribed.
-async function send(env, deps, to, subject, html, fromForm = false, network = "") {
+// Takes a place under every limit (shared mail plan), or none. Emails that the public form can trigger have their own smaller
+// limit, so made-up sign-ups can never use up the places kept for people already subscribed.
+async function reserve(env, deps, fromForm = false, network = "") {
   const d = day(deps.now()), places = [[d, Number(env.DAILY_CAP || 60)]];
   if (fromForm) places.unshift([d + ":form", Number(env.FORM_CAP || 20)]);
   if (network) places.unshift([d + ":net:" + network, Number(env.NET_CAP || 3)]);
   const held = [];
   const release = async () => { for (const k of held) await giveBack(env, k); return false; };
   for (const [key, cap] of places) { if (!(await take(env, key, cap))) return release(); held.push(key); }
+  return release;
+}
+
+async function deliver(env, deps, to, subject, html) {
   try {
     const r = await deps.fetch("https://api.resend.com/emails", { method: "POST", headers: { authorization: "Bearer " + env.RESEND_API_KEY, "content-type": "application/json" },
       body: JSON.stringify({ from: env.MAIL_FROM, to: [to], subject, html }) });
-    return r.ok || release();
-  } catch { return release(); }
+    return r.ok;
+  } catch { return false; }
+}
+
+// Sends one email unless the day's limit is used up; a failed send uses no place.
+async function send(env, deps, to, subject, html) {
+  const release = await reserve(env, deps);
+  if (!release) return false;
+  return (await deliver(env, deps, to, subject, html)) || release();
 }
 
 // A scrambled, one-day code for the sender's network, so one sender cannot use up the sign-up emails. The address itself is never stored.
@@ -85,22 +96,42 @@ export async function subscribe(body, env, deps, ip = "") {
   const now = deps.now(), old = await env.DB.prepare("SELECT asked_at, confirmed, secret FROM subs WHERE email = ?").bind(email).first();
   const network = await networkCode(env, ip, now);
   const ok = json(200, { message: "Check your email and press the confirm button." });
+  const busy = () => json(503, { error: "We cannot send email right now. Please try again tomorrow." });
+  // The places are taken before anything depends on the address, so the answer and the limits used never show who is signed up.
+  const release = await reserve(env, deps, true, network);
+  if (!release) return busy();
   if (old && now - old.asked_at < DAY) return ok; // one confirmation a day per address, and the same answer either way
   // Someone else could type this address, so a running subscription is never changed by the form: its owner gets an email instead.
   if (old && old.confirmed) {
     await env.DB.prepare("UPDATE subs SET asked_at = ? WHERE email = ?").bind(now, email).run();
-    await send(env, deps, email, "You already have job alerts", `<p>Someone, perhaps you, asked for alerts again. Nothing has changed. To choose new titles or companies, delete your details with the link below and sign up again.</p>${footer(env, email, old.secret)}`, true, network);
-    return ok;
+    if (await deliver(env, deps, email, "You already have job alerts", `<p>Someone, perhaps you, asked for alerts again. Nothing has changed. To choose new titles or companies, delete your details with the link below and sign up again.</p>${footer(env, email, old.secret)}`)) return ok;
+    await release();
+    return busy();
   }
   const secret = hex(crypto.getRandomValues(new Uint8Array(32)));
   await env.DB.prepare("INSERT INTO subs (email,titles,countries,boards,news,secret,confirmed,asked_at,expires_at,sent_at,warned) VALUES (?,?,?,?,?,?,0,?,?,0,0) "
     + "ON CONFLICT(email) DO UPDATE SET titles=excluded.titles, countries=excluded.countries, boards=excluded.boards, news=excluded.news, secret=excluded.secret, confirmed=0, asked_at=excluded.asked_at, expires_at=excluded.expires_at, warned=0")
     .bind(email, JSON.stringify(titles), JSON.stringify(countries), JSON.stringify(boards), news ? 1 : 0, secret, now, now + DAY * 2).run();
-  const sent = await send(env, deps, email, "Confirm your Lanternhire job alerts",
-    `<p>Press the button to start your weekly job alerts for 30 days.</p><p><a href="${linkFor(env, "confirm", email, secret)}">Confirm</a></p><p>If you did not ask for this, ignore this email. Your details are deleted after 2 days.</p>${footer(env, email, secret)}`, true, network);
+  const sent = await deliver(env, deps, email, "Confirm your Lanternhire job alerts",
+    `<p>Press the button to start your weekly job alerts for 30 days.</p><p><a href="${linkFor(env, "confirm", email, secret)}">Confirm</a></p><p>If you did not ask for this, ignore this email. Your details are deleted after 2 days.</p>${footer(env, email, secret)}`);
   // Nothing went out: forget the sign-up, so trying again later really sends an email.
-  if (!sent) await env.DB.prepare("DELETE FROM subs WHERE email = ? AND confirmed = 0").bind(email).run();
-  return sent ? ok : json(503, { error: "We cannot send email right now. Please try again tomorrow." });
+  if (!sent) { await release(); await env.DB.prepare("DELETE FROM subs WHERE email = ? AND confirmed = 0").bind(email).run(); }
+  return sent ? ok : busy();
+}
+
+// Reads at most `max` bytes of a request body; null when it is larger.
+async function readText(request, max) {
+  if (Number(request.headers.get("content-length")) > max) return null;
+  if (!request.body) return "";
+  const reader = request.body.getReader(), decoder = new TextDecoder();
+  let size = 0, text = "";
+  for (;;) {
+    const { done, value } = await reader.read();
+    if (done) return text + decoder.decode();
+    size += value.byteLength;
+    if (size > max) { await reader.cancel(); return null; }
+    text += decoder.decode(value, { stream: true });
+  }
 }
 
 const ACTIONS = { confirm: "Start my alerts", renew: "Keep them for 30 more days", delete: "Stop and delete my details" };
@@ -172,7 +203,8 @@ export async function daily(env, deps) {
     if (titles.length) for (const b of general) found.push(...(await readBoard(b, cache, deps)).filter((j) => j.at > since && matches(j, titles, countries)));
     const jobs = [...new Map(found.map((j) => [j.url, j])).values()].sort((a, b) => b.at - a.at).slice(0, MAX_JOBS);
     const news = s.news ? newsFor(newsItems || (newsItems = await readNews(env, deps)), countries, since) : [];
-    if (!jobs.length && !news.length) continue; // nothing new: no email
+    // Nothing new: no email, but the check is recorded, so these never hold up the people behind them in the queue.
+    if (!jobs.length && !news.length) { await env.DB.prepare("UPDATE subs SET sent_at = ? WHERE email = ?").bind(now, s.email).run(); continue; }
     const list = jobs.map((j) => `<li><a href="${esc(j.url)}">${esc(j.title)}</a><br><span style="color:#555">${esc(j.company)} · ${esc(j.place || "place not stated")} · posted ${day(j.at)}</span>${payNote(j, floors) ? `<br><span style="color:#8a4b00">${esc(payNote(j, floors))}</span>` : ""}</li>`).join("");
     const told = news.length ? `<h2 style="font-size:17px">Visa rule news</h2><ul>${news.map((i) => `<li><a href="${esc(i.url)}">${esc(i.title)}</a><br><span style="color:#555">${esc(i.country)} · ${esc(i.status)} · ${esc(i.date)}</span></li>`).join("")}</ul><p style="color:#555">A change being announced does not always affect an application already made. Read the official page first.</p>` : "";
     if (await send(env, deps, s.email, jobs.length ? `${jobs.length} new ${jobs.length === 1 ? "job" : "jobs"} for you` : "Visa rule news for you",
@@ -190,7 +222,9 @@ export async function handle(request, env, deps = real) {
   if (action === "subscribe" && request.method === "POST") {
     if (request.headers.get("origin") !== env.SITE) return json(403, { error: "Not allowed." });
     if (env.LIMIT && !(await env.LIMIT.limit({ key: request.headers.get("cf-connecting-ip") || "x" })).success) return json(429, { error: "Too many tries. Please wait a minute." });
-    let body; try { body = JSON.parse((await request.text()).slice(0, 4000)); } catch { return json(400, { error: "Bad request." }); }
+    const text = await readText(request, 8000);
+    if (text === null) return json(413, { error: "That request is too large." });
+    let body; try { body = JSON.parse(text); } catch { return json(400, { error: "Bad request." }); }
     return subscribe(body || {}, env, deps, request.headers.get("cf-connecting-ip") || "");
   }
   if (ACTIONS[action] && (request.method === "GET" || request.method === "POST")) return act(action, url, request.method, env, deps);

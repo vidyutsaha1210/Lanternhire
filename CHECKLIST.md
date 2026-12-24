@@ -4,12 +4,12 @@ Pending items only, one line each. Rules and details live in `CLAUDE.md` and `do
 ## Immediate / Unfinished tasks
 
 ### Vidyut
-- Approve or refuse the 2.6.2 release (fixes ready on branch `fix/fill-my-details`); upload that instead of 2.6.1.
+- Say yes before the 2.6.2 GitHub release (includes a new privacy policy sentence); the zip is ready.
+- Approve or change the 3.0 screen mock-ups.
 - Say whether you deleted the Lanternhire alert emails: Resend shows them delivered, Gmail does not have them.
 
 ### Claude
-- 2.6.2: after Vidyut's yes, set version and changelog, run the full tests once, release.
-- Version 3.0: after 2.6.2, send current and proposed screen mock-ups for approval.
+- 2.6.2: after Vidyut's yes, merge `fix/fill-my-details`, check the release and site deploy.
 - Edge 2.6.0: check until Published. If still In review after 31 Dec, contact Edge Add-ons support.
 - Email alerts: once that is explained, delete the test sign-up.
 

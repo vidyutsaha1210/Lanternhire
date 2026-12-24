@@ -58,6 +58,23 @@ function d1() {
   assert.strictEqual((await from("198.51.100.9", 50)).status, 200, "another network still gets through");
   assert(!JSON.stringify(env4.DB.raw.prepare("SELECT * FROM sent").all()).includes("203.0.113.7"));
   assert.strictEqual(env4.DB.raw.prepare("SELECT COUNT(*) c FROM subs").get().c, 4, "a sign-up that got no email is not kept");
+  // a very large body is refused without being read to the end
+  assert.strictEqual((await post({ ...good, pad: "x".repeat(20000) })).status, 413);
+  // once a network is at its limit, a signed-up address answers exactly like a new one
+  assert.strictEqual((await from("203.0.113.7", 0)).status, 503, "recently asked address");
+  // asking again for an address uses the same places as a new one
+  const env5 = { ...env, DB: d1(), DAILY_CAP: "60", FORM_CAP: "20" };
+  const again = async (n) => (await W.handle(new Request(env.SITE + "/api/subscribe", { method: "POST", headers: { origin: env.SITE, "cf-connecting-ip": "192.0.2.1" }, body: JSON.stringify({ ...good, email: `r${n}@d.co` }) }), env5, deps)).status;
+  assert.deepStrictEqual([await again(1), await again(1), await again(1), await again(2)], [200, 200, 200, 503]);
+  // subscribers with nothing new do not hold up the queue
+  const env6 = { ...env, DB: d1(), DAILY_CAP: "60" };
+  const add = env6.DB.raw.prepare("INSERT INTO subs (email,titles,countries,boards,news,secret,confirmed,asked_at,expires_at,sent_at,warned) VALUES (?,'[]','[]',?,0,'s',1,0,?,?,0)");
+  for (let n = 0; n < 30; n++) add.run(`e${n}@d.co`, JSON.stringify([{ kind: "greenhouse", slug: "none" }]), now + 20 * DAY, 0);
+  add.run("z@d.co", JSON.stringify([{ kind: "lever", slug: "acme" }]), now + 20 * DAY, 1);
+  jobs = [{ text: "Analyst", hostedUrl: "https://jobs.lever.co/acme/9", createdAt: now - 1000 }];
+  const only = { now: () => now, fetch: async (url, o) => (url.includes("greenhouse") ? { ok: false } : deps.fetch(url, o)) };
+  assert.strictEqual((await W.daily(env6, only)).sent, 0);
+  assert.strictEqual((await W.daily(env6, only)).sent, 1, "the next run reaches the next person");
   now += 2 * DAY; await W.daily(env4, deps);
   assert.strictEqual(env4.DB.raw.prepare("SELECT COUNT(*) c FROM sent WHERE day LIKE '%:net:%'").get().c, 0);
   console.log("OK alerts worker");

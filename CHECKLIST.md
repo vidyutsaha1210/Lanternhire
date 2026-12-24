@@ -3,9 +3,6 @@ Pending items only, one line each. Rules and details live in `CLAUDE.md` and `do
 
 ## Immediate / Unfinished tasks
 
-### Vidyut
-- Say yes or no to dismissing AI Scan alerts #62 to #64 as fixed.
-
 ### Claude
 - Chrome 3.0.0: check until Published.
 - Edge 3.0.0: check until Published.

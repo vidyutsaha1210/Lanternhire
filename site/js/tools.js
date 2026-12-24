@@ -29,8 +29,8 @@
       if ($("pay-amount").value) card.appendChild(el("p", "verdict " + r.state, JC_paycheck.HEAD[r.state]));
       r.lines.forEach(function (t) { card.appendChild(el("p", null, t)); });
       if (!$("pay-amount").value) (c.levels || []).filter(function (l) { var t = new Date().toISOString().slice(0, 10); return (!l.from || t >= l.from) && (!l.to || t <= l.to); }).forEach(function (l) { card.appendChild(el("p", null, l.label + ": " + c.currency + " " + l.amount.toLocaleString("en-US") + " a " + c.period)); });
-      if (c.note) card.appendChild(el("p", "muted", c.note));
     } else card.appendChild(el("p", null, c.none || "We have no confirmed salary figure for this country yet."));
+    if (c.note) card.appendChild(el("p", "muted", c.note));
     if (c.source) { var s = el("p", "src", "Read " + data.read + ". "); s.appendChild(link(c.source, "Official page")); card.appendChild(s); }
     card.appendChild(el("h3", null, "Government fees"));
     if (c.fees && c.fees.length) {

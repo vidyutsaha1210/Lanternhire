@@ -6,7 +6,6 @@ Pending items only, one line each. Rules and details live in `CLAUDE.md` and `do
 ### Claude
 - Chrome 3.0.0: check until Published.
 - Edge 3.0.0: check until Published.
-- Backups: confirm the 3.0.0 zip is in the backup folder.
 
 ## Future / Upcoming tasks
 

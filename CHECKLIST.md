@@ -6,7 +6,7 @@ Pending items only, one line each. Rules and details live in `CLAUDE.md` and `do
 ### Vidyut
 - Upload the 2.6.1 zip to the Chrome Web Store now, and to Edge once 2.6.0 there is Published.
 - Say yes or no to dismissing the 3 fixed AI Scan alerts (#59, #60, #61).
-- Look for the weekly alert email (sent 24 Dec, about 07:23) in Gmail and say whether it arrived.
+- Sign in to Resend in the built-in browser, so Claude can read why the 24 Dec alert email is not in Gmail.
 - Delete the expired "Cloudflare Agent" token in Cloudflare, if not already done.
 
 ### Claude

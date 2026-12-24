@@ -8,7 +8,7 @@ Pending items only, one line each. Rules and details live in `CLAUDE.md` and `do
 
 ### Claude
 - Chrome 3.0.0: check until Published.
-- Site release: security fixes (#62 to #64) are ready on branch `fix/scan-62-64`; release after Vidyut's yes.
+- Site release: security fixes (#62 to #64) are prepared in the 24 Dec chat, not pushed yet (redo from the alerts if that chat is gone); release after Vidyut's yes.
 - Edge 3.0.0: check until Published.
 
 ## Future / Upcoming tasks

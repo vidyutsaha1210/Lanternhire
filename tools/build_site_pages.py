@@ -178,7 +178,8 @@ def main():
         if not re.fullmatch(r"[a-z]{2}", code):
             raise SystemExit("bad country code in " + f)
         countries.append((d["name"], code))
-        t = f"Work permits and sponsorship in {d['name']} | Lanternhire"
+        the = "the " if code in ("ae", "nl", "uk", "us") else ""
+        t = f"Work visa sponsorship in {the}{d['name']} | Lanternhire"
         desc = f"Routes, documents, processing times and official links for working in {d['name']}, copied from government pages."
         bc = {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
             {"@type": "ListItem", "position": 1, "name": "Lanternhire", "item": BASE + "/"},

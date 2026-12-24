@@ -5,12 +5,11 @@ Pending items only, one line each. Rules and details live in `CLAUDE.md` and `do
 
 ### Vidyut
 - Upload the 2.6.1 zip to the Chrome Web Store now, and to Edge once 2.6.0 there is Published.
-- Say yes or no to dismissing the 3 fixed AI Scan alerts (#59, #60, #61).
-- Sign in to Resend in the built-in browser, so Claude can read why the 24 Dec alert email is not in Gmail.
+- Say whether you deleted the Lanternhire alert emails: Resend shows them delivered, Gmail does not have them.
 
 ### Claude
 - Edge 2.6.0: check until Published. If still In review after 31 Dec, contact Edge Add-ons support.
-- Email alerts: confirm the first weekly email is delivered, then delete the test sign-up.
+- Email alerts: once that is explained, delete the test sign-up.
 
 ## Future / Upcoming tasks
 

@@ -4,12 +4,11 @@ Pending items only, one line each. Rules and details live in `CLAUDE.md` and `do
 ## Immediate / Unfinished tasks
 
 ### Vidyut
-- Upload 3.0.0 after 2.6.2 is published.
-- Say yes to one GitHub release of 3.0.0 (includes 2.6.2 and a new privacy policy sentence).
+- Upload 3.0.0 to the Chrome Web Store (2.6.2 is published).
 - Say whether you deleted the Lanternhire alert emails: Resend shows them delivered, Gmail does not have them.
 
 ### Claude
-- 3.0.0: after Vidyut's yes, merge `release/3.0.0`, check the release and site deploy.
+- 3.0.0: after-release deep scan of the live site and extension, and one AI Scan.
 - Edge 2.6.0: check until Published. If still In review after 31 Dec, contact Edge Add-ons support.
 - Email alerts: once that is explained, delete the test sign-up.
 

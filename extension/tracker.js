@@ -96,6 +96,7 @@
     const want = daily.checked; let ok = true;
     if (want) { try { ok = await chrome.permissions.request({ origins: ["https://*/*"] }); } catch (e) { ok = false; } }
     const on = want && ok; daily.checked = on;
+    if (!want) { try { await chrome.permissions.remove({ origins: ["https://*/*"] }); } catch (e) {} }
     const { settings } = await chrome.storage.local.get("settings"); await chrome.storage.local.set({ settings: Object.assign({}, settings, { dailyCheck: on }) });
     document.getElementById("daily-note").textContent = want && !ok ? "Permission was not given, so the daily check stays off." : document.getElementById("daily-note").textContent;
   };

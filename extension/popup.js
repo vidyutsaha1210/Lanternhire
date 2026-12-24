@@ -55,7 +55,7 @@
   }
   function eraseLink() {
     const a = h("a", { href: "#", class: "small", id: "erase-all" }, "Erase all my saved data");
-    a.onclick = async (e) => { e.preventDefault(); if (!confirm("Erase everything Lanternhire saved on this device (resume, tracker, answers, history, settings)? This cannot be undone.")) return; await chrome.storage.local.clear(); try { await chrome.storage.session.clear(); } catch (x) {} view = "job"; main(); };
+    a.onclick = async (e) => { e.preventDefault(); if (!confirm("Erase everything Lanternhire saved on this device (resume, tracker, answers, history, settings)? This cannot be undone.")) return; await chrome.storage.local.clear(); try { await chrome.permissions.remove({ origins: ["https://*/*"] }); } catch (x) {} try { await chrome.storage.session.clear(); } catch (x) {} view = "job"; main(); };
     return h("p", {}, a);
   }
   function show() { app.replaceChildren(...arguments); }
@@ -76,7 +76,7 @@
     if (!resume) return show(...resumeForm());
     const a = resume.analysis;
     const del = h("button", { class: "btn", id: "resume-delete" }, "Delete my resume"); del.onclick = async () => { await chrome.storage.local.remove(["resume", JC_profile.KEY, "resumeFile"]); main(); };
-    const rep = h("button", { class: "btn", id: "resume-replace" }, "Replace"); rep.onclick = async () => { await chrome.storage.local.remove(["resume", JC_profile.KEY, "resumeFile"]); view = "resume"; main(); };
+    const rep = h("button", { class: "btn", id: "resume-replace" }, "Replace"); rep.onclick = () => show(...resumeForm()); // the old resume stays until a new one is read
     const revBtn = h("button", { class: "btn", id: "resume-review-profile" }, "Review my profile"); revBtn.onclick = () => { view = "profile"; main(); };
     show(h("h1", {}, "Resume clarity checklist"), h("div", { class: "card" }, h("div", { class: "score", id: "resume-score" }, a.score + " / 100"), h("div", { class: "small muted" }, "heuristic checklist points, not a prediction"), h("div", { class: "muted" }, a.label + " · " + resume.name), h("p", { class: "small muted" }, a.note), h("p", { class: "small muted" }, "This checks layout and wording. It does not predict whether you get the job.")),
       h("h2", {}, "Ideas to consider"), h("p", { class: "small muted" }, "These are common habits, not rules. Skip any that do not fit your field, country or career stage, and never add skills or numbers that are not true."), h("div", { class: "card" }, h("ul", {}, a.checks.map((c) => h("li", { class: c.status === "good" ? "good" : c.status === "partial" ? "caution" : "bad" }, h("b", {}, c.label + ": "), c.status === "good" ? "Covered." : c.tip)))),
@@ -175,8 +175,8 @@
     const sp = JC_sponsor.lookup(job.company, job.country, lists); const man = (await getJson("data/list-dates.json")) || {};
     const pindex = (await getJson("packs/countries/index.json")) || { countries: [] }; const packs = { index: pindex };
     const fit = resume ? JC_fit.fit(resume.text, job, resume.analysis.stats.years) : { level: "unknown", reason: "Add your resume (tab \"Add resume\") to see how you match this job." }; const internal = JC_internal.clues(job, { repost: rec.repost });
-    const nosp = JC_nosponsor.check(job); const adv = JC_advice.decide({ job: res, fit, internal, needsSponsorship: needs, sponsor: sp, hasResume: !!resume, nosponsor: nosp });
-    const scam = JC_scam.flags(job); const { tracker } = await store.get("tracker");
+    const nosp = JC_nosponsor.check(job); const scam = JC_scam.flags(job);
+    const adv = JC_advice.decide({ job: res, fit, internal, needsSponsorship: needs, sponsor: sp, hasResume: !!resume, nosponsor: nosp, scam }); const { tracker } = await store.get("tracker");
     render(job, res, sp, packs, fit, internal, adv, needs, { sp, lists, man, resumeText: resume ? resume.text : "", years: resume ? resume.analysis.stats.years : 0, nosp, scam, tracker: tracker || { jobs: [] }, res });
   }
   const REPORT_MAIL = "mailto:hello@getlanternhire.com?subject=" + encodeURIComponent("Lanternhire: mistake report") + "&body=" + encodeURIComponent("What looks wrong, and what is right (please do not include personal details):\n\n");

@@ -5,10 +5,10 @@ Pending items only, one line each. Rules and details live in `CLAUDE.md` and `do
 
 ### Vidyut
 
-- Test "Say it once" and the trial fixes on your computer before release (when Claude says it is ready).
+- Test "Say it once" (version 3.1.0 test copy) on your computer, then approve the new "Say it once" button and the release.
 
 ### Claude
-- Build "Say it once" with the 10-ad trial fixes as one release (docs/SAY-IT-ONCE.md); ask before releasing.
+- Release 3.1.0 ("Say it once" and trial fixes) after your test and yes; then one deep scan.
 - After that release: "Laid off? Start here" (US, UK, Netherlands; mock-ups for approval first).
 - Edge 3.0.0: check until Published.
 

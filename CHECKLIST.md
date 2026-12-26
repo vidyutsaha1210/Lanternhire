@@ -5,17 +5,14 @@ Pending items only, one line each. Rules and details live in `CLAUDE.md` and `do
 
 ### Vidyut
 
+- Vidyut: upload lanternhire-chrome-3.1.1.zip to the Chrome Web Store and submit for review.
 - Vidyut: try voice with your microphone in "Say it once" (3.1.0 is now live on Chrome).
 - Vidyut: try the updated "Apply first" test copy on real job pages (include one Indeed page).
 
 ### Claude
-- Edge: 3.1.0 is saved as a draft; publish it after 3.0.0 is Published. Scan the installed 3.1.0 once Chrome serves it.
+- Edge: publish 3.1.1 (replaces the 3.1.0 draft) after 3.0.0 is Published. Scan the installed 3.1.1 once Chrome serves it.
 - "Apply first": updated test copy sent (missing pay is a note, better resume match); fix what Vidyut reports. No release without his yes.
-- Released version misreads ads (LinkedIn, Indeed, Pracuj, Job Bank); fixed in the test copy, release needs Vidyut's yes.
-- 3.1.1 (reading fixes, home page wording) built and tested, not published; waiting for Vidyut's approval of the screens and release.
-- Site says "Any job page"; Sweden, Spain, France, Estonia and Brazil boards tried are not read: Vidyut decides wording change or adding support.
-- Site does not yet mention "Say it once": add with the next release (screen approval first).
-- Gupy (Brazil) not read and USAJOBS read only in part; add reading for both if Vidyut wants them.
+- Boards not read (Sweden, Spain, France, Estonia, Brazil) and USAJOBS part-read: add if Vidyut wants them.
 - Job sites not yet tested: Glassdoor and Seek (human check), Shine, NoFluffJobs, NaukriGulf; Vidyut: say if wanted.
 - With the next version: review the Chrome and Edge store listings (description incl. "Say it once", screenshots, privacy answers) and update them.
 - After that release: decide on the research advice (drop the separate "Laid off" page, lead with "is this job worth applying to?"); any screen change needs mock-ups first.

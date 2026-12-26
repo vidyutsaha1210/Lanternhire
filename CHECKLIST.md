@@ -5,10 +5,10 @@ Pending items only, one line each. Rules and details live in `CLAUDE.md` and `do
 
 ### Vidyut
 
-- Say yes or no to releasing 3.1.0 (tested by Claude; try voice with your microphone when you can).
+- Say yes to submitting 3.1.0 to the Chrome and Edge stores; try voice with your microphone once it is installed.
 
 ### Claude
-- Release 3.1.0 ("Say it once" and trial fixes) after your test and yes; then one deep scan.
+- Submit 3.1.0 to Chrome and Edge after your yes; then scan the installed version.
 - After that release: "Laid off? Start here" (US, UK, Netherlands; mock-ups for approval first).
 - Edge 3.0.0: check until Published.
 

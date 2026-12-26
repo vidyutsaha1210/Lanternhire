@@ -5,20 +5,16 @@ Pending items only, one line each. Rules and details live in `CLAUDE.md` and `do
 
 ### Vidyut
 
-- Vidyut: try voice with your microphone in "Say it once" (3.1.0 is now live on Chrome).
-- Vidyut: try the new test copy: Apply first (include one Indeed page), waiting-for-reply in My jobs, and an Ontario job ad.
+- Vidyut: upload 3.2.0 to Chrome and Edge, with the new store images and description.
+- Vidyut: with 3.2.0 installed, try one LinkedIn job, one Indeed job and one form fill; then Apply first, Roles to try and "Say it once" by voice.
 - Vidyut: decide on the "upload resume once, get daily matches" idea (nothing is built until then).
-- Vidyut: try "Roles to try" in the new test copy (My jobs page); no release without your yes.
-- Vidyut: upload the new store images (and the package) at the next release.
 
 ### Claude
-- Check that Chrome publishes 3.1.1 (submitted, pending review) and that the store description shows "Say it once".
-- Edge: publish 3.1.1 (replaces the 3.1.0 draft) after 3.0.0 is Published. Scan the installed 3.1.1 once Chrome serves it.
-- Test copy sent with Apply first, waiting-for-reply and the Ontario missing-details check: fix what Vidyut reports. No release without his yes.
+- 3.2.0: deep scan of the live site and, once a store serves it, the installed extension; one AI Scan and fix its findings in the next release.
+- 3.2.0: check that Chrome and Edge publish it.
+- Decide on the research advice (drop the separate "Laid off" page, lead with "is this job worth applying to?"); any screen change needs mock-ups first.
 - Boards not read (Sweden, Spain, France, Estonia, Brazil) and USAJOBS part-read: add if Vidyut wants them.
 - Job sites not yet tested: Glassdoor and Seek (human check), Shine, NoFluffJobs, NaukriGulf; Vidyut: say if wanted.
-- With the next version: review the Chrome and Edge store listings (description incl. "Say it once", screenshots, privacy answers) and update them.
-- After that release: decide on the research advice (drop the separate "Laid off" page, lead with "is this job worth applying to?"); any screen change needs mock-ups first.
 - Edge 3.0.0: check until Published.
 
 ## Future / Upcoming tasks

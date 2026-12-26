@@ -5,10 +5,10 @@ Pending items only, one line each. Rules and details live in `CLAUDE.md` and `do
 
 ### Vidyut
 
-- Choose which 10-ad trial fixes go in the next release (docs/TRIAL-2026-12-26.md).
+- Test "Say it once" and the trial fixes on your computer before release (when Claude says it is ready).
 
 ### Claude
-- Plan the chosen trial fixes (no build before approval).
+- Build "Say it once" with the 10-ad trial fixes as one release (docs/SAY-IT-ONCE.md); ask before releasing.
 - Edge 3.0.0: check until Published.
 
 ## Future / Upcoming tasks

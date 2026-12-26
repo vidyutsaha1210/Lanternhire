@@ -38,7 +38,7 @@
     else if (level === "board") { verdict = "listed"; label = "Listed on its hiring board \u2014 company not confirmed"; }
     else if (recent) { verdict = "recent"; label = "Recently posted \u2014 verification incomplete"; }
     else { verdict = "unclear"; label = "Can't verify"; }
-    return { verdict, label, signals, note: "This is a judgement from public clues, not proof. A job can be real and old, or fake and new." };
+    return { verdict, label, signals, level, age: job._age == null ? null : job._age, note: "This is a judgement from public clues, not proof. A job can be real and old, or fake and new." };
   }
   const api = { evaluate };
   if (typeof module !== "undefined" && module.exports) module.exports = api; else root.JC_score = api;

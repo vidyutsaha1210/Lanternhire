@@ -28,6 +28,7 @@ On a job posting, click Lanternhire to see the advice first, then one line per c
 - Permit finder: pick a country and see work-permit routes, documents, processing times and official links.
 - Hiring pattern: how many roles the employer's public job page lists and how long they have been up.
 - Visa salary check: for supported countries, see whether the pay shown reaches the published visa figure, with government fees and the official link.
+- Say it once: type or speak several job-search tasks and get one report. It asks before closing a saved job and never applies or sends anything for you.
 - Resume clarity checklist (layout and wording habits, not a prediction of interviews) and a High, Some or Low keyword-overlap hint against each job.
 - Resume tab: the skills it recognises in a posting, sorted into required, preferred and also mentioned, from the posting's own wording.
 - Sponsors tab: look up any company in an official sponsor list without opening a job page.

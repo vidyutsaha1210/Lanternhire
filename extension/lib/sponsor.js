@@ -21,6 +21,15 @@
   const OPTIONAL = new Set(["nl", "fi", "dk", "ie"]); // older bundles lack these files: skipped when the list is undefined
   // Trailing words that only say which regional arm / division a subsidiary is.
   const GEO = new Set(["india", "uk", "usa", "us", "canada", "netherlands", "nederland", "finland", "denmark", "ireland", "europe", "emea", "apac", "global", "international", "worldwide", "americas"]);
+  // Words a listed legal name often adds to the name shown on a job ad ("Monzo Bank", "Insify Holding", "Intercom R&D Unlimited").
+  // A name that adds only these (or the arm words above) is reported as a similar name, never as the same company.
+  const LEGAL = new Set(["holding", "holdings", "group", "bank", "technologies", "technology", "rd", "unlimited", "software"]);
+  function longerName(list, key) {
+    if (!key || key.length < 4) return null;
+    const p = key + " "; let best = null;
+    for (const k in list) { if (Object.prototype.hasOwnProperty.call(list, k) && k.startsWith(p) && k.slice(p.length).split(" ").every((w) => LEGAL.has(w) || GEO.has(w)) && (!best || k.length < best.length)) best = k; }
+    return best;
+  }
   const MIN_LEN = 3; // never fall back to a key shorter than this
   function countryKey(c) { return COUNTRY[String(c || "").trim().toUpperCase()] || null; }
   // Which sponsor lists the popup needs to read for a job. A known country with a list: only that list. A known country without one: none. Country unknown: all, to be read together.
@@ -45,16 +54,20 @@
   }
   function lookup(company, country, lists) {
     const variants = nameVariants(company); const key = variants[0] || ""; const out = [];
-    const want = countryKey(country);
-    if (!want && String(country || "").trim()) return { key, variants, results: [], countryKnown: false }; // a job in a country with no list: a listing in another country says nothing about it
+    // An ad that names several countries passes them as a list: only their sponsor lists are looked at.
+    const many = Array.isArray(country) ? country.map(countryKey).filter(Boolean) : null;
+    const want = many ? null : countryKey(country);
+    if (!many && !want && String(country || "").trim()) return { key, variants, results: [], countryKnown: false }; // a job in a country with no list: a listing in another country says nothing about it
     ORDER.forEach((c) => {
       if (want && c !== want) return;
+      if (many && many.indexOf(c) < 0) return;
       const list = lists[c];
       if (list === undefined && OPTIONAL.has(c)) return;
       if (!list) { out.push({ country: c, status: "no_data" }); return; }
-      let hit = null, used = null;
+      let hit = null, used = null, longer = false;
       for (let i = 0; i < variants.length && !hit; i++) { const h = Object.prototype.hasOwnProperty.call(list, variants[i]) ? list[variants[i]] : null; if (h) { hit = h; used = variants[i]; } }
-      out.push(hit ? Object.assign({ country: c, status: "listed", matchType: used === key ? "exact" : "variant", matchedKey: used }, hit) : { country: c, status: "not_listed", related: relatedNames(list, key) });
+      if (!hit) { const l = longerName(list, key); if (l) { hit = list[l]; used = l; longer = true; } }
+      out.push(hit ? Object.assign({ country: c, status: "listed", matchType: used === key ? "exact" : "variant", matchedKey: used }, longer ? { longer: true } : {}, hit) : { country: c, status: "not_listed", related: relatedNames(list, key) });
     });
     return { key, variants, results: out, countryKnown: !!want };
   }

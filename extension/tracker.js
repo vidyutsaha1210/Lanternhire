@@ -15,7 +15,7 @@
     sel.onchange = () => apply((s) => T.setStatus(s, j.id, sel.value, Date.now()));
     const note = h("textarea", { placeholder: "Notes", "aria-label": "Notes" }); note.value = j.note || ""; note.onchange = () => apply((s) => T.addNote(s, j.id, note.value, Date.now()));
     const fu = h("input", { type: "date", "aria-label": "Follow-up date" }); fu.value = j.followUp || ""; fu.onchange = () => apply((s) => T.setFollowUp(s, j.id, fu.value, Date.now()));
-    const del = h("button", { class: "btn small" }, "Remove"); del.onclick = () => apply((s) => T.remove(s, j.id));
+    const del = h("button", { class: "btn small" }, "Remove"); del.onclick = async () => { await apply((s) => T.remove(s, j.id)); const { adtext } = await chrome.storage.local.get("adtext"); await chrome.storage.local.set({ adtext: JC_adtext.drop(adtext, j.id) }); };
     const w = watchRes[j.id];
     const wbox = w ? h("div", { class: "watch", "data-watch": j.id }, h("ul", {}, w.lines.map((l) => h("li", { class: "small" }, l))), (() => { const b = h("button", { class: "btn small", "data-act": "got-it" }, "Got it"); b.onclick = async () => { await apply((s) => T.setEvidence(s, j.id, JC_evidence.accept(j.evidence, w.cur))); refreshWatch(); }; return b; })()) : "";
     const rec = j.evidence ? (() => { const b = h("button", { class: "btn small", "data-act": "record" }, "Download record"); b.title = "A text note of what Lanternhire showed on the day you saved this job."; b.onclick = () => download("lanternhire-record-" + j.evidence.day + ".txt", JC_evidence.toText(j, j.evidence)); return b; })() : "";
@@ -65,6 +65,7 @@
     board.replaceChildren(...T.STATUSES.map((st) => { const items = T.list(s, { status: st });
       return h("section", { class: "col", "data-status": st }, h("h2", {}, LABEL[st] + " (" + items.length + ")"), items.length ? items.map((j) => card(j, now)) : h("p", { class: "small muted" }, "Nothing here.")); }));
   }
+  const say = document.getElementById("say-open"); if (say) say.onclick = () => chrome.tabs.create({ url: chrome.runtime.getURL("say.html") });
   document.getElementById("export").onclick = async () => {
     const blob = new Blob(["﻿" + T.toCsv(await load())], { type: "text/csv;charset=utf-8" }), a = h("a", { href: URL.createObjectURL(blob), download: "lanternhire-jobs.csv" });
     document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 2000);

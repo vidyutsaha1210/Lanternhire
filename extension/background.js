@@ -85,6 +85,7 @@ async function endFillSession(tabId) {
 }
 chrome.runtime.onMessage.addListener((m, sender, reply) => {
   if (!m || sender.id !== chrome.runtime.id) return;
+  if (m.type === "checkOne" && typeof m.url === "string") { checkOne(m.url).then((state) => reply({ state })).catch(() => reply({ state: "unknown" })); return true; }
   if (m.type === "fillSession") {
     (async () => {
       if (!Number.isInteger(m.tabId) || typeof m.origin !== "string" || !/^https:\/\/[^\/]+$/.test(m.origin)) return reply({ ok: false });

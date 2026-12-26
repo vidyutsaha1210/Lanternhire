@@ -12,6 +12,8 @@ Pending items only, one line each. Rules and details live in `CLAUDE.md` and `do
 - Edge: 3.1.0 is saved as a draft; publish it after 3.0.0 is Published. Scan the installed 3.1.0 once Chrome serves it.
 - "Apply first": updated test copy sent (missing pay is a note, better resume match); fix what Vidyut reports. No release without his yes.
 - Released version misreads ads (LinkedIn, Indeed, Pracuj, Job Bank); fixed in the test copy, release needs Vidyut's yes.
+- Site says "Any job page"; Sweden, Spain, France, Estonia and Brazil boards tried are not read: Vidyut decides wording change or adding support.
+- Site does not yet mention "Say it once": add with the next release (screen approval first).
 - Gupy (Brazil) not read and USAJOBS read only in part; add reading for both if Vidyut wants them.
 - Job sites not yet tested: Glassdoor and Seek (human check), Shine, NoFluffJobs, NaukriGulf; Vidyut: say if wanted.
 - With the next version: review the Chrome and Edge store listings (description incl. "Say it once", screenshots, privacy answers) and update them.

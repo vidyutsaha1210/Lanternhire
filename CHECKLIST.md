@@ -5,10 +5,10 @@ Pending items only, one line each. Rules and details live in `CLAUDE.md` and `do
 
 ### Vidyut
 
-- Upload 3.1.0 to the Chrome Web Store (Chrome does not let Claude do it); try voice with your microphone once installed.
+- Confirm Chrome shows 3.1.0 as "Pending review"; try voice with your microphone once installed.
 
 ### Claude
-- Edge: submit 3.1.0 after 3.0.0 is published (or now, on your word); scan the installed 3.1.0.
+- Edge: 3.1.0 is saved as a draft; publish it after 3.0.0 is Published. Scan the installed 3.1.0 once Chrome serves it.
 - After that release: "Laid off? Start here" (US, UK, Netherlands; mock-ups for approval first).
 - Edge 3.0.0: check until Published.
 

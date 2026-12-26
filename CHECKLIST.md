@@ -8,12 +8,11 @@ Pending items only, one line each. Rules and details live in `CLAUDE.md` and `do
 - Nothing pending.
 
 ### Claude
-- Chrome 3.0.0: check until Published.
 - Edge 3.0.0: check until Published.
 
 ## Future / Upcoming tasks
 
-- Every Mon, Wed, Fri from 25 Dec (Claude): discovery push.
+- 27 Dec 2026, then every 3 days (Claude): discovery push.
 - 28 Dec 2026 (Claude):
   1. Read the Search Console validation result for the sponsor check page; more company pages once Search Console shows enough clicks.
 - Every Mon from 28 Dec (Claude): weekly data integrity, compliance and protection check (`docs/SHARED-STATUS-RULE.md`).

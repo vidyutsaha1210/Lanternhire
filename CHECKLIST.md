@@ -5,7 +5,6 @@ Pending items only, one line each. Rules and details live in `CLAUDE.md` and `do
 
 ### Vidyut
 
-- Vidyut: upload 3.2.0 to Edge, with the new logo and description (Chrome is submitted, pending review).
 - Vidyut: with 3.2.0 installed, try one LinkedIn job, one Indeed job and one form fill; then Apply first, Roles to try and "Say it once" by voice.
 - Vidyut: decide on the "upload resume once, get daily matches" idea (nothing is built until then).
 

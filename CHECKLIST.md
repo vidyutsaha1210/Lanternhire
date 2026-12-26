@@ -14,7 +14,6 @@ Pending items only, one line each. Rules and details live in `CLAUDE.md` and `do
 - Decide on the research advice (drop the separate "Laid off" page, lead with "is this job worth applying to?"); any screen change needs mock-ups first.
 - Boards not read (Sweden, Spain, France, Estonia, Brazil) and USAJOBS part-read: add if Vidyut wants them.
 - Job sites not yet tested: Glassdoor and Seek (human check), Shine, NoFluffJobs, NaukriGulf; Vidyut: say if wanted.
-- Edge 3.0.0: check until Published.
 
 ## Future / Upcoming tasks
 
@@ -28,7 +27,7 @@ Pending items only, one line each. Rules and details live in `CLAUDE.md` and `do
 - 3 Jan 2027 (Claude): check whether AI Scan still runs once Copilot Pro+ ends.
 - 4 Jan 2027 (Claude): permit salary check for countries not yet checked.
 - 7 Jan 2027 (Claude): check impressions and clicks for the NZ and NL country pages after the title change.
-- 8 Jan 2027 (Claude): if Edge 3.0.0 is still In review, contact Edge Add-ons support.
+- 8 Jan 2027 (Claude): if Edge 3.2.0 is still In review, contact Edge Add-ons support.
 - 4 Mar 2027, then every 3 months (Claude): re-read every country pack against official pages.
 - 13 Jun 2027, then every 6 months (Claude): rebuild the Public Suffix List.
 - Each new US H-1B quarterly file (Claude, needs Vidyut's yes): refresh the US sponsor list.

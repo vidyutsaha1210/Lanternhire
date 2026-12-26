@@ -10,7 +10,7 @@ Pending items only, one line each. Rules and details live in `CLAUDE.md` and `do
 - Vidyut: decide on the "upload resume once, get daily matches" idea (nothing is built until then).
 - Vidyut: try "Roles to try" in the new test copy (My jobs page); no release without your yes.
 - Vidyut: approve or reject the country picker mock-up for "Roles to try".
-- Vidyut: approve the new logo and the website name banner (now vs proposed pictures); upload the store images at the next release.
+- Vidyut: upload the new store images (and the package) at the next release.
 
 ### Claude
 - Check that Chrome publishes 3.1.1 (submitted, pending review) and that the store description shows "Say it once".

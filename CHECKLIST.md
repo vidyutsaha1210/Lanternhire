@@ -5,7 +5,7 @@ Pending items only, one line each. Rules and details live in `CLAUDE.md` and `do
 
 ### Vidyut
 
-- Vidyut: upload lanternhire-chrome-3.1.1.zip to the Chrome Web Store and submit for review.
+- Claude: check that Chrome publishes 3.1.1 (submitted, pending review) and that the store description shows "Say it once".
 - Vidyut: try voice with your microphone in "Say it once" (3.1.0 is now live on Chrome).
 - Vidyut: try the updated "Apply first" test copy on real job pages (include one Indeed page).
 

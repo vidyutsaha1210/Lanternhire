@@ -47,6 +47,13 @@ function __jcExtract() {
       }
     } catch (e) {}
     out.directApply = jp.directApply === true || jp.directApply === "true";
+    // USAJOBS leaves the employer out of its job data and gives only a short summary.
+    if (/(^|\.)usajobs\.gov$/i.test(location.hostname)) {
+      const e = document.querySelector(".usajobs-joa-banner__agency"), m = document.querySelector("main");
+      if (!out.company && e) out.company = e.textContent.replace(/\s+/g, " ").trim();
+      const t = m ? (m.innerText || m.textContent || "").replace(/\s+/g, " ").trim() : "";
+      if (t.length > out.description.length) out.description = t.slice(0, 20000);
+    }
   } else {
     const clean = (t) => String(t || "").replace(/\s+/g, " ").trim();
     // The visible words of an element. List items and line breaks are kept apart ("ISPF" and "SDSF" must not become one word),
@@ -74,6 +81,24 @@ function __jcExtract() {
           const min = num("minValue") || num("maxValue"), max = num("maxValue") || min, per = val("unitText").toUpperCase(), cur = val("currency").toUpperCase();
           if (min) out.salary = { min, max, currency: /^[A-Z]{3}$/.test(cur) ? cur : "", period: ["HOUR", "DAY", "WEEK", "MONTH", "YEAR"].includes(per) ? per : "" };
           out.hasSalary = !!min; out.directApply = false;
+          return out;
+        }
+      }
+    } catch (e) {}
+    // Public job boards that publish no usable job data: read the visible page. [host, path, title, company, place, ad text]
+    try {
+      const q1 = (sel) => { const e = document.querySelector(sel); return e ? clean(e.textContent) : ""; };
+      const boards = [
+        [/(^|\.)arbetsformedlingen\.se$/i, /\/annonser\/\d+/, () => q1("h1"), () => { const h = document.querySelector("h1"), n = h && h.nextElementSibling, c = n && n.firstElementChild; return c ? clean(c.textContent) : ""; }, () => (/Kommun:\s*([^\n]+)/.exec((document.querySelector("h1 + div") || {}).innerText || "") || [])[1] || "", () => { const m = document.querySelector("main"); return m ? words(m) : ""; }, "SE"],
+        [/(^|\.)usajobs\.gov$/i, /^\/job\/\d+/, () => q1("h1.usajobs-joa-banner__title") || q1("h1"), () => q1(".usajobs-joa-banner__agency"), () => "", () => { const m = document.querySelector("main") || document.body; return words(m); }, "US"],
+        [/(^|\.)infojobs\.net$/i, /\/of-i[0-9a-f]+/, () => q1("h1"), () => q1(".ij-OfferDetailHeader-companyLogo-companyName"), () => ((document.querySelector(".ij-OfferDetailHeader-details") || {}).innerText || "").split("\n")[0].trim(), () => [...document.querySelectorAll("article.ij-Box")].filter((a) => /^(requisitos|descripci)/i.test(clean((a.querySelector("h2,h3") || {}).textContent || ""))).concat([...document.querySelectorAll(".ij-OfferDetailHeader-details")]).map(words).join(" "), "ES"],
+        [/^candidat\.francetravail\.fr$/i, /\/offres\/recherche\/detail\//, () => q1("[itemtype*=JobPosting] h2.media-heading") || q1("h2.media-heading"), () => "", () => q1("[itemtype*=JobPosting] p.subtext").replace(/^\d+\s*-\s*/, ""), () => { const e = document.querySelector('[itemtype*=JobPosting] p.description, [itemprop="description"]'); return e ? words(e) : ""; }, "FR"],
+      ];
+      const b = boards.find((x) => x[0].test(location.hostname) && x[1].test(location.pathname));
+      if (b) {
+        const title = b[2](), description = b[5]().slice(0, 20000);
+        if (title && description) {
+          Object.assign(out, { source: "page", title, company: b[3](), city: b[4](), region: "", country: b[6], datePosted: "", validThrough: "", employmentType: "", identifier: "", remote: false, description, hasSalary: false, directApply: false });
           return out;
         }
       }

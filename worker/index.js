@@ -81,6 +81,8 @@ async function send(env, deps, to, subject, html) {
 // A scrambled, one-day code for the sender's network, so one sender cannot use up the sign-up emails. The address itself is never stored.
 const networkCode = async (env, ip, now) => (ip ? hex(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(day(now) + "|" + ip + "|" + env.RESEND_API_KEY))).slice(0, 24) : "");
 
+const changed = (r) => (r.meta || r).changes; // rows a write touched (D1 puts it under meta)
+
 const linkFor = (env, action, email, secret) => `${env.SITE}/api/${action}?e=${encodeURIComponent(email)}&t=${secret}`;
 const footer = (env, email, secret) => `<hr><p style="font-size:12px;color:#555">You asked for these emails on ${esc(env.SITE)}. <a href="${linkFor(env, "delete", email, secret)}">Stop and delete my details</a>. <a href="${env.SITE}/privacy-policy">Privacy policy</a>.</p>`;
 
@@ -109,13 +111,15 @@ export async function subscribe(body, env, deps, ip = "") {
     return busy();
   }
   const secret = hex(crypto.getRandomValues(new Uint8Array(32)));
-  await env.DB.prepare("INSERT INTO subs (email,titles,countries,boards,news,secret,confirmed,asked_at,expires_at,sent_at,warned) VALUES (?,?,?,?,?,?,0,?,?,0,0) "
-    + "ON CONFLICT(email) DO UPDATE SET titles=excluded.titles, countries=excluded.countries, boards=excluded.boards, news=excluded.news, secret=excluded.secret, confirmed=0, asked_at=excluded.asked_at, expires_at=excluded.expires_at, warned=0")
+  // The row may have been confirmed since it was read above, so the write itself refuses to touch a running subscription.
+  const saved = await env.DB.prepare("INSERT INTO subs (email,titles,countries,boards,news,secret,confirmed,asked_at,expires_at,sent_at,warned) VALUES (?,?,?,?,?,?,0,?,?,0,0) "
+    + "ON CONFLICT(email) DO UPDATE SET titles=excluded.titles, countries=excluded.countries, boards=excluded.boards, news=excluded.news, secret=excluded.secret, confirmed=0, asked_at=excluded.asked_at, expires_at=excluded.expires_at, warned=0 WHERE subs.confirmed = 0")
     .bind(email, JSON.stringify(titles), JSON.stringify(countries), JSON.stringify(boards), news ? 1 : 0, secret, now, now + DAY * 2).run();
+  if (!changed(saved)) { await release(); return ok; }
   const sent = await deliver(env, deps, email, "Confirm your Lanternhire job alerts",
     `<p>Press the button to start your weekly job alerts for 30 days.</p><p><a href="${linkFor(env, "confirm", email, secret)}">Confirm</a></p><p>If you did not ask for this, ignore this email. Your details are deleted after 2 days.</p>${footer(env, email, secret)}`);
   // Nothing went out: forget the sign-up, so trying again later really sends an email.
-  if (!sent) { await release(); await env.DB.prepare("DELETE FROM subs WHERE email = ? AND confirmed = 0").bind(email).run(); }
+  if (!sent) { await release(); await env.DB.prepare("DELETE FROM subs WHERE email = ? AND secret = ? AND confirmed = 0").bind(email, secret).run(); }
   return sent ? ok : busy();
 }
 
@@ -141,11 +145,13 @@ const page = (title, inner) => new Response(`<!doctype html><meta charset="utf-8
 export async function act(action, url, method, env, deps) {
   const email = String(url.searchParams.get("e") || "").toLowerCase(), secret = String(url.searchParams.get("t") || "");
   const row = await env.DB.prepare("SELECT secret FROM subs WHERE email = ?").bind(email).first();
-  if (!row || !secret || row.secret !== secret) return page("Link not valid", "<p>This link has expired, or your details are already deleted.</p>");
+  const invalid = () => page("Link not valid", "<p>This link has expired, or your details are already deleted.</p>");
+  if (!row || !secret || row.secret !== secret) return invalid();
   if (method !== "POST") return page(ACTIONS[action], `<form method="post"><button style="font-size:18px;padding:12px 24px">${ACTIONS[action]}</button></form>`);
-  if (action === "delete") { await env.DB.prepare("DELETE FROM subs WHERE email = ?").bind(email).run(); return page("Deleted", "<p>Your details are deleted. No more emails.</p>"); }
+  if (action === "delete") { await env.DB.prepare("DELETE FROM subs WHERE email = ? AND secret = ?").bind(email, secret).run(); return page("Deleted", "<p>Your details are deleted. No more emails.</p>"); }
   const until = deps.now() + TERM;
-  await env.DB.prepare("UPDATE subs SET confirmed = 1, expires_at = ?, warned = 0 WHERE email = ?").bind(until, email).run();
+  // The secret is checked again in the write: a new sign-up may have replaced it since the read.
+  if (!changed(await env.DB.prepare("UPDATE subs SET confirmed = 1, expires_at = ?, warned = 0 WHERE email = ? AND secret = ?").bind(until, email, secret).run())) return invalid();
   return page("Done", `<p>Your alerts run until ${day(until)}.</p>`);
 }
 

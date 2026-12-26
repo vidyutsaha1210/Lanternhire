@@ -77,6 +77,22 @@ function d1() {
   assert.strictEqual((await W.daily(env6, only)).sent, 1, "the next run reaches the next person");
   now += 2 * DAY; await W.daily(env4, deps);
   assert.strictEqual(env4.DB.raw.prepare("SELECT COUNT(*) c FROM sent WHERE day LIKE '%:net:%'").get().c, 0);
+  // a confirmation that lands between the sign-up's read and its write is never overwritten
+  const env7 = { ...env, DB: d1(), DAILY_CAP: "60", FORM_CAP: "20" };
+  const ask = (b) => W.handle(new Request(env.SITE + "/api/subscribe", { method: "POST", headers: { origin: env.SITE }, body: JSON.stringify(b) }), env7, deps);
+  await ask(good); now += 2 * DAY;
+  const real = env7.DB.prepare;
+  env7.DB.prepare = (sql) => { if (sql.startsWith("INSERT INTO subs")) env7.DB.raw.exec("UPDATE subs SET confirmed = 1"); return real(sql); };
+  const sentBefore = mails.length;
+  assert.strictEqual((await ask({ ...good, company: "https://jobs.lever.co/other" })).status, 200);
+  assert(env7.DB.raw.prepare("SELECT boards FROM subs").get().boards.includes("acme"), "preferences unchanged");
+  assert.strictEqual(mails.length, sentBefore, "no email with a key that was never saved");
+  // a key replaced between the link check and the confirm confirms nothing
+  env7.DB.prepare = real; env7.DB.raw.exec("UPDATE subs SET confirmed = 0");
+  const key = env7.DB.raw.prepare("SELECT secret FROM subs").get().secret;
+  env7.DB.prepare = (sql) => { if (sql.startsWith("UPDATE subs SET confirmed = 1")) env7.DB.raw.exec("UPDATE subs SET secret = 'new'"); return real(sql); };
+  await W.handle(new Request(`${env.SITE}/api/confirm?e=a%40b.co&t=${key}`, { method: "POST" }), env7, deps);
+  assert.strictEqual(env7.DB.raw.prepare("SELECT confirmed FROM subs").get().confirmed, 0);
   console.log("OK alerts worker");
 })().catch((e) => { console.log("FAIL", e.message); process.exit(1); });
 

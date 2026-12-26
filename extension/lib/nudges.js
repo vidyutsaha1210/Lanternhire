@@ -15,13 +15,19 @@
   // Replies, from the person's own statuses: interview, offer and rejected count as a reply; applied is still waiting.
   function replyCount(store) {
     const list = jobs(store), replied = list.filter((j) => ["interview", "offer", "rejected"].includes(j.status)).length;
-    return { replied, total: replied + list.filter((j) => j.status === "applied").length };
+    return { replied, total: replied + list.filter((j) => j.status === "applied" || (j.status === "closed" && j.noReply)).length };
+  }
+  // How long an application has waited, counted from the day it was marked applied (editing a note does not reset it).
+  const LONG_DAYS = 30;
+  function waiting(j, now) {
+    const days = Math.max(0, Math.floor((now - (Number(j.appliedAt) || lastActivity(j))) / DAY));
+    return { days, stage: days >= LONG_DAYS ? "long" : days >= NUDGE_DAYS ? "follow" : "early" };
   }
   // A plain follow-up draft. The person edits and sends it; nothing is sent from here.
   function followUpDraft(job) {
     const title = String((job && job.title) || "the role"), at = job && job.company ? " at " + job.company : "";
     return "Subject: Following up on my application for " + title + "\n\nHello,\n\nI applied for the " + title + " role" + at + " and wanted to ask if there is any news. I am still interested and happy to share anything else you need.\n\nThank you,\n";
   }
-  const api = { replyCount, followUpDraft, NUDGE_DAYS, due, count, daysSince, lastActivity, snooze };
+  const api = { waiting, LONG_DAYS, replyCount, followUpDraft, NUDGE_DAYS, due, count, daysSince, lastActivity, snooze };
   if (typeof module !== "undefined" && module.exports) module.exports = api; else root.JC_nudges = api;
 })(typeof self !== "undefined" ? self : this);

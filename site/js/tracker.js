@@ -40,7 +40,9 @@
   // Optional last argument "now" stamps updatedAt (the user's last edit), used by follow-up nudges.
   const stamp = (j, now) => { if (now != null) j.updatedAt = now; return j; };
   // appliedAt is set the first time a job moves to Applied (or later), so the weekly goal counts each application once.
-  const setStatus = (store, id, status, now) => STATUSES.includes(status) ? update(store, id, (j) => { j.status = status; if (now != null && !j.appliedAt && (status === "applied" || status === "interview" || status === "offer")) j.appliedAt = now; return stamp(j, now); }) : store || empty();
+  const setStatus = (store, id, status, now) => STATUSES.includes(status) ? update(store, id, (j) => { j.status = status; delete j.noReply; if (now != null && !j.appliedAt && (status === "applied" || status === "interview" || status === "offer")) j.appliedAt = now; return stamp(j, now); }) : store || empty();
+  // Closed by the person because nobody answered. It still counts as an application without a reply.
+  const closeNoReply = (store, id, now) => update(store, id, (j) => { if (j.status !== "applied") return j; j.status = "closed"; j.noReply = true; return stamp(j, now); });
   const addNote = (store, id, note, now) => update(store, id, (j) => { j.note = clip(note, 2000); return stamp(j, now); });
   function setFollowUp(store, id, iso, now) { const v = iso ? String(iso).slice(0, 10) : null; if (v && !validDate(v)) return store || empty(); return update(store, id, (j) => { j.followUp = v; return stamp(j, now); }); }
   // Weekly goal: how many applications the user wants to send per week (1-100). Weeks start on Monday, local time.
@@ -148,6 +150,9 @@
   // Evidence record (see evidence.js). Kept small and plain; replaced as a whole. Never part of the CSV.
   function setEvidence(store, id, ev, now) { return update(store, id, (j) => { j.evidence = ev && typeof ev === "object" ? ev : undefined; if (!ev) delete j.evidence; return j; }); }
   function acceptWatch(store, id, ev) { return setEvidence(store, id, ev); }
-  const api = { setEvidence, acceptWatch, parseCsv, importCsv, MAX, STATUSES, empty, save, isSaved, setStatus, addNote, setFollowUp, setGoal, weekProgress, weekStart, remove, markLive, dueFollowUps, flagged, badgeCount, list, counts, toCheck, assess, toCsv, keyOf, idOf };
+  // What the job page showed, for "Apply first". Replaced each time the job page is read again.
+  const setFacts = (store, id, facts) => update(store, id, (j) => { j.facts = facts; return j; });
+
+  const api = { closeNoReply, setFacts, setEvidence, acceptWatch, parseCsv, importCsv, MAX, STATUSES, empty, save, isSaved, setStatus, addNote, setFollowUp, setGoal, weekProgress, weekStart, remove, markLive, dueFollowUps, flagged, badgeCount, list, counts, toCheck, assess, toCsv, keyOf, idOf };
   if (typeof module !== "undefined" && module.exports) module.exports = api; else root.JC_tracker = api;
 })(typeof self !== "undefined" ? self : this);

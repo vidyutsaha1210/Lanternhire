@@ -20,3 +20,11 @@ textarea{min-height:56px}label.f{display:block;font-size:12px;color:var(--mut);m
 .nudge .draft{flex-basis:100%}.draft textarea{width:100%;box-sizing:border-box;margin-bottom:6px}
 
 .bar{flex-wrap:wrap;row-gap:8px}.btn{max-width:100%;white-space:normal}
+
+.af-group { margin: 10px 0 4px; font-weight: 700; }
+.af-card { border: 1px solid rgba(128,128,128,.35); border-left-width: 6px; border-radius: 8px; padding: 8px 10px; margin: 6px 0; overflow-wrap: anywhere; }
+.af-card.apply { border-left-color: #1b7f4b; }
+.af-card.check { border-left-color: #b7791f; }
+.af-card.skip { border-left-color: #b23b3b; }
+#roles .role{border:1px solid var(--line,#ddd);border-radius:8px;padding:10px 12px;margin:8px 0}#roles .role p{margin:3px 0}#roles .links a{margin-right:10px}#roles h3{margin:12px 0 0}
+#roles-list .bar select{width:auto;max-width:100%}

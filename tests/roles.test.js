@@ -1,0 +1,31 @@
+const assert = require("assert");
+const R = require("../extension/lib/roles.js"), A = require("../extension/lib/alerts.js"), N = require("../extension/lib/nosponsor.js");
+let n = 0; const t = (name, fn) => { fn(); n++; };
+const titles = (x) => R.suggest(x).map((r) => r.title);
+t("scheduler manager", () => { const o = R.suggest("Vice President. Led global teams. TWS and Control-M on z/OS mainframe, 24x7 command center, technology risk and controls, vendor governance, Jenkins, Ansible.");
+  assert.equal(o[0].tier, "first"); const all = o.map((r) => r.title); ["Workload Automation Lead", "Mainframe Operations Manager", "Technology Risk Manager"].forEach((x) => assert(all.includes(x), x));
+  assert(!all.includes("Workload Scheduling Specialist")); assert(!all.includes("Staff Nurse")); assert.equal(o.find((r) => r.title === "Platform Engineering Manager").tier, "stretch"); });
+t("other fields", () => { assert(titles("Staff nurse on an ICU ward, patient care.").includes("Staff Nurse"));
+  assert(titles("Accounting, month-end reconciliation and Excel.").includes("Accountant"));
+  assert(titles("Teacher: classroom lesson planning for students.").includes("Teacher"));
+  assert(titles("Python, SQL, JavaScript developer.").includes("Software Engineer"));
+  assert(titles("Sales quota and Salesforce CRM.").includes("Account Executive")); });
+t("nothing invented", () => { assert.deepEqual(titles(""), []); assert.deepEqual(titles("I like walking."), []); assert(!titles("JavaScript developer with React").includes("Mainframe Developer")); });
+t("a passing word in a long resume is not a field", () => { const x = "Mainframe operations. ".repeat(400) + "Helped with onboarding and reconciliation."; ["Recruiter", "HR Generalist", "Accountant", "Internal Auditor"].forEach((r) => assert(!titles(x).includes(r), r)); });
+t("search words", () => { const o = R.suggest("TWS scheduling"); assert.equal(o[0].search, "Workload Automation"); });
+t("why names only what is in the resume", () => { const o = R.suggest("AutoSys scheduling"); assert(o[0].why.includes("AutoSys") && !o[0].why.includes("Control-M")); });
+t("india links", () => { const l = A.links({ keywords: '"Technology Risk Manager"', location: "India" }); assert(l.find((x) => x.id === "indeed").url.startsWith("https://in.indeed.com/")); assert.equal(l.find((x) => x.id === "naukri").url, "https://www.naukri.com/technology-risk-manager-jobs-in-india"); });
+t("usa links unchanged", () => { const l = A.links({ keywords: "a", location: "United States" }); assert.equal(l.length, 6); assert(l.find((x) => x.id === "linkedin").url.endsWith("&geoId=103644278")); assert(l.find((x) => x.id === "indeed").url.startsWith("https://www.indeed.com/")); });
+t("no sponsorship wording", () => assert.equal(N.check({ description: "This position is not eligible for visa sponsorship." }).status, "no"));
+t("many kinds of resume", () => require("./fixtures/role-resumes.js").concat(require("./fixtures/role-resumes-more.json").map((c) => Object.assign({ not: [] }, c))).forEach((c) => { const got = R.suggest(c.text, { now: 2026 }).map((r) => r.title);
+  c.want.forEach((x) => assert(got.includes(x), c.name + ": missing " + x)); c.not.forEach((x) => assert(!got.includes(x), c.name + ": should not suggest " + x)); }));
+t("work the table does not know still gets the person's own titles, without trainee or rank-only words", () => {
+  const r = R.suggest("Arborist Ltd\nTrainee Arborist 2025 - Present\nClimbs trees.\nGroundsperson 2021 - 2025\nMowing.", { now: 2026 }).map((x) => x.title);
+  assert(r.includes("Arborist") && r.includes("Groundsperson"), r.join());
+  assert(!R.suggest("Vice President 2020 - Present", { now: 2026 }).some((x) => x.title === "Vice President"));
+});
+t("a two-word job title in the text is recognised through the O*NET list; a single word is not", () => {
+  const r = R.suggest("Summary: trained as a wind turbine technician.\nWorked with a model and an influencer.", { now: 2026 }).map((x) => x.title.toLowerCase());
+  assert(r.some((x) => x.includes("wind turbine")), r.join()); assert(!r.includes("model") && !r.includes("influencer"), r.join());
+});
+console.log("roles", n + "/" + n);

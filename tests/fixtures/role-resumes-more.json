@@ -1,0 +1,212 @@
+[
+{
+"name": "doctor",
+"text": "General Practitioner 2015 - Present. Diagnosing patients, clinic, MBBS.",
+"want": [
+"Doctor"
+]
+},
+{
+"name": "physio",
+"text": "Physiotherapist 2018 - Present. Rehabilitation and physiotherapy plans.",
+"want": [
+"Physiotherapist"
+]
+},
+{
+"name": "care",
+"text": "Care Assistant 2022 - Present. Care home, personal care for elderly residents.",
+"want": [
+"Care Assistant"
+]
+},
+{
+"name": "social",
+"text": "Social Worker 2016 - Present. Safeguarding and case work with families.",
+"want": [
+"Social Worker"
+]
+},
+{
+"name": "dentist",
+"text": "Dentist 2017 - Present. Dental treatment.",
+"want": [
+"Dentist"
+]
+},
+{
+"name": "lab",
+"text": "Laboratory Technician 2019 - Present. Lab samples and assays.",
+"want": [
+"Laboratory Technician"
+]
+},
+{
+"name": "scientist",
+"text": "Research Scientist 2014 - Present. PhD, experiments, peer-reviewed publications.",
+"want": [
+"Research Scientist"
+]
+},
+{
+"name": "datasci",
+"text": "Data Scientist 2019 - Present. Machine learning models in Python and SQL.",
+"want": [
+"Data Scientist"
+]
+},
+{
+"name": "procure",
+"text": "Procurement Specialist 2018 - Present. Purchasing, tenders, supplier negotiation.",
+"want": [
+"Procurement Specialist"
+]
+},
+{
+"name": "bank",
+"text": "Bank Teller 2021 - Present. Branch counter, cash handling, banking customers.",
+"want": [
+"Bank Teller"
+]
+},
+{
+"name": "credit",
+"text": "Credit Analyst 2018 - Present. Credit risk assessment of loans.",
+"want": [
+"Credit Analyst"
+]
+},
+{
+"name": "insurance",
+"text": "Claims Handler 2019 - Present. Insurance claims and underwriting support.",
+"want": [
+"Insurance Claims Handler"
+]
+},
+{
+"name": "estate",
+"text": "Estate Agent 2020 - Present. Property lettings, viewings, real estate.",
+"want": [
+"Real Estate Agent"
+]
+},
+{
+"name": "plumber",
+"text": "Plumber 2013 - Present. Plumbing and heating installs.",
+"want": [
+"Plumber"
+]
+},
+{
+"name": "welder",
+"text": "Welder 2015 - Present. MIG and TIG welding.",
+"want": [
+"Welder"
+]
+},
+{
+"name": "carpenter",
+"text": "Carpenter 2012 - Present. Joinery and carpentry on site.",
+"want": [
+"Carpenter"
+]
+},
+{
+"name": "mechanic",
+"text": "Vehicle Mechanic 2016 - Present. Car servicing and repair in a garage.",
+"want": [
+"Vehicle Mechanic"
+]
+},
+{
+"name": "guard",
+"text": "Security Guard 2020 - Present. Patrols, CCTV, access control at site.",
+"want": [
+"Security Guard"
+]
+},
+{
+"name": "cleaner",
+"text": "Cleaner 2021 - Present. Office cleaning and housekeeping.",
+"want": [
+"Cleaner"
+]
+},
+{
+"name": "cook",
+"text": "Line Cook 2022 - Present. Food preparation in a restaurant kitchen.",
+"want": [
+"Cook"
+]
+},
+{
+"name": "translator",
+"text": "Translator 2015 - Present. Translation and interpreting, German to English.",
+"want": [
+"Translator"
+]
+},
+{
+"name": "construct",
+"text": "Construction Project Manager 2009 - Present. Led site teams, construction, budgets.",
+"want": [
+"Construction Manager"
+]
+},
+{
+"name": "production",
+"text": "Production Operator 2019 - Present. Assembly line machine operator in a factory.",
+"want": [
+"Production Operator"
+]
+},
+{
+"name": "warehouse",
+"text": "Warehouse Operative 2023 - Present. Picking, packing, forklift in a warehouse.",
+"want": [
+"Warehouse Operative"
+]
+},
+{
+"name": "flight",
+"text": "Cabin Crew 2018 - Present. Flight attendant, passenger safety.",
+"want": [
+"Cabin Crew"
+]
+},
+{
+"name": "farm",
+"text": "Farm Worker 2019 - Present. Crops, livestock and farm machinery.",
+"want": [
+"Farm Worker"
+]
+},
+{
+"name": "childcare",
+"text": "Nursery Practitioner 2020 - Present. Childcare and early years.",
+"want": [
+"Childcare Worker"
+]
+},
+{
+"name": "video",
+"text": "Video Editor 2019 - Present. Video editing in Premiere, motion graphics.",
+"want": [
+"Video Editor"
+]
+},
+{
+"name": "events",
+"text": "Event Coordinator 2021 - Present. Event planning, venues and vendors.",
+"want": [
+"Event Coordinator"
+]
+},
+{
+"name": "ea",
+"text": "Executive Assistant 2014 - Present. Executive assistant to the CEO, diary management, travel.",
+"want": [
+"Executive Assistant"
+]
+}
+]

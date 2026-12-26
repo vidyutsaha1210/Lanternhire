@@ -22,7 +22,7 @@ with sync_playwright() as p:
     check("hub links four tools", pg.locator(".grid a").count() == 4)
     check("no sideways scroll on phone (hub)", pg.evaluate("() => document.documentElement.scrollWidth <= window.innerWidth + 1"))
     if SHOTS: pg.screenshot(path=SHOTS + "/phone.png", full_page=True)
-    pg.goto(B + "/check-offer/"); pg.click("[data-copy-fwd]")
+    pg.goto(B + "/check-offer/"); pg.click("[data-copy-fwd]"); pg.wait_for_function("document.querySelector('#fwd-note').textContent.trim() !== ''", timeout=5000)
     check("forward card copy gives feedback", pg.inner_text("#fwd-note") in ("Copied.", "Select the message and copy it."))
     pg.click("[data-lang-btn=hi]"); check("forward card shows Hindi link", pg.locator("a.l-hi[href*='wa.me']:visible").count() == 1 and pg.locator("a.l-en[href*='wa.me']:visible").count() == 0)
     if SHOTS: pg.screenshot(path=SHOTS + "/forward.png", full_page=True)

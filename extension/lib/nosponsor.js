@@ -6,9 +6,15 @@
     /\b(?:not|unable|cannot|can't|won't|don't|doesn't|aren't|isn't)\s+(?:(?:currently|be able to|able to|in a position to|eligible for)\s+){0,3}(?:(?:provide|offer|support|consider)\s+)?(?:(?:a|an|any|new|the|for|of|and|work|employment|immigration|relocation)\s+){0,4}(?:visa|sponsor)/i,
     /\bmust\s+not\s+(?:now\s+or\s+in\s+the\s+future\s+)?(?:require|need)\b[^.]{0,40}\bsponsor/i, /\bsponsorship\s*[:\u2013-]\s*(?:no\b|none\b|not\b)/i,
     /\b(?:cannot|can't|unable to|not able to|do not|don't|does not)\s+(?:offer|provide|support)\b[\s,]+(?:(?:a|an|any|the|new|relocation|package|packages|assistance|support|help|with|or|and|of|for|work|employment)\b[\s,\/&]*){0,6}visa\s+(?:support|assistance)\b/i,
-    /\bvisa\s+(?:support|sponsorship|assistance)\s+(?:is\s+)?(?:excluded|not included)\b/i];
+    /\bvisa\s+(?:support|sponsorship|assistance)\s+(?:is\s+)?(?:excluded|not included)\b/i,
+    // Transfers refused, or only citizens and residents taken.
+    /\bno\s+(?:new\s+)?h-?1-?b\s+(?:transfers?|candidates?|visas?|holders?)\b/i,
+    /\b(?:citizens?|nationals?|green card holders?|permanent residents?|PRs)\s+only\b/i,
+    /\bonly\s+(?:(?:US|UK|United States|Canadian|Australian|Saudi|UAE|Emirati|Qatari|Singaporean|Singapore|EU)\s+)(?:citizens|nationals)\b/i,
+    /\bmust\s+be\s+(?:a\s+|an\s+)?(?:US|United States|Canadian|Australian|Saudi|UAE|Singapore)\s+(?:citizen|national)\b/i];
   const NEG = /\b(?:no|not|cannot|unable|unfortunately)\b|n't\b/i;
-  const AUTH = [/\b(?:must|need to|required to|should)\s+(?:be\s+)?(?:legally\s+)?(?:authori[sz]ed|eligible|entitled)\s+to\s+work\b/i, /\bright\s+to\s+work\s+in\s+the\b/i, /\bwork\s+authori[sz]ation\s+(?:is\s+)?required\b/i];
+  const AUTH = [/\b(?:must|need to|required to|should)\s+(?:be\s+)?(?:legally\s+)?(?:authori[sz]ed|eligible|entitled)\s+to\s+work\b/i, /\bright\s+to\s+work\s+in\s+the\b/i, /\bwork\s+authori[sz]ation\s+(?:is\s+)?required\b/i,
+    /\bmust\s+(?:already\s+)?(?:have|hold|possess)\s+(?:(?:the|full|existing|unrestricted|valid)\s+)*(?:right\s+to\s+work|work(?:ing)?\s+rights)\b/i];
   const YES = [/\bvisa\s+sponsorship\s+(?:is\s+)?(?:available|offered|provided|possible)/i, /\b(?:we|company)\s+(?:will\s+)?(?:can\s+)?sponsor\s+(?:visas?|work\s+(?:permits?|visas?))/i, /\brelocation\s+and\s+visa\b/i, /\bsponsorship\s+(?:is\s+)?available\b/i,
     /\brelocation\b[^.;()]{0,60}\bvisa\s+(?:support|sponsorship|assistance)\b/i, /\bvisa\s+(?:support|sponsorship)\s+(?:and|&)\s+relocation\b/i, /\bwe\s+(?:offer|provide)\s+(?:\w+\s+){0,3}visa\s+(?:support|sponsorship)\b/i];
   // Words that turn a mention of visa support into something other than an offer to the applicant.
@@ -17,7 +23,7 @@
   function check(job) {
     const t = String((job && job.description) || ""); if (!t) return { status: "none", text: "", note: "" };
     const note = "Wording found in the job text. Confirm with the employer; this is not legal advice.";
-    const parts = t.replace(/[\u2018\u2019]/g, "'").match(/[^.!?]+[.!?]*/g) || [];
+    const parts = t.replace(/[\u2018\u2019]/g, "'").replace(/\bU\.\s?S\.(?:\s?A\.)?/g, "US").match(/[^.!?]+[.!?]*/g) || [];
     const said = (s) => "\u201c\u2026" + s.replace(/\s+/g, " ").trim().slice(0, 200) + "\u2026\u201d";
     const no = parts.find((s) => NO.some((re) => re.test(s)));
     if (no) return { status: "no", text: "The job text says sponsorship is not offered: " + said(no), note };

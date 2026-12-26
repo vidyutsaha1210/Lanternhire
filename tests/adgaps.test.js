@@ -1,0 +1,12 @@
+const assert = require("assert"), A = require("../extension/lib/adgaps.js");
+let pass = 0, fail = 0; const t = (n, f) => { try { f(); pass++; console.log("PASS " + n); } catch (e) { fail++; console.log("FAIL " + n + " " + e.message); } };
+const pad = " Build reports and work with the finance team on monthly numbers.".repeat(10);
+const job = (o) => Object.assign({ country: "CA", region: "ON", city: "Toronto", datePosted: "2026-12-14", description: pad }, o);
+t("flags both when neither is stated", () => assert.strictEqual(A.check(job()).missing.length, 2));
+t("pay in the text or in page data counts", () => { for (const o of [{ description: pad + " Salary $65,000 to $75,000." }, { description: pad + " CAD 30 an hour." }, { hasSalary: true }, { salary: { min: 1 } }]) assert.strictEqual(A.check(job(o)).missing.length, 1, JSON.stringify(o).slice(-60)); });
+t("other money is not pay", () => { for (const s of [" We manage a $50 million fund.", " $500 referral bonus.", " Revenue grew to $12M."]) assert.strictEqual(A.check(job({ description: pad + s })).missing.length, 2, s); });
+t("a vacancy statement counts, either way", () => { for (const s of ["This posting is for an existing vacancy.", "No vacancy exists; we are building a talent pool.", "This is a new position."]) assert.strictEqual(A.check(job({ description: pad + " " + s })).missing.length, 1, s); });
+t("nothing missing when both are there", () => assert.deepStrictEqual(A.check(job({ description: pad + " Existing vacancy. $70,000 a year." })).missing, []));
+t("place forms", () => { assert.ok(A.check(job({ region: "Ontario" }))); assert.ok(A.check(job({ region: "", country: "", city: "Ottawa, ON" }))); assert.ok(A.check(job({ region: "", city: "Waterloo, Ontario, Canada" }))); });
+t("not Ontario, older ad or short text: silent", () => { for (const o of [{ region: "BC", city: "Vancouver" }, { country: "US", region: "CA", city: "Ontario" }, { country: "", region: "", city: "Ontario, CA" }, { datePosted: "2025-12-30" }, { description: "Short." }]) assert.strictEqual(A.check(job(o)), null, JSON.stringify(o)); });
+console.log(`${pass}/${pass + fail} passed`); process.exit(fail ? 1 : 0);

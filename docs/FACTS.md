@@ -45,3 +45,7 @@ Limits: warn after 90 days, fail after 180 days (lists warn after 45). Level: A 
 | sponsors_nl.json | 2026-12-24 | 13152 | ok |
 | sponsors_uk.json | 2026-12-24 | 126396 | ok |
 | sponsors_us.json | 2026-12-11 | 22452 | ok |
+
+- Ontario job ads (from 1 Jan 2026, employers with 25+ staff): expected pay (not required above $200,000) and whether a vacancy exists must be stated. Source: https://www.ontario.ca/document/your-guide-employment-standards-act-0/requirements-related-publicly-advertised-job (read 26 Dec 2026).
+
+- Ontario job ads (from 1 Jan 2026, employers with 25+ staff): expected pay (not required above $200,000) and whether a vacancy exists must be stated. Source: https://www.ontario.ca/document/your-guide-employment-standards-act-0/requirements-related-publicly-advertised-job (read 26 Dec 2026).

@@ -58,6 +58,7 @@
       const r = { id: j.id, url: str(j.url, 500), title: str(j.title, 200), company: str(j.company, 120), savedAt: num(j.savedAt) || 0, status: STAT.includes(j.status) ? j.status : "saved",
         verdict: str(j.verdict, 60), match: num(j.match), note: str(j.note, 2000), followUp: /^\d{4}-\d{2}-\d{2}$/.test(j.followUp || "") ? j.followUp : null, lastChecked: num(j.lastChecked), liveState: ["live", "gone", "unknown"].includes(j.liveState) ? j.liveState : "unknown" };
       if (j.imported) r.imported = true; // an address from a file is never fetched automatically, on any device
+      if (j.noReply === true) r.noReply = true;
       if (num(j.appliedAt)) r.appliedAt = j.appliedAt; if (num(j.updatedAt)) r.updatedAt = j.updatedAt;
       jobs.push(r);
     }

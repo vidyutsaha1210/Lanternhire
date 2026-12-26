@@ -1,5 +1,14 @@
 # Changelog
 
+## 3.2.0, 2026-12-26 (extension and site)
+- New: "Apply first" sorts saved jobs by deal-breakers, on the device.
+- New: "Roles to try" suggests job titles from the saved resume. Job titles include information from the O*NET 31.1 Database (credited on the screen).
+- New: applied jobs show how many days they have been waiting, with a follow-up or "no reply" option.
+- New: for Ontario job ads, "What this ad leaves out" notes missing expected pay or vacancy status (official source: ontario.ca).
+- New: screens also in Arabic (right to left), Japanese, Dutch, Chinese and Bengali; remaining popup and visa-check lines translated.
+- Added: four more scam warnings (official sources in docs/SCAM-SOURCES.md), a country picker, and fixes found in job-seeker trials.
+- New logo and name banner.
+
 ## 3.1.1, 2026-12-26 (extension and site)
 - Fixed: LinkedIn skill lists no longer run into one word, and the posting date on the search view comes from the open job.
 - Fixed: Indeed pages with style code inside the ad are read cleanly.

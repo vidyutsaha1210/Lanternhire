@@ -9,6 +9,13 @@
   let watchRes = {};
   async function refreshWatch() { try { watchRes = await JC_watchrun.run(await load(), getJson); } catch (e) { watchRes = {}; } await chrome.storage.local.set({ watchCount: Object.keys(watchRes).length }); render(); }
   function download(name, text) { const a = h("a", { href: URL.createObjectURL(new Blob([text], { type: "text/plain;charset=utf-8" })), download: name }); document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 2000); }
+  function waitBox(j, now) {
+    if (j.status !== "applied") return "";
+    const w = NG.waiting(j, now), stop = w.stage === "long" ? h("button", { class: "btn small", "data-act": "no-reply" }, "Close as no reply") : "";
+    if (stop) stop.onclick = () => apply((s) => T.closeNoReply(s, j.id, Date.now()));
+    return h("p", { class: "small wait" }, h("b", {}, w.days === 1 ? "Waiting 1 day." : "Waiting " + w.days + " days."), " ",
+      h("span", {}, w.stage === "long" ? "No reply for a month. Free your attention for other jobs." : w.stage === "follow" ? "A good time to follow up once." : "Too early to follow up."), " ", stop);
+  }
   function card(j, now) {
     const href = safeHref(j.url), due = T.dueFollowUps({ jobs: [j] }, now).length > 0;
     const sel = h("select", { "aria-label": "Status" }, T.STATUSES.map((s) => { const o = h("option", { value: s }, LABEL[s]); if (s === j.status) o.selected = true; return o; }));
@@ -22,7 +29,7 @@
     const el = h("div", { class: "job", "data-id": j.id }, h("b", {}, href ? h("a", { href, target: "_blank", rel: "noopener" }, j.title) : j.title),
       h("span", { class: "muted small" }, j.company || ""), h("br", {}), j.verdict ? h("span", { class: "tag" }, j.verdict) : "", typeof j.match === "number" ? h("span", { class: "tag", "data-match": String(j.match) }, "Key-word match " + j.match + "%") : "",
       j.liveState === "gone" ? h("span", { class: "flag" }, " Looks closed") : "", due ? h("span", { class: "flag due" }, " Follow up due") : "",
-      sel, h("label", { class: "f" }, "Follow up on", fu), note, wbox, h("p", { class: "small muted" }, "Saved " + new Date(j.savedAt).toISOString().slice(0, 10) + (j.lastChecked ? " - checked " + new Date(j.lastChecked).toISOString().slice(0, 10) : ""), " ", rec, " ", del));
+      waitBox(j, now), sel, h("label", { class: "f" }, "Follow up on", fu), note, wbox, h("p", { class: "small muted" }, "Saved " + new Date(j.savedAt).toISOString().slice(0, 10) + (j.lastChecked ? " - checked " + new Date(j.lastChecked).toISOString().slice(0, 10) : ""), " ", rec, " ", del));
     return el;
   }
   const loadSearches = async () => (await chrome.storage.local.get("searches")).searches || AL.empty();
@@ -36,6 +43,35 @@
       box.replaceChildren(ta, cp); };
     return h("div", { class: "nudge", "data-id": j.id }, h("b", {}, href ? h("a", { href, target: "_blank", rel: "noopener" }, j.title) : j.title), h("span", { class: "muted small" }, (j.company ? j.company + " - " : "") + "applied, no update for " + NG.daysSince(j, now) + " days. Consider a polite follow-up."), still, write, box);
   }
+  // "Roles to try", from the saved resume.
+  let allRoles = false;
+  const PLACES = ["Australia", "Austria", "Belgium", "Canada", "Czechia", "Denmark", "Estonia", "Finland", "France", "Germany", "India", "Ireland", "Italy", "Japan", "Luxembourg", "Malaysia", "Netherlands", "New Zealand", "Norway", "Poland", "Portugal", "Qatar", "Saudi Arabia", "Singapore", "Spain", "Sweden", "Switzerland", "United Arab Emirates", "United Kingdom", "United States"];
+  const TIERS = { first: "Apply first", step: "Step up: broader senior roles", also: "Also try: same experience, different title", stretch: "Stretch" };
+  async function renderRoles() {
+    const box = document.getElementById("roles-list"), foot = document.getElementById("roles-foot");
+    const { resume, rolesHidden, rolesPlace } = await chrome.storage.local.get(["resume", "rolesHidden", "rolesPlace"]); const hidden = rolesHidden || [], place = PLACES.includes(rolesPlace) ? rolesPlace : "India";
+    foot.hidden = true;
+    if (!resume || !resume.text) { box.replaceChildren(h("p", { class: "small" }, "Add your resume in the Lanternhire button to see role ideas here.")); return; }
+    const all = JC_roles.suggest(resume.text), left = all.filter((r) => !hidden.includes(r.title));
+    const count = {}, few = left.filter((r) => (count[r.tier] = (count[r.tier] || 0) + 1) <= 2), shown = allRoles ? left : few;
+    const out = []; let tier = "";
+    shown.forEach((r) => {
+      if (r.tier !== tier) { tier = r.tier; out.push(h("h3", { class: "small" }, TIERS[tier])); }
+      const row = h("div", { class: "links" }); row.hidden = true;
+      const pick = h("select", { "aria-label": "Country for " + r.title }, PLACES.map((p) => h("option", { value: p }, p))); pick.value = place;
+      const fill = () => row.replaceChildren(h("b", { class: "small" }, pick.value + ": "), ...AL.links({ keywords: '"' + r.search + '"', location: pick.value, company: "" }).map((l) => h("a", { href: l.url, target: "_blank", rel: "noopener noreferrer", "data-board": l.id }, l.name)));
+      const go = h("button", { class: "btn small", type: "button", "data-act": "search" }, "Search"); go.onclick = () => { fill(); row.hidden = !row.hidden; };
+      pick.onchange = async () => { await chrome.storage.local.set({ rolesPlace: pick.value }); document.querySelectorAll("#roles-list select").forEach((x) => { x.value = pick.value; }); fill(); row.hidden = false; };
+      const no = h("button", { class: "btn small", type: "button", "data-act": "not-for-me" }, "Not for me"); no.onclick = async () => { await chrome.storage.local.set({ rolesHidden: hidden.concat([r.title]) }); renderRoles(); };
+      out.push(h("div", { class: "role", "data-role": r.title }, h("b", {}, r.title), h("p", { class: "small" }, r.why), r.search !== r.title ? h("p", { class: "small muted" }, "Searches for: " + r.search) : "", r.check ? h("p", { class: "small muted" }, "Check first: " + r.check) : "", h("div", { class: "bar" }, pick, go, no), row));
+    });
+    if (!all.length) out.push(h("p", { class: "small" }, "No role ideas from this resume yet. Saved searches below still work."));
+    if (left.length > few.length) { const m = h("button", { class: "btn small", type: "button", id: "roles-more" }, allRoles ? "Show fewer" : "Show " + (left.length - few.length) + " more"); m.onclick = () => { allRoles = !allRoles; renderRoles(); }; out.push(m); }
+    if (all.length > left.length) { const b = h("button", { class: "btn small", type: "button", id: "roles-unhide" }, "Show hidden roles"); b.onclick = async () => { await chrome.storage.local.remove("rolesHidden"); renderRoles(); }; out.push(b); }
+    box.replaceChildren(...out); foot.hidden = !shown.length;
+  }
+  chrome.storage.onChanged.addListener((c) => { if (c.resume) renderRoles(); });
+  renderRoles();
   function searchRow(x, now) {
     const stale = AL.stale({ searches: [x] }, now).length > 0, del = h("button", { class: "btn small" }, "Remove"); del.onclick = () => applyS((s) => AL.remove(s, x.id));
     const links = h("span", { class: "links" }, AL.links(x).map((l) => { const a = h("a", { href: l.url, target: "_blank", rel: "noopener noreferrer", "data-board": l.id }, l.name); a.addEventListener("click", () => applyS((s) => AL.markOpened(s, x.id, Date.now()))); return a; }));
@@ -58,8 +94,17 @@
     box.hidden = !nd.length; document.getElementById("nudge-list").replaceChildren(...nd.map((j) => nudgeRow(j, now)));
     const ss = AL.list(await loadSearches()); document.getElementById("search-list").replaceChildren(...(ss.length ? ss.map((x) => searchRow(x, now)) : [h("p", { class: "small muted" }, "No saved searches yet.")]));
   }
+  async function renderApplyFirst(s, now) {
+    const { settings, adtext } = await chrome.storage.local.get(["settings", "adtext"]);
+    const g = JC_applyfirst.sort(s, adtext, { now, needsSponsorship: !!(settings && settings.needsSponsorship) });
+    const rows = [["apply", "Apply first"], ["check", "Check first"], ["skip", "Skip"]].filter(([k]) => g[k].length).flatMap(([k, name]) => [h("p", { class: "af-group" }, name + " (" + g[k].length + ")"),
+      ...g[k].map((r) => { const href = safeHref(r.job.url), links = r.followUp ? h("a", { href: "#nudges" }, "Draft a follow-up") : "";
+        return h("div", { class: "af-card " + k, "data-id": r.job.id }, h("b", {}, href ? h("a", { href, target: "_blank", rel: "noopener" }, r.job.title) : r.job.title), r.job.company ? " · " + r.job.company : "",
+          h("div", { class: "small" }, r.reasons.join(" "), links ? " " : "", links)); })]);
+    document.getElementById("af").hidden = !rows.length; document.getElementById("af-list").replaceChildren(...rows);
+  }
   async function render() {
-    const s = await load(), c = T.counts(s), now = Date.now(); renderExtras(now);
+    const s = await load(), c = T.counts(s), now = Date.now(); renderExtras(now); renderApplyFirst(s, now);
     const wsec = document.getElementById("watch"), wn = Object.keys(watchRes).length; wsec.hidden = !wn; wsec.querySelector("h2").textContent = "Changes since you saved (" + wn + ")";
     counts.textContent = c.total + " saved - " + T.STATUSES.map((k) => LABEL[k] + " " + c[k]).join(" - ") + " - " + T.dueFollowUps(s, now).length + " follow-ups due - " + T.flagged(s).length + " look closed";
     board.replaceChildren(...T.STATUSES.map((st) => { const items = T.list(s, { status: st });

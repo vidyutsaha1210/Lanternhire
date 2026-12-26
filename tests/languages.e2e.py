@@ -9,7 +9,7 @@ with sync_playwright() as p:
     ctx.route("https://**", lambda r: r.fulfill(status=404, body="{}"))
     sw = ctx.service_workers[0] if ctx.service_workers else ctx.wait_for_event("serviceworker")
     base = "chrome-extension://" + sw.url.split("/")[2] + "/"
-    for lang in ("en", "es", "de", "fr", "pt", "hi"):
+    for lang in ("en", "es", "de", "fr", "pt", "hi", "ar", "ja", "nl", "zh", "bn"):
         for page, width in (("popup.html", 420), ("tracker.html", 360), ("checklist.html?c=de", 360), ("compare.html?c=de", 360), ("permit.html?country=de", 360)):
             g = ctx.new_page(); g.set_viewport_size({"width": width, "height": 700}); errors = []
             g.on("pageerror", lambda e: errors.append(str(e)))

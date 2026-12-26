@@ -66,6 +66,7 @@ with sync_playwright() as p:
     pop = open_popup("ie.html"); pop.wait_for_selector(".verdict"); pop.evaluate("() => document.querySelectorAll(\'details.sec\').forEach(d => d.open = true)"); pop.wait_for_timeout(1200); t = pop.inner_text("#app")
     check("Irish job: found in the permit statistics, worded as statistics not a sponsor register", "Ireland:" in t and "not a sponsor register" in t, t[-700:])
     check("My saved jobs shows the saved job", "Data Engineer" in tt and "Unknown Startup" in tt, tt[:300])
+    check("saving a job puts it on the Apply first list", "Apply first" in tt and ("Check first (" in tt or "Apply first (" in tt or "Skip (" in tt) and "Not checked yet" not in tt, tt[:900])
     # Permit finder
     with ctx.expect_page() as np2: pop.click("#open-permit")
     pm = np2.value; pm.on("pageerror", lambda e: errs.append("permit: " + str(e))); pm.wait_for_load_state(); pm.wait_for_timeout(800); pt = pm.inner_text("body")

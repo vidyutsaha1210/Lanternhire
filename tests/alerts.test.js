@@ -15,4 +15,29 @@ t("never opened: stale after 7 days from creation", () => { const s = A.add(A.em
 t("markOpened clears stale", () => { let s = A.add(A.empty(), S, NOW - 30 * DAY); s = A.markOpened(s, s.searches[0].id, NOW - DAY); assert.strictEqual(A.staleCount(s, NOW), 0); assert.strictEqual(A.staleCount(s, NOW + 7 * DAY), 1); });
 t("remove and list order", () => { let s = A.add(A.add(A.empty(), S, NOW), { keywords: "pm" }, NOW + 5); assert.strictEqual(A.list(s)[0].keywords, "pm"); assert.strictEqual(A.remove(s, s.searches[0].id).searches.length, 1); });
 t("null store safe", () => { assert.strictEqual(A.staleCount(null, NOW), 0); assert.strictEqual(A.remove(null, "x").searches.length, 0); });
+// every product country, every board
+const INDEX = require("../extension/packs/countries/index.json").countries;
+const on = (l, id) => (A.links({ keywords: "Project Manager", location: l }).find((x) => x.id === id) || {}).url;
+t("country sites: every product country opens its own Indeed and Jooble, or the board is left out", () => INDEX.forEach((c) => {
+  const i = on(c.name, "indeed"), j = on(c.name, "jooble");
+  if (c.code === "ee") assert(!i && !j);
+  else { const host = { us: "www", uk: "uk", my: "malaysia" }[c.code] || c.code; assert.strictEqual(new URL(i).host, host + ".indeed.com", c.name); }
+  if (c.code === "lu" || c.code === "ee") assert(!j, c.name);
+  else assert.strictEqual(new URL(j).host, ({ us: "", jp: "ja." }[c.code] !== undefined ? { us: "", jp: "ja." }[c.code] : c.code + ".") + "jooble.org", c.name);
+  assert.strictEqual(!!on(c.name, "ziprecruiter"), c.code === "us" || c.code === "ca", c.name);
+  ["linkedin", "google", "glassdoor"].forEach((b) => assert(on(c.name, b), c.name + " " + b));
+}));
+t("LinkedIn: the country goes into the search words; India and the USA keep their number", () => INDEX.forEach((c) => {
+  const u = new URL(on(c.name, "linkedin"));
+  if (c.code === "us") assert.strictEqual(u.searchParams.get("geoId"), "103644278");
+  else { assert.strictEqual(u.searchParams.get("keywords"), "Project Manager in " + (c.name === "Czechia" ? "Czech Republic" : c.name)); assert.strictEqual(u.searchParams.get("location"), null); }
+}));
+t("a city keeps its name on the country site", () => { assert(on("Berlin, Germany", "indeed").startsWith("https://de.indeed.com/") && on("Berlin, Germany", "indeed").includes("Berlin")); assert(!on("Germany", "indeed").includes("&l=")); assert(on("Pune", "naukri")); });
+t("unknown place keeps the general sites", () => { assert.strictEqual(new URL(on("Remote", "indeed")).host, "www.indeed.com"); assert(on("Remote", "ziprecruiter") && on("", "jooble")); });
 console.log(`${pass}/${pass + fail} passed`); process.exit(fail ? 1 : 0);
+
+require("node:test")("LinkedIn search for Czechia is worded as Czech Republic", () => {
+  const A = require("../extension/lib/alerts.js");
+  const url = A.links({ keywords: "Project Manager", location: "Czechia" }).find((b) => b.id === "linkedin").url;
+  require("node:assert").ok(decodeURIComponent(url).includes("Project Manager in Czech Republic"));
+});

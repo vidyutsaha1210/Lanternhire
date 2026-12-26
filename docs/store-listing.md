@@ -32,8 +32,11 @@ On a job posting, click Lanternhire to see the advice first, then one line per c
 - Resume clarity checklist (layout and wording habits, not a prediction of interviews) and a High, Some or Low keyword-overlap hint against each job.
 - Resume tab: the skills it recognises in a posting, sorted into required, preferred and also mentioned, from the posting's own wording.
 - Sponsors tab: look up any company in an official sponsor list without opening a job page.
-- Track your applications in one place, with follow-up drafts for quiet ones.
-- Screens in English, Spanish, German, French, Portuguese and Hindi, following your browser language. Country information stays in English.
+- Apply first: your saved jobs sorted by deal-breakers, such as no sponsorship or warning signs.
+- Roles to try: other job titles your resume fits. These are ideas, not promises.
+- Track your applications in one place, see how long you have been waiting, with follow-up drafts for quiet ones.
+- For job ads in Ontario, Canada: notes when expected pay or vacancy status is missing from the ad.
+- Screens in English, Arabic, Bengali, Chinese, Dutch, French, German, Hindi, Japanese, Portuguese and Spanish, following your browser language. Country information stays in English.
 - Fill from my resume: save your resume once, check the profile Lanternhire reads from it, then one click fills the visible fields of an application form (contact details, city and country, work history, education) and attaches your resume file when you press the button. Work-authorisation, visa, diversity and salary questions, passwords and the submit button are never touched; they are listed for you. Everything stays on your device. The job is added to your tracker for you. Works on forms embedded from common hiring systems (you allow that one site when asked) and on searchable dropdowns.
 - Also on the web at getlanternhire.com: a company sponsor check against official lists, a visa salary and fee check, a start date planner, a recruiter message check, newly listed sponsors, optional weekly job alerts by email, short guides, and work-permit pages for 29 countries, each fact with its official link.
 - Privacy: Lanternhire is designed to run only when you click it, without always-on access to the sites you visit. See the privacy policy for what is stored and what is not.

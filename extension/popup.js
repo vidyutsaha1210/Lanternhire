@@ -211,6 +211,13 @@
   }
   // The ad text of a saved job stays on this device, for "Say it once".
   async function keepAd(tracker, job) { const cur = (await store.get(JC_adtext.KEY))[JC_adtext.KEY]; await store.set({ [JC_adtext.KEY]: JC_adtext.keep(cur, tracker, JC_tracker.idOf(JC_tracker.keyOf(job)), job.description) }); }
+  // What "Apply first" needs to remember about a saved job.
+  async function factsFor(job, res, sp, fit) {
+    const listed = sp && sp.results && sp.results.some((r) => r.status === "listed" && !r.longer) ? true : sp && sp.countryKnown && job.company && sp.results.some((r) => r.status === "not_listed") && !sp.results.some((r) => r.longer) ? false : null;
+    let payLow = false; const code = JC_paycheck.codeFor(job.country);
+    if (code && job.salary) { const [d, rules] = await Promise.all([getJson("packs/pay.json"), getJson("packs/eligibility.json")]); const v = d && JC_visafit.assess(d, rules, { code, salary: job.salary, sponsorListed: null }, {}, new Date().toISOString().slice(0, 10)); payLow = !!v && v.state === "below"; }
+    return JC_applyfirst.facts(job, { verdict: res.verdict, listed, payLow, fit: fit && fit.level, match: fit && fit.coverage, missing: fit && fit.missing });
+  }
   const sayButton = () => { const b = h("button", { class: "btn", id: "open-say" }, "Say it once"); b.onclick = () => openPage("say.html"); return h("p", {}, b, h("span", { class: "small muted" }, " Several tasks in one request")); };
   async function jobView() {
     const { resume, settings } = await store.get(["resume", "settings"]); drawNav();
@@ -231,8 +238,9 @@
     const fit = resume ? JC_fit.fit(resume.text, job, resume.analysis.stats.years) : { level: "unknown", reason: "Add your resume (tab \"Resume\") to see how you match this job." }; const internal = JC_internal.clues(job, { repost: rec.repost });
     const nosp = JC_nosponsor.check(job); const scam = JC_scam.flags(job);
     const adv = JC_advice.decide({ job: res, fit, internal, needsSponsorship: needs, sponsor: sp, hasResume: !!resume, nosponsor: nosp, scam, language: JC_language.required(job) }); const { tracker } = await store.get("tracker");
-    if (tracker && JC_tracker.isSaved(tracker, job)) await keepAd(tracker, job);
-    render(job, res, sp, packs, fit, internal, adv, needs, { sp, lists, man, resumeText: resume ? resume.text : "", years: resume ? resume.analysis.stats.years : 0, nosp, scam, tracker: tracker || { jobs: [] }, res });
+    let kept = tracker;
+    if (tracker && JC_tracker.isSaved(tracker, job)) { kept = JC_tracker.setFacts(tracker, JC_tracker.idOf(JC_tracker.keyOf(job)), await factsFor(job, res, sp, fit)); await store.set({ tracker: kept }); await keepAd(kept, job); }
+    render(job, res, sp, packs, fit, internal, adv, needs, { sp, lists, man, resumeText: resume ? resume.text : "", years: resume ? resume.analysis.stats.years : 0, nosp, scam, tracker: kept || { jobs: [] }, res, fit });
   }
   const REPORT_MAIL = "mailto:hello@getlanternhire.com?subject=" + encodeURIComponent("Lanternhire: mistake report") + "&body=" + encodeURIComponent("What looks wrong, and what is right (please do not include personal details):\n\n");
   function srcLine(text) { return h("div", { class: "src" }, h("span", {}, "Source: " + text), h("a", { href: REPORT_MAIL, target: "_blank", rel: "noopener" }, "Report a mistake")); }
@@ -340,7 +348,8 @@
       const pc = guess && packs.index.countries.find((c) => c.code === guess);
       const ev = JC_evidence.snapshot({ now: Date.now(), verdict: x.res.label, posted: job.datePosted, appVersion: chrome.runtime.getManifest().version, sponsorResults: x.sp && x.sp.results, listDates: dates, pack: pc ? { country: pc.code, updated: pc.updated, checked: pc.checked, review: pc.review } : null });
       const had = (t0 && t0.jobs || []).some((j) => j.id === JC_tracker.idOf(JC_tracker.keyOf(job)) && j.evidence);
-      await store.set({ tracker: had ? t1 : JC_tracker.setEvidence(t1, JC_tracker.idOf(JC_tracker.keyOf(job)), ev) }); await keepAd(t1, job); saveBtn.textContent = "Saved ✓"; };
+      const id = JC_tracker.idOf(JC_tracker.keyOf(job)), t2 = JC_tracker.setFacts(t1, id, await factsFor(job, x.res, x.sp, x.fit));
+      await store.set({ tracker: had ? t2 : JC_tracker.setEvidence(t2, id, ev) }); await keepAd(t1, job); saveBtn.textContent = "Saved ✓"; };
     const permitBtn = h("button", { class: "btn", id: "open-permit" }, "Permit finder"); permitBtn.onclick = () => chrome.tabs.create({ url: chrome.runtime.getURL("permit.html" + (job.country ? "?country=" + encodeURIComponent(String(job.country).toLowerCase()) : "")) });
     const tailorCard = h("div", { class: "card", id: "tailor" }); try { if (!x.resumeText) throw new Error("no resume"); const t = JC_tailor.analyze(x.resumeText, job.description || "", { title: job.title });
       if (t.missing.length) { tailorCard.append(h("p", { class: "small" }, h("b", {}, "Words to consider adding, if true for you:")), h("div", {}, t.missing.slice(0, 8).map((m) => h("span", { class: "tag no" }, m.term)))); }
@@ -372,8 +381,13 @@
     const visa = x.nosp.status === "no" ? ["Posting says no", "t-bad"] : !sp.countryKnown ? [job.country ? "No list for this country" : "Country not clear", "t-caut"] : listedHits.some((r) => r.matchType !== "variant") ? ["On official list", "t-good"] : listedHits.length ? ["Similar name listed", "t-caut"] : sp.results.some((r) => r.status === "not_listed") ? ["Not found", "t-caut"] : ["List not loaded", "t-caut"];
     const match = fit.level === "unknown" ? [x.resumeText ? "Not available" : "Add your resume", "t-caut"] : { strong: ["High", "t-good"], possible: ["Partial", "t-caut"], weak: ["Low", "t-bad"] }[fit.level];
     const scamN = x.scam.flags.length, tone = { active: "t-good", listed: "t-good", stale: "t-bad" }[res.verdict] || "t-caut";
+    const gaps = JC_adgaps.check(job);
+    const gapSec = !gaps ? "" : section("leaves", "What this ad leaves out", gaps.missing.length ? gaps.missing.length + " missing" : "Nothing missing", gaps.missing.length ? "t-caut" : "t-good",
+      h("div", { class: "card" }, h("p", { class: "small" }, "Ontario ads from employers with 25 or more staff must state expected pay and whether a vacancy exists."), gaps.missing.length ? h("ul", {}, gaps.missing.map((m) => h("li", {}, m))) : h("p", { class: "small" }, "Both were found in the ad."),
+        h("p", { class: "small muted" }, "Ask the employer. A missing line is not proof the job is fake. Smaller employers and some others are exempt."), h("p", { class: "small" }, h("a", { href: gaps.url, target: "_blank", rel: "noopener noreferrer" }, "Official Ontario rules"))));
     show(h("h1", {}, job.title), h("p", { class: "muted small" }, [job.company, where].filter(Boolean).join(" · ")), advCard,
       section("real", "Is the job real?", res.label, tone, jobCard, infoCard),
+      gapSec,
       section("scam", "Scam warning signs", scamN ? scamN + " found" : "None found", scamN ? "t-caut" : "t-good", scamCard),
       section("match", "Resume match", match[0], match[1], nextStep(res, fit, !!x.resumeText), fitCard, h("h2", {}, "Tips to tailor your resume"), tailorCard),
       section("visa", "Visa sponsorship", visa[0], visa[1], spBox),

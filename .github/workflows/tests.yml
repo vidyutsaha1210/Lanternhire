@@ -74,7 +74,7 @@ jobs:
       - name: Popup and autofill tests
         run: |
           fail=0
-          for t in tests/e2e.py tests/popup_extra.e2e.py tests/tabs.e2e.py tests/autofill_*.e2e.py; do
+          for t in tests/e2e.py tests/popup_extra.e2e.py tests/tabs.e2e.py tests/autofill_*.e2e.py tests/say.e2e.py; do
             out=$(timeout 300 python3 "$t" 2>&1) || { echo "$out"; echo "FAILED: $t"; fail=1; continue; }
             if echo "$out" | grep -q '^FAIL'; then echo "$out"; echo "FAILED: $t"; fail=1; fi
           done

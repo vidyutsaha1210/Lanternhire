@@ -8,7 +8,7 @@
   // sponsorResults: JC_sponsor.lookup(...).results. Only lists that are loaded (listed / not_listed) are recorded.
   function sponsorStates(results, dates) {
     const out = {};
-    (results || []).forEach((r) => { if (r && (r.status === "listed" || r.status === "not_listed") && NAMES[r.country]) out[r.country] = { s: r.status === "listed" ? "listed" : "not_listed", d: clip((dates && dates[r.country]) || "", 10) }; });
+    (results || []).forEach((r) => { if (r && (r.status === "listed" || r.status === "not_listed") && NAMES[r.country]) out[r.country] = { s: r.status === "listed" && !r.longer ? "listed" : "not_listed", d: clip((dates && dates[r.country]) || "", 10) }; });
     return out;
   }
   function snapshot(o) {

@@ -1,5 +1,11 @@
 # Changelog
 
+## 3.1.0, unreleased (extension and site)
+- New: "Say it once". Type several job-search tasks (or speak them, where the browser can turn speech into text on the device), check what was understood, and get one report. It asks before closing a job and never applies or sends anything.
+- Saved jobs keep the ad text on the device so they can be compared later.
+- Job check: reads pay written in the ad text, handles ads naming several countries, notices visa support and required languages, matches longer legal company names on sponsor lists (marked to be checked), and notes ads open for more than 180 days.
+- Privacy policy: covers saved ad text and voice input.
+
 ## Site and data, 2026-12-24 (third)
 - Netherlands: 2027 salary figures for highly skilled migrants (from 1 January 2027).
 - Netherlands: the highly skilled migrant steps no longer say who pays the application fee (the official page does not say).

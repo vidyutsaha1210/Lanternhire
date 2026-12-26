@@ -14,16 +14,17 @@
   const CITIES = { LONDON: "GB", MANCHESTER: "GB", EDINBURGH: "GB", SYDNEY: "AU", MELBOURNE: "AU", DUBLIN: "IE", PARIS: "FR", BERLIN: "DE", MUNICH: "DE", MÜNCHEN: "DE", HAMBURG: "DE", AMSTERDAM: "NL", WARSAW: "PL", WARSZAWA: "PL", KRAKOW: "PL", KRAKÓW: "PL", WROCLAW: "PL", WROCŁAW: "PL", GDANSK: "PL", GDAŃSK: "PL", PRAGUE: "CZ", MADRID: "ES", BARCELONA: "ES", LISBON: "PT", ROME: "IT", MILAN: "IT", HELSINKI: "FI", COPENHAGEN: "DK", STOCKHOLM: "SE", OSLO: "NO", ZURICH: "CH", ZÜRICH: "CH", VIENNA: "AT", BRUSSELS: "BE", BUDAPEST: "HU", BUCHAREST: "RO", SOFIA: "BG", VILNIUS: "LT", TALLINN: "EE", RIGA: "LV", ATHENS: "GR", ISTANBUL: "TR", TORONTO: "CA", VANCOUVER: "CA", MONTREAL: "CA", MONTRÉAL: "CA", OTTAWA: "CA", CALGARY: "CA", BANGALORE: "IN", BENGALURU: "IN", HYDERABAD: "IN", MUMBAI: "IN", DELHI: "IN", "NEW DELHI": "IN", GURGAON: "IN", GURUGRAM: "IN", NOIDA: "IN", PUNE: "IN", CHENNAI: "IN", TOKYO: "JP", SEOUL: "KR", SHANGHAI: "CN", BEIJING: "CN", SHENZHEN: "CN", TAIPEI: "TW", MANILA: "PH", "TEL AVIV": "IL", "SAO PAULO": "BR", "SÃO PAULO": "BR", "MEXICO CITY": "MX", "BUENOS AIRES": "AR", "NEW YORK": "US", "NEW YORK CITY": "US", "SAN FRANCISCO": "US", "SAN JOSE": "US", "LOS ANGELES": "US", SEATTLE: "US", AUSTIN: "US", BOSTON: "US", CHICAGO: "US", ATLANTA: "US", DENVER: "US", DALLAS: "US", HOUSTON: "US", MIAMI: "US", "WASHINGTON, D.C.": "US", "WASHINGTON DC": "US", "WASHINGTON, DC": "US", "PALO ALTO": "US", "MOUNTAIN VIEW": "US", "MENLO PARK": "US", SUNNYVALE: "US", "SANTA CLARA": "US", "REDWOOD CITY": "US", PHILADELPHIA: "US", PITTSBURGH: "US", "SALT LAKE CITY": "US" };
   const US_ST = new Set("AL AK AZ AR CA CO CT DE FL GA HI ID IL IN IA KS KY LA ME MD MA MI MN MS MO MT NE NV NH NJ NM NY NC ND OH OK OR PA RI SC SD TN TX UT VT VA WA WV WI WY DC".split(" "));
   const CA_PR = new Set("ON BC QC AB NS NB MB SK PE NL".split(" "));
-  function fromLocation(text) {
-    const t = String(text || "").slice(0, 400); if (!t.trim()) return null;
+  function fromLocation(text) { const all = allIn(text); return all.length === 1 ? all[0] : null; }
+  function allIn(text) {
+    const t = String(text || "").slice(0, 400); if (!t.trim()) return [];
     const found = new Set(); const up = t.toUpperCase();
     for (const k of Object.keys(NAMES)) { if (k.endsWith("_")) continue; const i = up.indexOf(k); if (i < 0) continue; const before = i === 0 ? " " : up[i - 1], after = i + k.length >= up.length ? " " : up[i + k.length]; if (!/[A-Z0-9\u00C0-\u024F]/.test(before) && !/[A-Z0-9\u00C0-\u024F]/.test(after)) found.add(NAMES[k]); }
     for (const k of Object.keys(CITIES)) { const i = up.indexOf(k); if (i < 0) continue; const before = i === 0 ? " " : up[i - 1], after = i + k.length >= up.length ? " " : up[i + k.length]; if (!/[A-Z0-9\u00C0-\u024F]/.test(before) && !/[A-Z0-9\u00C0-\u024F]/.test(after)) found.add(CITIES[k]); }
     // "City, ST" at the end of a place (also before "- Remote", "or Remote", a slash or a number): a US state or Canadian province code
     const re = /,\s*([A-Z]{2})(?=\s*(?:$|[;|\/(\-\u2013\u2014]|\d|or\b|and\b|remote\b|hybrid\b))/gi; let m;
     while ((m = re.exec(t)) !== null) { const st = m[1].toUpperCase(); if (m[1] !== st) continue; if (US_ST.has(st)) found.add("US"); else if (CA_PR.has(st)) found.add("CA"); }
-    return found.size === 1 ? [...found][0] : null;
+    return [...found];
   }
-  const api = { guess, fromLocation };
+  const api = { guess, fromLocation, allIn };
   if (typeof module !== "undefined" && module.exports) module.exports = api; else root.JC_countries = api;
 })(typeof self !== "undefined" ? self : this);

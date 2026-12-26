@@ -106,7 +106,7 @@
     drawNav(); const { tracker } = await store.get("tracker"), list = ((tracker && tracker.jobs) || []).slice().sort((a, b) => b.savedAt - a.savedAt);
     const open = h("button", { class: "btn primary", id: "jobs-open" }, "Open full list"); open.onclick = () => openPage("tracker.html");
     const LABEL = { saved: "Saved", applied: "Applied", interview: "Interview", offer: "Offer", rejected: "Rejected", closed: "Closed" };
-    show(h("h1", {}, "My jobs"), list.length ? h("div", { class: "card" }, ...list.slice(0, 8).map((j) => h("div", { class: "kv" }, h("span", {}, /^https?:/i.test(j.url) ? h("a", { href: j.url, target: "_blank", rel: "noopener noreferrer" }, j.title) : j.title, h("span", { class: "small muted" }, " · " + j.company)), h("b", { class: "small" }, LABEL[j.status] || "Saved")))) : h("p", { class: "muted" }, "No saved jobs yet. Open a job and press Save this job."), h("p", {}, open), h("p", { class: "small muted" }, "Notes, follow-up dates and the daily check are on the full list. Stored only in this browser."));
+    show(h("h1", {}, "My jobs"), list.length ? h("div", { class: "card" }, ...list.slice(0, 8).map((j) => h("div", { class: "kv" }, h("span", {}, /^https?:/i.test(j.url) ? h("a", { href: j.url, target: "_blank", rel: "noopener noreferrer" }, j.title) : j.title, h("span", { class: "small muted" }, " · " + j.company)), h("b", { class: "small" }, LABEL[j.status] || "Saved")))) : h("p", { class: "muted" }, "No saved jobs yet. Open a job and press Save this job."), h("p", {}, open), sayButton(), h("p", { class: "small muted" }, "Notes, follow-up dates and the daily check are on the full list. Stored only in this browser."));
   }
   async function sponsorsView() {
     drawNav(); const out = h("div", { id: "sp-out" });
@@ -196,7 +196,7 @@
         if (r.fromAnswers) fl.push(li(r.fromAnswers + " from your saved answers", "good"));
         const total = r.count || 0;
         if (total) { try { const got = await readJob(), job = got && got.job; if (job && job.title && job.url) { const { tracker: t0 } = await store.get("tracker"); const base0 = t0 || { jobs: [] };
-          if (JC_tracker.isSaved(base0, job)) fl.push(li("This job is already in your tracker.", "good")); else { await store.set({ tracker: JC_tracker.save(base0, job, "", Date.now(), null) }); fl.push(li("Added to your tracker as Saved. Mark it Applied after you submit.", "good")); } } } catch (e) {} }
+          if (JC_tracker.isSaved(base0, job)) fl.push(li("This job is already in your tracker.", "good")); else { const t9 = JC_tracker.save(base0, job, "", Date.now(), null); await store.set({ tracker: t9 }); await keepAd(t9, job); fl.push(li("Added to your tracker as Saved. Mark it Applied after you submit.", "good")); } } } catch (e) {} }
         out.replaceChildren(h("div", { class: "card", id: "resume-fill-result" }, h("div", { class: "lab" }, total ? "Form filled. Please check it." : "Nothing to fill on this page"), h("p", { class: "small muted" }, total ? "You press Submit, not us. Filled " + total + " field" + (total === 1 ? "" : "s") + "." : (r.frameDeclined ? "The form is inside a frame from " + r.frameDeclined.map((o) => o.replace("https://", "")).join(", ") + ". Permission for it was not given, so nothing was filled. Press Fill again and allow it, or use Quick copy." : "I found no empty fields I could match here. Some sites keep the form in a frame; use Quick copy there.")), fl.length ? h("ul", {}, fl) : "",
           (r.left && r.left.length) ? h("div", {}, h("div", { class: "lab" }, "Left for you · " + r.left.length), h("ul", {}, r.left.map((q) => li(q, "caution")))) : "",
           (r.unmatched && r.unmatched.length) ? h("div", {}, h("div", { class: "lab" }, "Could not match · " + r.unmatched.length), h("ul", {}, r.unmatched.map((q) => li(q, "caution")))) : ""));
@@ -209,6 +209,9 @@
     if (jobCache) return jobCache; const tabId = await activeTabId();
     try { const r = await chrome.scripting.executeScript({ target: { tabId }, files: ["lib/extract.js"] }); return (jobCache = { job: r && r[0] && r[0].result }); } catch (e) { return (jobCache = { error: true }); }
   }
+  // The ad text of a saved job stays on this device, for "Say it once".
+  async function keepAd(tracker, job) { const cur = (await store.get(JC_adtext.KEY))[JC_adtext.KEY]; await store.set({ [JC_adtext.KEY]: JC_adtext.keep(cur, tracker, JC_tracker.idOf(JC_tracker.keyOf(job)), job.description) }); }
+  const sayButton = () => { const b = h("button", { class: "btn", id: "open-say" }, "Say it once"); b.onclick = () => openPage("say.html"); return h("p", {}, b, h("span", { class: "small muted" }, " Several tasks in one request")); };
   async function jobView() {
     const { resume, settings } = await store.get(["resume", "settings"]); drawNav();
     const got = await readJob();
@@ -216,18 +219,19 @@
     const job = got.job;
     if (job && job.source === "page" && !job.datePosted) { const d = await withTimeout(JC_ats.publishedDate(job, FETCH), 6000, ""); if (d) job.datePosted = d; }
     if (!job || (job.source !== "jsonld" && job.source !== "page") || !job.title) return show(h("h1", {}, "No job found on this page"), h("p", { class: "muted" }, "Open a single job posting and click the button again. Some sites don't publish the details this check needs."), h("p", { class: "small muted" }, "Your resume rating is under 'Resume'."), h("h2", {}, "Application form?"), ...fillControls());
-    if (!job.country) { const g = JC_countries.fromLocation([job.city, job.region].filter(Boolean).join(", ")); if (g) job.country = g; } // pages like Lever and Greenhouse give only a place text
+    JC_check.prepare(job);
     const needs = !!(settings && settings.needsSponsorship);
     const [onSite, hist] = await Promise.all([withTimeout(JC_ats.checkOnSite(job, FETCH), 9000, { status: "unknown", reason: "timed out" }), store.get("history")]);
     const rec = JC_history.record(hist.history || {}, job, Date.now()); await store.set({ history: rec.store });
     const res = JC_score.evaluate(job, { now: Date.now(), onSite, repost: rec.repost }); res.pattern = onSite.pattern;
-    const need = JC_sponsor.listsToLoad(job.country); const lists = {}; // only the lists this job needs, read together
+    const need = JC_check.listsFor(job); const lists = {}; // only the lists this job needs, read together
     (await Promise.all(need.map((k) => getJson("data/sponsors_" + k + ".json")))).forEach((d, i) => { lists[need[i]] = d; });
-    const sp = JC_sponsor.lookup(job.company, job.country, lists); const man = (await getJson("data/list-dates.json")) || {};
+    const sp = JC_sponsor.lookup(job.company, job.countries || job.country, lists); const man = (await getJson("data/list-dates.json")) || {};
     const pindex = (await getJson("packs/countries/index.json")) || { countries: [] }; const packs = { index: pindex };
     const fit = resume ? JC_fit.fit(resume.text, job, resume.analysis.stats.years) : { level: "unknown", reason: "Add your resume (tab \"Resume\") to see how you match this job." }; const internal = JC_internal.clues(job, { repost: rec.repost });
     const nosp = JC_nosponsor.check(job); const scam = JC_scam.flags(job);
-    const adv = JC_advice.decide({ job: res, fit, internal, needsSponsorship: needs, sponsor: sp, hasResume: !!resume, nosponsor: nosp, scam }); const { tracker } = await store.get("tracker");
+    const adv = JC_advice.decide({ job: res, fit, internal, needsSponsorship: needs, sponsor: sp, hasResume: !!resume, nosponsor: nosp, scam, language: JC_language.required(job) }); const { tracker } = await store.get("tracker");
+    if (tracker && JC_tracker.isSaved(tracker, job)) await keepAd(tracker, job);
     render(job, res, sp, packs, fit, internal, adv, needs, { sp, lists, man, resumeText: resume ? resume.text : "", years: resume ? resume.analysis.stats.years : 0, nosp, scam, tracker: tracker || { jobs: [] }, res });
   }
   const REPORT_MAIL = "mailto:hello@getlanternhire.com?subject=" + encodeURIComponent("Lanternhire: mistake report") + "&body=" + encodeURIComponent("What looks wrong, and what is right (please do not include personal details):\n\n");
@@ -271,7 +275,7 @@
     shown.forEach((r) => { const name = NAMES[r.country];
       const rel = r.status === "not_listed" && r.related && r.related.length ? " Similar listed names (check if it is the same company): " + r.related.join(", ") + "." : "";
       const t = r.status === "listed" ? (LISTED[r.country] || "Appears in the official list (" + r.n + " record" + (r.n === 1 ? "" : "s") + "). This shows past sponsorship, not a promise for this job.") + (LISTED[r.country] && r.country !== "ie" ? " (" + r.n + " record" + (r.n === 1 ? "" : "s") + ")" : "") : r.status === "not_listed" ? (NOT[r.country] || "Not found under this exact name. The company may use another name, or may not sponsor.") + rel : "Official list not loaded yet.";
-      spBox.append(h("p", { class: "small" }, h("b", {}, name + ": "), t, r.status === "listed" && r.matchType === "variant" ? h("span", { class: "caution" }, " Matched on a similar company name, so check it is the same company.") : "", r.status === "listed" && ROUTE_LISTS.has(r.country) && Array.isArray(r.routes) && r.routes.length ? h("span", { class: "muted", "data-routes": r.country }, " Routes on this list: " + r.routes.slice(0, 4).join(", ") + (r.routes.length > 4 ? " and more" : "") + ".") : "")); });
+      spBox.append(h("p", { class: "small" }, h("b", {}, name + ": "), t, r.status === "listed" && r.matchType === "variant" ? h("span", { class: "caution" }, " Matched on a similar company name (listed as \u201c" + r.matchedKey + "\u201d), so check it is the same company.") : "", r.status === "listed" && ROUTE_LISTS.has(r.country) && Array.isArray(r.routes) && r.routes.length ? h("span", { class: "muted", "data-routes": r.country }, " Routes on this list: " + r.routes.slice(0, 4).join(", ") + (r.routes.length > 4 ? " and more" : "") + ".") : "")); });
     if (skipped > 0) spBox.append(h("p", { class: "small muted", id: "sp-rest" }, shown.length ? "Not found in the " + skipped + " other loaded list" + (skipped === 1 ? "" : "s") + " (" + rows.filter((r) => r.status !== "listed").map((r) => NAMES[r.country]).join(", ") + ")." : "Not found under this exact name in any of the " + skipped + " loaded official lists (" + rows.map((r) => NAMES[r.country]).join(", ") + ")."));
     if (job.company && x.sp && x.sp.results && x.sp.results.some((r) => r.status === "listed")) { const rp = h("a", { href: JC_sponsor.reportWrongMatchMailto({ company: job.company, country: job.country, results: x.sp.results }), id: "report-match", class: "small" }, "Report a wrong match"); spBox.append(h("p", {}, rp)); }
     const man = x.man || {}; // when each bundled list was built (written by the daily data bot)
@@ -300,7 +304,7 @@
       const c = d && d.countries[payCode]; if (!c) return;
       const me = kept.fitMe || {}, prof = kept[JC_profile.KEY] ? JC_profile.clean(kept[JC_profile.KEY]) : null;
       const degree = me.degree || degreeFrom(prof);
-      const listed = sp && sp.results && sp.results.some((r) => r.status === "listed") ? true : sp && sp.countryKnown && job.company ? false : null;
+      const listed = sp && sp.results && sp.results.some((r) => r.status === "listed" && !r.longer) ? true : sp && sp.countryKnown && job.company && !sp.results.some((r) => r.longer) ? false : null;
       const box = h("div", { id: "visa-fit" });
       const draw = (who) => {
         const f = JC_visafit.assess(d, rules, { code: payCode, salary: job.salary, sponsorListed: listed }, who, new Date().toISOString().slice(0, 10));
@@ -336,7 +340,7 @@
       const pc = guess && packs.index.countries.find((c) => c.code === guess);
       const ev = JC_evidence.snapshot({ now: Date.now(), verdict: x.res.label, posted: job.datePosted, appVersion: chrome.runtime.getManifest().version, sponsorResults: x.sp && x.sp.results, listDates: dates, pack: pc ? { country: pc.code, updated: pc.updated, checked: pc.checked, review: pc.review } : null });
       const had = (t0 && t0.jobs || []).some((j) => j.id === JC_tracker.idOf(JC_tracker.keyOf(job)) && j.evidence);
-      await store.set({ tracker: had ? t1 : JC_tracker.setEvidence(t1, JC_tracker.idOf(JC_tracker.keyOf(job)), ev) }); saveBtn.textContent = "Saved ✓"; };
+      await store.set({ tracker: had ? t1 : JC_tracker.setEvidence(t1, JC_tracker.idOf(JC_tracker.keyOf(job)), ev) }); await keepAd(t1, job); saveBtn.textContent = "Saved ✓"; };
     const permitBtn = h("button", { class: "btn", id: "open-permit" }, "Permit finder"); permitBtn.onclick = () => chrome.tabs.create({ url: chrome.runtime.getURL("permit.html" + (job.country ? "?country=" + encodeURIComponent(String(job.country).toLowerCase()) : "")) });
     const tailorCard = h("div", { class: "card", id: "tailor" }); try { if (!x.resumeText) throw new Error("no resume"); const t = JC_tailor.analyze(x.resumeText, job.description || "", { title: job.title });
       if (t.missing.length) { tailorCard.append(h("p", { class: "small" }, h("b", {}, "Words to consider adding, if true for you:")), h("div", {}, t.missing.slice(0, 8).map((m) => h("span", { class: "tag no" }, m.term)))); }

@@ -47,7 +47,7 @@ On a job posting, click Lanternhire to see the advice first, then one line per c
 - Stays current: sponsor lists and country information update automatically from the Lanternhire website, without an account. You can turn it off.
 - Document checklist: tick off the documents an official page lists for a route, with your own dates, plus the official steps in plain words. It only repeats what the government page says.
 - Compare countries: work-permit routes, processing times and official links side by side.
-- Optional on-device AI help (letter polish, posting summary) when Chrome offers its built-in model. It runs on the browser's own model.
+- Optional on-device AI help (letter polish, posting summary) when your browser offers a built-in model. It runs on the browser's own model.
 
 Your saved information is kept on your device. See the privacy policy for details.
 

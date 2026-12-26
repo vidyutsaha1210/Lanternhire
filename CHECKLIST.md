@@ -9,6 +9,7 @@ Pending items only, one line each. Rules and details live in `CLAUDE.md` and `do
 
 ### Claude
 - Edge: 3.1.0 is saved as a draft; publish it after 3.0.0 is Published. Scan the installed 3.1.0 once Chrome serves it.
+- With the next version: review the Chrome and Edge store listings (description incl. "Say it once", screenshots, privacy answers) and update them.
 - After that release: "Laid off? Start here" (US, UK, Netherlands; mock-ups for approval first).
 - Edge 3.0.0: check until Published.
 

@@ -8,6 +8,7 @@ Pending items only, one line each. Rules and details live in `CLAUDE.md` and `do
 - Vidyut: try voice with your microphone in "Say it once" (3.1.0 is now live on Chrome).
 - Vidyut: try the new test copy: Apply first (include one Indeed page), waiting-for-reply in My jobs, and an Ontario job ad.
 - Vidyut: decide on the "upload resume once, get daily matches" idea (nothing is built until then).
+- Vidyut: approve or change the "role suggestions from resume" idea; a private test copy is built only after your yes (screens shown first).
 
 ### Claude
 - Check that Chrome publishes 3.1.1 (submitted, pending review) and that the store description shows "Say it once".

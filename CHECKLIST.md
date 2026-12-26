@@ -5,7 +5,7 @@ Pending items only, one line each. Rules and details live in `CLAUDE.md` and `do
 
 ### Vidyut
 
-- Test "Say it once" (version 3.1.0 test copy) on your computer, then approve the new "Say it once" button and the release.
+- Say yes or no to releasing 3.1.0 (tested by Claude; try voice with your microphone when you can).
 
 ### Claude
 - Release 3.1.0 ("Say it once" and trial fixes) after your test and yes; then one deep scan.

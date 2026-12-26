@@ -9,6 +9,6 @@ One typed or spoken request runs several job-search tasks Lanternhire already do
 - Asks first: closing or removing a job, any new site access. Never: submit, send, accept terms, spend, share data, delete permanently.
 - Every task ends Done, Partly done or Couldn't do, with the reason.
 - Needs: keep a trimmed copy of the ad text on the device when saving (not in the sync code); privacy policy and in-product notice; nothing automated on LinkedIn.
-- Ships with the 10-ad trial fixes (docs/TRIAL-2026-12-26.md), those ads as tests. The owner tests before release.
+- Ships with the 10-ad trial fixes (docs/TRIAL-2026-12-26.md), those ads as tests. Includes an "open for a long time" note for old ads, verdict unchanged (owner, 26 Dec). The owner tests before release.
 - Success after 6 weeks: 50 weekly users (store), 10 feedback emails sent by users, 5 asking for more tasks.
 - Screens approved: command box, "what I understood" list, one report; phone view.

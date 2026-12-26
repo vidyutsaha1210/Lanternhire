@@ -9,6 +9,7 @@ Pending items only, one line each. Rules and details live in `CLAUDE.md` and `do
 
 ### Claude
 - Build "Say it once" with the 10-ad trial fixes as one release (docs/SAY-IT-ONCE.md); ask before releasing.
+- After that release: "Laid off? Start here" (US, UK, Netherlands; mock-ups for approval first).
 - Edge 3.0.0: check until Published.
 
 ## Future / Upcoming tasks

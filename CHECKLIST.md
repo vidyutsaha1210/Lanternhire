@@ -5,9 +5,10 @@ Pending items only, one line each. Rules and details live in `CLAUDE.md` and `do
 
 ### Vidyut
 
-- Nothing pending.
+- Try Lanternhire on 10 real job ads and share what it showed, right or wrong.
 
 ### Claude
+- Review Vidyut's 10-job trial and list fixes (brainstorm before any build).
 - Edge 3.0.0: check until Published.
 
 ## Future / Upcoming tasks

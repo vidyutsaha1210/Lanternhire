@@ -9,6 +9,7 @@ Pending items only, one line each. Rules and details live in `CLAUDE.md` and `do
 
 ### Claude
 - Edge: 3.1.0 is saved as a draft; publish it after 3.0.0 is Published. Scan the installed 3.1.0 once Chrome serves it.
+- "Apply first" test version: mock-up awaits Vidyut's approval; then build a private test copy, test with his resume and real ads (India and elsewhere). No release without his yes.
 - With the next version: review the Chrome and Edge store listings (description incl. "Say it once", screenshots, privacy answers) and update them.
 - After that release: decide on the research advice (drop the separate "Laid off" page, lead with "is this job worth applying to?"); any screen change needs mock-ups first.
 - Edge 3.0.0: check until Published.

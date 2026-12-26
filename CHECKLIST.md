@@ -5,10 +5,10 @@ Pending items only, one line each. Rules and details live in `CLAUDE.md` and `do
 
 ### Vidyut
 
-- Try Lanternhire on 10 real job ads and share what it showed, right or wrong.
+- Choose which 10-ad trial fixes go in the next release (docs/TRIAL-2026-12-26.md).
 
 ### Claude
-- Review Vidyut's 10-job trial and list fixes (brainstorm before any build).
+- Plan the chosen trial fixes (no build before approval).
 - Edge 3.0.0: check until Published.
 
 ## Future / Upcoming tasks

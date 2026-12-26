@@ -26,7 +26,7 @@ def mock_ats(route):
     if "boards-api.greenhouse.io/v1/boards/zetalabs/" in u: return route.fulfill(json={"jobs": [{"title": "Sales Lead"}]})
     return route.fulfill(status=404, body="{}")
 with sync_playwright() as p:
-    ctx = p.chromium.launch_persistent_context(tempfile.mkdtemp(), headless=False, args=["--headless=new", f"--disable-extensions-except={EXT}", f"--load-extension={EXT}"])
+    ctx = p.chromium.launch_persistent_context(tempfile.mkdtemp(), headless=False, args=["--headless=new", "--host-resolver-rules=MAP getlanternhire.com 0.0.0.0", f"--disable-extensions-except={EXT}", f"--load-extension={EXT}"])
     ctx.route("**/boards-api.greenhouse.io/**", mock_ats); ctx.route("**/api.lever.co/**", mock_ats); ctx.route("**/api.ashbyhq.com/**", mock_ats); ctx.route("**/apply.workable.com/**", mock_ats)
     sw = ctx.service_workers[0] if ctx.service_workers else ctx.wait_for_event("serviceworker", timeout=15000)
     ext_id = sw.url.split("/")[2]; errs = []
@@ -41,7 +41,7 @@ with sync_playwright() as p:
     t1 = pop.inner_text("#app"); check("Add resume tab asks for the resume", "Start with your resume" in t1 and "never uploaded" in t1, t1[:60])
     pop.set_input_files("#resume-file", "tests/fixtures/resume.docx"); pop.wait_for_selector("#resume-score", timeout=15000)
     check("docx resume upload gets a rating", "/ 100" in pop.inner_text("#resume-score"), pop.inner_text("#app")[:80])
-    pop.screenshot(path="/home/claude/jc/tests/shot_resume.png", full_page=True)
+    pop.screenshot(path=tempfile.gettempdir() + "/shot_resume.png", full_page=True)
     pop.click("#resume-delete"); pop.wait_for_selector("#resume-text"); pop.fill("#resume-text", open("tests/fixtures/resume.txt").read()); pop.click("#resume-save"); pop.wait_for_selector("#resume-score")
     check("pasted resume also works", "/ 100" in pop.inner_text("#resume-score"))
     pop.click("#nav-job"); pop.wait_for_selector("#advice"); pop.evaluate("()=>document.querySelectorAll('details').forEach(d=>d.open=true)"); pop.wait_for_timeout(500)
@@ -64,7 +64,7 @@ with sync_playwright() as p:
     st = pop.evaluate("new Promise(r=>chrome.storage.local.get(['settings','tracker'],r))")
     check("tracker saved one job on device", len(st.get("tracker", {}).get("jobs", [])) == 1, st)
     check("settings merge keeps needsSponsorship", st.get("settings", {}).get("needsSponsorship") is True, st)
-    pop.screenshot(path="/home/claude/jc/tests/shot_fresh.png", full_page=True)
+    pop.screenshot(path=tempfile.gettempdir() + "/shot_fresh.png", full_page=True)
     pop = open_popup("old.html"); v = pop.text_content(".verdict"); check("120-day job on an unverified board is never Likely stale (age alone, no confirmed closure)", v != "Likely stale", v)
     pop = open_popup("expired.html"); v = pop.text_content(".verdict"); check("expired posting = Likely closed, end date passed", v == "Likely closed: its end date has passed", v)
     pop = open_popup("plain.html"); t2 = pop.inner_text("#app"); check("non-job page says no job found", "No job found" in t2, t2[:80])

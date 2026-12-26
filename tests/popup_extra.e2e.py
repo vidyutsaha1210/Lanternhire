@@ -33,7 +33,7 @@ threading.Thread(target=srv.serve_forever, daemon=True).start()
 R = []
 def check(n, ok, d=""): R.append((n, bool(ok), d)); print(("PASS " if ok else "FAIL ") + n + (" - " + str(d)[:300] if d and not ok else ""))
 with sync_playwright() as p:
-    ctx = p.chromium.launch_persistent_context(tempfile.mkdtemp(), headless=False, args=["--headless=new", f"--disable-extensions-except={EXT}", f"--load-extension={EXT}"])
+    ctx = p.chromium.launch_persistent_context(tempfile.mkdtemp(), headless=False, args=["--headless=new", "--host-resolver-rules=MAP getlanternhire.com 0.0.0.0", f"--disable-extensions-except={EXT}", f"--load-extension={EXT}"])
     ctx.route("**/boards-api.greenhouse.io/**", lambda r: r.fulfill(status=404, body="{}")); ctx.route("**/api.lever.co/**", lambda r: r.fulfill(status=404, body="{}")); ctx.route("**/api.ashbyhq.com/**", lambda r: r.fulfill(status=404, body="{}"))
     sw = ctx.service_workers[0] if ctx.service_workers else ctx.wait_for_event("serviceworker", timeout=15000)
     ext_id = sw.url.split("/")[2]; errs = []

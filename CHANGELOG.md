@@ -1,5 +1,10 @@
 # Changelog
 
+## 3.2.1, 2026-12-26 (extension and alerts service)
+- Security: in email-alert sign-up, a second sign-up can no longer overwrite a subscription that is being confirmed (AI Scan 65). Released outside the monthly window at the owner's request, because it is a security fix on the live service.
+- New: job pages on Platsbanken (Sweden), InfoJobs (Spain) and France Travail are read.
+- Fixed: USAJOBS pages show the agency name and the fuller job text.
+
 ## 3.2.0, 2026-12-26 (extension and site)
 - New: "Apply first" sorts saved jobs by deal-breakers, on the device.
 - New: "Roles to try" suggests job titles from the saved resume. Job titles include information from the O*NET 31.1 Database (credited on the screen).

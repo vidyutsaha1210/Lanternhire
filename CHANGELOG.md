@@ -1,5 +1,11 @@
 # Changelog
 
+## 3.1.1, 2026-12-26 (extension and site)
+- Fixed: LinkedIn skill lists no longer run into one word, and the posting date on the search view comes from the open job.
+- Fixed: Indeed pages with style code inside the ad are read cleanly.
+- Fixed: Pracuj.pl ad text, Canada Job Bank pages and job data with raw line breaks (Net-Empregos) are now read.
+- Site: the home page says which kind of job pages can be read (not every site) and mentions "Say it once".
+
 ## 3.1.0, 2026-12-26 (extension and site)
 - New: "Say it once". Type several job-search tasks (or speak them, where the browser can turn speech into text on the device), check what was understood, and get one report. It asks before closing a job and never applies or sends anything.
 - Saved jobs keep the ad text on the device so they can be compared later.

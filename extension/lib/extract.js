@@ -4,7 +4,7 @@ function __jcExtract() {
   const out = { url: location.href, host: location.hostname, source: "none" };
   const nodes = [];
   const walk = (x) => { if (!x) return; if (Array.isArray(x)) return x.forEach(walk); if (typeof x === "object") { nodes.push(x); if (x["@graph"]) walk(x["@graph"]); } };
-  document.querySelectorAll('script[type="application/ld+json"]').forEach((s) => { try { walk(JSON.parse(s.textContent)); } catch (e) {} });
+  document.querySelectorAll('script[type="application/ld+json"]').forEach((s) => { try { walk(JSON.parse(s.textContent)); } catch (e) { try { walk(JSON.parse(s.textContent.replace(/[\u0000-\u001f]+/g, " "))); } catch (e2) {} } }); // some boards (Net-Empregos) leave raw line breaks inside the text
   const isJob = (n) => { const t = n["@type"]; return t === "JobPosting" || (Array.isArray(t) && t.includes("JobPosting")); };
   // A list page (many JobPosting records, for example a job-board home page) is not one job: read none of them.
   const jobNodes = nodes.filter(isJob);
@@ -27,6 +27,10 @@ function __jcExtract() {
     if (!out.country && jp.applicantLocationRequirements) out.country = text(jp.applicantLocationRequirements);
     const raw = text(jp.description).slice(0, 200000); // capped before any pattern runs on it
     out.description = raw ? (new DOMParser().parseFromString(raw.replace(/<\/?(li|p|div|h[1-6]|br|tr|td|ul|ol|section|article)\b[^>]{0,300}>/gi, " "), "text/html").body.textContent || "").replace(/\s+/g, " ").trim().slice(0, 20000) : "";
+    if (out.description.length < 200) { // some boards (for example Pracuj.pl) leave "description" empty and put the ad in these fields
+      const more = [jp.responsibilities, jp.experienceRequirements, jp.qualifications, jp.skills, jp.jobBenefits].flat().filter((v) => typeof v === "string").join(" ").slice(0, 100000);
+      if (more) out.description = (out.description + " " + (new DOMParser().parseFromString(more.replace(/<[^>]{0,300}>/g, " "), "text/html").body.textContent || "")).replace(/\s+/g, " ").trim().slice(0, 20000);
+    }
     out.hasSalary = !!jp.baseSalary;
     // schema.org baseSalary: MonetaryAmount {currency, value: number | QuantitativeValue {value|minValue|maxValue, unitText}}
     try {
@@ -45,6 +49,35 @@ function __jcExtract() {
     out.directApply = jp.directApply === true || jp.directApply === "true";
   } else {
     const clean = (t) => String(t || "").replace(/\s+/g, " ").trim();
+    // The visible words of an element. List items and line breaks are kept apart ("ISPF" and "SDSF" must not become one word),
+    // and style or script blocks inside it (Indeed has them) are not part of the ad.
+    const BLOCK = "br,li,p,div,h1,h2,h3,h4,h5,h6,tr,td,ul,ol,section,article";
+    const words = (e) => { if (!e.querySelector || !e.querySelector(BLOCK + ",style,script,noscript")) return clean(e.textContent); const k = e.cloneNode(true); k.querySelectorAll("style,script,noscript").forEach((x) => x.remove()); k.querySelectorAll(BLOCK).forEach((x) => { x.before(" "); x.after(" "); }); return clean(k.textContent); };
+    // Canada's Job Bank marks the job up as schema.org "RDFa" (property attributes).
+    try {
+      const all = /(^|\.)jobbank\.gc\.ca$/i.test(location.hostname) ? document.querySelectorAll('[typeof~="JobPosting"]') : [];
+      if (all.length === 1) {
+        const r = all[0], one = (n) => r.querySelector('[property~="' + n + '"]');
+        const val = (n) => { const e = one(n); return e ? clean(e.getAttribute("content") || e.textContent) : ""; };
+        const title = val("title");
+        if (title) {
+          out.source = "page"; out.title = title;
+          out.company = clean((val("hiringOrganization") || "").replace(/This link will open in a new window/i, ""));
+          const day = new Date(val("datePosted").replace(/^[^A-Z0-9]*Posted on\s*/i, "") + " 12:00 UTC");
+          const iso = /^\d{4}-\d{2}-\d{2}/.exec(val("datePosted"));
+          out.datePosted = iso ? iso[0] : isFinite(day.getTime()) ? day.toISOString().slice(0, 10) : "";
+          out.validThrough = val("validThrough"); out.employmentType = val("employmentType"); out.identifier = "";
+          out.city = val("addressLocality"); out.region = val("addressRegion"); out.country = "CA"; out.remote = false;
+          const parts = [...r.querySelectorAll('[property~="description"], [property~="responsibilities"], [property~="experienceRequirements"], [property~="skills"], [property~="jobBenefits"]')];
+          out.description = parts.filter((e) => !parts.some((o) => o !== e && o.contains(e))).map(words).join(" ").slice(0, 20000);
+          const num = (n) => { const x = parseFloat(val(n).replace(/[^0-9.]/g, "")); return x > 0 ? x : null; };
+          const min = num("minValue") || num("maxValue"), max = num("maxValue") || min, per = val("unitText").toUpperCase(), cur = val("currency").toUpperCase();
+          if (min) out.salary = { min, max, currency: /^[A-Z]{3}$/.test(cur) ? cur : "", period: ["HOUR", "DAY", "WEEK", "MONTH", "YEAR"].includes(per) ? per : "" };
+          out.hasSalary = !!min; out.directApply = false;
+          return out;
+        }
+      }
+    } catch (e) {}
     // Pages that publish the job as schema.org "microdata" (attributes in the page) instead of a script block, for example SmartRecruiters.
     try {
       const mr = document.querySelector('[itemscope][itemtype*="schema.org/JobPosting"]');
@@ -57,7 +90,7 @@ function __jcExtract() {
           out.datePosted = mp("datePosted"); out.validThrough = mp("validThrough"); out.employmentType = mp("employmentType"); out.identifier = "";
           out.city = mp("addressLocality"); out.region = mp("addressRegion"); out.country = mp("addressCountry");
           out.remote = /^remote$/i.test(out.region) || /telecommute/i.test(mp("jobLocationType")); if (/^remote$/i.test(out.region)) out.region = "";
-          const de = mr.querySelector('[itemprop="description"]'); out.description = de ? clean(de.textContent).slice(0, 20000) : "";
+          const de = mr.querySelector('[itemprop="description"]'); out.description = de ? words(de).slice(0, 20000) : "";
           out.hasSalary = !!mr.querySelector('[itemprop="baseSalary"]'); out.directApply = false;
           return out;
         }
@@ -68,7 +101,7 @@ function __jcExtract() {
     out.company = og("og:site_name") || "";
     // Newer Greenhouse job pages (job-boards.greenhouse.io) publish no schema.org data: read the visible page instead.
     if (/(^|\.)greenhouse\.io$/i.test(location.hostname)) {
-      const q = (sel) => { const e = document.querySelector(sel); return e ? e.textContent.replace(/\s+/g, " ").trim() : ""; };
+      const q = (sel) => { const e = document.querySelector(sel); return e ? words(e) : ""; };
       const dt = /^Job Application for (.+?) at .+$/.exec(document.title || "");
       const title = q(".job__title h1") || (dt ? dt[1].trim() : "") || q("h1") || q(".job__title") || og("og:title");
       if (title) {
@@ -84,10 +117,10 @@ function __jcExtract() {
       }
     }
     // LinkedIn and Indeed publish no schema.org data on job pages: read the visible page and the page title instead.
-    const qa = (sel) => { try { const e = document.querySelector(sel); return e ? clean(e.textContent) : ""; } catch (e) { return ""; } };
+    const qa = (sel) => { try { const e = document.querySelector(sel); return e ? words(e) : ""; } catch (e) { return ""; } };
     const relDate = (t) => { const m = /(\d+)\s*(minute|hour|day|week|month|year)s?\s+ago/i.exec(t || ""); if (!m) return /\b(just now|today)\b/i.test(t || "") ? new Date().toISOString().slice(0, 10) : /\byesterday\b/i.test(t || "") ? new Date(Date.now() - 864e5).toISOString().slice(0, 10) : ""; const days = { minute: 0, hour: 0, day: 1, week: 7, month: 30, year: 365 }[m[2].toLowerCase()] * Number(m[1]); return new Date(Date.now() - days * 864e5).toISOString().slice(0, 10); };
     const host = location.hostname;
-    const section = (re) => { try { const h = [...document.querySelectorAll("h1,h2,h3,h4,span,div")].find((e) => e.children.length === 0 && re.test(clean(e.textContent))); if (!h) return ""; let n = h.parentElement; for (let i = 0; n && i < 6; i++, n = n.parentElement) { const t = clean(n.textContent); if (t.length > 300) return t; } } catch (e) {} return ""; };
+    const section = (re) => { try { const h = [...document.querySelectorAll("h1,h2,h3,h4,span,div")].find((e) => e.children.length === 0 && re.test(clean(e.textContent))); if (!h) return ""; let n = h.parentElement; for (let i = 0; n && i < 6; i++, n = n.parentElement) { const t = words(n); if (t.length > 300) return t; } } catch (e) {} return ""; };
     // Personio career sites (company.jobs.personio.de / .com) publish no schema.org data: read the visible page.
     if (/\.jobs\.personio\.(de|com)$/i.test(host) && /^\/job\/\d+/.test(location.pathname)) {
       const title = qa("h1");
@@ -134,7 +167,11 @@ function __jcExtract() {
       if (title) {
         out.source = "page"; out.title = title;
         out.company = qa('a[href*="/company/"]') || (parts.length >= 3 ? parts[1] : "");
-        const leaves = [...document.querySelectorAll("span, p, div, time")].filter((e) => e.children.length === 0 && clean(e.textContent).length < 60 && /\d+\s*(minute|hour|day|week|month|year)s?\s+ago/i.test(e.textContent));
+        // The age and place must come from this job. On the search layout other jobs are listed first, so look only around the open job's company link.
+        const isAge = (e) => e.children.length === 0 && clean(e.textContent).length < 60 && /\d+\s*(minute|hour|day|week|month|year)s?\s+ago/i.test(e.textContent);
+        let box = document.querySelector('a[href*="/company/"]'), leaves = [];
+        for (let i = 0; box && i < 8 && !leaves.length; i++, box = box.parentElement) leaves = [...box.querySelectorAll("span, p, div, time")].filter(isAge);
+        if (!document.querySelector('a[href*="/company/"]')) leaves = [...document.querySelectorAll("span, p, div, time")].filter(isAge);
         const pick = leaves.find((e) => /^\s*Posted\b/i.test(e.textContent)) || leaves[0];
         let loc = "";
         for (const e of leaves) { if (!e.parentElement) continue; const sib = [...e.parentElement.querySelectorAll("span")].map((x) => clean(x.textContent)).find((t) => t && t.length < 100 && !/\bago\b/i.test(t) && !/^[·•|-]$/.test(t)); if (sib) { loc = sib; break; } }

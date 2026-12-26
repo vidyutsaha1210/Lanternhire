@@ -5,12 +5,12 @@ Pending items only, one line each. Rules and details live in `CLAUDE.md` and `do
 
 ### Vidyut
 
-- Vidyut: with 3.2.0 installed, try one LinkedIn job, one Indeed job and one form fill; then Apply first, Roles to try and "Say it once" by voice.
-- Vidyut: say yes or no to saving the unreleased work (four job-site readers, AI Scan 65 fix) on a GitHub branch.
+- Vidyut: with 3.2.0 or later installed, try one LinkedIn job, one Indeed job and one form fill; then Apply first, Roles to try and "Say it once" by voice.
+- Vidyut: once Chrome and Edge publish 3.2.0, upload the 3.2.1 zip to both.
 
 ### Claude
 
-- 3.2.0: check that Chrome and Edge publish it, then deep scan the installed extension.
+- 3.2.0 and 3.2.1: check that Chrome and Edge publish them, then deep scan the installed extension.
 
 ## Future / Upcoming tasks
 
@@ -19,7 +19,6 @@ Pending items only, one line each. Rules and details live in `CLAUDE.md` and `do
   1. Read the Search Console validation result for the sponsor check page; more company pages once Search Console shows enough clicks.
 - Every Mon from 28 Dec (Claude): weekly data integrity, compliance and protection check (`docs/SHARED-STATUS-RULE.md`).
 - Every Mon from 28 Dec (Claude): weekly official-source scan of all countries and every site fact; log in `docs/WEEKLY-SCAN.md`. Renew `manual_check` dates (valid 14 days).
-- From 1 Jan 2027 (Claude, needs Vidyut's yes): release the four job-site readers (USAJOBS, Sweden, Spain, France) and the AI Scan 65 fix.
 - 2 Jan 2027 (Claude): 2027 salary figures for Denmark, Finland, Austria and Germany, once officially published.
 - 2 Jan 2027, then monthly on the 2nd (Claude): GitHub allowance check, package audit and traction row in `docs/GROWTH.md`.
 - 3 Jan 2027 (Claude): check whether AI Scan still runs once Copilot Pro+ ends.

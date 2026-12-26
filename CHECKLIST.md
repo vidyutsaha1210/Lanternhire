@@ -5,11 +5,11 @@ Pending items only, one line each. Rules and details live in `CLAUDE.md` and `do
 
 ### Vidyut
 
-- Claude: check that Chrome publishes 3.1.1 (submitted, pending review) and that the store description shows "Say it once".
 - Vidyut: try voice with your microphone in "Say it once" (3.1.0 is now live on Chrome).
 - Vidyut: try the updated "Apply first" test copy on real job pages (include one Indeed page).
 
 ### Claude
+- Check that Chrome publishes 3.1.1 (submitted, pending review) and that the store description shows "Say it once".
 - Edge: publish 3.1.1 (replaces the 3.1.0 draft) after 3.0.0 is Published. Scan the installed 3.1.1 once Chrome serves it.
 - "Apply first": updated test copy sent (missing pay is a note, better resume match); fix what Vidyut reports. No release without his yes.
 - Boards not read (Sweden, Spain, France, Estonia, Brazil) and USAJOBS part-read: add if Vidyut wants them.

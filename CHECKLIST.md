@@ -10,10 +10,10 @@ Pending items only, one line each. Rules and details live in `CLAUDE.md` and `do
 - Vidyut: decide on the "upload resume once, get daily matches" idea (nothing is built until then).
 - Vidyut: try "Roles to try" in the new test copy (My jobs page); no release without your yes.
 - Vidyut: upload the new store images (and the package) at the next release.
-- Claude: before the next release, translate the visa-check lines still in English and re-check the screens.
 - Vidyut: approve or reject the job-title credit line (screenshot sent 26 Dec).
 
 ### Claude
+- Before the next release: translate the visa-check lines still in English and re-check the screens.
 - Check that Chrome publishes 3.1.1 (submitted, pending review) and that the store description shows "Say it once".
 - Edge: publish 3.1.1 (replaces the 3.1.0 draft) after 3.0.0 is Published. Scan the installed 3.1.1 once Chrome serves it.
 - Test copy sent with Apply first, waiting-for-reply and the Ontario missing-details check: fix what Vidyut reports. No release without his yes.

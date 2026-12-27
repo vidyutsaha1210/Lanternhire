@@ -12,7 +12,7 @@ Pending items only, one line each. Rules and details live in `CLAUDE.md` and `do
 
 - Check that Edge publishes 3.2.0 and both stores publish 3.2.1, then deep scan the installed extension (laptop on).
 - “Laid off? Start here”: show mock-ups for approval, including the US 60-day grace period note (official sources only).
-- Test copy (“What to expect” and premium look): full test run, readability check; release only on approval.
+- Test copy (“What to expect” and premium look): keep testing; build the final version when Vidyut says so.
 - Check the backup copies, Search Console and Bing (laptop on).
 
 ## Future / Upcoming tasks

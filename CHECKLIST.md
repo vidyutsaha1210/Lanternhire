@@ -6,14 +6,15 @@ Pending items only, one line each. Rules and details live in `CLAUDE.md` and `do
 ### Vidyut
 
 - Vidyut: with 3.2.0 or later installed, try one LinkedIn job, one Indeed job and one form fill; then Apply first, Roles to try and "Say it once" by voice.
-- Vidyut: upload the 3.2.1 zip to Chrome now; to Edge once Edge publishes 3.2.0.
+- Vidyut: upload the 3.3.0 zip (not 3.2.1) to Chrome and Edge.
+- Vidyut: yes or no to saving 3.3.0 to GitHub and updating the website.
 
 ### Claude
 
 - Data integrity: re-try the pages that did not load (Finland, Poland, Qatar) and check the Finland, Denmark, US and Netherlands sponsor list dates.
-- Check that Edge publishes 3.2.0 and both stores publish 3.2.1, then deep scan the installed extension (laptop on).
+- Check that Edge publishes 3.2.0 and both stores publish 3.3.0, then deep scan the installed extension (laptop on).
 - “Laid off? Start here”: show mock-ups for approval, including the US 60-day grace period note (official sources only).
-- Test copy (“What to expect”, premium look, sponsor name matching, new resume skills screen, check fixes; before release widen the skills list and update the old tests): keep testing; build the final version when Vidyut says so.
+- 3.3.0 is built and tested (on the computer running Claude, not yet on GitHub): after his yes, push, check the release tag and website, then deep scan.
 - Check the backup copies, data integrity, Search Console (including the sponsor check validation) and Bing (laptop on).
 
 ## Future / Upcoming tasks

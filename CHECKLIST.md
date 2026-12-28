@@ -6,12 +6,11 @@ Pending items only, one line each. Rules and details live in `CLAUDE.md` and `do
 ### Vidyut
 
 - Vidyut: with 3.2.0 or later installed, try one LinkedIn job, one Indeed job and one form fill; then Apply first, Roles to try and "Say it once" by voice.
-- Vidyut: say yes to publishing the Germany fast-track correction.
 - Vidyut: upload the 3.2.1 zip to Chrome now; to Edge once Edge publishes 3.2.0.
 
 ### Claude
 
-- Publish the Germany fast-track correction after Vidyut's yes, then re-check Ireland and clear the DE, IE and QA flags.
+- Re-check Ireland's flagged page and clear its flag; set Germany's “last updated” date in the next release.
 - Check that Edge publishes 3.2.0 and both stores publish 3.2.1, then deep scan the installed extension (laptop on).
 - “Laid off? Start here”: show mock-ups for approval, including the US 60-day grace period note (official sources only).
 - Test copy (“What to expect”, premium look, sponsor name matching, new resume skills screen, check fixes; before release widen the skills list and update the old tests): keep testing; build the final version when Vidyut says so.

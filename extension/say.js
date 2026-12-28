@@ -99,8 +99,8 @@
     const j = task.company ? want && jobs.find((x) => { const n = JC_normalize.normalizeCompany(x.company); return n === want || n.startsWith(want + " "); }) : jobs.slice().sort((a, b) => b.savedAt - a.savedAt)[0];
     if (!j && !task.company) return card("no", "Cover letter", h("p", {}, "Say which company, or save a job first."));
     const job = j || { company: task.company, title: "" };
-    const f = ctx.resume && j && ctx.ads[j.id] ? JC_fit.fit(ctx.resume.text, { title: j.title, company: j.company, description: ctx.ads[j.id] }, ctx.resume.analysis.stats.years) : null;
-    const d = JC_coverletter.draft({ profile: ctx.profile, job, matched: f ? f.matched : [], years: ctx.resume ? ctx.resume.analysis.stats.years : 0 });
+    const f = ctx.resume && j && ctx.ads[j.id] ? JC_tailor.analyze(ctx.resume.text, ctx.ads[j.id], { title: j.title }).present.filter((t) => t.kind === "skill").map((t) => t.term) : [];
+    const d = JC_coverletter.draft({ profile: ctx.profile, job, matched: f, years: ctx.resume ? ctx.resume.analysis.stats.years : 0 });
     const ta = h("textarea", { rows: "12", "aria-label": "Cover letter draft" }); ta.value = d.text;
     return card("partly", "Cover letter: " + (job.company || task.company), ta, h("div", {}, copy(() => ta.value)), note(plural(d.blanks, "[bracket]") + " for you to fill in. " + d.note), j ? "" : note("No saved job from this company, so the job title is left blank."));
   }

@@ -17,6 +17,14 @@
     /\bmust\s+(?:already\s+)?(?:have|hold|possess)\s+(?:(?:the|full|existing|unrestricted|valid)\s+)*(?:right\s+to\s+work|work(?:ing)?\s+rights)\b/i];
   const YES = [/\bvisa\s+sponsorship\s+(?:is\s+)?(?:available|offered|provided|possible)/i, /\b(?:we|company)\s+(?:will\s+)?(?:can\s+)?sponsor\s+(?:visas?|work\s+(?:permits?|visas?))/i, /\brelocation\s+and\s+visa\b/i, /\bsponsorship\s+(?:is\s+)?available\b/i,
     /\brelocation\b[^.;()]{0,60}\bvisa\s+(?:support|sponsorship|assistance)\b/i, /\bvisa\s+(?:support|sponsorship)\s+(?:and|&)\s+relocation\b/i, /\bwe\s+(?:offer|provide)\s+(?:\w+\s+){0,3}visa\s+(?:support|sponsorship)\b/i];
+  YES.push(/\b(?:we|company)\s+(?:will|can|are\s+(?:happy|able|glad)\s+to)\s+sponsor\s+(?:your\s+|a\s+|the\s+)?(?:visas?|work\s+(?:permits?|visas?))/i,
+    /\bsponsorship\s+(?:for\s+(?:a\s+)?(?:work\s+)?(?:authori[sz]ation|visas?|permits?)\s+)?(?:can\s+be|is|will\s+be)\s+(?:provided|offered|available)\b/i,
+    /\b(?:we|company)\s+(?:will\s+)?(?:support|help\s+with)\s+your\s+(?:EU\s+)?(?:blue\s+card|work\s+permit|visa)\b/i,
+    /\b(?:happy|able|glad)\s+to\s+sponsor\s+(?:visas?|work\s+(?:permits?|visas?))\b/i);
+  NO.push(/\b(?:do\s+not|don't|cannot|can't|unable\s+to)\s+(?:provide|offer|arrange)\s+(?:work\s+)?(?:permits?|visas?)\b/i,
+    /\bonly\s+candidates\s+who\s+(?:already\s+)?(?:hold|have)\b[^.]{0,40}\b(?:work\s+permit|visa|right\s+to\s+work)\b/i);
+  YES.push(/\boffer\s+to\s+sponsor\s+(?:your\s+)?(?:skilled\s+worker\s+)?(?:visa|work\s+permit)\b/i);
+  NO.push(/\bnot\s+able\s+to\s+(?:arrange|provide|offer|sponsor)\s+(?:work\s+)?(?:visas?|permits?)\b/i);
   // Words that turn a mention of visa support into something other than an offer to the applicant.
   const LIMIT = /\b(?:excluded|neither|nor|none|already|existing|only)\b/i;
   function sentence(t, re) { const m = re.exec(t); if (!m) return ""; const s = Math.max(0, m.index - 60), e = Math.min(t.length, m.index + m[0].length + 60); return t.slice(s, e).replace(/\s+/g, " ").trim(); }

@@ -129,7 +129,9 @@ function __jcExtract() {
       const q = (sel) => { const e = document.querySelector(sel); return e ? words(e) : ""; };
       const dt = /^Job Application for (.+?) at .+$/.exec(document.title || "");
       const title = q(".job__title h1") || (dt ? dt[1].trim() : "") || q("h1") || q(".job__title") || og("og:title");
-      if (title) {
+      // A company's list of openings also has a heading. Only a single job page is read as a job.
+      const single = dt || q(".job__title") || q(".job__description") || /\/jobs\/\d+|[?&](?:token|gh_jid)=\d/.test(location.pathname + String(location.search || ""));
+      if (title && single) {
         out.source = "page"; out.title = title;
         const m = /^Job Application for .+? at (.+)$/.exec(document.title || ""); out.company = m ? m[1].trim() : out.company;
         if (!out.company) { // some pages carry a placeholder page title: use the logo text, then the company name in the board address
@@ -143,7 +145,9 @@ function __jcExtract() {
     }
     // LinkedIn and Indeed publish no schema.org data on job pages: read the visible page and the page title instead.
     const qa = (sel) => { try { const e = document.querySelector(sel); return e ? words(e) : ""; } catch (e) { return ""; } };
-    const relDate = (t) => { const m = /(\d+)\s*(minute|hour|day|week|month|year)s?\s+ago/i.exec(t || ""); if (!m) return /\b(just now|today)\b/i.test(t || "") ? new Date().toISOString().slice(0, 10) : /\byesterday\b/i.test(t || "") ? new Date(Date.now() - 864e5).toISOString().slice(0, 10) : ""; const days = { minute: 0, hour: 0, day: 1, week: 7, month: 30, year: 365 }[m[2].toLowerCase()] * Number(m[1]); return new Date(Date.now() - days * 864e5).toISOString().slice(0, 10); };
+    const UNITS = [["minute", /^(minut|minute)/], ["hour", /^(hour|godzin|stunde|heure|hora|uur)/], ["day", /^(day|dni|dzień|tag|jour|día|dia|dag|giorn)/], ["week", /^(week|tydz|tygod|tyg|woche|semaine|semana|weken|settiman)/], ["month", /^(month|miesi|monat|mois|mes|mês|maand)/], ["year", /^(year|rok|lat|jahr|an|año|jaar)/]];
+    const english = (s) => { const t = String(s || "").replace(/(^|[^\d\s]\s+)(tydzień|miesiąc|rok|dzień) temu/i, "$11 $2 temu"); const m = /(\d+)\s+(\p{L}+)\.?\s+(?:temu|geleden|fa)(?![\p{L}])/iu.exec(t) || /(?:\bvor|\bil y a|\bhace|\bhá)\s+(\d+)\s+(\p{L}+)/iu.exec(t); if (!m) return t; const u = UNITS.find((x) => x[1].test(m[2].toLowerCase())); return u ? m[1] + " " + u[0] + "s ago" : t; };
+    const relDate = (raw) => { const t = english(raw); const m = /(\d+)\s*(minute|hour|day|week|month|year)s?\s+ago/i.exec(t || ""); if (!m) return /\b(just now|today)\b/i.test(t || "") ? new Date().toISOString().slice(0, 10) : /\byesterday\b/i.test(t || "") ? new Date(Date.now() - 864e5).toISOString().slice(0, 10) : ""; const days = { minute: 0, hour: 0, day: 1, week: 7, month: 30, year: 365 }[m[2].toLowerCase()] * Number(m[1]); return new Date(Date.now() - days * 864e5).toISOString().slice(0, 10); };
     const host = location.hostname;
     const section = (re) => { try { const h = [...document.querySelectorAll("h1,h2,h3,h4,span,div")].find((e) => e.children.length === 0 && re.test(clean(e.textContent))); if (!h) return ""; let n = h.parentElement; for (let i = 0; n && i < 6; i++, n = n.parentElement) { const t = words(n); if (t.length > 300) return t; } } catch (e) {} return ""; };
     // Personio career sites (company.jobs.personio.de / .com) publish no schema.org data: read the visible page.
@@ -186,25 +190,29 @@ function __jcExtract() {
       const parts = clean(document.title).replace(/^\(\d+\)\s*/, "").split(/\s+\|\s+/);
       // On the search-results layout the page has no job heading: the title is the job link beside the company link, and the page title only holds the search words.
       const onView = /\/jobs\/view\//.test(location.pathname), cid = (/[?&]currentJobId=(\d+)/.exec(location.search) || [])[1];
-      let title = qa("h1");
-      if (!title && cid) { try { const co0 = document.querySelector('a[href*="/company/"]'); const scope = (co0 && (co0.closest("section, article") || co0.parentElement.parentElement.parentElement)) || document; const a = [...scope.querySelectorAll('a[href*="/jobs/view/' + cid + '"]')].map((x) => clean(x.textContent)).find(Boolean); title = a || ""; } catch (e) {} }
+      let title = onView || !cid ? qa("h1") : "";
+      const coSel = [".job-details-jobs-unified-top-card__company-name a", ".topcard__org-name-link", 'main a[href*="/company/"]', 'a[href*="/company/"]'].find((q) => document.querySelector(q)) || 'a[href*="/company/"]';
+      if (!title && cid) { try { const co0 = document.querySelector(coSel); const scope = (co0 && (co0.closest("section, article") || co0.parentElement.parentElement.parentElement)) || document; const a = [...scope.querySelectorAll('a[href*="/jobs/view/' + cid + '"]')].map((x) => clean(x.textContent)).find(Boolean); title = a || ""; } catch (e) {} }
+      if (!title) title = qa("h1") && cid && !onView ? qa("h1") : title;
       if (!title && onView) title = parts[0];
       if (title) {
         out.source = "page"; out.title = title;
-        out.company = qa('a[href*="/company/"]') || (parts.length >= 3 ? parts[1] : "");
+        out.company = [...document.querySelectorAll(coSel)].map(words).find(Boolean) || (parts.length >= 3 ? parts[1] : "");
         // The age and place must come from this job. On the search layout other jobs are listed first, so look only around the open job's company link.
-        const isAge = (e) => e.children.length === 0 && clean(e.textContent).length < 60 && /\d+\s*(minute|hour|day|week|month|year)s?\s+ago/i.test(e.textContent);
-        let box = document.querySelector('a[href*="/company/"]'), leaves = [];
+        const isAge = (e) => e.children.length === 0 && clean(e.textContent).length < 60 && /\d+\s*(minute|hour|day|week|month|year)s?\s+ago/i.test(english(e.textContent));
+        let box = document.querySelector(coSel), leaves = [];
         for (let i = 0; box && i < 8 && !leaves.length; i++, box = box.parentElement) leaves = [...box.querySelectorAll("span, p, div, time")].filter(isAge);
-        if (!document.querySelector('a[href*="/company/"]')) leaves = [...document.querySelectorAll("span, p, div, time")].filter(isAge);
+        if (!document.querySelector(coSel)) leaves = [...document.querySelectorAll("span, p, div, time")].filter(isAge);
         const pick = leaves.find((e) => /^\s*Posted\b/i.test(e.textContent)) || leaves[0];
         let loc = "";
-        for (const e of leaves) { if (!e.parentElement) continue; const sib = [...e.parentElement.querySelectorAll("span")].map((x) => clean(x.textContent)).find((t) => t && t.length < 100 && !/\bago\b/i.test(t) && !/^[·•|-]$/.test(t)); if (sib) { loc = sib; break; } }
+        for (const e of leaves) { if (!e.parentElement) continue; const sib = [...e.parentElement.querySelectorAll("span")].map((x) => clean(x.textContent)).find((t) => t && t.length < 100 && !/\bago\b/i.test(english(t)) && !/^[·•|-]$/.test(t)); if (sib) { loc = sib; break; } }
         out.city = loc; out.region = ""; out.country = ""; out.datePosted = pick ? relDate(pick.textContent) : ""; out.validThrough = ""; out.remote = /remote/i.test(loc);
+        const pay = [...document.querySelectorAll("li, span, div")].filter((e) => !e.children.length && e.closest("main")).map((e) => clean(e.textContent)).slice(0, 300).find((t) => t.length < 80 && /[$£€₹]|PLN|zł|INR/.test(t) && /\d/.test(t) && /\/\s?(yr|hr|mo|month|year|hour)/i.test(t));
+        if (pay) out.payChip = pay;
         out.description = (qa(".show-more-less-html__markup") || qa(".jobs-description__content") || qa("#job-details") || section(/^About the job$/i) || qa("main")).slice(0, 20000); out.hasSalary = false; out.directApply = false;
       }
-    } else if (/(^|\.)indeed\.com$/i.test(host) && (/\/(viewjob|rc\/clk|pagead)/.test(location.pathname) || /[?&]vjk=/.test(location.search))) {
-      const tp = clean(document.title).replace(/\s*[-|]\s*Indeed(\.com)?.*$/i, "").split(/\s+-\s+/);
+    } else if (/(^|\.)indeed\.(com|co\.uk|co\.in|ca|de|fr|nl)$/i.test(host) && (/\/(viewjob|rc\/clk|pagead)/.test(location.pathname) || /[?&]vjk=/.test(location.search))) {
+      const tp = clean(document.title).replace(/\s*[-|]\s*Indeed(\.[a-z.]+)?.*$/i, "").split(/\s+-\s+/);
       const specific = qa('[data-testid="jobsearch-JobInfoHeader-title"]') || qa('[data-testid="vj-job-title"]') || qa('h5[data-testid="vj-job-title"]') || (document.querySelector("#jobDescriptionText") ? qa("h1") : "");
       const title = specific || (/\/viewjob/.test(location.pathname) ? (qa("h1") || tp[0]) : "");
       if (title) {
@@ -214,8 +222,11 @@ function __jcExtract() {
         out.company = qa('[data-testid="inlineHeader-companyName"]') || qa('[data-company-name="true"]') || metaCo || qa('[data-testid="desktop-job-header"] a[href*="/cmp/"]') || (/\/viewjob/.test(location.pathname) ? qa('a[href*="/cmp/"]') : "") || (tp.length >= 3 ? tp[1] : "");
         let locMeta = ""; if (meta) { locMeta = meta; if (out.company && locMeta.indexOf(out.company) === 0) locMeta = locMeta.slice(out.company.length); locMeta = locMeta.replace(/^[\s·•|]*\d[.,]\d(?!\d)/, "").replace(/^[\s·•|]+/, "").trim(); if (locMeta.length > 100) locMeta = ""; }
         out.city = qa('[data-testid="inlineHeader-companyLocation"]') || qa('[data-testid="job-location"]') || locMeta || (tp.length >= 3 ? tp.slice(2).join(" - ") : tp.length === 2 ? tp[1] : ""); out.region = ""; out.country = ""; out.datePosted = ""; out.validThrough = ""; out.remote = /remote|zdaln/i.test(out.city);
+        const SITE = { uk: "United Kingdom", in: "India", de: "Germany", pl: "Poland", nl: "Netherlands", ie: "Ireland", ca: "Canada", au: "Australia", sg: "Singapore" };
+        out.country = SITE[(/^([a-z]{2})\.indeed\./i.exec(host) || [])[1]] || "";
+        out.payChip = [qa("#salaryInfoAndJobType span"), qa("#salaryInfoAndJobType"), qa('[data-testid="jobsearch-OtherJobDetailsContainer"] span')].find((t) => t && t.length < 120 && /[$£€₹]|PLN|zł|INR/.test(t) && /\d/.test(t)) || "";
         out.description = (qa("#jobDescriptionText") || qa('[data-testid="viewjob-job-content"]') || section(/^Full job description$/i) || qa("main")).slice(0, 20000);
-        { const body = clean((document.body && document.body.textContent) || ""); const i = body.search(/Full job description/i); out.hasSalary = /\$\s?\d[\d,]*(\.\d+)?\s*([-\u2013\u2014]|to)\s*\$?\s?\d[\d,]*.{0,12}\ba\s+(year|month|week|hour)/i.test(i > 0 ? body.slice(0, i) : body.slice(0, 8000)); } out.directApply = false;
+        { const body = clean((document.body && document.body.textContent) || ""); const i = body.search(/Full job description/i); out.hasSalary = !!out.payChip || /\$\s?\d[\d,]*(\.\d+)?\s*([-\u2013\u2014]|to)\s*\$?\s?\d[\d,]*.{0,12}\ba\s+(year|month|week|hour)/i.test(i > 0 ? body.slice(0, i) : body.slice(0, 8000)); } out.directApply = false;
       }
     }
   }

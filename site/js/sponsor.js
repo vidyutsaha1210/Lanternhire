@@ -23,7 +23,16 @@
   const GEO = new Set(["india", "uk", "usa", "us", "canada", "netherlands", "nederland", "finland", "denmark", "ireland", "europe", "emea", "apac", "global", "international", "worldwide", "americas"]);
   // Words a listed legal name often adds to the name shown on a job ad ("Monzo Bank", "Insify Holding", "Intercom R&D Unlimited").
   // A name that adds only these (or the arm words above) is reported as a similar name, never as the same company.
-  const LEGAL = new Set(["holding", "holdings", "group", "bank", "technologies", "technology", "rd", "unlimited", "software"]);
+  const LEGAL = new Set(["holding", "holdings", "group", "bank", "technologies", "technology", "rd", "unlimited", "software", "opco", "payments", "markets", "networks", "interactive"]);
+  // Companies that changed name but may still be listed under the old one. Source (read 27 Dec 2026): https://www.intercom.com/blog/today-intercom-becomes-fin
+  const FORMER = { fin: "intercom" };
+  // Register entries written as "Legal Name Ltd t/a Shop Name": the name on the ad is the part after "t/a".
+  function tradingName(list, key) {
+    if (!key || key.length < 4) return null;
+    const a = " t a " + key, b = " trading as " + key;
+    for (const k in list) { if (Object.prototype.hasOwnProperty.call(list, k) && (k.endsWith(a) || k.endsWith(b))) return k; }
+    return null;
+  }
   function longerName(list, key) {
     if (!key || key.length < 4) return null;
     const p = key + " "; let best = null;
@@ -66,7 +75,8 @@
       if (!list) { out.push({ country: c, status: "no_data" }); return; }
       let hit = null, used = null, longer = false;
       for (let i = 0; i < variants.length && !hit; i++) { const h = Object.prototype.hasOwnProperty.call(list, variants[i]) ? list[variants[i]] : null; if (h) { hit = h; used = variants[i]; } }
-      if (!hit) { const l = longerName(list, key); if (l) { hit = list[l]; used = l; longer = true; } }
+      if (!hit) { const l = longerName(list, key) || tradingName(list, key); if (l) { hit = list[l]; used = l; longer = true; } }
+      if (!hit && Object.prototype.hasOwnProperty.call(FORMER, key)) { const o = FORMER[key], l = Object.prototype.hasOwnProperty.call(list, o) ? o : longerName(list, o); if (l) { hit = list[l]; used = l; longer = true; } }
       out.push(hit ? Object.assign({ country: c, status: "listed", matchType: used === key ? "exact" : "variant", matchedKey: used }, longer ? { longer: true } : {}, hit) : { country: c, status: "not_listed", related: relatedNames(list, key) });
     });
     return { key, variants, results: out, countryKnown: !!want };

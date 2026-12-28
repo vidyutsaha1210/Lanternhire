@@ -61,12 +61,38 @@
     merchandising: S(["merchandising", "visual merchandising"], "practice"), "point of sale": S(["point of sale", "pos", "till operation", "cash handling"], "practice"),
     "supply chain": S(["supply chain", "logistics", "procurement"], "mooc"), warehouse: S(["warehouse", "picking", "packing", "dispatch"], "practice"),
     compliance: S(["compliance", "regulatory", "gdpr", "aml"], "library"), "contract management": S(["contract management", "contracts", "contract drafting"], "library"),
+    "account management": S(["account management", "managing accounts", "key accounts"], "comm"),
+    "lead generation": S(["lead generation", "prospecting", "cold calling", "outbound sales"], "comm"),
+    "crm": S(["crm", "salesforce", "hubspot"], "practice"),
+    "pipeline management": S(["pipeline management", "sales pipeline", "sales forecasting"], "comm"),
+    "customer success": S(["customer success", "customer onboarding", "client onboarding", "customer retention"], "comm"),
+    "stakeholder management": S(["stakeholder management", "stakeholder engagement", "manage stakeholders", "managing stakeholders"], "comm"),
+    "product management": S(["product management", "product roadmap", "product strategy"], "mooc"),
+    "recruiting": S(["talent acquisition", "full-cycle recruiting", "technical recruiting", "recruiting experience", "sourcing candidates"], "mooc"),
+    "human resources": S(["human resources", "employee relations", "performance management", "hrbp", "people partner"], "mooc"),
+    "paid media": S(["paid media", "programmatic", "ppc", "google ads", "paid social", "media buying"], "mooc"),
+    "social media": S(["social media", "community management", "content creation"], "mooc"),
+    "brand and campaigns": S(["brand strategy", "campaign management", "marketing campaigns", "creative direction"], "mooc"),
+    "copywriting": S(["copywriting"], "practice"),
+    "data privacy": S(["data protection", "data privacy", "gdpr", "ccpa", "privacy law"], "library"),
+    "legal": S(["litigation", "legal research", "employment law", "commercial law", "legal counsel", "contract law"], "library"),
+    "financial analysis": S(["financial analysis", "financial planning", "fp&a", "variance analysis", "financial reporting"], "library"),
+    "distributed systems": S(["distributed systems", "microservices", "system design", "scalability"], "mooc"),
+    "observability": S(["observability", "incident response", "on-call", "site reliability"], "practice"),
+    "mobile development": S(["android", "ios", "kotlin", "swift", "react native", "flutter"], "practice"),
+    "deep learning": S(["deep learning", "pytorch", "tensorflow", "llm", "llms", "large language models", "nlp", "speech recognition"], "mooc"),
+    "phlebotomy": S(["phlebotomy", "venipuncture", "specimen collection", "blood draws"], "cert"),
+    "vaccination": S(["vaccinations", "immunisations", "immunizations", "injections"], "cert"),
+    "event planning": S(["event planning", "event management"], "practice"),
+    "driving licence": S(["driving licence", "driver's license", "driving license", "drivers license"], "cert"),
     "case management": S(["case management", "caseload", "care planning"], "library"), "customer care": S(["guest service", "front of house", "client service"], "comm")
   };
   const STOP = new Set("a an the and or of for to in on at with by from as is are be will can you your we our us they their this that these those it its into over under about across within including such other more most also not but if than then who what which when where how all any each per via etc able ability strong excellent good great new best well team teams work working role job position company candidate candidates looking join responsibilities responsibility required requirements preferred plus years year experience experienced skills skill knowledge understanding must should may have has had do does using use used make help helps need needs needed day days week weekly opportunity opportunities benefits salary apply application equal employer employment people business environment ensure provide providing support supporting".split(" "));
   const REQ_HEAD = /(requirements?|qualifications?|what you('|’)?ll need|must have|you have|who you are|about you|what we('|’)?re looking for|minimum)/i;
   const esc = (s) => s.replace(/[.*+?^${}()|[\]\\\/]/g, "\\$&");
-  const norm = (t) => String(t || "").slice(0, 400000).toLowerCase().normalize("NFKD").replace(/[̀-ͯ]/g, "");
+  // Everyday phrases that look like a skill but are not one ("excel in your role", "social security").
+  const NOT_SKILL = /\bto excel\b|\bexcel(?:s|led)? (?:in|at|as|when)\b|\bspark(?:s|ed)? (?:a|an|the|joy|innovation|creativity|change|conversations?|curiosity)\b|\b(?:social|job) security\b|\bsecurity deposit\b|\bsecurity and protection of your\b|\bpre-?tax\b|\btax[- ](?:free|advantaged|benefits?|savings)\b/g;
+  const norm = (t) => String(t || "").slice(0, 400000).toLowerCase().normalize("NFKD").replace(/[̀-ͯ]/g, "").replace(NOT_SKILL, " ");
   function aliasRe(a) { return new RegExp("(^|[^a-z0-9+#])" + esc(a) + "(?![a-z0-9+#])", "g"); }
   function countAlias(text, a) { const m = text.match(aliasRe(a)); return m ? m.length : 0; }
   const stem = (w) => w.replace(/(ing|ed|es|s)$/, "");

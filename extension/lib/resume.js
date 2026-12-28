@@ -8,6 +8,9 @@
     const found = {}; text.split(/\r?\n/).forEach((l) => { const t = l.replace(/[:\-–—_*#|]+/g, " ").trim(); if (t && t.length < 40) Object.keys(HEAD).forEach((k) => { if (HEAD[k].test(t)) found[k] = true; }); }); return found;
   }
   function yearsOfExperience(text, nowYear) {
+    let study = false; text = String(text || "").split(/\r?\n/).filter((l) => {
+      const h = l.replace(/[:\-–—_*#|]+/g, " ").trim(); if (h && h.length < 40) { const k = Object.keys(HEAD).find((x) => HEAD[x].test(h)); if (k) study = k === "education"; }
+      return !study; }).join("\n");
     const spans = []; const re = /((?:jan|feb|mar|apr|may|jun|jul|aug|sep|sept|oct|nov|dec)[a-z]*\.?\s+)?((?:19|20)\d{2})\s*(?:-|–|—|to)\s*(?:((?:jan|feb|mar|apr|may|jun|jul|aug|sep|sept|oct|nov|dec)[a-z]*\.?\s+)?((?:19|20)\d{2})|(present|current|now|today))/gi; let m;
     while ((m = re.exec(text))) { const a = +m[2], b = m[4] ? +m[4] : nowYear; if (b >= a && b - a <= 45) spans.push([a, b]); }
     spans.sort((x, y) => x[0] - y[0]); let total = 0, cur = null;

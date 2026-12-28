@@ -29,7 +29,8 @@ On a job posting, click Lanternhire to see the advice first, then one line per c
 - Hiring pattern: how many roles the employer's public job page lists and how long they have been up.
 - Visa salary check: for supported countries, see whether the pay shown reaches the published visa figure, with government fees and the official link.
 - Say it once: type or speak several job-search tasks and get one report. It asks before closing a saved job and never applies or sends anything for you.
-- Resume clarity checklist (layout and wording habits, not a prediction of interviews) and a High, Some or Low keyword-overlap hint against each job.
+- Resume clarity checklist (layout and wording habits, not a prediction of interviews) and the skills in each job that are or are not in your resume.
+- What to expect: lines of an ad that repeat in the same employer's similar openings (Greenhouse, Lever, Ashby). Not a prediction of interview questions.
 - Resume tab: the skills it recognises in a posting, sorted into required, preferred and also mentioned, from the posting's own wording.
 - Sponsors tab: look up any company in an official sponsor list without opening a job page.
 - Apply first: your saved jobs sorted by deal-breakers, such as no sponsorship or warning signs.

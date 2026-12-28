@@ -3,6 +3,7 @@
   const NAMES = "German|Dutch|French|Spanish|Italian|Portuguese|Polish|Swedish|Danish|Norwegian|Finnish|Czech|Japanese|Mandarin|Arabic";
   const ASK = [new RegExp("\\b(?:fluen(?:t|cy)|native|proficien(?:t|cy)|business[- ]level|professional[- ]level|excellent|very good|strong|speak|speaking|written and spoken|[ABC][12])\\b[^.;]{0,50}?\\b(" + NAMES + ")\\b", "i"),
     new RegExp("\\b(" + NAMES + ")\\b\\s*(?:language\\s+)?(?:skills?\\b|\\(?[BC][12]\\b|is (?:required|a must|essential)|fluency|required)", "i"), new RegExp("\\b(" + NAMES + ")[- ]speaking\\b", "i")];
+  const DE_IN_DE = /\b(?:flie(?:ß|ss)ende|sehr gute|verhandlungssichere)\s+Deutsch(?:kenntnisse)?\b/i;
   const OPTIONAL = /\b(nice to have|a plus|is a bonus|bonus|preferred|advantage|not (?:required|necessary|needed)|beneficial)\b/i;
   // Very common short words that English job ads do not use.
   const WRITTEN = { German: ["und", "die", "der", "mit", "wir", "für", "ist", "du", "nicht", "eine"], Dutch: ["een", "je", "wij", "het", "van", "voor", "zijn", "naar", "jouw", "ook"], French: ["les", "des", "vous", "nous", "pour", "avec", "est", "une", "dans", "votre"],
@@ -21,6 +22,7 @@
       if (OPTIONAL.test(s) || NEGATED.test(s)) continue;
       for (const re of ASK) { const m = re.exec(s); if (m && !ABOUT.test(s.slice(s.indexOf(m[1], m.index) + m[1].length))) { const lang = m[1].charAt(0).toUpperCase() + m[1].slice(1).toLowerCase(); return { language: lang, text: "The job asks for " + lang + ". Check the level needed before you apply." }; } }
     }
+    if (DE_IN_DE.test(t)) return { language: "German", text: "The job asks for German. Check the level needed before you apply." };
     const w = writtenIn(t); return w ? { language: w, text: "The ad is written in " + w + ", so the job may need it. Check before you apply." } : { language: "", text: "" };
   }
   const api = { required, writtenIn };

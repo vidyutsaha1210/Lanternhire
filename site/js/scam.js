@@ -25,6 +25,19 @@
     ["agency_charge", /\bpay\s+(the\s+|a\s+|our\s+)?(service|agency|placement|consultancy)\s+(charge|fee)\b|\b(send|pay|transfer)\b[^.]{0,30}(rs\.?|₹|inr|£|€|\$)\s?\d[\d,]*[^.]{0,60}\b(certificate of sponsorship|work permit|visa|offer letter)\b/i, "The text asks you to pay for the job, the visa or a sponsorship document. Check the official rules before paying anyone."],
     ["crypto_task", /\b(recruit|refer) (other|more) (people|members)\b[^.]{0,40}\b(earn|commission|bonus)\b|\bcomplete (simple )?tasks?\b[^.]{0,40}\b(earn|commission|deposit)\b|\bdeposit\b[^.]{0,30}\bunlock\b/i, "The text describes completing tasks for commission, recruiting others, or depositing money to unlock pay. Canadian officials list these as scam signs."]
   ];
+  RULES.push(
+    ["pay_visa_medical", /\bpay\b[^.]{0,60}\b(?:for\s+)?(?:your\s+)?(?:visa\s+processing|medical\s+test)\b|\bpay\b[^.]{0,40}\b(?:to|our)\s+agent\b/i, "The text asks you to pay for a visa, a medical test or an agent. Check the official rules before paying anyone."],
+    ["deposit_offer", /\bdeposit\b[^.]{0,30}\b(?:required|needed)\b[^.]{0,30}\b(?:confirm|secure|release|receive)\b[^.]{0,30}\b(?:job|offer|position)/i, "The text asks you for a deposit. Be careful about paying anything to get a job."],
+    ["video_tasks", /\b(?:like|rate|review)\b(?:\s+and\s+(?:like|rate|review))?\s+(?:youtube\s+)?(?:videos|hotels|apps)\b[^.]{0,40}\b(?:earn|paid|money|income)\b/i, "The text offers money for liking or rating things. This is a common task scam."],
+    ["rating_daily", /\bearn\b[^.]{0,30}\b(?:by\s+)?(?:rating|liking)\s+(?:hotels|videos|apps|products)\b/i, "The text offers money for liking or rating things. This is a common task scam."],
+    ["telegram_start", /\bcontact\b[^.]{0,50}\b(?:on|via)\s+(?:telegram|whatsapp)\b[^.]{0,30}\bto\s+(?:start|begin|apply)\b/i, "The text asks you to start on a messaging app. Check the company through its own website first."],
+    ["charges_in", /\bpay\b[^.]{0,40}\b(?:registration|processing|joining|training)\s+(?:charges?|amount)\b|\b(?:rs\.?|₹|inr)\s?\d[\d,]*\s+(?:as|for)\s+(?:the\s+)?(?:registration|processing|joining|training)\b/i, "The text asks you for a payment to proceed. Check the official rules before paying anyone."],
+    ["bank_for_offer", /\b(?:share|send|submit|provide)\b[^.]{0,30}\bbank\s+(?:account\s+)?details\b[^.]{0,80}\b(?:to\s+(?:receive|get|release)|for)\b[^.]{0,20}\boffer\b/i, "The text asks for your bank details before you have an offer. Check the company through its own website first."],
+    ["money_mule", /\breceive\b[^.]{0,30}\b(?:funds|money|payments)\b[^.]{0,30}\b(?:your\s+(?:bank\s+)?account)\b[^.]{0,60}\b(?:transfer|send|forward|convert)\b/i, "The text asks you to receive money and pass it on. This can make you part of a fraud."],
+    ["fee_es", /\b(?:env[ií]e|pague|abone)\b[^.]{0,60}\b(?:cuota|tasa|dep[oó]sito)\b/i, "The text (in Spanish) asks you to send or pay a fee. You should not pay to get a job."]
+  );
+  // A warning to applicants, or a description of the employer's own product, is not a request to the applicant.
+  const NOTASK = /\b(?:we|company)\s+(?:will\s+)?(?:never|do\s+not|does\s+not|don't)\s+(?:ever\s+)?(?:ask|charge|request|interview|contact|conduct)\b|\bbeware\s+of\b[^.]{0,60}\b(?:scams?|fraud)|\bour\s+(?:app|product|platform)\s+(?:helps|lets|allows|enables)\s+(?:users|customers|people)\b/i;
   const REPORT = {
     US: ["United States", "https://reportfraud.ftc.gov/"],
     CA: ["Canada", "https://reportcyberandfraud.canada.ca"],
@@ -39,7 +52,7 @@
   }
   function flags(job) {
     job = job || {};
-    const text = (String(job.title || "").slice(0, 300) + " . " + String(job.description || "").slice(0, 30000)).replace(/\s+/g, " ");
+    const text = (String(job.title || "").slice(0, 300) + " . " + String(job.description || "").slice(0, 30000)).replace(/\s+/g, " ").split(/(?<=[.!?])\s+/).filter((s) => !NOTASK.test(s)).join(" ");
     const out = [];
     for (const r of RULES) if (r[1].test(text)) out.push({ id: r[0], text: r[2] });
     const level = out.length >= 2 ? "several" : out.length === 1 ? "some" : "none";

@@ -7,6 +7,7 @@
   // Pages like Lever and Greenhouse give only a place text. One country named: use it. Several: keep them all, so only their lists are read.
   function prepare(job) {
     if (!job.country) { const all = C.allIn([job.city, job.region].filter(Boolean).join(", ")); if (all.length === 1) job.country = all[0]; else if (all.length > 1) job.countries = all; }
+    if (!job.salary && job.payChip) { const s = P.fromChip(job.payChip); if (s) { job.salary = s; job.hasSalary = true; } }
     if (!job.salary) { const s = P.fromText(job.description); if (s) { job.salary = s; job.hasSalary = true; } }
     return job;
   }

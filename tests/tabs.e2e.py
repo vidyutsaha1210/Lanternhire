@@ -5,7 +5,7 @@ head = re.sub(r"; pop\.evaluate\(.*?details\.sec.*?forEach[^\n]*?true\)\"\)", ""
 body = '''    sw.evaluate("() => chrome.storage.local.set({ settings: { welcomed: true }, resume: { text: 'Python developer', name: 'cv.txt', addedAt: 1, analysis: { score: 50, label: 'ok', note: '', stats: { years: 3 }, checks: [] } } })")
     pop = open_popup("uk.html")
     check("five tabs", pop.locator("#nav button").all_inner_texts() == ["This job", "Resume", "My jobs", "Sponsors", "Settings"])
-    check("summary lines start closed", pop.locator("details.sec").count() == 7 and pop.locator("details.sec[open]").count() == 0)
+    check("summary lines start closed", pop.locator("details.sec").count() == 8 and pop.locator("details.sec[open]").count() == 0)
     check("visa line shows the list result", "On official list" in pop.inner_text("#sec-visa summary"))
     pop.click("#sec-visa summary"); pop.check("#needs-sponsor"); pop.wait_for_timeout(1500)
     check("an open section stays open after the screen redraws", pop.locator("#sec-visa[open]").count() == 1)

@@ -1,5 +1,12 @@
 # Changelog
 
+## 3.3.0, 2026-12-28 (extension and site)
+- New: "What to expect" shows the lines of a job ad that repeat in the same employer's similar openings (Greenhouse, Lever and Ashby only). It does not predict interview questions.
+- New look: stronger colours and an icon on each row.
+- Resume match now lists the skills found and not found in your resume, in place of a percentage, with more non-technical skills recognised.
+- Pay is read from more formats and currencies.
+- Fixed: several false or missed results in the job checks and in sponsor name matching.
+
 ## Site and data, 2026-12-28 (third)
 - Ireland: the visa step now cites the Department of Enterprise page; the registration line reads "as soon as you can after you arrive", which that page states. Review notice cleared.
 - Japan and Luxembourg: salary and fee links point to the pages that state the figures.

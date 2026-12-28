@@ -1,10 +1,10 @@
 {
  "country": "US",
  "name": "United States",
- "updated": "2026-12-21",
+ "updated": "2026-12-28",
  "sponsorship": {
   "available": true,
-  "what": "The US Department of Labor publishes lists of H-1B employers found to be willful violators or debarred, and posts employment-based immigration disclosure data by quarter and fiscal year.",
+  "what": "The US Department of Labor publishes lists of H-1B employers found to be willful violators or debarred.",
   "source_name": "US Department of Labor (Wage and Hour Division; Office of Foreign Labor Certification)",
   "source_url": "https://www.dol.gov/agencies/whd/immigration/h1b"
  },

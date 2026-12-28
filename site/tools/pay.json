@@ -601,12 +601,7 @@
     }
    ],
    "note": "Fringe benefits and daily allowances do not count.",
-   "fees": [
-    {
-     "text": "EU Blue Card first permit: EUR 530 online, EUR 630 on paper.",
-     "url": "https://migri.fi/en/eu-blue-card"
-    }
-   ],
+   "fees": [],
    "payer": ""
   },
   "fr": {

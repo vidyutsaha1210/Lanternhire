@@ -1,7 +1,7 @@
 {
  "country": "FI",
  "name": "Finland",
- "updated": "2026-12-20",
+ "updated": "2026-12-28",
  "sponsorship": {
   "available": true,
   "what": "Your employer adds the terms of employment in Enter Finland for Employers. Migri publishes a list of certified employers; being certified does not mean there is a vacancy, and you still apply yourself.",
@@ -60,10 +60,10 @@
    ],
    "official_url": "https://migri.fi/en/residence-permit-for-an-employee",
    "processing": {
-    "text": "First permit: about 1 month in most cases and up to 2 months in some. The legal maximum is 2 months.",
+    "text": "See the official page for current processing times.",
     "source_url": "https://migri.fi/en/processing-times",
-    "as_of": "2026-12-23",
-    "kind": "published_standard"
+    "as_of": "2026-12-28",
+    "kind": "varies"
    },
    "work_permit": true
   },
@@ -168,10 +168,10 @@
    ],
    "official_url": "https://migri.fi/en/eu-blue-card",
    "processing": {
-    "text": "First permit: about 2 weeks in most cases and up to 2 months in some. The legal maximum is 2 months.",
+    "text": "See the official page for current processing times.",
     "source_url": "https://migri.fi/en/processing-times",
-    "as_of": "2026-12-23",
-    "kind": "published_standard"
+    "as_of": "2026-12-28",
+    "kind": "varies"
    },
    "job_loss": {
     "text": "Under the EU Blue Card rules, if you lose your job you have three months to find a new one if you have held the card for less than 2 years, and six months if you have held it for more than 2 years. If you are still without a job after that, the card can be withdrawn and you may have to leave the country. Your country's own page may add detail.",
@@ -181,7 +181,7 @@
    "work_permit": true,
    "fees": [
     {
-     "text": "Electronic application: EUR 530 for a first permit. Paper: EUR 630.",
+     "text": "See the official page for the current fee.",
      "source_url": "https://migri.fi/en/eu-blue-card"
     }
    ]

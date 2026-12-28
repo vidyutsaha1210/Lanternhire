@@ -1,5 +1,8 @@
 # Changelog
 
+## Site and data, 2026-12-28 (second)
+- Taken down because they could not be confirmed on the official pages read today: Finland's processing times and EU Blue Card fee, Canada's "a medical exam may add over 3 months", and the US line about quarterly disclosure data. Official links stay.
+
 ## Site and data, 2026-12-28
 - Germany: removed the 75 euro visa fee and the "about 4 months" total for the fast-track route, which the official page no longer states; updated its documents, timing and fee wording to match the page (read 28 Dec).
 - Germany and Qatar: flagged official pages re-read and the review notice cleared. Ireland stays flagged.

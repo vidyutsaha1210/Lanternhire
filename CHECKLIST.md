@@ -5,15 +5,14 @@ Pending items only, one line each. Rules and details live in `CLAUDE.md` and `do
 
 ### Vidyut
 
-- Vidyut: with 3.2.0 or later installed, try one LinkedIn job, one Indeed job and one form fill; then Apply first, Roles to try and "Say it once" by voice.
-- Vidyut: upload the 3.3.0 zip (not 3.2.1) to Chrome and Edge.
+- Vidyut: once 3.3.0 is published (or with the test copy now), try one LinkedIn job, one Indeed job and one form fill; then "What to expect", Apply first, Roles to try and "Say it once" by voice.
 
 ### Claude
 
-- Data integrity: re-try the pages that did not load (Finland, Poland, Qatar) and check the Finland, Denmark, US and Netherlands sponsor list dates.
-- Check that Edge publishes 3.2.0 and both stores publish 3.3.0, then deep scan the installed extension (laptop on).
+- Data integrity: re-read the flagged pages for Italy, Luxembourg, Poland, Qatar and Saudi Arabia, re-try the Finland page, and check the Finland, Denmark, US and Netherlands sponsor list dates.
+- Check that both stores publish 3.3.0 (uploaded 28 Dec).
 - “Laid off? Start here”: show mock-ups for approval, including the US 60-day grace period note (official sources only).
-- 3.3.0 released on GitHub: deep scan of the live site and installed extension, then the one AI Scan (laptop on).
+- Deep scan of the live site and installed extension, then the one AI Scan for 3.3.0 (laptop on).
 - Check the backup copies, data integrity, Search Console (including the sponsor check validation) and Bing (laptop on).
 
 ## Future / Upcoming tasks
@@ -27,7 +26,7 @@ Pending items only, one line each. Rules and details live in `CLAUDE.md` and `do
   2. Weekly official-source scan, then every Mon; renew `manual_check` dates.
   3. Permit salary check for countries not yet checked.
 - 7 Jan 2027 (Claude): check impressions and clicks for the NZ and NL country pages after the title change.
-- 8 Jan 2027 (Claude): if Edge 3.2.0 is still In review, contact Edge Add-ons support.
+- 8 Jan 2027 (Claude): if Edge is still In review, contact Edge Add-ons support.
 - 4 Mar 2027, then every 3 months (Claude): re-read every country pack against official pages.
 - 13 Jun 2027, then every 6 months (Claude): rebuild the Public Suffix List.
 - Each new US H-1B quarterly file (Claude, needs Vidyut's yes): refresh the US sponsor list.

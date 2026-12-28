@@ -1,5 +1,10 @@
 # Changelog
 
+## Site and data, 2026-12-28 (third)
+- Ireland: the visa step now cites the Department of Enterprise page; the registration line reads "as soon as you can after you arrive", which that page states. Review notice cleared.
+- Japan and Luxembourg: salary and fee links point to the pages that state the figures.
+- The weekly page check now also covers salary and fee pages in pay.json and lists them in docs/PAY-PAGES.md.
+
 ## Site and data, 2026-12-28 (second)
 - Taken down because they could not be confirmed on the official pages read today: Finland's processing times and EU Blue Card fee, Canada's "a medical exam may add over 3 months", and the US line about quarterly disclosure data. Official links stay.
 

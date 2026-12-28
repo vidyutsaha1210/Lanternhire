@@ -1,7 +1,7 @@
 {
  "country": "IE",
  "name": "Ireland",
- "updated": "2026-12-04",
+ "updated": "2026-12-28",
  "sponsorship": {
   "available": false,
   "what": "No public sponsor list found on the official site. Irish employers must be registered with Revenue and trading in Ireland to apply for a permit.",
@@ -33,7 +33,7 @@
     },
     {
      "text": "If you need an entry visa, apply for it after the permit is granted.",
-     "source_url": "https://www.irishimmigration.ie/coming-to-work-in-ireland/"
+     "source_url": "https://enterprise.gov.ie/en/what-we-do/workplace-and-skills/employment-permits/employment-permit-eligibility/immigration-employment-permits"
     }
    ],
    "documents": [
@@ -89,7 +89,7 @@
     },
     {
      "text": "If you need an entry visa, apply for it after the permit is granted.",
-     "source_url": "https://www.irishimmigration.ie/coming-to-work-in-ireland/"
+     "source_url": "https://enterprise.gov.ie/en/what-we-do/workplace-and-skills/employment-permits/employment-permit-eligibility/immigration-employment-permits"
     }
    ],
    "documents": [
@@ -172,8 +172,8 @@
  ],
  "general_documents": [
   {
-   "text": "Some nationalities also need an entry visa after the permit is granted. Register after arrival if you stay more than 90 days.",
-   "source_url": "https://www.irishimmigration.ie/coming-to-work-in-ireland/"
+   "text": "Some nationalities also need an entry visa after the permit is granted. Register with immigration as soon as you can after you arrive.",
+   "source_url": "https://enterprise.gov.ie/en/what-we-do/workplace-and-skills/employment-permits/employment-permit-eligibility/immigration-employment-permits"
   }
  ],
  "caveats": [
@@ -182,12 +182,5 @@
   "Salary figures and fees change often: check the official pages. The intra-company page shows two sets of pay figures, so confirm with the department.",
   "The department's page does not state a fixed processing time; it only asks for applications 12 weeks before the start date."
  ],
- "checked": "2026-12-28",
- "review": {
-  "since": "2026-12-28",
-  "changed_urls": [],
-  "unreadable_urls": [
-   "https://www.irishimmigration.ie/coming-to-work-in-ireland/"
-  ]
- }
+ "checked": "2026-12-28"
 }

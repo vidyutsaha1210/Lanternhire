@@ -84,9 +84,9 @@
    "code": "ie",
    "name": "Ireland",
    "routes": 3,
-   "updated": "2026-12-04",
+   "updated": "2026-12-28",
    "checked": "2026-12-28",
-   "review": true
+   "review": false
   },
   {
    "code": "it",

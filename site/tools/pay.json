@@ -391,7 +391,7 @@
    "visa": "work status of residence",
    "currency": "JPY",
    "period": "year",
-   "source": "https://www.japaneselawtranslation.go.jp/en/laws/view/3548",
+   "source": "https://www.japaneselawtranslation.go.jp/en/laws/view/3626",
    "levels": [],
    "note": "",
    "fees": [
@@ -683,7 +683,7 @@
    "fees": [
     {
      "text": "EU Blue Card residence permit: EUR 80.",
-     "url": "https://guichet.public.lu/fr/citoyens/immigration/vivre/non-luxembourg/immigration/pays-tiers/hautement-qualifie/salarie-hautement-qualifie.html"
+     "url": "https://guichet.public.lu/fr/citoyens/immigration/vivre/luxembourg/premier-titre-sejour.html"
     }
    ],
    "payer": ""

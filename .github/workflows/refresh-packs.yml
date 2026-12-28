@@ -30,7 +30,7 @@ jobs:
       - name: Commit flags
         run: |
           git config user.name "data-bot"; git config user.email "data-bot@users.noreply.github.com"
-          git add extension/packs/countries docs/FACTS.md site
+          git add extension/packs/countries docs/FACTS.md docs/PAY-PAGES.md site
           git diff --cached --quiet || (git commit -m "Weekly check of official pages" && git pull --rebase origin main && git push)
       - name: Fail loudly if a validation failed (nothing is published)
         if: ${{ steps.validate.outcome == 'failure' || steps.facts.outcome == 'failure' }}

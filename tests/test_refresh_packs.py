@@ -31,6 +31,18 @@ class T(unittest.TestCase):
         for i in range(2): R.run(self.d, f"d{i+2}", fetcher=self.f, delay=0)
         self.assertNotIn("review", json.load(open(os.path.join(self.d, "zz.json"))))
         R.run(self.d, "d4", fetcher=self.f, delay=0); self.assertEqual(json.load(open(os.path.join(self.d, "zz.json")))["review"]["unreadable_urls"], ["https://a.example/s"])
+    def test_pay_pages(self):
+        root = tempfile.mkdtemp(); d = os.path.join(root, "countries"); os.mkdir(d)
+        json.dump(PACK, open(os.path.join(d, "zz.json"), "w"))
+        json.dump({"countries": {"zz": {"source": "https://b.example/pay", "fees": [{"url": "https://a.example/o"}]}}}, open(os.path.join(root, "pay.json"), "w"))
+        self.pages["https://b.example/pay"] = "<p>100</p>"
+        r = R.check_pay(d, "d1", fetcher=self.f, delay=0); self.assertEqual((r["checked_urls"], r["changed"]), (1, []))
+        self.pages["https://b.example/pay"] = "<p>200</p>"
+        for day in ("d2", "d3"): self.assertEqual(R.check_pay(d, day, fetcher=self.f, delay=0)["changed"], ["https://b.example/pay"])
+        self.assertEqual(R.check_pay(d, "d4", fetcher=self.f, accept="pay", delay=0)["changed"], [])
+        self.pages["https://b.example/pay"] = IOError("blocked")
+        r = R.check_pay(d, "d5", fetcher=self.f, delay=0); self.assertEqual(r["unreadable"], ["https://b.example/pay"])
+        self.assertIn("https://b.example/pay", R.pay_report(r, "d5"))
     def test_manual_check_stops_reflag(self):
         for u in R.urls_of(PACK): self.pages[u] = "<p>ok</p>"
         R.run(self.d, "2026-12-01", fetcher=self.f, delay=0)

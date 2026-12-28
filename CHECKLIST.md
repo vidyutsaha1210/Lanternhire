@@ -7,7 +7,6 @@ Pending items only, one line each. Rules and details live in `CLAUDE.md` and `do
 
 - Vidyut: with 3.2.0 or later installed, try one LinkedIn job, one Indeed job and one form fill; then Apply first, Roles to try and "Say it once" by voice.
 - Vidyut: upload the 3.2.1 zip to Chrome now; to Edge once Edge publishes 3.2.0.
-- Vidyut: yes or no to the data fixes (Ireland source and flag, Japan and Luxembourg fee links, weekly check of salary pages).
 
 ### Claude
 

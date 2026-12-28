@@ -243,7 +243,7 @@
   "Pay minimums and fees may change; check the official pages.",
   "The Consular Services Portal page (digital.diplo.de) could not be read, so its details are not used."
  ],
- "checked": "2026-12-24",
+ "checked": "2026-12-28",
  "manual_check": {
   "date": "2026-12-20",
   "urls": [
@@ -252,5 +252,15 @@
    "https://www.make-it-in-germany.com/en/visa-recognition/visa-types/qualified-professionals",
    "https://www.make-it-in-germany.com/en/visa-recognition/visa-types/eu-blue-card"
   ]
+ },
+ "review": {
+  "since": "2026-12-28",
+  "changed_urls": [
+   "https://www.make-it-in-germany.com/en/visa-recognition/fast-track-procedure-skilled-workers",
+   "https://www.make-it-in-germany.com/en/visa-recognition/opportunity-card/job-search",
+   "https://www.make-it-in-germany.com/en/visa-recognition/visa-types/eu-blue-card",
+   "https://www.make-it-in-germany.com/en/visa-recognition/visa-types/qualified-professionals"
+  ],
+  "unreadable_urls": []
  }
 }

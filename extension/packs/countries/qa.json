@@ -58,13 +58,20 @@
    ]
   }
  ],
- "checked": "2026-12-24",
+ "checked": "2026-12-28",
  "manual_check": {
   "date": "2026-12-20",
   "urls": [
    "https://hukoomi.gov.qa/en/categories/workforce-management/apply-for-issuing-work-approvals",
    "https://hukoomi.gov.qa/en/services/request-to-issue-or-reactivate-residence-permit-by-visa-number",
    "https://portal.www.gov.qa/wps/wcm/connect/Hukoomi+Web+Content/Hukoomi/Topics/Visas+and+Official+Documents/residenceandworkpermits"
+  ]
+ },
+ "review": {
+  "since": "2026-12-28",
+  "changed_urls": [],
+  "unreadable_urls": [
+   "https://hukoomi.gov.qa/en/categories/citizenship-and-residency/query-and-pay-sponsors-visas-fee"
   ]
  }
 }

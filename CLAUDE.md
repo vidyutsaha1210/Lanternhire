@@ -13,7 +13,7 @@ When the owner types just `status`, run the whole review without asking anything
 
 ## Data integrity in every `status` (owner's rule, 28 Dec 2026)
 The product rests on its facts, so every `status` covers every source behind them, not only on Mondays:
-1. Run the page check (`refresh-packs`) unless it already ran today.
+1. Run the page check (`refresh-packs`) unless it already ran today. It also writes `docs/PAY-PAGES.md` (salary and fee pages no pack cites): re-read what it lists.
 2. Re-read by hand, against what we show: every flagged page, and every page the check could not read. A page that the check read and found unchanged counts as checked.
 3. Cover the Check this offer routes, salary figures and sponsor list dates the same way.
 4. Report the counts: confirmed, changed, could not be confirmed, with the pages. Never call data correct that was not confirmed. Corrections are published only after the owner's yes (Releases rule).

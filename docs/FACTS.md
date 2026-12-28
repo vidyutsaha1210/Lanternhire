@@ -20,17 +20,17 @@ Limits: warn after 90 days, fail after 180 days (lists warn after 45). Level: A 
 | Finland | A | 3 | 2026-11-14 | 2026-12-28 | ok |
 | France | C | 4 | 2026-11-14 | 2026-12-28 | ok |
 | Ireland | B | 3 | 2026-12-23 | 2026-12-28 | ok |
-| Italy | C | 3 | 2026-11-14 | 2026-12-28 | ok |
+| Italy | C | 3 | 2026-11-14 | 2026-12-28 | warn: weekly check flagged this pack for review |
 | Japan | C | 2 | 2026-12-04 | 2026-12-28 | ok |
-| Luxembourg | C | 3 | 2026-11-14 | 2026-12-28 | ok |
+| Luxembourg | C | 3 | 2026-11-14 | 2026-12-28 | warn: weekly check flagged this pack for review |
 | Malaysia | C | 1 | 2026-12-04 | 2026-12-28 | ok |
 | Netherlands | A | 3 | 2026-11-14 | 2026-12-28 | ok |
 | Norway | C | 1 | 2026-12-04 | 2026-12-28 | ok |
 | New Zealand | C | 4 | 2026-12-04 | 2026-12-28 | ok |
-| Poland | C | 3 | 2026-11-14 | 2026-12-28 | ok |
+| Poland | C | 3 | 2026-11-14 | 2026-12-28 | warn: weekly check flagged this pack for review |
 | Portugal | C | 2 | 2026-12-04 | 2026-12-28 | ok |
-| Qatar | C | 1 | 2026-12-08 | 2026-12-28 | ok |
-| Saudi Arabia | C | 2 | 2026-12-04 | 2026-12-28 | ok |
+| Qatar | C | 1 | 2026-12-08 | 2026-12-28 | warn: weekly check flagged this pack for review |
+| Saudi Arabia | C | 2 | 2026-12-04 | 2026-12-28 | warn: weekly check flagged this pack for review |
 | Sweden | C | 3 | 2026-11-14 | 2026-12-28 | ok |
 | Singapore | C | 3 | 2026-12-04 | 2026-12-28 | ok |
 | United Kingdom | A | 3 | 2026-12-04 | 2026-12-28 | ok |

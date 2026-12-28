@@ -1,13 +1,23 @@
 {
+ "https://aima.gov.pt/pt/viver/concessao-de-cartao-azul-ue-e-autorizacao-de-residencia-para-titulares-de-cartao-azul-ue-noutro-estado-membro-art-121-o-a-e-segu": {
+  "error": "<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unabl",
+  "fails": 1
+ },
  "https://ambtashkent.esteri.it/wp-content/uploads/2026/03/Lavoro-subordinato_BluCard_ICT_IT.pdf": {
   "checked": "2026-12-28",
   "fails": 0,
   "hash": "ef3852aec04969e8c5bb712587e9fc4340b6121c2d49e651b16e25a7b96017bd",
   "len": 344796
  },
+ "https://ambtokyo.esteri.it/it/servizi-consolari-e-visti/servizi-per-il-cittadino-straniero/visti/quanto-costa-un-visto-e-come-pagare/": {
+  "checked": "2026-12-28",
+  "fails": 0,
+  "hash": "443bf4017eec125f83f821dc4491afe2585b6e6146e6f58889a4e8feb67ef3b0",
+  "len": 2884
+ },
  "https://caracas.consuladoportugal.mne.gov.pt/images/residence_visa_for_a_subordinate_work_activity.pdf": {
   "error": "HTTP Error 403: Forbidden",
-  "fails": 6
+  "fails": 7
  },
  "https://consistanbul.esteri.it/wp-content/uploads/2026/05/03b_LAVORO-SUBORDINATO-Carta-blu_.pdf": {
   "checked": "2026-12-28",
@@ -27,9 +37,21 @@
   "hash": "3b5988aaba2ff1b5cefa46b3b78a9473f73b18bba8217bdc947c786ccc9fdca3",
   "len": 18341
  },
+ "https://dofi.ibz.be/en/themes/faq/contribution-fee": {
+  "checked": "2026-12-28",
+  "fails": 0,
+  "hash": "888141969abc28ff836af0a3d32ffe36d97553d044ad8999233a5aed50058096",
+  "len": 17930
+ },
+ "https://economie-emploi.brussels/permis-unique-remuneration-minimum": {
+  "checked": "2026-12-28",
+  "fails": 0,
+  "hash": "a41e42fde519336ed134bc74b61b1dfb16ef0602fa59c177804839a31d25f425",
+  "len": 4092
+ },
  "https://egov.uscis.gov/processing-times/more-info": {
   "error": "HTTP Error 403: Forbidden",
-  "fails": 6
+  "fails": 7
  },
  "https://enterprise.gov.ie/en/what-we-do/workplace-and-skills/employment-permits/current-application-processing-dates": {
   "checked": "2026-12-21",
@@ -42,6 +64,12 @@
   "fails": 0,
   "hash": "e7b0286f3b3b9cd05f561ea47151f6aba1538add7c691e1312a2c5707af36521",
   "len": 374
+ },
+ "https://enterprise.gov.ie/en/what-we-do/workplace-and-skills/employment-permits/employment-permit-eligibility/immigration-employment-permits": {
+  "checked": "2026-12-28",
+  "fails": 0,
+  "hash": "d82808e088e63bb1b3cfa10771d68081fe66a6af9eda3bcc689b5881197d5d5e",
+  "len": 384
  },
  "https://enterprise.gov.ie/en/what-we-do/workplace-and-skills/employment-permits/permit-types/critical-skills-employment-permit/": {
   "checked": "2026-12-28",
@@ -67,11 +95,23 @@
   "hash": "5243f70d5686a9306b22f26a6b4bb17034fd46e5186d22110f1409b35bcd59a2",
   "len": 2742
  },
+ "https://esd.imi.gov.my/portal/faq/myxpats-centre-application-charges/": {
+  "checked": "2026-12-28",
+  "fails": 0,
+  "hash": "76b84483721c11db8a954ab3ce76a028c83d01026b7f45889c1f1f38422c4ae5",
+  "len": 4943
+ },
  "https://esd.imi.gov.my/portal/pdf/ESD_Online_Guidebook_V6_2025_(14042025).pdf": {
   "checked": "2026-12-28",
   "fails": 0,
   "hash": "0e5a865ff5cc2a31b0a608862baeb86a0d4c11d53b54aa4383f22a5f0fbf4bf2",
   "len": 2330643
+ },
+ "https://esd.imi.gov.my/portal/pdf/payment-table-v13.pdf": {
+  "checked": "2026-12-28",
+  "fails": 0,
+  "hash": "e211ef4be60b237aefaba669b565a38505ca228fd1025cc4a15bf946eb6f7b73",
+  "len": 382319
  },
  "https://flag.dol.gov/processingtimes": {
   "checked": "2026-12-28",
@@ -81,7 +121,7 @@
  },
  "https://france-visas.gouv.fr/en/activite-salariee": {
   "error": "HTTP Error 403: Forbidden",
-  "fails": 6
+  "fails": 7
  },
  "https://guichet.public.lu/dam-assets/catalogue-formulaires/immigration/document/docs-communs/delais-traitements/delais-traitements-fr.pdf": {
   "checked": "2026-12-28",
@@ -107,6 +147,12 @@
   "hash": "572a3a5958f0c5e8bde1168a317e7bdea5b873ee48a3c3dda7422a825b7169d4",
   "len": 9483
  },
+ "https://guichet.public.lu/fr/citoyens/immigration/vivre/luxembourg/premier-titre-sejour.html": {
+  "checked": "2026-12-28",
+  "fails": 0,
+  "hash": "f3f8f8826638f48905b6960c07c774a098a37373a8685eca536dfaf7063d1c8b",
+  "len": 11543
+ },
  "https://guichet.public.lu/fr/citoyens/immigration/vivre/non-luxembourg/immigration/pays-tiers/hautement-qualifie/salarie-hautement-qualifie.html": {
   "checked": "2026-12-28",
   "fails": 0,
@@ -127,19 +173,19 @@
  },
  "https://hukoomi.gov.qa/en/categories/citizenship-and-residency/query-and-pay-sponsors-visas-fee": {
   "error": "HTTP Error 403: Forbidden",
-  "fails": 3
+  "fails": 4
  },
  "https://hukoomi.gov.qa/en/categories/export-and-trade/renew-residence-permit-for-expatriates": {
   "error": "HTTP Error 403: Forbidden",
-  "fails": 2
+  "fails": 3
  },
  "https://hukoomi.gov.qa/en/categories/workforce-management/apply-for-issuing-work-approvals": {
   "error": "HTTP Error 403: Forbidden",
-  "fails": 6
+  "fails": 7
  },
  "https://hukoomi.gov.qa/en/services/request-to-issue-or-reactivate-residence-permit-by-visa-number": {
   "error": "HTTP Error 403: Forbidden",
-  "fails": 6
+  "fails": 7
  },
  "https://icp.gov.ae/en/services-details/?serviceid=68e34f2a5ae59b00117383dc": {
   "checked": "2026-12-28",
@@ -207,6 +253,12 @@
   "hash": "b09f8428e047d26ba0ba86584b095bc3429d0ea12ee663cfd06a4f5160eed7da",
   "len": 29
  },
+ "https://immi.homeaffairs.gov.au/visas/employing-and-sponsoring-someone/sponsoring-workers/nominating-a-position/salary-requirements": {
+  "checked": "2026-12-28",
+  "fails": 0,
+  "hash": "6042e108948627b53e73d0e17669652fdf4c11a65d8a680194f732a6323d5573",
+  "len": 40
+ },
  "https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/employer-nomination-scheme-186": {
   "checked": "2026-12-28",
   "fails": 0,
@@ -224,6 +276,12 @@
   "fails": 0,
   "hash": "f2b0f71148f0830019c8c2ac039758f7a720dc7ac78429baa5bc89648d544aad",
   "len": 36
+ },
+ "https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/skills-in-demand-visa-subclass-482/core-skills-stream": {
+  "checked": "2026-12-28",
+  "fails": 0,
+  "hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "len": 0
  },
  "https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/skills-in-demand-visa-subclass-482/sufficient-english": {
   "checked": "2026-12-28",
@@ -267,6 +325,12 @@
   "hash": "9a378bcbe316ad87319a6ac314f2dfce7f330d64ca055fa21b18ae77f6cc63fa",
   "len": 900
  },
+ "https://ind.nl/en/required-amounts-income-requirements": {
+  "checked": "2026-12-28",
+  "fails": 0,
+  "hash": "0ce67a68e1afec565a6db38da270d2b4d5e97d345b6c0d62a8ec1606c2c6c22d",
+  "len": 23920
+ },
  "https://ind.nl/en/residence-permits/work/european-blue-card-residence-permit": {
   "checked": "2026-12-28",
   "fails": 0,
@@ -287,15 +351,15 @@
  },
  "https://ipc.gov.cz/en/administrative-proceedings/time-limits/": {
   "error": "<urlopen error timed out>",
-  "fails": 6
+  "fails": 7
  },
  "https://ipc.gov.cz/en/visa-and-residence-permit-types/third-country-nationals/long-term-residence-permits/blue-card/": {
   "error": "<urlopen error timed out>",
-  "fails": 6
+  "fails": 7
  },
  "https://ipc.gov.cz/en/visa-and-residence-permit-types/third-country-nationals/long-term-residence-permits/employee-card/": {
   "error": "<urlopen error timed out>",
-  "fails": 6
+  "fails": 7
  },
  "https://mex.mofa.go.kr/ca-en/brd/m_5238/view.do?seq=727689": {
   "checked": "2026-12-21",
@@ -303,21 +367,25 @@
   "hash": "b253089416971c590a8c1825e740fd75d4c0e8dc126f227735beef525e223238",
   "len": 2604
  },
+ "https://migrant.poznan.uw.gov.pl/en/legal-alert-1-december-2025-new-regulations-employment-foreigners": {
+  "error": "<urlopen error timed out>",
+  "fails": 1
+ },
  "https://migri.fi/en/eu-blue-card": {
   "error": "HTTP Error 403: Forbidden",
-  "fails": 6
+  "fails": 7
  },
  "https://migri.fi/en/fast-track": {
   "error": "HTTP Error 403: Forbidden",
-  "fails": 6
+  "fails": 7
  },
  "https://migri.fi/en/processing-times": {
   "error": "HTTP Error 403: Forbidden",
-  "fails": 6
+  "fails": 7
  },
  "https://migri.fi/en/residence-permit-for-a-specialist": {
   "error": "HTTP Error 403: Forbidden",
-  "fails": 2
+  "fails": 3
  },
  "https://migri.fi/en/residence-permit-for-an-employed-person": {
   "error": "HTTP Error 403: Forbidden",
@@ -325,11 +393,15 @@
  },
  "https://migri.fi/en/residence-permit-for-an-employee": {
   "error": "HTTP Error 403: Forbidden",
-  "fails": 2
+  "fails": 3
  },
  "https://migri.fi/en/specialist": {
   "error": "HTTP Error 403: Forbidden",
   "fails": 4
+ },
+ "https://migri.fi/working-in-finland/income-requirement": {
+  "error": "HTTP Error 403: Forbidden",
+  "fails": 1
  },
  "https://mos.cudzoziemcy.gov.pl/en/categories-information/possibilities-legalization/non-eu-continued-stay/permit-temporary/work/permit-uniform/": {
   "checked": "2026-12-21",
@@ -347,6 +419,12 @@
   "error": "HTTP Error 404: Not Found",
   "fails": 4
  },
+ "https://mpsv.gov.cz/casto-kladene-dotazy-7": {
+  "checked": "2026-12-28",
+  "fails": 0,
+  "hash": "375f1060e9a8b264a0bacdf72b2e7daca1c127b05d81756cd94ffb1e98b8e433",
+  "len": 7901
+ },
  "https://my.gov.sa/en/services/187911": {
   "error": "HTTP Error 403: Forbidden",
   "fails": 4
@@ -359,7 +437,7 @@
  },
  "https://newark.consuladoportugal.mne.gov.pt/images/documentos/vistos/checklists/vistos_de_residencia_jan_2025_en.pdf": {
   "error": "HTTP Error 403: Forbidden",
-  "fails": 6
+  "fails": 7
  },
  "https://nyidanmark.dk/en-GB/Applying/Work/Pay%20limit%20scheme": {
   "error": "<urlopen error timed out>",
@@ -383,9 +461,15 @@
   "hash": "78ad746dafa01befe710ca612a7edfec731e31b32df016e102bc4d17b300374d",
   "len": 5297
  },
+ "https://portal.moi.gov.qa/wps/wcm/connect/wcmlib-internet-en/sa-departmentcommittee/generaladministrationofnationalitybordersandexpatriateaffairs/services/residence+visas/egama1": {
+  "checked": "2026-12-28",
+  "fails": 0,
+  "hash": "7616c150f58c95a131788758be7f369a30fd802911e60f02daa666ee1a89683f",
+  "len": 141
+ },
  "https://portal.www.gov.qa/wps/wcm/connect/Hukoomi+Web+Content/Hukoomi/Topics/Visas+and+Official+Documents/residenceandworkpermits": {
   "error": "<urlopen error [SSL: SSLV3_ALERT_HANDSHAKE_FAILURE] ssl/tls alert handshake fail",
-  "fails": 6
+  "fails": 7
  },
  "https://pr.gov.sa/pr/en?id=pr_product_details_apply_special_talent": {
   "checked": "2026-12-28",
@@ -395,7 +479,7 @@
  },
  "https://psz.praca.gov.pl/dla-pracodawcow-i-przedsiebiorcow/zatrudnianie-cudzoziemcow/likwidacja": {
   "error": "<urlopen error timed out>",
-  "fails": 2
+  "fails": 3
  },
  "https://taipei.diplomatie.belgium.be/en/travel-belgium/visa-belgium/long-stays-over-90-days/employee-single-permit": {
   "checked": "2026-12-28",
@@ -405,11 +489,15 @@
  },
  "https://travel.state.gov/content/travel/en/us-visas/employment/temporary-worker-visas.html": {
   "error": "HTTP Error 403: Forbidden",
-  "fails": 6
+  "fails": 7
+ },
+ "https://travel.state.gov/content/travel/en/us-visas/visa-information-resources/fees/fees-visa-services.html": {
+  "error": "HTTP Error 403: Forbidden",
+  "fails": 1
  },
  "https://travel.state.gov/content/travel/en/us-visas/visa-information-resources/wait-times.html": {
   "error": "HTTP Error 403: Forbidden",
-  "fails": 6
+  "fails": 7
  },
  "https://u.ae/en/information-and-services/jobs/Sector-of-employment/employment-in-the-private-sector/expatriates-employment-in-private-sector": {
   "checked": "2026-12-28",
@@ -418,69 +506,123 @@
   "hash": "562068845ceed3d8f59cba4419510c185e63812cde59f57ebb97dfc768ddce5e",
   "len": 3957
  },
+ "https://u.ae/en/information-and-services/jobs/Sector-of-employment/employment-in-the-private-sector/payment-of-wages": {
+  "error": "The read operation timed out",
+  "fails": 1
+ },
+ "https://uaelegislation.gov.ae/en/legislations/1541/download": {
+  "error": "HTTP Error 403: Forbidden",
+  "fails": 1
+ },
  "https://vistos.mne.gov.pt/en/national-visas/general-information/deadlines": {
   "error": "HTTP Error 403: Forbidden",
-  "fails": 6
+  "fails": 7
  },
  "https://vistos.mne.gov.pt/en/national-visas/general-information/fees": {
   "error": "HTTP Error 403: Forbidden",
-  "fails": 6
+  "fails": 7
  },
  "https://vistos.mne.gov.pt/en/national-visas/general-information/type-of-visa": {
   "error": "HTTP Error 403: Forbidden",
-  "fails": 6
+  "fails": 7
  },
  "https://vistos.mne.gov.pt/en/national-visas/necessary-documentation/residency": {
   "error": "HTTP Error 403: Forbidden",
-  "fails": 6
+  "fails": 7
+ },
+ "https://www.ca1.uscourts.gov/sites/ca1/files/opnfiles/26-1699O-01A.pdf": {
+  "checked": "2026-12-28",
+  "fails": 0,
+  "hash": "4a52ba78de3cd5ec3f8421d1c1b43acfa9defe3f38b37c62de4acf4babba0bc5",
+  "len": 109366
  },
  "https://www.canada.ca/en/employment-social-development/services/foreign-workers/global-talent.html": {
   "error": "The read operation timed out",
-  "fails": 6
+  "fails": 7
+ },
+ "https://www.canada.ca/en/employment-social-development/services/foreign-workers/median-wage/high/requirements.html": {
+  "error": "The read operation timed out",
+  "fails": 1
+ },
+ "https://www.canada.ca/en/immigration-refugees-citizenship/corporate/publications-manuals/application-work-permit-outside-canada-5487.html": {
+  "error": "The read operation timed out",
+  "fails": 1
  },
  "https://www.canada.ca/en/immigration-refugees-citizenship/services/application/application-forms-guides/guide-5487-applying-work-permit-outside-canada.html": {
   "error": "The read operation timed out",
-  "fails": 6
+  "fails": 7
  },
  "https://www.canada.ca/en/immigration-refugees-citizenship/services/application/check-processing-times.html": {
   "error": "The read operation timed out",
-  "fails": 6
+  "fails": 7
  },
  "https://www.canada.ca/en/immigration-refugees-citizenship/services/immigrate-canada/express-entry.html": {
   "error": "The read operation timed out",
-  "fails": 6
+  "fails": 7
  },
  "https://www.canada.ca/en/immigration-refugees-citizenship/services/immigrate-canada/express-entry/documents.html": {
   "error": "The read operation timed out",
-  "fails": 6
+  "fails": 7
  },
  "https://www.canada.ca/en/immigration-refugees-citizenship/services/study-canada/work/after-graduation.html": {
   "error": "The read operation timed out",
-  "fails": 6
+  "fails": 7
  },
  "https://www.canada.ca/en/immigration-refugees-citizenship/services/study-canada/work/after-graduation/apply.html": {
   "error": "The read operation timed out",
-  "fails": 6
+  "fails": 7
  },
  "https://www.canada.ca/en/immigration-refugees-citizenship/services/study-canada/work/after-graduation/get-documents.html": {
   "error": "The read operation timed out",
-  "fails": 6
+  "fails": 7
  },
  "https://www.canada.ca/en/immigration-refugees-citizenship/services/work-canada/hire-temporary-foreign/global-skills-strategy/2-week-processing.html": {
   "error": "The read operation timed out",
-  "fails": 6
+  "fails": 7
  },
  "https://www.dol.gov/agencies/eta/foreign-labor/programs/h-1b": {
   "error": "HTTP Error 403: Forbidden",
-  "fails": 6
+  "fails": 7
  },
  "https://www.dol.gov/agencies/eta/foreign-labor/programs/permanent": {
   "error": "HTTP Error 403: Forbidden",
-  "fails": 6
+  "fails": 7
+ },
+ "https://www.dol.gov/agencies/whd/fact-sheets/62h-h1b-pay-deductions": {
+  "error": "HTTP Error 403: Forbidden",
+  "fails": 1
  },
  "https://www.dol.gov/agencies/whd/immigration/h1b": {
   "error": "HTTP Error 403: Forbidden",
-  "fails": 6
+  "fails": 7
+ },
+ "https://www.ecfr.gov/current/title-8/chapter-I/subchapter-B/part-106/section-106.2": {
+  "checked": "2026-12-28",
+  "fails": 0,
+  "hash": "578afad05a1f511198c87ec04b88ede41042de18541b3f747bda0c1a74c199bf",
+  "len": 49795
+ },
+ "https://www.employment.govt.nz/pay-and-hours/pay-and-wages/minimum-wage/minimum-wage-rates-and-types": {
+  "checked": "2026-12-28",
+  "fails": 0,
+  "hash": "93a4a43f6c8a52523d47bdb9a09651538a2047f7fc20627b5f12a8af58c49a2f",
+  "len": 14813
+ },
+ "https://www.gco.gov.qa/en/media-centre/top-news/adlsa-statement-minimum-wage-noc/": {
+  "error": "HTTP Error 403: Forbidden",
+  "fails": 1
+ },
+ "https://www.gov.pl/web/family/minimum-wage": {
+  "checked": "2026-12-28",
+  "fails": 0,
+  "hash": "6f05375152d6f34be3110008dab6d7b7f818d716cb1f34e1fc965a9643f8f16c",
+  "len": 2272
+ },
+ "https://www.gov.pl/web/uw-podlaski/oplata-w-sprawie-uzyskania-zezwolenia-na-prace": {
+  "checked": "2026-12-28",
+  "fails": 0,
+  "hash": "ab5108a713c19af875fa7f706948f0b4aba2b744eb390342280ebfe2af408456",
+  "len": 2000
  },
  "https://www.gov.uk/government/publications/register-of-licensed-sponsors-workers": {
   "checked": "2026-12-28",
@@ -542,11 +684,23 @@
   "hash": "a24fbf146bada8f13d62e3e010951a823bf511a26ff8aec3282c25e3c524d436",
   "len": 3817
  },
+ "https://www.gov.uk/skilled-worker-visa/how-much-it-costs": {
+  "checked": "2026-12-28",
+  "fails": 0,
+  "hash": "a2bb34744bc365cb9f4aedf8fa76ea38eb83e57271c5b4e45307cc82fdb34b83",
+  "len": 4153
+ },
  "https://www.gov.uk/skilled-worker-visa/your-job": {
   "checked": "2026-12-28",
   "fails": 0,
   "hash": "d5c2f11ed9f5381466420dd7811abe608c28182e8bcb28336ace9f1202c12dad",
   "len": 6181
+ },
+ "https://www.hrsd.gov.sa/en/knowledge-centre/articles/64434": {
+  "checked": "2026-12-28",
+  "fails": 0,
+  "hash": "6cad63126596cc6165ba49964540ff912e3dd99f7aa06f57d59b74cae5fdc9bd",
+  "len": 3023
  },
  "https://www.hrsd.gov.sa/en/ministry-services/services/%D8%A5%D8%B5%D8%AF%D8%A7%D8%B1-%D9%88-%D8%AA%D8%AC%D8%AF%D9%8A%D8%AF-%D8%B1%D8%AE%D8%B5-%D8%A7%D9%84%D8%B9%D9%85%D9%84": {
   "checked": "2026-12-28",
@@ -614,13 +768,17 @@
   "hash": "370975a48d86ca5c4630636e18d9e0ba8f4219e3aebc6fb9d5ca42cba38e7359",
   "len": 3152
  },
+ "https://www.inclusion.gob.es/documents/d/unidadgrandesempresas/umbral-salarial.pdf": {
+  "error": "HTTP Error 403: Forbidden",
+  "fails": 1
+ },
  "https://www.inclusion.gob.es/en/web/migraciones/w/66.-autorizacion-inicial-de-residencia-y-trabajo-de-profesionales-altamente-cualificados": {
   "error": "HTTP Error 403: Forbidden",
-  "fails": 6
+  "fails": 7
  },
  "https://www.inclusion.gob.es/en/web/migraciones/w/autorizacion-inicial-de-residencia-temporal-y-trabajo-por-cuenta-ajena-hi-16-": {
   "error": "HTTP Error 403: Forbidden",
-  "fails": 6
+  "fails": 7
  },
  "https://www.irishimmigration.ie/coming-to-work-in-ireland/": {
   "checked": "2026-12-14",
@@ -629,10 +787,14 @@
   "hash": "5199e153de87493bcbbc05945ee5b94bfa913495e61c4e49612a22205b68043f",
   "len": 1673
  },
+ "https://www.japaneselawtranslation.go.jp/en/laws/view/3626": {
+  "error": "HTTP Error 403: Forbidden",
+  "fails": 1
+ },
  "https://www.lavoro.gov.it/temi-e-priorita-immigrazione/normativa/circolare-congiunta-prot.-n.-2829-del-28-marzo-2024": {
   "checked": "2026-12-21",
   "error": "HTTP Error 403: Forbidden",
-  "fails": 2,
+  "fails": 3,
   "hash": "6de1ce341d900ae6e86d1bf5d6f58882a0d6a72765e9117e1a05a008da10af98",
   "len": 495775
  },
@@ -645,13 +807,13 @@
  "https://www.make-it-in-germany.com/en/visa-recognition/fast-track-procedure-skilled-workers": {
   "checked": "2026-12-28",
   "fails": 0,
-  "hash": "74df673f059e1753299d8578b7fd9e0aa45c8bc7c09bbf9c5d63703c88109b56",
+  "hash": "ae66ffbbd909be1babc3e7bde1764cea9663032aa1a8ba362338e1f662c27d1f",
   "len": 106
  },
  "https://www.make-it-in-germany.com/en/visa-recognition/opportunity-card/job-search": {
   "checked": "2026-12-28",
   "fails": 0,
-  "hash": "9a04d0955461fe201d469764d3c077dd6564c39e31080a485016bc6dda9e9c00",
+  "hash": "2f7764a1d3fea08a107938f1f47f51df0d1de690ede3ce91de7359e0d9ae11a0",
   "len": 106
  },
  "https://www.make-it-in-germany.com/en/visa-recognition/opportunity-card/job-search-opportunity-card": {
@@ -669,13 +831,13 @@
  "https://www.make-it-in-germany.com/en/visa-recognition/visa-types/eu-blue-card": {
   "checked": "2026-12-28",
   "fails": 0,
-  "hash": "2800a163c1a699e8f1979feeff0306aefd8d5e47aef8522111d8bb3843f8d1c9",
+  "hash": "47d10d62812ab6de974c81c4d2cef7716c8ca620e95ae043b297fd0887f3bddb",
   "len": 106
  },
  "https://www.make-it-in-germany.com/en/visa-recognition/visa-types/qualified-professionals": {
   "checked": "2026-12-28",
   "fails": 0,
-  "hash": "260045216803da88e305b57ec39ec76712647ddc46c0023e949b638dd700955a",
+  "hash": "6eb67f28429a1ac3c6d2eafea3e20a8cb614642610701b7d8bc361f9ba814428",
   "len": 106
  },
  "https://www.make-it-in-germany.com/en/visa-residence/types/eu-blue-card": {
@@ -683,6 +845,12 @@
   "fails": 0,
   "hash": "1f85c45709d15d721b2ba69e1e5eca6191fa55994aec5c168387f70e5beeb144",
   "len": 106
+ },
+ "https://www.mida.gov.my/media-release/announcement-implementation-of-new-expatriate-employment-policy/": {
+  "checked": "2026-12-28",
+  "fails": 0,
+  "hash": "d6d6ce6172c2ae1f11493b3816e8e71588a618b823d1c5f57057df12c07287f2",
+  "len": 3559
  },
  "https://www.migration.gv.at/en/types-of-immigration/permanent-immigration/eubluecard/": {
   "checked": "2026-12-28",
@@ -728,7 +896,7 @@
  },
  "https://www.mofa.go.jp/j_info/visit/visa/long/visa1.html": {
   "error": "HTTP Error 403: Forbidden",
-  "fails": 6
+  "fails": 7
  },
  "https://www.mohre.gov.ae/en/services/recruiting-a-worker-from-overseas-2022": {
   "checked": "2026-12-28",
@@ -742,9 +910,14 @@
   "hash": "91ebba0fb056edc621b164e07cb051c208f23b8616782b9fe35dc7316a5c8857",
   "len": 225689
  },
+ "https://www.moj.go.jp/isa/content/001465649.pdf": {
+  "error": "HTTP Error 404: Not Found",
+  "fails": 1
+ },
  "https://www.mom.gov.sg/passes-and-permits/employment-pass/": {
   "checked": "2026-12-28",
-  "fails": 0,
+  "error": "Remote end closed connection without response",
+  "fails": 1,
   "hash": "53c8c62fa4598e806771a681cb8c90faec59742fb1d75a98b6b3c2295f6e928d",
   "len": 15
  },
@@ -768,7 +941,8 @@
  },
  "https://www.mom.gov.sg/passes-and-permits/employment-pass/eligibility": {
   "checked": "2026-12-28",
-  "fails": 0,
+  "error": "The read operation timed out",
+  "fails": 1,
   "hash": "67802642ee56d778691cee6e9ddc9457c386ec88fe56e25d2ecefee02342d33a",
   "len": 31
  },
@@ -883,11 +1057,21 @@
   "hash": "f3be3a9939ad2bdb9fcbb37b0d3051b28619d6ba5e62ddec31ea6f0f8d02a647",
   "len": 2013
  },
+ "https://www.politsei.ee/en/instructions/working-in-estonia/for-employers": {
+  "checked": "2026-12-28",
+  "fails": 0,
+  "hash": "66bbc55911407d7bcf793c5082a0a1d286285d77d95d5cd0202a2a10b83f91e1",
+  "len": 5942
+ },
  "https://www.politsei.ee/files/2026-01/toeoetajale-infoleht-eng.pdf?4445fa8070=": {
   "checked": "2026-12-28",
   "fails": 0,
   "hash": "c26aa9397da6dda598d25e6ec6581e3d9e7d5c0fac5b1f519b6846fd3af5bceb",
   "len": 59509
+ },
+ "https://www.regione.fvg.it/rafvg/cms/RAFVG/formazione-lavoro/servizi-lavoratori/FOGLIA99/FOGLIA14/": {
+  "error": "<urlopen error timed out>",
+  "fails": 1
  },
  "https://www.sem.admin.ch/en/basis-for-admission-to-the-swiss-employment-market": {
   "checked": "2026-12-28",
@@ -910,6 +1094,12 @@
  "https://www.sem.admin.ch/sem/en/home/themen/arbeit/nicht-eu_efta-angehoerige/grundlagen_zur_arbeitsmarktzulassung.html": {
   "error": "HTTP Error 404: Not Found",
   "fails": 4
+ },
+ "https://www.service-public.gouv.fr/particuliers/vosdroits/F16922": {
+  "checked": "2026-12-28",
+  "fails": 0,
+  "hash": "ead01b928520d9da0f64fbb986efae253d0970d36b5f480680d2ea72d5ad3445",
+  "len": 90978
  },
  "https://www.service-public.gouv.fr/particuliers/vosdroits/F16922?lang=en": {
   "checked": "2026-12-28",
@@ -935,17 +1125,35 @@
   "hash": "e3209294686d317a5d1f3682e51df8bc0e98422f9a6fbebb0755c0d4ddd9bf87",
   "len": 6374
  },
+ "https://www.udi.no/en/word-definitions/fees/": {
+  "checked": "2026-12-28",
+  "fails": 0,
+  "hash": "e5d16072cb0e7d036d1d88f2e71ca73b04c4ab57a240c49f6e8841fb10e3f088",
+  "len": 20683
+ },
  "https://www.udi.no/en/word-definitions/guide-to-case-processing-times-for-application-for-work-immigration/": {
   "checked": "2026-12-28",
   "fails": 0,
   "hash": "0cd59ee0577dfe0c9faf1d86883a64610852da90fd179ea4dbe9292344bccacc",
   "len": 1144
  },
+ "https://www.udi.no/en/word-definitions/pay-and-working-conditions-in-norway/": {
+  "checked": "2026-12-28",
+  "fails": 0,
+  "hash": "813339dd2787fa2792adf87f8e6740ed60fc4706993d1b13329d0de5f59822e0",
+  "len": 1953
+ },
  "https://www.uscis.gov/forms/all-forms/how-do-i-request-premium-processing": {
   "checked": "2026-12-28",
   "fails": 0,
   "hash": "6dc82f0d4a3dc4bcf6ad0e3bc450500363c6a16c503c5d854575c562bb55e072",
   "len": 23494
+ },
+ "https://www.uscis.gov/g-1055?topic_id=97264": {
+  "checked": "2026-12-28",
+  "fails": 0,
+  "hash": "d2f497130fad081e5873bc09ff32b27b0a84909d741430f173d2551cd73027bf",
+  "len": 19210
  },
  "https://www.uscis.gov/i-140": {
   "checked": "2026-12-28",

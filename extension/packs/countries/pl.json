@@ -197,5 +197,12 @@
   "urls": [
    "https://mos.cudzoziemcy.gov.pl/en/categories-information/doing-the-job/work-permit/"
   ]
+ },
+ "review": {
+  "since": "2026-12-28",
+  "changed_urls": [],
+  "unreadable_urls": [
+   "https://psz.praca.gov.pl/dla-pracodawcow-i-przedsiebiorcow/zatrudnianie-cudzoziemcow/likwidacja"
+  ]
  }
 }

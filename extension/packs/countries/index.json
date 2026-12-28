@@ -94,7 +94,7 @@
    "routes": 3,
    "updated": "2026-12-04",
    "checked": "2026-12-28",
-   "review": false
+   "review": true
   },
   {
    "code": "jp",
@@ -110,7 +110,7 @@
    "routes": 3,
    "updated": "2026-12-20",
    "checked": "2026-12-28",
-   "review": false
+   "review": true
   },
   {
    "code": "my",
@@ -150,7 +150,7 @@
    "routes": 3,
    "updated": "2026-12-20",
    "checked": "2026-12-28",
-   "review": false
+   "review": true
   },
   {
    "code": "pt",
@@ -166,7 +166,7 @@
    "routes": 1,
    "updated": "2026-12-20",
    "checked": "2026-12-28",
-   "review": false
+   "review": true
   },
   {
    "code": "sa",
@@ -174,7 +174,7 @@
    "routes": 2,
    "updated": "2026-12-21",
    "checked": "2026-12-28",
-   "review": false
+   "review": true
   },
   {
    "code": "sg",

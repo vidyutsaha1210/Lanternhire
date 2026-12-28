@@ -11,6 +11,13 @@ When the owner types just `status`, run the whole review without asking anything
 5. Update `CHECKLIST.md`: remove what is done, move repeating items to their next real date, add anything found. Commit it on its own to `main` (see Checklist and reports).
 6. End the reply with the full, updated checklist, both sections, exactly as in `CHECKLIST.md`, so the owner never has to type `checklist` afterwards. Above it, at most three short lines: what was done, what is waiting on him and why. Do not re-audit finished items. `status` does not include a full fact review; that is a separate `review` task on request.
 
+## Data integrity in every `status` (owner's rule, 28 Dec 2026)
+The product rests on its facts, so every `status` covers every source behind them, not only on Mondays:
+1. Run the page check (`refresh-packs`) unless it already ran today.
+2. Re-read by hand, against what we show: every flagged page, and every page the check could not read. A page that the check read and found unchanged counts as checked.
+3. Cover the Check this offer routes, salary figures and sponsor list dates the same way.
+4. Report the counts: confirmed, changed, could not be confirmed, with the pages. Never call data correct that was not confirmed. Corrections are published only after the owner's yes (Releases rule).
+
 ## Traction and reviews (owner's ask, 19 Dec 2026)
 - Every `status` reads the store pages for review results, user counts, ratings and new reviews (Chrome and Edge). A new review or support message is worked the same day: fix what is real, never argue, never ask for reviews.
 - On the 2nd with the audit, add one row to the Traction log in `docs/GROWTH.md`: users per store, Search Console clicks and impressions, Bing clicks, review count and rating, and one line on what it means. Figures come from the dashboards only, never guessed. If two rows in a row show no growth, say so in the reply with the likely cause and one free change to try.

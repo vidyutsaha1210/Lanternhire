@@ -145,7 +145,7 @@
    ],
    "documents": [
     {
-     "text": "Employment contract.",
+     "text": "Copy of your passport.",
      "source_url": "https://www.make-it-in-germany.com/en/visa-recognition/fast-track-procedure-skilled-workers"
     },
     {
@@ -161,21 +161,21 @@
      "source_url": "https://www.make-it-in-germany.com/en/visa-recognition/fast-track-procedure-skilled-workers"
     },
     {
-     "text": "Original visa pre-approval, shown at your visa appointment.",
+     "text": "Visa pre-approval, which your employer sends to you, for your visa appointment.",
      "source_url": "https://www.make-it-in-germany.com/en/visa-recognition/fast-track-procedure-skilled-workers"
     }
    ],
    "processing": {
-    "text": "The page says the visa decision usually comes within 3 weeks of a complete application, and the whole process takes about 4 months.",
+    "text": "The page says the visa appointment must take place within three weeks of pre-approval, and a decision on a complete application usually takes a further three weeks. It gives no total time.",
     "source_url": "https://www.make-it-in-germany.com/en/visa-recognition/fast-track-procedure-skilled-workers",
-    "as_of": "2026-12-04",
+    "as_of": "2026-12-28",
     "kind": "published_standard"
    },
    "work_permit": true,
    "official_url": "https://www.make-it-in-germany.com/en/visa-recognition/fast-track-procedure-skilled-workers",
    "fees": [
     {
-     "text": "Fast-track fee is 411 euro, paid when the agreement is made. It is not refunded. The page is marked as correct as of 28 March 2022.",
+     "text": "Fast-track fee is 411 euro, paid when the agreement is made. It is not refunded if the procedure is unsuccessful. The visa fee and any recognition costs are extra.",
      "source_url": "https://www.make-it-in-germany.com/en/visa-recognition/fast-track-procedure-skilled-workers"
     }
    ]
@@ -233,7 +233,7 @@
  ],
  "general_documents": [
   {
-   "text": "The visa fee is 75 euro in local currency, as stated for the fast-track route.",
+   "text": "On the fast-track route, the visa fee is not part of the 411 euro fee and is paid separately.",
    "source_url": "https://www.make-it-in-germany.com/en/visa-recognition/fast-track-procedure-skilled-workers"
   }
  ],
@@ -245,22 +245,12 @@
  ],
  "checked": "2026-12-28",
  "manual_check": {
-  "date": "2026-12-20",
+  "date": "2026-12-28",
   "urls": [
-   "https://www.make-it-in-germany.com/en/visa-recognition/fast-track-procedure-skilled-workers",
-   "https://www.make-it-in-germany.com/en/visa-recognition/opportunity-card/job-search",
-   "https://www.make-it-in-germany.com/en/visa-recognition/visa-types/qualified-professionals",
-   "https://www.make-it-in-germany.com/en/visa-recognition/visa-types/eu-blue-card"
-  ]
- },
- "review": {
-  "since": "2026-12-28",
-  "changed_urls": [
    "https://www.make-it-in-germany.com/en/visa-recognition/fast-track-procedure-skilled-workers",
    "https://www.make-it-in-germany.com/en/visa-recognition/opportunity-card/job-search",
    "https://www.make-it-in-germany.com/en/visa-recognition/visa-types/eu-blue-card",
    "https://www.make-it-in-germany.com/en/visa-recognition/visa-types/qualified-professionals"
-  ],
-  "unreadable_urls": []
+  ]
  }
 }

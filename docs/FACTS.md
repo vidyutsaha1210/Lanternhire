@@ -13,7 +13,7 @@ Limits: warn after 90 days, fail after 180 days (lists warn after 45). Level: A 
 | Canada | A | 4 | 2026-12-04 | 2026-12-28 | ok |
 | Switzerland | C | 2 | 2026-12-04 | 2026-12-28 | ok |
 | Czechia | C | 2 | 2026-11-14 | 2026-12-28 | ok |
-| Germany | C | 4 | 2026-11-14 | 2026-12-28 | warn: weekly check flagged this pack for review |
+| Germany | C | 4 | 2026-11-14 | 2026-12-28 | ok |
 | Denmark | A | 2 | 2026-12-04 | 2026-12-28 | ok |
 | Estonia | C | 2 | 2026-12-04 | 2026-12-28 | ok |
 | Spain | C | 2 | 2026-12-04 | 2026-12-28 | ok |
@@ -29,7 +29,7 @@ Limits: warn after 90 days, fail after 180 days (lists warn after 45). Level: A 
 | New Zealand | C | 4 | 2026-12-04 | 2026-12-28 | ok |
 | Poland | C | 3 | 2026-11-14 | 2026-12-28 | ok |
 | Portugal | C | 2 | 2026-12-04 | 2026-12-28 | ok |
-| Qatar | C | 1 | 2026-12-08 | 2026-12-28 | warn: weekly check flagged this pack for review |
+| Qatar | C | 1 | 2026-12-08 | 2026-12-28 | ok |
 | Saudi Arabia | C | 2 | 2026-12-04 | 2026-12-28 | ok |
 | Sweden | C | 3 | 2026-11-14 | 2026-12-28 | ok |
 | Singapore | C | 3 | 2026-12-04 | 2026-12-28 | ok |

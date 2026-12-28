@@ -1,5 +1,9 @@
 # Changelog
 
+## Site and data, 2026-12-28
+- Germany: removed the 75 euro visa fee and the "about 4 months" total for the fast-track route, which the official page no longer states; updated its documents, timing and fee wording to match the page (read 28 Dec).
+- Germany and Qatar: flagged official pages re-read and the review notice cleared. Ireland stays flagged.
+
 ## 3.2.1, 2026-12-26 (extension and alerts service)
 - Security: in email-alert sign-up, a second sign-up can no longer overwrite a subscription that is being confirmed (AI Scan 65). Released outside the monthly window at the owner's request, because it is a security fix on the live service.
 - New: job pages on Platsbanken (Sweden), InfoJobs (Spain) and France Travail are read.

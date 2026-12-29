@@ -8,12 +8,12 @@ import time, json, os, re, shutil, sys, datetime
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 EXT = os.path.join(ROOT, "extension")
-KEEP = [re.compile(r"^data/sponsors_[a-z]{2}\.json$"), re.compile(r"^data/list-dates\.json$"), re.compile(r"^packs/countries/(index|[a-z]{2})\.json$")]
+KEEP = [re.compile(r"^data/sponsors_[a-z]{2}\.json$"), re.compile(r"^data/list-dates\.json$"), re.compile(r"^packs/countries/(index|[a-z]{2})\.json$"), re.compile(r"^packs/pay\.json$")]
 
 
 def keys():
     out = []
-    for base in ("data", "packs/countries"):
+    for base in ("data", "packs", "packs/countries"):
         d = os.path.join(EXT, base)
         for f in sorted(os.listdir(d)) if os.path.isdir(d) else []:
             k = base + "/" + f

@@ -706,5 +706,16 @@
 ["Your resume and saved details stay in this browser.","আপনার রিজিউমে ও সংরক্ষিত তথ্য এই ব্রাউজারেই থাকে।"],
 ["Cannot tell from this posting.","এই বিজ্ঞাপন থেকে বলা যায় না।"],
 ["Visa sponsors","ভিসা স্পনসর"],
-["A list in one country says nothing about another.","এক দেশের তালিকা অন্য দেশ সম্পর্কে কিছু বলে না।"]
+["A list in one country says nothing about another.","এক দেশের তালিকা অন্য দেশ সম্পর্কে কিছু বলে না।"],
+["Laid off? Start here","চাকরি গেছে? এখান থেকে শুরু করুন"],
+["Four first steps. Your details stay on this device.","প্রথম চারটি ধাপ। আপনার তথ্য এই ডিভাইসেই থাকে।"],
+["Note your last working day","আপনার শেষ কর্মদিবস লিখে রাখুন"],
+["and ask for your offer, pay and reference letters.","এবং অফার লেটার, বেতনের কাগজ ও রেফারেন্স লেটার চেয়ে নিন।"],
+["On a work visa? Check your time limit first.","ওয়ার্ক ভিসায় আছেন? আগে সময়সীমা দেখুন।"],
+["United States (E-1, E-2, E-3, H-1B, H-1B1, L-1, O-1, TN): after your job ends, up to 60 days in a row, or until your permitted stay ends if sooner. Once per permitted stay. DHS can shorten or refuse it, and you cannot work unless separately allowed. A proposal of 11 Sep 2026 would remove it; it is not in force (checked 29 Dec 2026).","যুক্তরাষ্ট্র (E-1, E-2, E-3, H-1B, H-1B1, L-1, O-1, TN): চাকরি শেষ হওয়ার পর টানা সর্বোচ্চ ৬০ দিন, অথবা অনুমোদিত থাকার মেয়াদ আগে শেষ হলে ততদিন। প্রতি অনুমোদিত মেয়াদে একবার। DHS এই সময় কমাতে বা না দিতে পারে, এবং আলাদা অনুমতি ছাড়া কাজ করা যায় না। ১১ সেপ্টেম্বর ২০২৬-এর একটি প্রস্তাব এটি তুলে দিতে চায়; তা কার্যকর নয় (২৯ ডিসেম্বর ২০২৬-এ যাচাই করা)।"],
+["Proposal","প্রস্তাব"],
+["Update your resume","আপনার রিজিউমে হালনাগাদ করুন"],
+["and check it against a saved job.","এবং সংরক্ষিত কোনো চাকরির সঙ্গে মিলিয়ে দেখুন।"],
+["to the newest jobs with no deal-breakers.","বড় কোনো বাধা নেই এমন নতুন চাকরিগুলোতে।"],
+["General information, not legal advice. Confirm with your employer or an immigration adviser.","এটি সাধারণ তথ্য, আইনি পরামর্শ নয়। আপনার নিয়োগকর্তা বা অভিবাসন পরামর্শকের কাছে নিশ্চিত হোন।"]
 ]; })(typeof window !== "undefined" ? window : globalThis);

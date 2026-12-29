@@ -28,3 +28,4 @@ textarea{min-height:56px}label.f{display:block;font-size:12px;color:var(--mut);m
 .af-card.skip { border-left-color: #b23b3b; }
 #roles .role{border:1px solid var(--line,#ddd);border-radius:8px;padding:10px 12px;margin:8px 0}#roles .role p{margin:3px 0}#roles .links a{margin-right:10px}#roles h3{margin:12px 0 0}
 #roles-list .bar select{width:auto;max-width:100%}
+.steps{padding-left:20px;margin:0 0 8px}.steps li{margin:0 0 8px}

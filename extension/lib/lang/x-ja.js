@@ -706,5 +706,16 @@
 ["Your resume and saved details stay in this browser.","履歴書と保存した情報はこのブラウザ内にとどまります。"],
 ["Cannot tell from this posting.","この求人情報からは判断できません。"],
 ["Visa sponsors","ビザスポンサー"],
-["A list in one country says nothing about another.","ある国のリストは、他の国については何も示しません。"]
+["A list in one country says nothing about another.","ある国のリストは、他の国については何も示しません。"],
+["Laid off? Start here","失職した方はここから"],
+["Four first steps. Your details stay on this device.","最初の4つのステップ。情報はこの端末内にとどまります。"],
+["Note your last working day","最終出勤日を控える"],
+["and ask for your offer, pay and reference letters.","内定通知書、給与の書類、推薦状を依頼する。"],
+["On a work visa? Check your time limit first.","就労ビザの方は、まず期限を確認。"],
+["United States (E-1, E-2, E-3, H-1B, H-1B1, L-1, O-1, TN): after your job ends, up to 60 days in a row, or until your permitted stay ends if sooner. Once per permitted stay. DHS can shorten or refuse it, and you cannot work unless separately allowed. A proposal of 11 Sep 2026 would remove it; it is not in force (checked 29 Dec 2026).","米国（E-1、E-2、E-3、H-1B、H-1B1、L-1、O-1、TN）：雇用終了後、連続最大60日、または許可された滞在期限がそれより早い場合はその日まで。許可された滞在期間ごとに1回。DHSの裁量で短縮または不適用となることがあり、別途許可がない限り就労できません。これを廃止する2026年9月11日の提案がありますが、施行されていません（2026年12月29日確認）。"],
+["Proposal","提案"],
+["Update your resume","履歴書を更新する"],
+["and check it against a saved job.","保存した求人と照らし合わせる。"],
+["to the newest jobs with no deal-breakers.","条件面で問題のない新着求人から。"],
+["General information, not legal advice. Confirm with your employer or an immigration adviser.","一般的な情報であり、法的助言ではありません。雇用主または移民の専門家に確認してください。"]
 ]; })(typeof window !== "undefined" ? window : globalThis);

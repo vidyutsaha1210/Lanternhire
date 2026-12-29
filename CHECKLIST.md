@@ -7,19 +7,16 @@ Pending items only, one line each. Rules and details live in `CLAUDE.md` and `do
 
 - Vidyut: try 3.3.0: one LinkedIn job, one Indeed job, one form fill; then "What to expect", Apply first, Roles to try and "Say it once" by voice.
 - Vidyut: yes or no to dismissing code scan alert 65 as already fixed.
-- Vidyut: yes or no to the next release (“Laid off? Start here” and the Qatar fix, on branch `laid-off-card`).
+- Vidyut: yes or no to release 3.4.0 (ready and tested on branch `laid-off-card`).
 
 ### Claude
 
 - Check that Edge publishes 3.3.0.
-- Deep scan of the installed extension, and the live site at tablet width.
-- Confirm the Denmark sponsor list date.
 
 ## Future / Upcoming tasks
 
 - 30 Dec 2026, then every 3 days (Claude): discovery push.
-- 1 Jan 2027 (Claude): AI Scan for 3.3.0.
-- 2 Jan 2027 (Claude): 2027 salary figures for Denmark, Finland, Austria and Germany, once officially published.
+- 2 Jan 2027 (Claude): 2027 salary figures for Denmark and Finland, once officially published.
 - 2 Jan 2027, then monthly on the 2nd (Claude): GitHub allowance check, package audit and traction row in `docs/GROWTH.md`.
 - 3 Jan 2027 (Claude): check whether AI Scan still runs once Copilot Pro+ ends.
 - 4 Jan 2027 (Claude):

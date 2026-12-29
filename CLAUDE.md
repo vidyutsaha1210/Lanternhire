@@ -73,12 +73,18 @@ GitHub's free allowances (Actions minutes, AI credits) must never run out becaus
 - A new thought from the owner mid-task never stops background work. Add it to the checklist and carry on.
 
 ## Discovery push (rule set by the owner 18 Dec 2026)
+
+**ON DEMAND ONLY (owner, 29 Dec 2026; replaces every 3-day or weekly timing for the discovery push below):** the push runs only when the owner types `status push` (or asks for a discovery push in words). A plain `status`, a scheduled run or a new chat never starts it and never lists it as due; plain `status` adds one line with the date of the last push and `say status push to run one`. All other limits below stay.
+
 - Autonomy and the 3-day trigger for this push are set in the section "Autonomy for the discovery push" below; where it differs from the rhythm here, that section wins.
 - The goal is to reach as many people as possible, fast. Every 2 to 3 days (Monday, Wednesday, Friday on the checklist) Claude pushes discovery: reads Search Console, Bing Webmaster Tools and the public store page, notes the change in one line, researches competitors and the outside world (what they rank for, what they ship, what job seekers ask, with WebSearch and public pages), and does at least one free step that brings people in. Plan and levers: `docs/GROWTH-PLAN.md`.
 - Limits that stay: free only (no ads, no spend, no paid tokens without his yes); Chrome and Edge for now (owner, 19 Dec 2026), no Firefox yet; no announcements or LinkedIn posts unless he asks; generic wording and the one contact address only; official-source facts only; nothing from his employer; nothing copied from competitors (learn from them, write original wording). Site changes are batched into one release per the Releases rule; UI changes need his approval first.
 - Each push ends with one line in the reply (what changed, what was done), not a report. A step that needs his money, login or a decision goes on the checklist under Vidyut.
 
 ## Autonomy for the discovery push (Vidyut, 19 Dec 2026)
+
+**ON DEMAND ONLY (owner, 29 Dec 2026; replaces every 3-day or weekly timing for the discovery push below):** the push runs only when the owner types `status push` (or asks for a discovery push in words). A plain `status`, a scheduled run or a new chat never starts it and never lists it as due; plain `status` adds one line with the date of the last push and `say status push to run one`. All other limits below stay.
+
 The discovery push is the most important growth activity, so Claude decides and acts on it without asking.
 
 Every 3 days, as part of `status` (due when 3 or more days have passed since the newest row of the Discovery push log in `docs/GROWTH.md`, or create that file and log if it does not exist):

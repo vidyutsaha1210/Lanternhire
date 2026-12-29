@@ -15,7 +15,6 @@ Pending items only, one line each. Rules and details live in `CLAUDE.md` and `do
 
 ## Future / Upcoming tasks
 
-- 30 Dec 2026, then every 3 days (Claude): discovery push.
 - 2 Jan 2027 (Claude): 2027 salary figures for Denmark and Finland, once officially published.
 - 2 Jan 2027, then monthly on the 2nd (Claude): GitHub allowance check, package audit and traction row in `docs/GROWTH.md`.
 - 3 Jan 2027 (Claude): check whether AI Scan still runs once Copilot Pro+ ends.

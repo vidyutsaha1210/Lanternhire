@@ -8,7 +8,7 @@ No release happens without the owner's clear yes for that release, until the own
 - **Not releases:** building, testing, and checklist or docs commits that change nothing live.
 - **Before asking:** say what is in the release, why, and what was tested. Silence or an earlier yes does not count.
 - **How to release after the yes:** start `deploy-site` and, for a new extension version, `release` by hand. Neither runs on push.
-- **Still automatic, pending the owner's decision:** the scheduled data refresh, which re-publishes whatever is on `main`. So unapproved site, worker or data-code changes stay on a branch.
+- **Allowed to run automatically (owner, 29 Dec 2026), only while it uses no paid or budgeted GitHub minutes (repository public):** the scheduled data refresh, weekly pack check and the publish they start. That publish takes whatever is on `main`, so unapproved site, worker or data-code changes stay on a branch. Corrections made by hand still need the owner's yes. If the repository ever becomes private or these runs start to cost, stop and ask.
 
 Lanternhire is a free Chrome extension (plus the site getlanternhire.com) that checks whether a job is real, how old it is, whether the company sponsors visas and which documents are needed. Owner: the product owner. Each product has its own sessions: work on Lanternhire only here.
 

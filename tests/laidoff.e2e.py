@@ -17,7 +17,7 @@ with sync_playwright() as p:
     pg.goto(url); pg.wait_for_selector("#laidoff")
     ok(pg.locator("#laidoff li").count() == 4, "four steps")
     links = pg.locator("#laidoff a").evaluate_all("a => a.map(x => x.hostname)")
-    ok(links == ["www.ecfr.gov", "www.federalregister.gov"], f"official links only {links}")
+    ok(links == ["www.ecfr.gov", "www.govinfo.gov"], f"official links only {links}")
     if SHOT: pg.screenshot(path=SHOT)
     pg.set_viewport_size({"width": 360, "height": 800})
     ok(pg.evaluate("document.getElementById('laidoff').scrollWidth <= window.innerWidth"), "fits a narrow window")

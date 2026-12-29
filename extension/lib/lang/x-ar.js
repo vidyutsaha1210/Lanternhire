@@ -712,7 +712,7 @@
 ["Note your last working day","دوّن آخر يوم عمل لك"],
 ["and ask for your offer, pay and reference letters.","واطلب خطاب العرض ومستندات الراتب وخطابات التوصية."],
 ["On a work visa? Check your time limit first.","لديك تأشيرة عمل؟ تحقق من المهلة أولاً."],
-["United States (E-1, E-2, E-3, H-1B, H-1B1, L-1, O-1, TN): up to 60 days in a row, or until your permitted stay ends if sooner. Once per permitted stay. It can be shortened, and you cannot work unless separately allowed. A proposal of 11 Sep 2026 would remove it; it is not in force (checked 29 Dec 2026).","الولايات المتحدة (E-1 وE-2 وE-3 وH-1B وH-1B1 وL-1 وO-1 وTN): حتى 60 يومًا متتاليًا، أو حتى نهاية إقامتك المصرح بها إن كانت أقرب. مرة واحدة لكل فترة إقامة مصرح بها. يمكن تقصيرها، ولا يجوز لك العمل إلا بإذن منفصل. هناك مقترح بتاريخ 11 سبتمبر 2026 لإلغائها، وهو غير نافذ (تم التحقق في 29 ديسمبر 2026)."],
+["United States (E-1, E-2, E-3, H-1B, H-1B1, L-1, O-1, TN): after your job ends, up to 60 days in a row, or until your permitted stay ends if sooner. Once per permitted stay. DHS can shorten or refuse it, and you cannot work unless separately allowed. A proposal of 11 Sep 2026 would remove it; it is not in force (checked 29 Dec 2026).","الولايات المتحدة (E-1 وE-2 وE-3 وH-1B وH-1B1 وL-1 وO-1 وTN): بعد انتهاء عملك، حتى 60 يومًا متتاليًا، أو حتى نهاية إقامتك المصرح بها إن كانت أقرب. مرة واحدة لكل فترة إقامة مصرح بها. يمكن لوزارة الأمن الداخلي (DHS) تقصيرها أو رفض منحها، ولا يجوز لك العمل إلا بإذن منفصل. هناك مقترح بتاريخ 11 سبتمبر 2026 لإلغائها، وهو غير نافذ (تم التحقق في 29 ديسمبر 2026)."],
 ["Proposal","المقترح"],
 ["Update your resume","حدّث سيرتك الذاتية"],
 ["and check it against a saved job.","وقارنها بوظيفة محفوظة."],

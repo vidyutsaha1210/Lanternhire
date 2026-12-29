@@ -1,13 +1,13 @@
 {
  "sponsors_ca.json": {
-  "date": "2026-12-28",
+  "date": "2026-12-29",
   "rows": 6501,
   "source_url": "https://open.canada.ca/data/dataset/90fed587-1364-4f33-a9ee-208181dc0b97/resource/2b94f80d-fa27-4d2e-9b90-6f67fe69bf50/download/tfwp_2026q2_pos_en.xlsx"
  },
  "sponsors_dk.json": {
-  "date": "2026-12-18",
+  "date": "2026-12-29",
   "rows": 991,
-  "source_url": "https://www.nyidanmark.dk/en-GB/Words-and-concepts/SIRI/Certified-companies"
+  "source_url": "https://www.nyidanmark.dk/en-GB/Words-and-concepts/SIRI/Certified-companies/The-Fast-track-Scheme%27s-certified-companies"
  },
  "sponsors_fi.json": {
   "date": "2026-12-12",
@@ -15,19 +15,19 @@
   "source_url": "https://migri.fi/en/certified-employers"
  },
  "sponsors_ie.json": {
-  "date": "2026-12-28",
+  "date": "2026-12-29",
   "rows": 9083,
   "source_url": "https://www.enterprise.gov.ie/en/publications/publication-files/employment-permits-issued-to-companies-2026.xlsx"
  },
  "sponsors_nl.json": {
-  "date": "2026-12-28",
+  "date": "2026-12-29",
   "rows": 13152,
   "source_url": "https://ind.nl/en/public-register-recognised-sponsors/public-register-work"
  },
  "sponsors_uk.json": {
-  "date": "2026-12-28",
-  "rows": 126396,
-  "source_url": "https://assets.publishing.service.gov.uk/media/6b2ce5edcca583e1904cd448/SP_-_Worker_and_Temporary_Worker_Web_Register_-_2026-12-24.csv"
+  "date": "2026-12-29",
+  "rows": 126375,
+  "source_url": "https://assets.publishing.service.gov.uk/media/6b337333934ae15314df8ded/SP_-_Worker_and_Temporary_Worker_Web_Register_-_2026-12-29.csv"
  },
  "sponsors_us.json": {
   "date": "2026-12-11",

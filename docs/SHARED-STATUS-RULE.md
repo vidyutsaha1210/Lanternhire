@@ -17,8 +17,8 @@ A health and risk check, kept short and cheap: no repository exploration, no rer
 GitHub, Claude, Cloudflare, Supabase and the other accounts are shared pools: what one product uses, the others lose.
 
 1. Read the GitHub Actions meter (account-wide, usage by repository) before a release and in every `status`. Report it only when rule 2 or 3 applies.
-2. At 50% used before mid-cycle, or 85% at any time: stop optional runs and hold optional releases.
-3. At 90%: only must-run jobs and emergency fixes, and any release is discussed with the owner first.
+2. One threshold (29 Dec 2026): at 85% of the included minutes, tell the owner in one line and hold optional runs unless the owner says otherwise. Must-run jobs and emergency fixes continue. No other percentage triggers anything.
+3. Every release needs the owner's clear yes at any usage level. The owner sets the budget himself; Claude only verifies it and never changes it.
 4. Releases are batched: build and test locally, list the change on the checklist as waiting, release the changes together with one cloud check. A fix for breakage, data risk or a security hole does not wait.
 5. Use the cheapest way that does the job, for Claude tokens and every metered service too.
 6. Anything that spends money, or changes a plan, limit or shared setting, is the owner's decision.

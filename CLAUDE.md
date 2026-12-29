@@ -122,7 +122,7 @@ Before any UI/UX build, show screenshots of the current screen and the proposed 
 
 ## Shared resources and GitHub budget (read in every `status`)
 
-**Product level (owner, 29 Dec 2026; in force from 1 Jan 2027):** the scheduled data refresh keeps running; release only when needed, with the owner's yes. This limits releases and cloud runs, not local work.
+**Product level (owner, 29 Dec 2026; in force from 1 Jan 2027):** work follows people's demand. By default fixes, security and the scheduled data refresh; more only when real use or requests show a need. Release only with the owner's yes.
 
 The accounts and allowances behind this product are shared with the owner's other work. The rules (GitHub budget, shared pools, monthly cost review) are in `docs/SHARED-RESOURCES.md` and `docs/GOVERNANCE.md` section 28 of the private `Mainframe-Path` repository: add it with `add_repo` and follow them. This repository is public: never write amounts or account details here. Spend nothing without the owner's explicit yes.
 

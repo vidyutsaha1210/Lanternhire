@@ -1,5 +1,15 @@
 # Lanternhire: rules for every Claude session
 
+## RELEASE APPROVAL RULE (set by the owner on 29 Dec 2026; in force from 1 Jan 2027; all products)
+
+No release happens without the owner's clear yes for that release, until the owner withdraws this rule. It overrides every line in this repository that allows releasing without asking (automatic release, "no need to ask", discovery-push autonomy, emergency fixes, `status` and scheduled runs).
+
+- **A release** is anything that changes what users get: a site, worker, extension or app deploy, a store submission, a package publish, a production database or content change, or a version tag.
+- **Not releases:** building, testing, and checklist or docs commits that change nothing live.
+- **Before asking:** say what is in the release, why, and what was tested. Silence or an earlier yes does not count.
+- **How to release after the yes:** start `deploy-site` and, for a new extension version, `release` by hand. Neither runs on push.
+- **Still automatic, pending the owner's decision:** the scheduled data refresh, which re-publishes whatever is on `main`. So unapproved site, worker or data-code changes stay on a branch.
+
 Lanternhire is a free Chrome extension (plus the site getlanternhire.com) that checks whether a job is real, how old it is, whether the company sponsors visas and which documents are needed. Owner: the product owner. Each product has its own sessions: work on Lanternhire only here.
 
 ## The `status` keyword

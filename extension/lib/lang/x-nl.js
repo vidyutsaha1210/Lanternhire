@@ -706,5 +706,16 @@
 ["Your resume and saved details stay in this browser.","Je cv en opgeslagen gegevens blijven in deze browser."],
 ["Cannot tell from this posting.","Niet uit deze vacature af te leiden."],
 ["Visa sponsors","Visumsponsors"],
-["A list in one country says nothing about another.","Een lijst van het ene land zegt niets over een ander."]
+["A list in one country says nothing about another.","Een lijst van het ene land zegt niets over een ander."],
+["Laid off? Start here","Ontslagen? Begin hier"],
+["Four first steps. Your details stay on this device.","Vier eerste stappen. Je gegevens blijven op dit apparaat."],
+["Note your last working day","Noteer je laatste werkdag"],
+["and ask for your offer, pay and reference letters.","en vraag je aanbodbrief, loonstroken en referenties op."],
+["On a work visa? Check your time limit first.","Met een werkvisum? Controleer eerst je termijn."],
+["United States (E-1, E-2, E-3, H-1B, H-1B1, L-1, O-1, TN): up to 60 days in a row, or until your permitted stay ends if sooner. Once per permitted stay. It can be shortened, and you cannot work unless separately allowed. A proposal of 11 Sep 2026 would remove it; it is not in force (checked 29 Dec 2026).","Verenigde Staten (E-1, E-2, E-3, H-1B, H-1B1, L-1, O-1, TN): maximaal 60 dagen achter elkaar, of tot het einde van je toegestane verblijf als dat eerder is. Eén keer per toegestaan verblijf. De termijn kan worden verkort en je mag niet werken zonder aparte toestemming. Een voorstel van 11 sep 2026 zou de termijn schrappen; het is niet van kracht (gecontroleerd op 29 dec 2026)."],
+["Proposal","Voorstel"],
+["Update your resume","Werk je cv bij"],
+["and check it against a saved job.","en vergelijk het met een opgeslagen vacature."],
+["to the newest jobs with no deal-breakers.","bij de nieuwste vacatures zonder struikelblokken."],
+["General information, not legal advice. Confirm with your employer or an immigration adviser.","Algemene informatie, geen juridisch advies. Controleer het bij je werkgever of een immigratieadviseur."]
 ]; })(typeof window !== "undefined" ? window : globalThis);

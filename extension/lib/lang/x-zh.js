@@ -706,5 +706,16 @@
 ["Your resume and saved details stay in this browser.","你的简历和保存的信息仅留在此浏览器中。"],
 ["Cannot tell from this posting.","无法从此招聘信息判断。"],
 ["Visa sponsors","签证担保方"],
-["A list in one country says nothing about another.","一个国家的名单不能说明其他国家的情况。"]
+["A list in one country says nothing about another.","一个国家的名单不能说明其他国家的情况。"],
+["Laid off? Start here","被裁员了？从这里开始"],
+["Four first steps. Your details stay on this device.","最初的四步。你的信息只保存在此设备上。"],
+["Note your last working day","记下你的最后工作日"],
+["and ask for your offer, pay and reference letters.","并索取录用信、薪资证明和推荐信。"],
+["On a work visa? Check your time limit first.","持工作签证？先确认你的期限。"],
+["United States (E-1, E-2, E-3, H-1B, H-1B1, L-1, O-1, TN): up to 60 days in a row, or until your permitted stay ends if sooner. Once per permitted stay. It can be shortened, and you cannot work unless separately allowed. A proposal of 11 Sep 2026 would remove it; it is not in force (checked 29 Dec 2026).","美国（E-1、E-2、E-3、H-1B、H-1B1、L-1、O-1、TN）：最长连续60天，若获准停留期更早结束则以该日为止。每个获准停留期限一次。该期限可能被缩短，未经另行许可不得工作。2026年9月11日有一项取消它的提案，尚未生效（2026年12月29日核实）。"],
+["Proposal","提案"],
+["Update your resume","更新你的简历"],
+["and check it against a saved job.","并与已保存的职位对照检查。"],
+["to the newest jobs with no deal-breakers.","优先申请没有硬性障碍的最新职位。"],
+["General information, not legal advice. Confirm with your employer or an immigration adviser.","此为一般信息，并非法律意见。请向雇主或移民顾问确认。"]
 ]; })(typeof window !== "undefined" ? window : globalThis);

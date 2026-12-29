@@ -6,15 +6,15 @@ Pending items only, one line each. Rules and details live in `CLAUDE.md` and `do
 ### Vidyut
 
 - Vidyut: try 3.3.0: one LinkedIn job, one Indeed job, one form fill; then "What to expect", Apply first, Roles to try and "Say it once" by voice.
-- Vidyut: approve or change the “Laid off? Start here” mock-up.
-- Vidyut: yes or no to removing the Qatar line "visa number immediately, approval in three days" in the next release.
 - Vidyut: yes or no to dismissing code scan alert 65 as already fixed.
+- Vidyut: yes or no to the next release (“Laid off? Start here” and the Qatar fix, on branch `laid-off-card`).
 
 ### Claude
 
 - Check that Edge publishes 3.3.0.
 - Deep scan of the installed extension, and the live site at tablet width.
 - Confirm the Denmark sponsor list date.
+- Before that release: fix the 2 failing match-card tests, and check the grace-period text and its translations independently.
 
 ## Future / Upcoming tasks
 

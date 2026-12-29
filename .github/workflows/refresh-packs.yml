@@ -1,7 +1,7 @@
 name: refresh-packs
 on:
   schedule:
-    - cron: "41 4 * * 1"   # PLACEHOLDER time: Mondays 04:41 UTC
+    - cron: "11 12 * * 0"   # Sundays 12:11 UTC = 13:11 Warsaw in winter, 14:11 in summer
   workflow_dispatch:
 permissions:
   contents: write

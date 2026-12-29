@@ -1,7 +1,7 @@
 name: deploy-site
 on:
   schedule:
-    - cron: "41 3 * * 1" # weekly re-sign and re-publish, so the signed data in the extension always has a fresh date
+    - cron: "3 12 * * 0" # Sundays 12:03 UTC; weekly re-sign and re-publish, so the signed data in the extension always has a fresh date
   workflow_dispatch:
 permissions:
   contents: read

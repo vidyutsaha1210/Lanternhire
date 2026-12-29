@@ -1,10 +1,7 @@
 name: release
 # Creates the version tag and a GitHub release (with the extension zip as a backup copy)
-# whenever extension/manifest.json carries a version that has no tag yet.
+# when started by hand after the owner's yes, if extension/manifest.json carries a version with no tag yet.
 on:
-  push:
-    branches: [main]
-    paths: ["extension/manifest.json"]
   workflow_dispatch:
 permissions:
   contents: write

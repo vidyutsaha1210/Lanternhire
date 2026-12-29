@@ -14,7 +14,6 @@ Pending items only, one line each. Rules and details live in `CLAUDE.md` and `do
 - Check that Edge publishes 3.3.0.
 - Deep scan of the installed extension, and the live site at tablet width.
 - Confirm the Denmark sponsor list date.
-- Before that release: fix the 2 failing match-card tests, and check the grace-period text and its translations independently.
 
 ## Future / Upcoming tasks
 

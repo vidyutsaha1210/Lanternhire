@@ -5,13 +5,13 @@ Pending items only, one line each. Rules and details live in `CLAUDE.md` and `do
 
 ### Vidyut
 
-- Vidyut: try 3.3.0: one LinkedIn job, one Indeed job, one form fill; then "What to expect", Apply first, Roles to try and "Say it once" by voice.
+- Vidyut: try the new version: one LinkedIn job, one Indeed job, one form fill; then "What to expect", Apply first, Roles to try and "Say it once" by voice.
 - Vidyut: yes or no to dismissing code scan alert 65 as already fixed.
-- Vidyut: yes or no to release 3.4.0 (ready and tested on branch `laid-off-card`).
+- Vidyut: upload the 3.4.0 zip to the Chrome store now, and to Edge once 3.3.0 is approved.
 
 ### Claude
 
-- Check that Edge publishes 3.3.0.
+- Check that Edge publishes 3.3.0 and Chrome publishes 3.4.0; deep scan after.
 
 ## Future / Upcoming tasks
 

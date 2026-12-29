@@ -41,16 +41,27 @@
    "visa": "EU Blue Card",
    "currency": "EUR",
    "period": "year",
-   "to": "2026-12-31",
    "source": "https://www.make-it-in-germany.com/en/visa-recognition/visa-types/eu-blue-card",
    "levels": [
     {
      "amount": 50700,
-     "label": "General minimum"
+     "label": "General minimum",
+     "to": "2026-12-31"
     },
     {
      "amount": 45934.2,
-     "label": "Shortage occupations and new entrants"
+     "label": "Shortage occupations and new entrants",
+     "to": "2026-12-31"
+    },
+    {
+     "amount": 53100,
+     "label": "General minimum",
+     "from": "2027-01-01"
+    },
+    {
+     "amount": 48108.6,
+     "label": "Shortage occupations and new entrants",
+     "from": "2027-01-01"
     }
    ],
    "note": "The lower figure has extra conditions.",
@@ -444,6 +455,11 @@
      "amount": 55678,
      "label": "EU Blue Card, 2026, including special payments",
      "to": "2026-12-31"
+    },
+    {
+     "amount": 57791,
+     "label": "EU Blue Card, 2027, including special payments",
+     "from": "2027-01-01"
     }
    ],
    "note": "Other skilled worker routes follow the statutory or collective agreement pay.",

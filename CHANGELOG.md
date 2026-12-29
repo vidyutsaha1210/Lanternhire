@@ -1,6 +1,9 @@
 # Changelog
 
-## Not yet released (on branch laid-off-card)
+## 3.4.0, 2026-12-29 (extension and site)
+- Germany and Austria: EU Blue Card salary figures from 1 January 2027 added beside the 2026 ones (official pages, read 29 Dec), so the salary check keeps working after New Year.
+- Fixed: Denmark moved its certified-company list to a new page; the list update reads the new address.
+- Salary figures now arrive with the live data updates, so a new figure no longer needs a new extension version.
 - New: "Laid off? Start here" on My saved jobs, with the US grace period from 8 CFR 214.1(l) and the status of the 11 Sep 2026 proposal (read 29 Dec).
 - Qatar: removed "visa number immediately, approval in three days", not found on the official page (read 29 Dec).
 

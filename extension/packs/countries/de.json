@@ -65,7 +65,7 @@
    "official_url": "https://www.make-it-in-germany.com/en/visa-recognition/visa-types/eu-blue-card",
    "fees": [
     {
-     "text": "The page states a pay minimum of 50,700 euro gross a year for 2026, and 45,934.20 euro for shortage jobs and young professionals, with Federal Employment Agency approval. No fee is stated.",
+     "text": "The pay minimum is 50,700 euro gross a year for 2026 (45,934.20 for shortage jobs and young professionals, with Federal Employment Agency approval). From 1 January 2027 the page states 53,100 and 48,108.60 euro. No fee is stated.",
      "source_url": "https://www.make-it-in-germany.com/en/visa-recognition/visa-types/eu-blue-card"
     }
    ]
@@ -114,7 +114,7 @@
    "processing": {
     "text": "The official page does not publish a processing time for the standard visa. The fast-track route below publishes times.",
     "source_url": "https://www.make-it-in-germany.com/en/visa-recognition/visa-types/qualified-professionals",
-    "as_of": "2026-12-04",
+    "as_of": "2026-12-29",
     "kind": "not_published"
    },
    "work_permit": true,

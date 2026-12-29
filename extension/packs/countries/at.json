@@ -137,7 +137,7 @@
    "id": "at-eu-blue-card",
    "title": "EU Blue Card (Blaue Karte EU)",
    "summary": "A permit for graduates with a job offer paying at least the average gross annual salary.",
-   "applies_when": "You have a degree of at least three years (or, for some IT and service manager roles, three years of comparable experience in the last seven) and a job offer paying at least EUR 55,678 a year (2026).",
+   "applies_when": "You have a degree of at least three years (or, for some IT and service manager roles, three years of comparable experience in the last seven) and a job offer paying at least EUR 55,678 a year in 2026, or EUR 57,791 from 1 January 2027.",
    "steps": [
     {
      "text": "Apply in person at the Austrian representation in your country before you enter Austria.",
@@ -165,7 +165,7 @@
    "processing": {
     "text": "The official page does not publish a processing time for the Blue Card.",
     "source_url": "https://www.migration.gv.at/en/types-of-immigration/permanent-immigration/eubluecard/",
-    "as_of": "2026-12-04",
+    "as_of": "2026-12-29",
     "kind": "not_published"
    },
    "job_loss": {

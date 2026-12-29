@@ -8,7 +8,10 @@ assert.strictEqual(P.check(data, "uk", 30000, "year", t).state, "below");
 assert.strictEqual(P.check(data, "nl", 5000, "month", t, 35).state, "depends");
 assert.strictEqual(P.check(data, "nl", 5000, "month", t, 25).state, "meets");
 assert.strictEqual(P.check(data, "de", 4300, "month", t).state, "meets"); // 51,600 a year
-assert.strictEqual(P.check(data, "de", 60000, "year", "2027-01-01").state, "stale", "an ended figure is never used");
+assert.strictEqual(P.check(data, "dk", 700000, "year", "2027-01-01").state, "stale", "an ended figure is never used");
+assert.strictEqual(P.check(data, "de", 52000, "year", t).state, "meets");
+assert.strictEqual(P.check(data, "de", 52000, "year", "2027-01-01").state, "depends", "the 2027 figures apply in 2027");
+assert.strictEqual(P.check(data, "at", 56000, "year", "2027-01-01").state, "below", "the 2027 figure applies in 2027");
 assert.strictEqual(P.check(data, "uk", 60000, "year", "2027-08-01").state, "stale", "a figure not re-read is never used");
 assert.strictEqual(P.check(data, "sg", 5000, "month", t).state, "below");
 assert.strictEqual(P.check(data, "sg", 5800, "month", "2027-01-02").state, "below", "the 2027 floor applies in 2027");

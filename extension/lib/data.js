@@ -3,7 +3,7 @@
 // Updates are plain static JSON files downloaded from the Lanternhire website. Nothing about you is sent. The files are only ever parsed as data.
 (function (root) {
   const BASE = "https://getlanternhire.com/d/";
-  const ALLOWED = [/^data\/sponsors_[a-z]{2}\.json$/, /^data\/list-dates\.json$/, /^packs\/countries\/(index|[a-z]{2})\.json$/];
+  const ALLOWED = [/^data\/sponsors_[a-z]{2}\.json$/, /^data\/list-dates\.json$/, /^packs\/countries\/(index|[a-z]{2})\.json$/, /^packs\/pay\.json$/];
   const MAX_BYTES = 25 * 1024 * 1024, MAX_FILES = 80, MAX_AGE_S = 90 * 86400;
   // Public half of the key that signs every update. The private half never leaves the site's build.
   // Downloaded data is used only when manifest.json carries a valid signature from this key.
@@ -26,6 +26,7 @@
     if (/^data\/sponsors_/.test(key)) { const ks = Object.keys(json); if (!ks.length || ks.length > 3000000) return false; const v = json[ks[0]]; return !!v && typeof v === "object"; }
     if (key === "data/list-dates.json") return Object.values(json).every((v) => v && typeof v === "object");
     if (/index\.json$/.test(key)) return Array.isArray(json.countries) && json.countries.every((c) => c && typeof c.code === "string" && /^[a-z]{2}$/.test(c.code) && typeof c.name === "string");
+    if (key === "packs/pay.json") return /^\d{4}-\d{2}-\d{2}$/.test(json.read) && !!json.countries && typeof json.countries === "object" && Object.values(json.countries).length > 0 && Object.values(json.countries).every((c) => c && typeof c.name === "string" && /^https:\/\//.test(c.source) && Array.isArray(c.levels) && c.levels.every((l) => l && l.amount > 0 && typeof l.label === "string"));
     return typeof json.country === "string" && typeof json.name === "string" && Array.isArray(json.routes);
   }
   // remote: manifest.files, local: {key: sha} of what this device currently has. Returns the keys worth downloading.

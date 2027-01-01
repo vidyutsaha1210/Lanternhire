@@ -42,3 +42,10 @@ End goal: maximize the value and use of existing packages while minimizing waste
 - Cloudflare: no paid Lanternhire plan; getlanternhire.com $11.17 a year, auto-renew on, expires 10 Dec 2027; deploy token limited to Pages.
 - Chrome Web Store: one-time fee, nothing recurring.
 KPIs: recurring Lanternhire spend (target: domain plus GitHub share only), unused paid items (target: 0), renewals tracked (target: 100%).
+
+## Audit of 1 Jan 2027 (read-only, nothing changed)
+- Verified: repository public, no Actions minutes counted for it; no deploy keys or webhooks; secret scanning, Dependabot and code scanning have no open alerts; Chrome store fee is one-time; domain baseline of 12 Dec unchanged as far as read (renewal not within 60 days).
+- Ends soon: the cancelled Copilot plan ends 3 Jan (check the AI Scan after that).
+- Gap: no GitHub Actions budget with stop-usage is set. Owner to set it.
+- Not checked: collaborator list (needs the owner's passkey), Cloudflare quotas for this product.
+

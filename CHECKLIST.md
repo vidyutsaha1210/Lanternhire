@@ -6,7 +6,6 @@ Pending items only, one line each. Rules and details live in `CLAUDE.md` and `do
 ### Vidyut
 
 - Vidyut: try the new version: one LinkedIn job, one Indeed job, one form fill; then "What to expect", Apply first, Roles to try and "Say it once" by voice.
-- Vidyut: finish the Google sign-in in the built-in browser (account that holds getlanternhire.com in Search Console).
 
 ### Claude
 
@@ -19,11 +18,11 @@ Pending items only, one line each. Rules and details live in `CLAUDE.md` and `do
 - 4 Jan 2027 (Claude):
   1. Check the weekly page check of 3 Jan and re-read the pages not confirmed on 1 Jan (`docs/WEEKLY-SCAN.md`).
   2. Finland 2027 minimum for an ordinary employed-person permit, once published.
-  3. Search Console sponsor-check validation (needs the sign-in above).
 - 7 Jan 2027 (Claude): check impressions and clicks for the NZ and NL country pages after the title change.
 - 11 Jan 2027, then every Mon (Claude):
   1. Weekly data integrity, compliance and protection check (`docs/SHARED-STATUS-RULE.md`).
   2. Weekly official-source scan; renew `manual_check` dates.
+  3. Search Console soft 404 fix on the sponsor check page: validation still running on 1 Jan.
 - 13 Jan 2027 (Claude): check Edge 3.4.0 is live (submitted 1 Jan); if still In review, contact Edge Add-ons support.
 - 2 Feb 2027, then monthly on the 2nd (Claude): GitHub allowance check, package audit and traction row in `docs/GROWTH.md`.
 - 4 Mar 2027, then every 3 months (Claude): re-read every country pack against official pages.

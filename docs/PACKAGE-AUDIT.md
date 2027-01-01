@@ -46,6 +46,6 @@ KPIs: recurring Lanternhire spend (target: domain plus GitHub share only), unuse
 ## Audit of 1 Jan 2027 (read-only, nothing changed)
 - Verified: repository public, no Actions minutes counted for it; no deploy keys or webhooks; secret scanning, Dependabot and code scanning have no open alerts; Chrome store fee is one-time; domain baseline of 12 Dec unchanged as far as read (renewal not within 60 days).
 - Ends soon: the cancelled Copilot plan ends 3 Jan (check the AI Scan after that).
-- Gap: no GitHub Actions budget with stop-usage is set. Owner to set it.
-- Not checked: collaborator list (needs the owner's passkey), Cloudflare quotas for this product.
+- Fixed the same day: the owner set a zero Actions budget with stop-usage (verified). No collaborators, no deploy keys, no webhooks.
+- Not checked: Cloudflare quotas for this product.
 

@@ -14,4 +14,4 @@
 ## Traction log
 | Date | Chrome users | Edge users | Search Console clicks / impressions | Bing clicks | Reviews / rating | Meaning |
 |---|---|---|---|---|---|---|
-| 1 Jan 2027 | not listed on the store page; dashboard did not load | no data yet | not readable (browser account has no access) | 0 clicks / 0 impressions (18 to 30 Dec) | 0 reviews, no rating | No measurable traffic from Bing yet; Google unknown until Search Console access is restored. |
+| 1 Jan 2027 | not listed on the store page; dashboard did not load | no data yet | 1 / 465 (13 to 30 Dec; position 42.2; 131 pages indexed) | 0 clicks / 0 impressions (18 to 30 Dec) | 0 reviews, no rating | Google shows the pages but low down, so almost no clicks; Bing none yet. Use the URL-prefix property in Search Console, not the domain one. |

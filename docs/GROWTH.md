@@ -14,3 +14,4 @@
 ## Traction log
 | Date | Chrome users | Edge users | Search Console clicks / impressions | Bing clicks | Reviews / rating | Meaning |
 |---|---|---|---|---|---|---|
+| 1 Jan 2027 | not listed on the store page; dashboard did not load | no data yet | not readable (browser account has no access) | 0 clicks / 0 impressions (18 to 30 Dec) | 0 reviews, no rating | No measurable traffic from Bing yet; Google unknown until Search Console access is restored. |

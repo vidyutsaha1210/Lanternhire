@@ -1,5 +1,8 @@
 # Changelog
 
+## Site and data, 2027-01-01 (no new extension version; approved by the owner)
+- 2027 figures from official pages (read 1 Jan): Germany over-45 salary minimum 58,410 euro; Denmark pay limit DKK 571,000 and fee DKK 6,395; Finland specialist and EU Blue Card minimum 4,095 euro a month.
+
 ## 3.4.0, 2026-12-29 (extension and site)
 - Germany and Austria: EU Blue Card salary figures from 1 January 2027 added beside the 2026 ones (official pages, read 29 Dec), so the salary check keeps working after New Year.
 - Fixed: Denmark moved its certified-company list to a new page; the list update reads the new address.

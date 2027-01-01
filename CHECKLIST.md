@@ -6,8 +6,7 @@ Pending items only, one line each. Rules and details live in `CLAUDE.md` and `do
 ### Vidyut
 
 - Vidyut: try the new version: one LinkedIn job, one Indeed job, one form fill; then "What to expect", Apply first, Roles to try and "Say it once" by voice.
-- Vidyut: set a GitHub Actions budget of zero with stop-usage (none is set).
-- Vidyut: sign the built-in browser in to the Google account that holds getlanternhire.com in Search Console.
+- Vidyut: finish the Google sign-in in the built-in browser (account that holds getlanternhire.com in Search Console).
 
 ### Claude
 

@@ -120,11 +120,11 @@
    "visa": "Pay Limit Scheme",
    "currency": "DKK",
    "period": "year",
-   "to": "2026-12-31",
+   "to": "2027-12-31",
    "source": "https://www.nyidanmark.dk/en-GB/You-want-to-apply/Work/Pay-limit-scheme",
    "levels": [
     {
-     "amount": 552000,
+     "amount": 571000,
      "label": "Minimum amount"
     }
    ],
@@ -132,7 +132,7 @@
    "fee_source": "https://www.nyidanmark.dk/en-GB/You-want-to-apply/Work/Pay-limit-scheme",
    "fees": [
     {
-     "text": "Processing fee: DKK 6,810."
+     "text": "Processing fee: DKK 6,395."
     }
    ],
    "payer": ""
@@ -611,9 +611,9 @@
      "to": "2026-12-31"
     },
     {
-     "amount": 3937,
-     "label": "EU Blue Card and specialist, 2026",
-     "to": "2026-12-31"
+     "amount": 4095,
+     "label": "EU Blue Card and specialist, 2027",
+     "to": "2027-12-31"
     }
    ],
    "note": "Fringe benefits and daily allowances do not count.",

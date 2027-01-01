@@ -7,14 +7,14 @@ Pending items only, one line each. Rules and details live in `CLAUDE.md` and `do
 
 - Vidyut: try the new version: one LinkedIn job, one Indeed job, one form fill; then "What to expect", Apply first, Roles to try and "Say it once" by voice.
 - Vidyut: say yes to publish the Edge 3.4.0 draft (Edge live is still 3.0.0).
-- Vidyut: say yes to publish the Germany over-45 salary correction (ready and tested on a side branch).
+- Vidyut: say yes to publish the 2027 salary corrections for Germany, Denmark and Finland (ready and tested on a side branch).
 - Vidyut: set a GitHub Actions budget of zero with stop-usage (none is set).
 - Vidyut: sign the built-in browser in to the Google account that holds getlanternhire.com in Search Console.
 
 ### Claude
 
 - Claude: after Vidyut's yes, publish the Edge draft and check it goes live.
-- Claude: after Vidyut's yes, publish the Germany correction and check the live page.
+- Claude: after Vidyut's yes, publish the salary corrections and check the live pages.
 
 ## Future / Upcoming tasks
 
@@ -22,7 +22,7 @@ Pending items only, one line each. Rules and details live in `CLAUDE.md` and `do
 - 3 Jan 2027 (Claude): check whether AI Scan still runs once Copilot Pro+ ends.
 - 4 Jan 2027 (Claude):
   1. Check the weekly page check of 3 Jan and re-read the pages not confirmed on 1 Jan (`docs/WEEKLY-SCAN.md`).
-  2. 2027 salary figures for Denmark and Finland, once officially published.
+  2. Finland 2027 minimum for an ordinary employed-person permit, once published.
   3. Search Console sponsor-check validation (needs the sign-in above).
 - 7 Jan 2027 (Claude): check impressions and clicks for the NZ and NL country pages after the title change.
 - 8 Jan 2027 (Claude): if the Edge 3.4.0 update is still In review, contact Edge Add-ons support.
